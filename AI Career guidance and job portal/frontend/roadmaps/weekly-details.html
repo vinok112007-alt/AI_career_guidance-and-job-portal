@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Guidance | Week Details</title>
+
+    <link rel="stylesheet" href="../css/week-details.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="ai-grid"></div>
+    <div id="particles"></div>
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <i class="fas fa-robot ai-icon ai1"></i>
+    <i class="fas fa-brain ai-icon ai2"></i>
+    <i class="fas fa-laptop-code ai-icon ai3"></i>
+    <i class="fas fa-briefcase ai-icon ai4"></i>
+
+    <!-- Header -->
+    <header class="header glass">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <div>
+                <h2>AI Career Guidance</h2>
+                <span>Weekly Learning Dashboard</span>
+            </div>
+        </div>
+
+        <a href="weekly-planner.html" class="back-btn btn">
+            <i class="fas fa-arrow-left"></i>
+            Back
+        </a>
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🚀 AI Powered Career Learning
+            </div>
+
+            <h1 id="weekTitle">
+                Week 1
+            </h1>
+
+            <p id="weekTopic">
+                Loading weekly topic...
+            </p>
+
+            <div class="hero-stats">
+
+                <div class="stat-card glass">
+                    <i class="fas fa-calendar-week"></i>
+                    <h3>7</h3>
+                    <span>Study Days</span>
+                </div>
+
+                <div class="stat-card glass">
+                    <i class="fas fa-book-open"></i>
+                    <h3>1</h3>
+                    <span>Assignment</span>
+                </div>
+
+                <div class="stat-card glass">
+                    <i class="fas fa-code"></i>
+                    <h3>1</h3>
+                    <span>Coding Task</span>
+                </div>
+
+                <div class="stat-card glass">
+                    <i class="fas fa-brain"></i>
+                    <h3>10</h3>
+                    <span>MCQs</span>
+                </div>
+
+            </div>
+
+            <div class="hero-buttons">
+
+                <a href="#schedule" class="btn">
+                    <i class="fas fa-play"></i>
+                    Start Learning
+                </a>
+
+                <a href="#quizForm" class="btn">
+                    <i class="fas fa-clipboard-check"></i>
+                    Take Test
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="schedule glass" id="schedule">
+
+        <h2>
+            <i class="fas fa-calendar-alt"></i>
+            Weekly Study Schedule
+        </h2>
+
+        <div class="days-grid">
+
+            <div class="day-card glass">
+                <h3>📘 Monday</h3>
+                <ul id="monday"></ul>
+            </div>
+
+            <div class="day-card glass">
+                <h3>📗 Tuesday</h3>
+                <ul id="tuesday"></ul>
+            </div>
+
+            <div class="day-card glass">
+                <h3>📙 Wednesday</h3>
+                <ul id="wednesday"></ul>
+            </div>
+
+            <div class="day-card glass">
+                <h3>📕 Thursday</h3>
+                <ul id="thursday"></ul>
+            </div>
+            <div class="day-card glass">
+                <h3>📒 Friday</h3>
+                <ul id="friday"></ul>
+            </div>
+
+            <div class="day-card glass">
+                <h3>📓 Saturday</h3>
+                <ul id="saturday"></ul>
+            </div>
+
+            <div class="day-card glass">
+                <h3>🎯 Sunday</h3>
+                <ul id="sunday"></ul>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="progress-section glass">
+
+        <h2>
+            <i class="fas fa-chart-line"></i>
+            Weekly Progress
+        </h2>
+
+        <div class="progress-card">
+
+            <div class="progress-header">
+                <span>Course Completion</span>
+                <span>85%</span>
+            </div>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Assignment -->
+
+    <section class="assignment glass">
+
+        <h2>
+            <i class="fas fa-file-alt"></i>
+            Weekly Assignment
+        </h2>
+
+        <div class="card glass">
+
+            <p id="assignmentText">
+                Loading Assignment...
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Coding -->
+
+    <section class="coding glass">
+
+        <h2>
+            <i class="fas fa-laptop-code"></i>
+            Coding Practice
+        </h2>
+
+        <div class="card glass">
+
+            <p id="codingQuestion">
+                Loading Coding Question...
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Weekly Quiz -->
+
+    <section class="test-section glass">
+
+        <h2>
+            <i class="fas fa-brain"></i>
+            Weekly AI Assessment
+        </h2>
+
+        <form id="quizForm">
+
+            <div id="questionsContainer"></div>
+
+            <button class="btn" type="submit">
+
+                <i class="fas fa-paper-plane"></i>
+
+                Submit Test
+
+            </button>
+
+        </form>
+
+    </section>
+    <!-- AI Result Dashboard -->
+    <section class="result glass">
+
+        <h2>
+            <i class="fas fa-chart-pie"></i>
+            AI Performance Report
+        </h2>
+
+        <div class="result-grid">
+
+            <div class="card glass">
+
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+
+                <h3 id="score">
+                    Score : 0 / 10
+                </h3>
+
+                <p id="feedback">
+                    Complete the assessment to receive AI-powered feedback and recommendations.
+                </p>
+
+            </div>
+
+            <div class="card glass achievement-card">
+
+                <h3>
+                    🏆 Achievement
+                </h3>
+
+                <p>
+                    Finish this week's assessment to unlock your achievement badge and continue your learning streak.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Navigation -->
+
+    <section class="navigation">
+
+        <button class="btn" id="prevWeek">
+            <i class="fas fa-arrow-left"></i>
+            Previous Week
+        </button>
+
+        <button class="btn" id="nextWeek">
+            Next Week
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 AI Career Guidance & Job Portal
+        </p>
+
+        <p>
+            Learn • Practice • Improve • Get Placed 🚀
+        </p>
+
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/weekly-data.js"></script>
+    <script src="../js/weekly-details.js"></script>
+    <script src="../js/particles.js"></script>
+
+</body>
+</html>

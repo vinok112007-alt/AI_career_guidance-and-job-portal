@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mentor | AI Career Guidance</title>
+
+    <link rel="stylesheet" href="../css/ai-mentor.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =====================================================
+     FLOATING BACKGROUND
+===================================================== -->
+
+<div class="floating-bg">
+
+    <span class="float-item f1">&lt;/&gt;</span>
+    <span class="float-item f2">{ }</span>
+    <span class="float-item f3">AI</span>
+    <span class="float-item f4">01</span>
+    <span class="float-item f5">Python</span>
+    <span class="float-item f6">DSA</span>
+    <span class="float-item f7">SQL</span>
+    <span class="float-item f8">Git</span>
+    <span class="float-item f9">⚡</span>
+    <span class="float-item f10">💡</span>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<div class="mentor-page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header class="mentor-header">
+
+        <div class="mentor-brand">
+
+            <div class="robot-logo">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <div>
+                <h1>AI Mentor</h1>
+                <p>Your 24×7 First-Year Learning Companion</p>
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <div class="online-status">
+                <span></span>
+                Mentor Online
+            </div>
+
+            <button id="clearChat" class="icon-btn" title="Clear Chat">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         WELCOME BANNER
+    ================================================== -->
+
+    <section class="welcome-card">
+
+        <div class="welcome-content">
+
+            <div class="welcome-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <h2>
+                    Hi Student! 👋
+                </h2>
+
+                <p>
+                    I'm your AI Mentor. Ask me anything about
+                    programming, subjects, DSA, projects,
+                    aptitude, placements or career preparation.
+                </p>
+
+                <div class="mentor-status">
+                    <span class="pulse"></span>
+                    Ready to guide you
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="welcome-orbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-robot">🤖</div>
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DASHBOARD STATS
+    ================================================== -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-fire"></i>
+            <div>
+                <strong id="streak">1</strong>
+                <span>Day Streak</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <i class="fa-solid fa-message"></i>
+            <div>
+                <strong id="questionCount">0</strong>
+                <span>Questions Asked</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <i class="fa-solid fa-book-open"></i>
+            <div>
+                <strong id="topicCount">0</strong>
+                <span>Topics Explored</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <i class="fa-solid fa-star"></i>
+            <div>
+                <strong>1st Year</strong>
+                <span>Learning Level</span>
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MAIN GRID
+    ================================================== -->
+
+    <main class="mentor-grid">
+
+
+        <!-- =============================================
+             LEFT SIDE
+        ============================================== -->
+
+        <aside class="mentor-sidebar">
+
+
+            <!-- Quick Ask -->
+
+            <div class="side-card">
+
+                <div class="side-title">
+                    <i class="fa-solid fa-bolt"></i>
+                    Quick Ask
+                </div>
+
+
+                <button class="quick-btn"
+                        data-question="How should I start programming as a first year student?">
+
+                    <span>💻</span>
+                    Start Programming
+
+                </button>
+
+
+                <button class="quick-btn"
+                        data-question="Give me a beginner DSA roadmap">
+
+                    <span>🧠</span>
+                    Learn DSA
+
+                </button>
+
+
+                <button class="quick-btn"
+                        data-question="What subjects should I focus on in first year?">
+
+                    <span>📚</span>
+                    First Year Subjects
+
+                </button>
+
+
+                <button class="quick-btn"
+                        data-question="How can I improve my aptitude skills?">
+
+                    <span>🧮</span>
+                    Aptitude
+
+                </button>
+
+
+                <button class="quick-btn"
+                        data-question="How can I build my first IT project?">
+
+                    <span>🚀</span>
+                    Build a Project
+
+                </button>
+
+
+                <button class="quick-btn"
+                        data-question="How should I prepare for placements from first year?">
+
+                    <span>💼</span>
+                    Placement Preparation
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Learning Areas -->
+
+            <div class="side-card">
+
+                <div class="side-title">
+                    <i class="fa-solid fa-compass"></i>
+                    Learning Areas
+                </div>
+
+
+                <div class="learning-list">
+
+                    <button class="area-btn" data-topic="programming">
+                        <span>💻</span>
+                        Programming
+                    </button>
+
+                    <button class="area-btn" data-topic="dsa">
+                        <span>🧠</span>
+                        DSA
+                    </button>
+
+                    <button class="area-btn" data-topic="web">
+                        <span>🌐</span>
+                        Web Development
+                    </button>
+
+                    <button class="area-btn" data-topic="database">
+                        <span>🗄️</span>
+                        Database
+                    </button>
+
+                    <button class="area-btn" data-topic="career">
+                        <span>🎯</span>
+                        Career
+                    </button>
+
+                    <button class="area-btn" data-topic="interview">
+                        <span>🎤</span>
+                        Interview
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Daily Goal -->
+
+            <div class="side-card goal-card">
+
+                <div class="side-title">
+                    <i class="fa-solid fa-bullseye"></i>
+                    Today's Goal
+                </div>
+
+                <div class="goal-circle">
+
+                    <div>
+                        <strong id="goalPercent">35%</strong>
+                        <span>Complete</span>
+                    </div>
+
+                </div>
+
+                <p>
+                    Complete at least one learning activity today.
+                </p>
+
+                <button id="completeGoal" class="primary-small">
+                    Mark Goal Complete
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =============================================
+             CHAT AREA
+        ============================================== -->
+
+        <section class="chat-section">
+
+
+            <div class="chat-header">
+
+                <div>
+
+                    <h2>
+                        <i class="fa-solid fa-robot"></i>
+                        Talk to Your Mentor
+                    </h2>
+
+                    <p>
+                        Ask questions and get beginner-friendly guidance
+                    </p>
+
+                </div>
+
+                <div class="chat-tools">
+
+                    <button id="saveTip" title="Save current tip">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Chat -->
+
+            <div id="chatBox" class="chat-box">
+
+
+                <!-- Initial AI message -->
+
+                <div class="message ai-message">
+
+                    <div class="avatar">
+                        🤖
+                    </div>
+
+                    <div class="message-content">
+
+                        <div class="sender">
+                            AI Mentor
+                            <span>Just now</span>
+                        </div>
+
+                        <div class="bubble">
+
+                            👋 Welcome!
+
+                            <br><br>
+
+                            I'm here to help you throughout your
+                            first year.
+
+                            <br><br>
+
+                            You can ask me:
+
+                            <ul>
+                                <li>How to learn Python?</li>
+                                <li>What is DSA?</li>
+                                <li>How to build a project?</li>
+                                <li>How to prepare for placements?</li>
+                                <li>Which skills should I learn?</li>
+                            </ul>
+
+                            <strong>
+                                Ask me anything below 🚀
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Typing -->
+
+            <div id="typing" class="typing hidden">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+                <label>AI Mentor is thinking...</label>
+
+            </div>
+
+
+
+            <!-- Input -->
+
+            <div class="chat-input-area">
+
+                <div class="input-wrapper">
+
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Ask your AI Mentor anything..."
+                    ></textarea>
+
+                    <button id="sendBtn">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+                </div>
+
+                <small>
+                    💡 Tip: Be specific. Example:
+                    "Give me a 30-day Python plan."
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =============================================
+             RIGHT SIDE
+        ============================================== -->
+
+        <aside class="right-panel">
+
+
+            <!-- Recommended -->
+
+            <div class="side-card">
+
+                <div class="side-title">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Recommended For You
+
+                </div>
+
+
+                <div class="recommend-card">
+
+                    <span class="recommend-icon">🐍</span>
+
+                    <div>
+
+                        <strong>Python Basics</strong>
+
+                        <p>
+                            Start with variables,
+                            conditions and loops.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommend-card">
+
+                    <span class="recommend-icon">🧠</span>
+
+                    <div>
+
+                        <strong>Problem Solving</strong>
+
+                        <p>
+                            Practice simple logic
+                            problems every day.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommend-card">
+
+                    <span class="recommend-icon">🌐</span>
+
+                    <div>
+
+                        <strong>HTML + CSS</strong>
+
+                        <p>
+                            Build your first
+                            responsive webpage.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- First Year Roadmap -->
+
+            <div class="side-card roadmap-card">
+
+                <div class="side-title">
+
+                    <i class="fa-solid fa-route"></i>
+
+                    First-Year Roadmap
+
+                </div>
+
+
+                <div class="roadmap">
+
+                    <div class="road-step active">
+
+                        <span>1</span>
+
+                        <div>
+                            <strong>Programming</strong>
+                            <small>C / Python basics</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="road-line"></div>
+
+
+                    <div class="road-step">
+
+                        <span>2</span>
+
+                        <div>
+                            <strong>Problem Solving</strong>
+                            <small>Logic + Algorithms</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="road-line"></div>
+
+
+                    <div class="road-step">
+
+                        <span>3</span>
+
+                        <div>
+                            <strong>Web Development</strong>
+                            <small>HTML + CSS + JS</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="road-line"></div>
+
+
+                    <div class="road-step">
+
+                        <span>4</span>
+
+                        <div>
+                            <strong>Projects</strong>
+                            <small>Build your portfolio</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="road-line"></div>
+
+
+                    <div class="road-step">
+
+                        <span>5</span>
+
+                        <div>
+                            <strong>Career Preparation</strong>
+                            <small>Aptitude + Interview</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Motivation -->
+
+            <div class="motivation-card">
+
+                <div class="motivation-icon">
+                    ✨
+                </div>
+
+                <h3>Mentor Tip</h3>
+
+                <p id="motivationText">
+                    Don't try to learn everything at once.
+                    Build one skill consistently.
+                </p>
+
+                <button id="nextTip">
+                    Next Tip →
+                </button>
+
+            </div>
+
+
+        </aside>
+
+    </main>
+
+</div>
+
+
+<script src="../js/ai-mentor.js"></script>
+
+</body>
+</html>

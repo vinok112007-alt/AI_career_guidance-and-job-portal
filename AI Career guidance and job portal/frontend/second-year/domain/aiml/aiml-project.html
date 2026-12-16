@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Machine Learning Projects Lab | 2nd Year B.Tech</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-project.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Floating Background Particles -->
+    <div class="background">
+        <span class="floating-code code-1">&lt;torch.nn /&gt;</span>
+        <span class="floating-code code-2">{ NumPy }</span>
+        <span class="floating-code code-3">PyTorch</span>
+        <span class="floating-code code-4">FastAPI</span>
+        <span class="floating-code code-5">ChromaDB</span>
+    </div>
+    <div id="particles"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <a href="aiml.html" class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+            <div>
+                <strong>AIML Projects Lab</strong>
+                <small>2nd Year B.Tech Track</small>
+            </div>
+        </a>
+
+        <nav>
+            <a href="aiml.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="aiml-coding-practice.html"><i class="fa-solid fa-code"></i> Coding Lab</a>
+            <a href="aiml-weekly-planner.html"><i class="fa-solid fa-calendar-week"></i> Planner</a>
+            <a href="aiml-weekly-test.html"><i class="fa-solid fa-clipboard-check"></i> Assessments</a>
+            <button id="themeButton" class="theme-button" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <i class="fa-solid fa-graduation-cap"></i> 2nd Year • AI & Machine Learning Track
+            </div>
+            <h1>
+                Build Real-World
+                <br>
+                <span>AI & Machine Learning Projects</span>
+            </h1>
+            <p>
+                From foundational regression and botanical multiclass models to deep convolutional neural networks,
+                vector search retrieval (RAG), and production FastAPI microservices. Complete with verified datasets,
+                step-by-step blueprints, and direct lab coding environments.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projectsSection" class="primary-btn">
+                    <i class="fa-solid fa-rocket"></i> Explore 12 Projects
+                </a>
+                <a href="aiml-coding-practice.html" class="secondary-btn">
+                    <i class="fa-solid fa-terminal"></i> 100 Coding Problems Lab
+                </a>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <div>
+                        <strong>12</strong>
+                        <span>Curated Projects</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <div>
+                        <strong>3</strong>
+                        <span>Difficulty Tiers</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <i class="fa-solid fa-microchip"></i>
+                    <div>
+                        <strong>5</strong>
+                        <span>AI Subfields</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="filter-section" id="projectsSection">
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="projectSearch" placeholder="Search by project name, description or tech (e.g. PyTorch, CNN, RAG, XGBoost)...">
+                </div>
+
+                <div class="filter-selects">
+                    <select id="difficultyFilter">
+                        <option value="all">All Difficulties</option>
+                        <option value="Beginner">Beginner (Semester 3)</option>
+                        <option value="Intermediate">Intermediate (Semester 4)</option>
+                        <option value="Advanced">Advanced (Capstone Ready)</option>
+                    </select>
+
+                    <select id="subfieldFilter">
+                        <option value="all">All AI Domains</option>
+                        <option value="ml">Machine Learning</option>
+                        <option value="dl">Deep Learning & Vision</option>
+                        <option value="nlp">Natural Language Processing</option>
+                        <option value="genai">Generative AI & MLOps</option>
+                    </select>
+
+                    <button class="reset-btn" id="resetFilterBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="category-pills">
+                <button class="category-pill active" data-category="all">All Categories</button>
+                <button class="category-pill" data-category="ml">Classical Machine Learning</button>
+                <button class="category-pill" data-category="dl">Deep Learning & CNN</button>
+                <button class="category-pill" data-category="nlp">NLP & Semantic Search</button>
+                <button class="category-pill" data-category="genai">Generative AI & RAG</button>
+            </div>
+        </section>
+
+        <!-- Projects Header & Grid -->
+        <div class="projects-header">
+            <h2>Available Projects</h2>
+            <span class="projects-count">Showing <strong id="visibleCount" style="color:#38bdf8;">12</strong> of 12 Projects</span>
+        </div>
+
+        <section class="project-grid" id="projectGrid">
+            <!-- Rendered dynamically by aiml-project.js -->
+        </section>
+
+    </main>
+
+    <!-- Project Blueprint & Details Modal -->
+    <div class="modal-overlay" id="projectModalOverlay">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="modalClose">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalBody">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script src="aiml-project.js"></script>
+</body>
+</html>

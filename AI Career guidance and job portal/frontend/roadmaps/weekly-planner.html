@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Study Planner</title>
+
+    <link rel="stylesheet" href="../css/weekly-planner.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fas fa-graduation-cap"></i>
+
+            <span>AI Career Guidance</span>
+
+        </div>
+
+        <nav>
+
+            <a href="../index.html">Home</a>
+
+            <a href="../roadmap.html">Roadmap</a>
+
+            <a href="../roadmaps/weekly-planner.html">Weekly Planner</a>
+
+            <a href="#">About</a>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <h1>📅 Weekly Study Planner</h1>
+
+        <p>
+
+            52 Weeks Roadmap for First-Year Engineering Students
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="btn1">
+
+                Start Learning
+
+            </button>
+
+            <button class="btn2">
+
+                View Progress
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search">
+
+        <input type="text"
+
+            id="searchWeek"
+
+            placeholder="Search Week...">
+
+    </section>
+
+    <!-- ================= PROGRESS ================= -->
+
+    <section class="progress-section">
+
+        <div class="progress-card">
+
+            <h3>
+
+                Overall Progress
+
+            </h3>
+
+            <div class="progress">
+
+                <div class="progress-fill"
+
+                    id="overallProgress">
+
+                </div>
+
+            </div>
+
+            <p id="progressText">
+
+                0%
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= WEEK GRID ================= -->
+
+    <section class="weeks">
+
+        <h2>
+
+            📚 52 Weeks Learning Journey
+
+        </h2>
+
+        <div class="weeks-grid"
+
+            id="weeksGrid">
+
+        </div>
+
+    </section>
+
+    <!-- ================= TEST MODAL ================= -->
+
+    <div class="modal"
+
+        id="testModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="weekTitle">
+
+                    Week Test
+
+                </h2>
+
+                <button id="closeBtn">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+            <div id="questionsContainer">
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button id="submitBtn">
+
+                    Submit Test
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= AI FEEDBACK ================= -->
+
+    <section class="feedback">
+
+        <h2>
+
+            🤖 AI Feedback
+
+        </h2>
+
+        <div class="feedback-card">
+
+            <h3 id="feedbackTitle">
+
+                No Test Completed
+
+            </h3>
+
+            <p id="feedbackMessage">
+
+                Complete your weekly assessment to receive AI suggestions.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+
+    <section class="achievement">
+
+        <h2>
+
+            🏆 Achievements
+
+        </h2>
+
+        <div class="achievement-grid">
+
+            <div class="badge">
+
+                🥇
+
+                <p>
+
+                    Week 1
+
+                </p>
+
+            </div>
+
+            <div class="badge">
+
+                ⭐
+
+                <p>
+
+                    100 XP
+
+                </p>
+
+            </div>
+
+            <div class="badge">
+
+                🔥
+
+                <p>
+
+                    7 Day Streak
+
+                </p>
+
+            </div>
+
+            <div class="badge">
+
+                🎖
+
+                <p>
+
+                    Beginner
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 AI Career Guidance Portal | Weekly Planner
+
+        </p>
+
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="../js/weekly-data.js"></script>
+    
+
+    <script src="../js/weekly-planner.js"></script>
+
+</body>
+
+</html>
+

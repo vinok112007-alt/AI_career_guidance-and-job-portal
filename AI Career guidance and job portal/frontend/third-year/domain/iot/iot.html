@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050819">
+    <title>IoT &amp; Smart Systems — 3rd Year | CareerGuide AI</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../../second-year/domain/iot/iot.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="cosmic-grid" aria-hidden="true"></div>
+    <div class="ambient-aura" aria-hidden="true">
+        <div class="aura-orb aura-1"></div>
+        <div class="aura-orb aura-2"></div>
+        <div class="aura-orb aura-3"></div>
+    </div>
+    <div class="floating-iot-bg" aria-hidden="true">
+        <span class="float-chip-bg" style="left:6%;animation-delay:0s;animation-duration:19s;">ESP32</span>
+        <span class="float-chip-bg purple" style="left:18%;animation-delay:-4s;animation-duration:23s;">MQTT v5</span>
+        <span class="float-chip-bg emerald" style="left:31%;animation-delay:-8s;animation-duration:21s;">LoRaWAN</span>
+        <span class="float-chip-bg" style="left:45%;animation-delay:-2s;animation-duration:24s;">AWS IoT</span>
+        <span class="float-chip-bg purple" style="left:59%;animation-delay:-11s;animation-duration:20s;">InfluxDB</span>
+        <span class="float-chip-bg emerald" style="left:73%;animation-delay:-6s;animation-duration:22s;">CoAP</span>
+        <span class="float-chip-bg" style="left:87%;animation-delay:-14s;animation-duration:18s;">mTLS OTA</span>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="IoT 3rd Year Sidebar">
+            <a class="brand-box" href="#heroSection">
+                <div class="brand-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div>
+                    <div class="brand-title">IoT &amp; Smart Systems</div>
+                    <span class="brand-sub">3RD YEAR · CLOUD &amp; WIRELESS</span>
+                </div>
+            </a>
+
+            <ul class="sidebar-menu">
+                <li><a class="side-link active" href="#heroSection"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a class="side-link" href="#modulesSection"><i class="fa-solid fa-layer-group"></i><span>8 Learning Modules</span></a></li>
+                <li><a class="side-link" href="#iotPracticeLabSection"><i class="fa-solid fa-code"></i><span>304+ Tech Labs</span></a></li>
+                <li><a class="side-link" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd"><i class="fa-solid fa-brain"></i><span>Aptitude Practice</span></a></li>
+                <li><a class="side-link" href="#projectsSection"><i class="fa-solid fa-folder-open"></i><span>Real-Time Projects (8)</span></a></li>
+                <li><a class="side-link" href="#internshipsSection"><i class="fa-solid fa-briefcase"></i><span>3rd Yr Internships</span></a></li>
+                <li><a class="side-link" href="../../../fourth-year/domain/iot/iot.html"><i class="fa-solid fa-rocket"></i><span>Switch to 4th Year</span></a></li>
+            </ul>
+
+            <div class="sidebar-promo">
+                <a class="back-domains-link" href="../../domain-dashboard.html">
+                    <i class="fa-solid fa-arrow-left"></i> 3rd Year Domains
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+                    <span class="nav-pill active"><i class="fa-solid fa-satellite-dish"></i> 3RD YEAR IoT TRACK</span>
+                    <a class="nav-pill" href="#modulesSection">8 Modules</a>
+                    <a class="nav-pill" href="#iotPracticeLabSection">304+ Practice Lab</a>
+                    <a class="nav-pill" href="#projectsSection">Projects</a>
+                    <a class="nav-pill" href="#internshipsSection">Internships</a>
+                    <a class="nav-pill" href="#iotAptitudeSection">Aptitude</a>
+                </div>
+                <div class="topbar-right">
+                    <div class="theme-switcher" role="group" aria-label="Multicolor theme switcher">
+                        <span class="theme-switcher-label"><i class="fa-solid fa-palette"></i> Theme</span>
+                        <button class="theme-swatch swatch-cyber active" type="button" data-theme-btn="cyber" title="Cyber Neon"></button>
+                        <button class="theme-swatch swatch-aurora" type="button" data-theme-btn="aurora" title="Aurora Emerald"></button>
+                        <button class="theme-swatch swatch-solar" type="button" data-theme-btn="solar" title="Solar Amber"></button>
+                        <button class="theme-swatch swatch-synthwave" type="button" data-theme-btn="synthwave" title="Synthwave"></button>
+                        <button class="theme-swatch swatch-prism" type="button" data-theme-btn="prism" title="Live Prism"></button>
+                    </div>
+                    <div class="search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="globalSearch" type="search" placeholder="Search MQTT, LoRaWAN, ESP32...">
+                    </div>
+                    <div class="live-status-pill" id="liveStatusPill">
+                        <span class="pulse-dot"></span>
+                        <span id="liveStatusText">LIVE TELEMETRY</span>
+                    </div>
+                    <a class="profile-chip" href="../../../second-year/profile.html?from=iot" title="Profile"><i class="fa-solid fa-user"></i></a>
+                </div>
+            </header>
+
+            <main class="content-wrapper">
+                <section class="glass-panel hero-banner section-block" id="heroSection">
+                    <div class="hero-copy">
+                        <h1><span class="cyan-text">IoT</span> &amp; <span class="violet-text">Smart Systems (3rd Yr)</span></h1>
+                        <div class="hero-tagline">
+                            <span class="tag-learn">Architect.</span>
+                            <span class="tag-practice">Connect.</span>
+                            <span class="tag-innovate">Scale Cloud.</span>
+                        </div>
+                        <p class="hero-desc">
+                            Advance from local breadboards to wireless IoT clouds: ESP32/MicroPython, BLE/Zigbee/LoRaWAN, MQTT/CoAP, AWS IoT Core, Azure IoT Hub, ThingsBoard, InfluxDB + Grafana &amp; 304 runnable practice labs!
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn-pill btn-primary-grad hero-btn-lg" href="#modulesSection">Explore 8 Modules &rarr;</a>
+                            <a class="btn-pill btn-emerald-grad hero-btn-lg" href="#iotPracticeLabSection"><i class="fa-solid fa-laptop-code"></i> 304+ Practice Labs</a>
+                            <a class="btn-pill btn-outline-glow hero-btn-lg" href="#internshipsSection"><i class="fa-solid fa-briefcase"></i> Internships</a>
+                        </div>
+                        <div class="hero-quick-stats">
+                            <span class="quick-stat-chip"><i class="fa-solid fa-microchip" style="color:var(--cyan);"></i> <strong>8</strong> 3rd-Yr Modules</span>
+                            <span class="quick-stat-chip"><i class="fa-solid fa-terminal" style="color:var(--emerald);"></i> <strong id="heroSolvedCount">0 / 304</strong> Challenges Solved</span>
+                            <span class="quick-stat-chip"><i class="fa-solid fa-folder-open" style="color:var(--amber);"></i> <strong>8</strong> Real-Time Builds</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual-scene" style="min-height:315px;">
+                        <img class="hero-artwork-img" src="../../../second-year/domain/iot/assets/iot-hero-smart-home.jpg" alt="Smart Home IoT Illustration">
+                        <div class="hero-visual-overlay" aria-hidden="true"></div>
+                        <div class="hero-live-strip">
+                            <div class="hero-sensor-pill"><span>Live Temp</span><strong id="heroTemp">-- &deg;C</strong></div>
+                            <div class="hero-sensor-pill"><span>Humidity</span><strong id="heroHumidity">-- %</strong></div>
+                            <div class="hero-sensor-pill"><span>Stream</span><strong id="heroAqi">LIVE MQTT</strong></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="modulesSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div>
+                                <h2>3rd Year IoT Learning Modules (01 – 08)</h2>
+                                <p>Click any module card to open its full study page with engineering chapters, C lab, quiz &amp; verified online docs.</p>
+                            </div>
+                        </div>
+                        <select class="level-select" id="moduleLevelFilter">
+                            <option value="all">All Levels (8)</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="modules-grid" id="modulesGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="iotPracticeLabSection"></section>
+
+                <section class="glass-panel panel-pad section-block" id="projectsSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:#fde047;background:rgba(250,204,21,0.16);border-color:rgba(250,204,21,0.35);"><i class="fa-solid fa-star"></i></div>
+                            <div>
+                                <h2>3rd Year Real-Time IoT Projects (8)</h2>
+                                <p>End-to-end hardware + wireless + cloud telemetry builds with GitHub references and docs.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="iot-adv-grid" id="projectsGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="iotAptitudeSection">
+                    <div class="section-header" style="margin-bottom:14px;">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:#f472b6;background:rgba(236,72,153,0.16);border-color:rgba(236,72,153,0.35);"><i class="fa-solid fa-brain"></i></div>
+                            <div>
+                                <h2>Aptitude Practice Arena (Quantitative · Logical · Verbal)</h2>
+                                <p>Full Stack-style 990+ Quantitative, Logical Reasoning, Verbal &amp; Timed Test Aptitude Portal with XP &amp; Streak tracking.</p>
+                            </div>
+                        </div>
+                        <a class="btn-pill btn-primary-grad" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd">Open Aptitude Arena &rarr;</a>
+                    </div>
+                    <div class="iot-adv-grid">
+                        <article class="iot-adv-card" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd'">
+                            <div><span class="iot-chip">QUANTITATIVE</span><h3 style="margin:8px 0 4px;">Quantitative Aptitude (990+ Qs)</h3><p style="font-size:0.83rem;opacity:.86;margin:0;">Time &amp; Work, Probability, Percentages, Ratios, Speed-Distance &amp; Number Systems.</p></div>
+                            <a class="btn-pill btn-primary-grad" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+                        </article>
+                        <article class="iot-adv-card" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd'">
+                            <div><span class="iot-chip amber">LOGICAL &amp; DI</span><h3 style="margin:8px 0 4px;">Logical Reasoning &amp; Data Interpretation</h3><p style="font-size:0.83rem;opacity:.86;margin:0;">Puzzles, Syllogisms, Seating, Coding-Decoding &amp; Timed Placement Mock Tests.</p></div>
+                            <a class="btn-pill btn-primary-grad" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+                        </article>
+                        <article class="iot-adv-card" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd'">
+                            <div><span class="iot-chip green">VERBAL &amp; TIMED</span><h3 style="margin:8px 0 4px;">Verbal Ability &amp; Timed Assessment</h3><p style="font-size:0.83rem;opacity:.86;margin:0;">Grammar, Comprehension, Bookmarks, Accuracy Analytics &amp; XP Progression.</p></div>
+                            <a class="btn-pill btn-primary-grad" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=iot&year=3rd" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="internshipsSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:#34d399;background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);"><i class="fa-solid fa-briefcase"></i></div>
+                            <div>
+                                <h2>3rd Year IoT Internships (6 Verified Portals)</h2>
+                                <p>Pre-final year embedded &amp; IoT internship programs with direct career portals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="iot-adv-grid" id="iotInternshipsGrid"></div>
+                </section>
+            </main>
+
+            <footer class="portal-footer">
+                <div style="display:flex;align-items:center;gap:10px;"><i class="fa-solid fa-microchip" style="color:var(--cyan);"></i><strong>IoT &amp; Smart Systems · 3rd Year</strong></div>
+                <span class="footer-motto">Learn. Connect. Scale the Real World.</span>
+                <a class="btn-pill btn-outline-glow" href="#heroSection">Top &uarr;</a>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../../../js/iot-advanced-data.js?v=20261214"></script>
+    <script src="../../../js/iot-300-lab.js?v=20261214"></script>
+    <script src="../../../js/iot-advanced.js?v=20261214"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.initAdvancedIotHub) window.initAdvancedIotHub({ yearMode: "3rd" });
+      });
+    </script>
+</body>
+
+</html>

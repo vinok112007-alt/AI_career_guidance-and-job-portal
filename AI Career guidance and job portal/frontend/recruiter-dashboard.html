@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter Dashboard | VP Career Guidance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/recruiter-dashboard.css?v=20261215" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="recParticlesCanvas" class="rec-particles" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR (14 ITEMS) ==================== -->
+    <aside class="sidebar" id="recruiterSidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-mark">VP</div>
+          <div>
+            <div class="brand-title">VP Career Guidance</div>
+            <div class="brand-sub">AI Powered Career Path</div>
+          </div>
+        </div>
+
+        <ul class="nav-list" id="sidebarNavList">
+          <li><button type="button" class="nav-btn active" data-view="overview"><span class="nav-btn-left"><i class="fa-solid fa-house"></i><span>Dashboard Overview</span></span></button></li>
+          <li><button type="button" class="nav-btn" data-view="company"><span class="nav-btn-left"><i class="fa-solid fa-building"></i><span>Company Profile</span></span><i class="fa-solid fa-chevron-right nav-arrow"></i></button></li>
+          <li><button type="button" class="nav-btn" data-view="post-job"><span class="nav-btn-left"><i class="fa-solid fa-briefcase-medical"></i><span>Post a Job</span></span></button></li>
+          <li><button type="button" class="nav-btn" data-view="manage-jobs"><span class="nav-btn-left"><i class="fa-solid fa-list-check"></i><span>Manage Jobs</span></span><i class="fa-solid fa-chevron-right nav-arrow"></i></button></li>
+          <li><button type="button" class="nav-btn" data-view="candidates"><span class="nav-btn-left"><i class="fa-solid fa-user-magnifying-glass fa-users-viewfinder"></i><span>Find Candidates</span></span><i class="fa-solid fa-chevron-right nav-arrow"></i></button></li>
+          <li><button type="button" class="nav-btn" data-view="applications"><span class="nav-btn-left"><i class="fa-solid fa-file-signature"></i><span>Student Applications</span></span><i class="fa-solid fa-chevron-right nav-arrow"></i></button></li>
+          <li><button type="button" class="nav-btn" data-view="resumes"><span class="nav-btn-left"><i class="fa-solid fa-file-lines"></i><span>Resume Management</span></span></button></li>
+          <li><button type="button" class="nav-btn" data-view="shortlisted"><span class="nav-btn-left"><i class="fa-solid fa-user-check"></i><span>Shortlisted Candidates</span></span></button></li>
+          <li><button type="button" class="nav-btn" data-view="interviews"><span class="nav-btn-left"><i class="fa-solid fa-calendar-check"></i><span>Interview Management</span></span></button></li>
+          <li><button type="button" class="nav-btn" data-view="messages"><span class="nav-btn-left"><i class="fa-solid fa-envelope"></i><span>Messages</span></span><span class="nav-badge hidden" id="sideMsgBadge">0</span></button></li>
+          <li><button type="button" class="nav-btn" data-view="notifications"><span class="nav-btn-left"><i class="fa-solid fa-bell"></i><span>Notifications</span></span><span class="nav-badge hidden" id="sideNotifBadge">0</span></button></li>
+          <li><button type="button" class="nav-btn" data-view="analytics"><span class="nav-btn-left"><i class="fa-solid fa-chart-line"></i><span>Analytics &amp; Reports</span></span></button></li>
+          <li><button type="button" class="nav-btn" data-view="settings"><span class="nav-btn-left"><i class="fa-solid fa-gear"></i><span>Settings</span></span></button></li>
+          <li><button type="button" class="nav-btn danger" id="sidebarLogoutBtn"><span class="nav-btn-left"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></span></button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-promo">
+        <div class="promo-copy">
+          <h4>Build Your<br>Dream Team</h4>
+          <p>Hire the Best Talent from VP Career Guidance</p>
+        </div>
+        <div class="promo-rocket"><i class="fa-solid fa-rocket"></i></div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <div class="welcome-title">Welcome back, <span id="topCompanyGreeting">Recruiter</span>! <span aria-hidden="true">👋</span></div>
+            <div class="welcome-sub">Find the right talent. Build a better tomorrow.</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="company-pill" id="topCompanyPill">
+            <img id="topCompanyMiniLogo" src="assets/company/google.png" alt="" class="hidden" />
+            <i class="fa-solid fa-building" id="topCompanyIconFallback" style="color:#a78bfa;"></i>
+            <span id="topCompanyName">Company Profile</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;opacity:.7;"></i>
+          </button>
+          <button type="button" class="icon-bell-btn" id="topBellBtn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="bell-count hidden" id="topBellBadge">0</span>
+          </button>
+          <button type="button" class="profile-chip" id="topProfileBtn" title="Settings & Account">
+            <div class="profile-avatar" id="topProfileAvatar">R</div>
+            <span id="topRecruiterShortName">Recruiter</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.68rem;opacity:.7;"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== 1. DASHBOARD OVERVIEW ==================== -->
+      <section id="view-overview" class="rec-view">
+        <div class="rec-hero-banner">
+          <div class="hero-left-info">
+            <div class="hero-briefcase"><i class="fa-solid fa-briefcase"></i></div>
+            <div>
+              <h1 class="hero-title">Recruiter <span>Dashboard</span></h1>
+              <p class="hero-sub">Manage Jobs &bull; Discover Talent &bull; Grow Your Team</p>
+            </div>
+          </div>
+          <div class="hero-right-art">
+            <div class="hero-spotlight-wrap">
+              <img src="assets/domains/recruiter-hero.jpg" alt="Talent Search Spotlight" class="hero-spotlight-img" />
+            </div>
+            <div class="hero-tagline-script">Your Next<br>Great Hire<br>Starts Here...</div>
+          </div>
+        </div>
+
+        <!-- 8 Interactive Statistic Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card k-blue" data-jump-view="manage-jobs">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-briefcase"></i></div>
+            <div><div class="kpi-value" id="kpiTotalJobs">0</div><div class="kpi-label">Total Jobs Posted</div></div>
+            <div class="kpi-trend" id="trendTotalJobs"><i class="fa-solid fa-database"></i> Company data</div>
+          </div>
+          <div class="kpi-card k-green" data-jump-view="manage-jobs" data-filter="active">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-circle-play"></i></div>
+            <div><div class="kpi-value" id="kpiActiveJobs">0</div><div class="kpi-label">Active Job Openings</div></div>
+            <div class="kpi-trend" id="trendActiveJobs"><i class="fa-solid fa-arrow-trend-up"></i> Open</div>
+          </div>
+          <div class="kpi-card k-violet" data-jump-view="applications">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-users"></i></div>
+            <div><div class="kpi-value" id="kpiTotalApps">0</div><div class="kpi-label">Total Applications</div></div>
+            <div class="kpi-trend" id="trendTotalApps"><i class="fa-solid fa-arrow-trend-up"></i> Pipeline</div>
+          </div>
+          <div class="kpi-card k-amber" data-jump-view="applications" data-filter="Pending">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-clock"></i></div>
+            <div><div class="kpi-value" id="kpiPendingApps">0</div><div class="kpi-label">Pending Applications</div></div>
+            <div class="kpi-trend" style="color:#fcd34d;" id="trendPendingApps"><i class="fa-solid fa-hourglass-half"></i> Review</div>
+          </div>
+          <div class="kpi-card k-cyan" data-jump-view="shortlisted">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-star"></i></div>
+            <div><div class="kpi-value" id="kpiShortlisted">0</div><div class="kpi-label">Shortlisted Candidates</div></div>
+            <div class="kpi-trend" style="color:#67e8f9;" id="trendShortlisted"><i class="fa-solid fa-check-double"></i> Top Pool</div>
+          </div>
+          <div class="kpi-card k-pink" data-jump-view="interviews">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-calendar-days"></i></div>
+            <div><div class="kpi-value" id="kpiInterviews">0</div><div class="kpi-label">Interviews Scheduled</div></div>
+            <div class="kpi-trend" style="color:#f9a8d4;" id="trendInterviews"><i class="fa-solid fa-video"></i> Active</div>
+          </div>
+          <div class="kpi-card k-emerald" data-jump-view="applications" data-filter="Selected">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-circle-check"></i></div>
+            <div><div class="kpi-value" id="kpiSelected">0</div><div class="kpi-label">Selected Candidates</div></div>
+            <div class="kpi-trend" id="trendSelected"><i class="fa-solid fa-award"></i> Hired</div>
+          </div>
+          <div class="kpi-card k-red" data-jump-view="applications" data-filter="Rejected">
+            <div class="kpi-icon-badge"><i class="fa-solid fa-circle-xmark"></i></div>
+            <div><div class="kpi-value" id="kpiRejected">0</div><div class="kpi-label">Rejected Applications</div></div>
+            <div class="kpi-trend" style="color:#fda4af;" id="trendRejected"><i class="fa-solid fa-filter"></i> Screened</div>
+          </div>
+        </div>
+
+        <!-- Overview Middle Bento Row -->
+        <div class="bento-row-3">
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-head-title"><i class="fa-solid fa-chart-pie"></i> Application Status</div>
+              <span class="pill-badge badge-shortlisted" id="appStatusRangeTag">Live DB</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <canvas id="ovStatusDonut"></canvas>
+                <div class="donut-center">
+                  <strong id="ovDonutTotal">0</strong>
+                  <span>Total Apps</span>
+                </div>
+              </div>
+              <div class="donut-legend" id="ovDonutLegend"></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-head-title"><i class="fa-solid fa-briefcase"></i> Recent Job Postings</div>
+              <button type="button" class="link-btn" data-jump-view="manage-jobs">View All &rarr;</button>
+            </div>
+            <div class="compact-list" id="ovRecentJobsList"></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-head-title"><i class="fa-solid fa-user-group"></i> Recent Student Applications</div>
+              <button type="button" class="link-btn" data-jump-view="applications">View All &rarr;</button>
+            </div>
+            <div class="compact-list" id="ovRecentAppsList"></div>
+          </div>
+        </div>
+
+        <!-- Overview Bottom Bento Row -->
+        <div class="bento-row-bottom">
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-head-title"><i class="fa-solid fa-chart-area"></i> Recruitment Analytics</div>
+              <button type="button" class="link-btn" data-jump-view="analytics">Full Reports &rarr;</button>
+            </div>
+            <div style="height:175px;">
+              <canvas id="ovMonthlyLine"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-head-title"><i class="fa-solid fa-bolt" style="color:#fbbf24;"></i> Quick Actions</div>
+            </div>
+            <div class="quick-actions-grid">
+              <button type="button" class="qa-tile qa-purple" data-jump-view="post-job"><i class="fa-solid fa-circle-plus"></i><span>Post a Job</span></button>
+              <button type="button" class="qa-tile qa-blue" data-jump-view="candidates"><i class="fa-solid fa-magnifying-glass"></i><span>Find Candidates</span></button>
+              <button type="button" class="qa-tile qa-cyan" data-jump-view="applications"><i class="fa-solid fa-file-lines"></i><span>View Applications</span></button>
+              <button type="button" class="qa-tile qa-pink" id="qaScheduleInterviewBtn"><i class="fa-solid fa-calendar-plus"></i><span>Schedule Interview</span></button>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <div class="card-head-title"><i class="fa-solid fa-calendar-check" style="color:#c084fc;"></i> Upcoming Interviews</div>
+              <button type="button" class="link-btn" data-jump-view="interviews">View All &rarr;</button>
+            </div>
+            <div class="compact-list" id="ovUpcomingInterviewsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. COMPANY PROFILE ==================== -->
+      <section id="view-company" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Company Profile</h2><p>Manage your brand presence shown to applying students</p></div>
+        </div>
+        <div class="glass-card">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(148,163,184,0.14);">
+            <div class="logo-preview-box" id="cpLogoPreview"><i class="fa-solid fa-building"></i></div>
+            <div>
+              <h3 id="cpHeaderName" style="font-family:'Outfit',sans-serif;font-size:1.15rem;">Company Name</h3>
+              <p style="font-size:0.78rem;color:var(--text-muted);margin:4px 0 10px;">Upload official logo (PNG, JPG, WEBP, SVG — max 5 MB)</p>
+              <input type="file" id="cpLogoFileInput" accept=".png,.jpg,.jpeg,.webp,.svg" class="hidden" />
+              <button type="button" class="btn-cyan" id="cpUploadLogoBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Company Logo</button>
+            </div>
+          </div>
+          <form id="companyProfileForm" class="form-grid">
+            <div class="field-group"><label>Company Name *</label><input type="text" id="cpCompanyName" class="field-ctrl" required /></div>
+            <div class="field-group"><label>Industry</label><input type="text" id="cpIndustry" class="field-ctrl" placeholder="e.g., AI / SaaS / Semiconductors / FinTech" /></div>
+            <div class="field-group"><label>Company Website</label><input type="url" id="cpWebsite" class="field-ctrl" placeholder="https://company.com" /></div>
+            <div class="field-group"><label>Company Location</label><input type="text" id="cpLocation" class="field-ctrl" placeholder="e.g., Bengaluru, Karnataka" /></div>
+            <div class="field-group"><label>Company Email</label><input type="email" id="cpEmail" class="field-ctrl" placeholder="careers@company.com" /></div>
+            <div class="field-group"><label>Logo URL (Optional Direct URL)</label><input type="text" id="cpLogoUrl" class="field-ctrl" placeholder="assets/uploads/logos/..." /></div>
+            <div class="field-group span-full"><label>Company Description</label><textarea id="cpDescription" class="field-ctrl" placeholder="Describe engineering culture, products, and hiring mission..."></textarea></div>
+            <div class="span-full" style="display:flex;justify-content:flex-end;gap:10px;">
+              <button type="submit" class="btn-grad"><i class="fa-solid fa-floppy-disk"></i> Save &amp; Update Company Profile</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== 3. POST A JOB ==================== -->
+      <section id="view-post-job" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Post a New Job Opening</h2><p>Publish verified opportunities straight to student portals &amp; job feeds</p></div>
+        </div>
+        <div class="glass-card">
+          <form id="postJobForm" class="form-grid">
+            <div class="field-group"><label>Job Title *</label><input type="text" id="pjTitle" class="field-ctrl" placeholder="e.g., Full Stack Developer / Embedded Engineer" required /></div>
+            <div class="field-group"><label>Company Name *</label><input type="text" id="pjCompany" class="field-ctrl" required /></div>
+            <div class="field-group"><label>Job Category *</label>
+              <select id="pjCategory" class="field-ctrl">
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="AI / Machine Learning">AI / Machine Learning</option>
+                <option value="Data Science & Analytics">Data Science &amp; Analytics</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+                <option value="Mobile App Development">Mobile App Development</option>
+                <option value="Blockchain & Web3">Blockchain &amp; Web3</option>
+                <option value="Game Dev & AR/VR">Game Dev &amp; AR/VR</option>
+                <option value="Embedded Systems & IoT">Embedded Systems &amp; IoT</option>
+                <option value="VLSI & Chip Design">VLSI &amp; Chip Design</option>
+                <option value="Robotics & Automation">Robotics &amp; Automation</option>
+                <option value="EV & Power Electronics">EV &amp; Power Electronics</option>
+              </select>
+            </div>
+            <div class="field-group"><label>Required Skills (comma separated) *</label><input type="text" id="pjSkills" class="field-ctrl" placeholder="Python, FastAPI, React, MySQL, Docker" required /></div>
+            <div class="field-group"><label>Educational Qualification</label><input type="text" id="pjQualification" class="field-ctrl" placeholder="e.g., B.E / B.Tech (CSE / IT / ECE), CGPA >= 7.0" /></div>
+            <div class="field-group"><label>Required Experience</label><input type="text" id="pjExperience" class="field-ctrl" placeholder="e.g., Freshers / 0-1 Years" /></div>
+            <div class="field-group"><label>Salary Range / Package</label><input type="text" id="pjSalary" class="field-ctrl" placeholder="e.g., ₹8 - 14 LPA" /></div>
+            <div class="field-group"><label>Job Location *</label><input type="text" id="pjLocation" class="field-ctrl" placeholder="e.g., Bengaluru / Chennai" required /></div>
+            <div class="field-group"><label>Employment Type *</label>
+              <select id="pjType" class="field-ctrl">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+            <div class="field-group"><label>Number of Vacancies *</label><input type="number" id="pjVacancies" class="field-ctrl" min="1" max="500" value="1" required /></div>
+            <div class="field-group"><label>Application Deadline</label><input type="date" id="pjDeadline" class="field-ctrl" /></div>
+            <div class="field-group"><label>Work Mode *</label>
+              <select id="pjWorkMode" class="field-ctrl">
+                <option value="On-site">On-site</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div class="field-group span-full"><label>Job Description *</label><textarea id="pjDescription" class="field-ctrl" rows="5" placeholder="Describe responsibilities, tech stack, selection rounds, and expectations..." required></textarea></div>
+            <div class="span-full" style="display:flex;justify-content:flex-end;gap:10px;">
+              <button type="reset" class="btn-outline">Reset Form</button>
+              <button type="submit" class="btn-grad"><i class="fa-solid fa-paper-plane"></i> Publish Job</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== 4. MANAGE JOBS ==================== -->
+      <section id="view-manage-jobs" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Manage Jobs</h2><p>Edit, close, delete or inspect applications for all company openings</p></div>
+          <button type="button" class="btn-grad" data-jump-view="post-job"><i class="fa-solid fa-plus"></i> Post New Job</button>
+        </div>
+        <div class="glass-card">
+          <div class="filter-bar">
+            <input type="search" id="mjSearch" class="field-ctrl" placeholder="Search title, skills, location..." />
+            <select id="mjStatusFilter" class="field-ctrl">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="closed">Closed</option>
+            </select>
+            <select id="mjModeFilter" class="field-ctrl">
+              <option value="">All Work Modes</option>
+              <option value="Remote">Remote</option>
+              <option value="On-site">On-site</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+            <select id="mjTypeFilter" class="field-ctrl">
+              <option value="">All Job Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="rec-table">
+              <thead>
+                <tr>
+                  <th>Job Title</th>
+                  <th>Location &amp; Mode</th>
+                  <th>Job Type</th>
+                  <th>Posted Date</th>
+                  <th>Applications</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manageJobsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. FIND CANDIDATES ==================== -->
+      <section id="view-candidates" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Find Candidates</h2><p>Search registered students in the portal by skills, academics &amp; readiness</p></div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label style="font-size:0.76rem;color:#cbd5e1;">Shortlist For Job:</label>
+            <select id="fcShortlistJobSelect" class="field-ctrl" style="width:auto;min-width:200px;padding:7px 10px;"></select>
+          </div>
+        </div>
+        <div class="glass-card" style="margin-bottom:16px;">
+          <div class="form-grid-3">
+            <input type="search" id="fcName" class="field-ctrl" placeholder="Student Name..." />
+            <input type="search" id="fcSkills" class="field-ctrl" placeholder="Technical Skills (e.g. Python, React)" />
+            <input type="search" id="fcEducation" class="field-ctrl" placeholder="College / Degree..." />
+            <input type="search" id="fcDepartment" class="field-ctrl" placeholder="Department (CSE, IT, ECE...)" />
+            <input type="search" id="fcGradYear" class="field-ctrl" placeholder="Year / Grad Batch (e.g. Final Year, 2026)" />
+            <div style="display:flex;gap:8px;">
+              <input type="number" step="0.1" min="0" max="10" id="fcMinCgpa" class="field-ctrl" placeholder="Min CGPA" />
+              <input type="search" id="fcExperience" class="field-ctrl" placeholder="Experience..." />
+              <button type="button" class="btn-grad" id="fcSearchBtn"><i class="fa-solid fa-search"></i> Search</button>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid-3" id="candidatesGrid"></div>
+      </section>
+
+      <!-- ==================== 6. STUDENT APPLICATIONS ==================== -->
+      <section id="view-applications" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Student Applications</h2><p>Screen candidates, review resumes, shortlist, schedule interviews &amp; hire</p></div>
+        </div>
+        <div class="glass-card">
+          <div class="filter-bar">
+            <input type="search" id="apSearch" class="field-ctrl" placeholder="Search student name, email, skills, job..." />
+            <select id="apJobFilter" class="field-ctrl"><option value="">All Jobs</option></select>
+            <select id="apStatusFilter" class="field-ctrl">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Reviewed">Reviewed</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="rec-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Applied Job</th>
+                  <th>Email</th>
+                  <th>Skills</th>
+                  <th>Resume</th>
+                  <th>Applied Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. RESUME MANAGEMENT ==================== -->
+      <section id="view-resumes" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Resume Management</h2><p>Centralized resume vault for previewing and downloading applicant profiles</p></div>
+        </div>
+        <div class="glass-card" style="margin-bottom:16px;">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input type="search" id="rmSearch" class="field-ctrl" placeholder="Search student name, skill, department..." />
+            <select id="rmJobFilter" class="field-ctrl"><option value="">All Candidates (Registered &amp; Applicants)</option></select>
+            <button type="button" class="btn-cyan" id="rmRefreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
+        </div>
+        <div class="cards-grid-3" id="resumesGrid"></div>
+      </section>
+
+      <!-- ==================== 8. SHORTLISTED CANDIDATES ==================== -->
+      <section id="view-shortlisted" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Shortlisted Candidates</h2><p>High-priority talent pool ready for technical &amp; HR interviews</p></div>
+        </div>
+        <div class="glass-card">
+          <div class="filter-bar">
+            <input type="search" id="slSearch" class="field-ctrl" placeholder="Search shortlisted candidate or position..." />
+            <select id="slJobFilter" class="field-ctrl"><option value="">All Positions</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="rec-table">
+              <thead>
+                <tr>
+                  <th>Student Details</th>
+                  <th>Applied Position</th>
+                  <th>Skills &amp; Score</th>
+                  <th>Resume</th>
+                  <th>Shortlisted Date</th>
+                  <th>Interview Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shortlistedTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. INTERVIEW MANAGEMENT ==================== -->
+      <section id="view-interviews" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Interview Management</h2><p>Schedule rounds, manage links/venues, and trigger student notifications</p></div>
+          <button type="button" class="btn-grad" id="ivOpenModalBtn"><i class="fa-solid fa-calendar-plus"></i> Schedule Interview</button>
+        </div>
+        <div class="glass-card">
+          <div class="filter-bar">
+            <input type="search" id="ivSearch" class="field-ctrl" placeholder="Search candidate, job, round, venue..." />
+            <select id="ivStatusFilter" class="field-ctrl">
+              <option value="all">All Statuses</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Completed">Completed</option>
+              <option value="Rescheduled">Rescheduled</option>
+              <option value="Selected">Selected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="ivModeFilter" class="field-ctrl">
+              <option value="all">All Modes</option>
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="rec-table">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Position &amp; Round</th>
+                  <th>Date &amp; Time</th>
+                  <th>Mode</th>
+                  <th>Link / Venue</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="interviewsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 10. MESSAGES ==================== -->
+      <section id="view-messages" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Recruiter Messages</h2><p>Direct communication with students regarding applications &amp; interviews</p></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="msgStartStudentSelect" class="field-ctrl" style="width:auto;min-width:210px;padding:8px 10px;"></select>
+            <button type="button" class="btn-cyan" id="msgStartChatBtn"><i class="fa-solid fa-comment-medical"></i> Open Chat</button>
+          </div>
+        </div>
+        <div class="chat-shell">
+          <div class="chat-threads" id="chatThreadsList"></div>
+          <div class="chat-box">
+            <div class="chat-head">
+              <div>
+                <strong id="chatActiveName" style="font-size:0.95rem;">Select a candidate conversation</strong>
+                <div id="chatActiveMeta" style="font-size:0.74rem;color:var(--text-muted);">Messages are delivered directly &amp; notify the student</div>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessagesContainer">
+              <p style="color:var(--text-muted);font-size:0.84rem;text-align:center;margin:auto;">Pick a conversation on the left or select a student above to start messaging.</p>
+            </div>
+            <form id="chatSendForm" class="chat-input-row">
+              <input type="text" id="chatMessageInput" class="field-ctrl" placeholder="Write message to candidate..." disabled />
+              <button type="submit" id="chatSendBtn" class="btn-grad" disabled><i class="fa-solid fa-paper-plane"></i> Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 11. NOTIFICATIONS ==================== -->
+      <section id="view-notifications" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Notifications</h2><p>Alerts on new applications, shortlist activity, interview updates &amp; jobs</p></div>
+          <button type="button" class="btn-outline" id="notifMarkAllReadBtn"><i class="fa-solid fa-check-double"></i> Mark All Read</button>
+        </div>
+        <div class="glass-card">
+          <div class="compact-list" id="notificationsList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 12. ANALYTICS & REPORTS ==================== -->
+      <section id="view-analytics" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Analytics &amp; Reports</h2><p>Live hiring performance metrics powered directly by MySQL records</p></div>
+          <button type="button" class="btn-cyan" id="exportAnalyticsCsvBtn"><i class="fa-solid fa-file-csv"></i> Export CSV Report</button>
+        </div>
+        <div class="cards-grid-3" style="margin-bottom:16px;">
+          <div class="glass-card"><div style="font-size:0.78rem;color:var(--text-muted);">Hiring Success Rate</div><div style="font-family:'Outfit',sans-serif;font-size:1.9rem;font-weight:900;color:#34d399;margin-top:4px;" id="anSuccessRate">0%</div><div style="font-size:0.74rem;color:#cbd5e1;" id="anFunnelSummary">0 Selected of 0 Applications</div></div>
+          <div class="glass-card"><div style="font-size:0.78rem;color:var(--text-muted);">Interviews Conducted / Active</div><div style="font-family:'Outfit',sans-serif;font-size:1.9rem;font-weight:900;color:#a78bfa;margin-top:4px;" id="anInterviewCount">0</div><div style="font-size:0.74rem;color:#cbd5e1;">Across company openings</div></div>
+          <div class="glass-card"><div style="font-size:0.78rem;color:var(--text-muted);">Top Demanded Skill</div><div style="font-family:'Outfit',sans-serif;font-size:1.65rem;font-weight:900;color:#38bdf8;margin-top:4px;" id="anTopSkill">—</div><div style="font-size:0.74rem;color:#cbd5e1;">Based on active job requirements</div></div>
+        </div>
+        <div class="cards-grid-2" style="margin-bottom:16px;">
+          <div class="glass-card"><div class="card-head"><div class="card-head-title"><i class="fa-solid fa-chart-bar"></i> Applications Per Job</div></div><div style="height:250px;"><canvas id="anPerJobChart"></canvas></div></div>
+          <div class="glass-card"><div class="card-head"><div class="card-head-title"><i class="fa-solid fa-chart-line"></i> Monthly Recruitment Statistics</div></div><div style="height:250px;"><canvas id="anMonthlyChart"></canvas></div></div>
+          <div class="glass-card"><div class="card-head"><div class="card-head-title"><i class="fa-solid fa-scale-balanced"></i> Shortlisted vs Rejected Candidates</div></div><div style="height:250px;"><canvas id="anShortlistRejectedChart"></canvas></div></div>
+          <div class="glass-card"><div class="card-head"><div class="card-head-title"><i class="fa-solid fa-code"></i> Most Demanded Skills</div></div><div style="height:250px;"><canvas id="anSkillsChart"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- ==================== 13. SETTINGS ==================== -->
+      <section id="view-settings" class="rec-view hidden">
+        <div class="section-header-bar">
+          <div><h2>Recruiter Settings</h2><p>Manage personal credentials, security password &amp; alert preferences</p></div>
+        </div>
+        <div class="cards-grid-2">
+          <div class="glass-card">
+            <div class="card-head"><div class="card-head-title"><i class="fa-solid fa-user-pen"></i> Edit Recruiter Profile</div></div>
+            <form id="settingsProfileForm" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="field-group"><label>Recruiter Name *</label><input type="text" id="stRecName" class="field-ctrl" required /></div>
+              <div class="field-group"><label>Account Email *</label><input type="email" id="stRecEmail" class="field-ctrl" required /></div>
+              <div class="field-group"><label>Phone Number</label><input type="text" id="stRecPhone" class="field-ctrl" /></div>
+              <div class="field-group"><label>Office Location</label><input type="text" id="stRecLocation" class="field-ctrl" /></div>
+              <div><button type="submit" class="btn-grad"><i class="fa-solid fa-check"></i> Save Recruiter Details</button></div>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head"><div class="card-head-title"><i class="fa-solid fa-shield-halved"></i> Change Password</div></div>
+            <form id="settingsPasswordForm" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="field-group"><label>Current Password *</label><input type="password" id="stCurPass" class="field-ctrl" required /></div>
+              <div class="field-group"><label>New Password (min 6 chars) *</label><input type="password" id="stNewPass" class="field-ctrl" minlength="6" required /></div>
+              <div class="field-group"><label>Confirm New Password *</label><input type="password" id="stConfPass" class="field-ctrl" minlength="6" required /></div>
+              <div><button type="submit" class="btn-cyan"><i class="fa-solid fa-key"></i> Update Password</button></div>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head"><div class="card-head-title"><i class="fa-solid fa-sliders"></i> Notification Preferences</div></div>
+            <div class="compact-list" style="margin-bottom:14px;">
+              <div class="compact-item"><span>New Student Job Applications</span><label class="switch-toggle"><input type="checkbox" id="prefNewApps" checked /><span class="switch-slider"></span></label></div>
+              <div class="compact-item"><span>Interview Schedule Updates</span><label class="switch-toggle"><input type="checkbox" id="prefInterviews" checked /><span class="switch-slider"></span></label></div>
+              <div class="compact-item"><span>Direct Candidate Messages</span><label class="switch-toggle"><input type="checkbox" id="prefMessages" checked /><span class="switch-slider"></span></label></div>
+              <div class="compact-item"><span>Weekly Recruitment Analytics Digest</span><label class="switch-toggle"><input type="checkbox" id="prefDigest" checked /><span class="switch-slider"></span></label></div>
+            </div>
+            <button type="button" class="btn-grad" id="savePrefsBtn"><i class="fa-solid fa-floppy-disk"></i> Save Preferences</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head"><div class="card-head-title"><i class="fa-solid fa-user-shield" style="color:#f87171;"></i> Account &amp; Session</div></div>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;">Signed in securely with Recruiter RBAC JWT Token. You can sign out cleanly or permanently close this recruiter workspace.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline" id="settingsLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+              <button type="button" class="btn-outline btn-danger-outline" id="settingsDeleteAccountBtn"><i class="fa-solid fa-trash"></i> Delete Recruiter Account</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Candidate Profile / Application / Resume Preview Modal -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="detailModalTitle" style="font-family:'Outfit',sans-serif;">Candidate Details</h3>
+        <button type="button" class="modal-close" data-close-modal="detailModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Job Modal -->
+  <div id="editJobModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-family:'Outfit',sans-serif;">Edit Job Opening</h3>
+        <button type="button" class="modal-close" data-close-modal="editJobModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="editJobForm" class="form-grid">
+        <input type="hidden" id="ejId" />
+        <div class="field-group"><label>Job Title *</label><input type="text" id="ejTitle" class="field-ctrl" required /></div>
+        <div class="field-group"><label>Location *</label><input type="text" id="ejLocation" class="field-ctrl" required /></div>
+        <div class="field-group"><label>Job Category</label><input type="text" id="ejCategory" class="field-ctrl" /></div>
+        <div class="field-group"><label>Required Skills (comma separated)</label><input type="text" id="ejSkills" class="field-ctrl" /></div>
+        <div class="field-group"><label>Salary Package</label><input type="text" id="ejSalary" class="field-ctrl" /></div>
+        <div class="field-group"><label>Employment Type</label>
+          <select id="ejType" class="field-ctrl"><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Internship">Internship</option></select>
+        </div>
+        <div class="field-group"><label>Work Mode</label>
+          <select id="ejWorkMode" class="field-ctrl"><option value="On-site">On-site</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option></select>
+        </div>
+        <div class="field-group"><label>Vacancies</label><input type="number" id="ejVacancies" min="1" class="field-ctrl" /></div>
+        <div class="field-group"><label>Experience</label><input type="text" id="ejExperience" class="field-ctrl" /></div>
+        <div class="field-group"><label>Deadline</label><input type="text" id="ejDeadline" class="field-ctrl" /></div>
+        <div class="field-group span-full"><label>Qualification / Eligibility</label><input type="text" id="ejQualification" class="field-ctrl" /></div>
+        <div class="field-group span-full"><label>Description *</label><textarea id="ejDescription" class="field-ctrl" rows="4" required></textarea></div>
+        <div class="span-full" style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-outline" data-close-modal="editJobModal">Cancel</button>
+          <button type="submit" class="btn-grad">Update Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Schedule Interview Modal -->
+  <div id="scheduleModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-family:'Outfit',sans-serif;">Schedule Interview</h3>
+        <button type="button" class="modal-close" data-close-modal="scheduleModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="scheduleInterviewForm" class="form-grid">
+        <div class="field-group"><label>Candidate *</label><select id="scStudentSelect" class="field-ctrl" required></select></div>
+        <div class="field-group"><label>Position / Job *</label><select id="scJobSelect" class="field-ctrl"></select></div>
+        <div class="field-group"><label>Interview Date *</label><input type="date" id="scDate" class="field-ctrl" required /></div>
+        <div class="field-group"><label>Interview Time *</label><input type="time" id="scTime" class="field-ctrl" required /></div>
+        <div class="field-group"><label>Interview Mode *</label>
+          <select id="scMode" class="field-ctrl"><option value="Online">Online</option><option value="Offline">Offline</option></select>
+        </div>
+        <div class="field-group"><label>Interview Round *</label>
+          <select id="scRound" class="field-ctrl">
+            <option value="Screening Round">Screening Round</option>
+            <option value="Technical Round 1">Technical Round 1</option>
+            <option value="Technical Round 2">Technical Round 2</option>
+            <option value="System Design Round">System Design Round</option>
+            <option value="HR Round">HR Round</option>
+          </select>
+        </div>
+        <div class="field-group span-full" id="scLinkWrap"><label>Meeting Link (Zoom / Google Meet / Teams)</label><input type="url" id="scLink" class="field-ctrl" placeholder="https://meet.google.com/..." /></div>
+        <div class="field-group span-full hidden" id="scVenueWrap"><label>Offline Interview Venue</label><input type="text" id="scVenue" class="field-ctrl" placeholder="e.g., Campus Block B / Office Tech Park" /></div>
+        <div class="field-group span-full"><label>Interviewer Notes</label><textarea id="scNotes" class="field-ctrl" rows="3" placeholder="Topics to evaluate, portfolio review notes..."></textarea></div>
+        <div class="span-full" style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-outline" data-close-modal="scheduleModal">Cancel</button>
+          <button type="submit" class="btn-grad"><i class="fa-solid fa-calendar-check"></i> Schedule &amp; Notify Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="js/recruiter-dashboard.js?v=20261215"></script>
+</body>
+</html>

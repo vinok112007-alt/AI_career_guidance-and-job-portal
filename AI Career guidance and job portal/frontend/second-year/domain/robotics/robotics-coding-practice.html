@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics 100 Coding Practice Lab | Real Backend Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="robotics.css?v=20261209" />
+  <style>
+    .lab-topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 12px 20px; background: rgba(9, 13, 36, 0.94); border-bottom: 1px solid rgba(99,102,241,0.3);
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px);
+    }
+    .lab-split {
+      display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 16px;
+      padding: 16px 20px 30px; min-height: calc(100vh - 64px);
+    }
+    .prob-sidebar {
+      background: rgba(12, 18, 48, 0.88); border: 1px solid rgba(99,102,241,0.3); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 96px);
+      position: sticky; top: 76px;
+    }
+    .prob-list-scroll { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
+    .prob-row-btn {
+      width: 100%; text-align: left; background: rgba(18, 25, 62, 0.85); border: 1px solid rgba(99,102,241,0.22);
+      border-radius: 12px; padding: 9px 11px; color: #f8fafc; transition: all 0.18s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .prob-row-btn:hover { border-color: #22d3ee; }
+    .prob-row-btn.active { background: linear-gradient(90deg, rgba(37,99,235,0.42), rgba(147,51,234,0.42)); border-color: #22d3ee; }
+    .ide-workspace { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .ide-editor {
+      width: 100%; min-height: 270px; background: #040714; color: #e2e8f0; border: 1px solid rgba(34,211,238,0.32);
+      border-radius: 12px; padding: 14px; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.55;
+      resize: vertical; outline: none; tab-size: 4;
+    }
+    .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .io-box {
+      background: #040714; border: 1px solid rgba(99,102,241,0.28); border-radius: 12px;
+      padding: 10px 12px; font-family: 'Fira Code', monospace; font-size: 12px; color: #cbd5e1; white-space: pre-wrap;
+    }
+    .tc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .tc-card {
+      background: rgba(8, 13, 34, 0.9); border: 1px solid rgba(99,102,241,0.28); border-radius: 12px; padding: 10px; font-size: 12px;
+    }
+    .tc-card.pass { border-color: #10b981; background: rgba(6, 78, 59, 0.28); }
+    .tc-card.fail { border-color: #ef4444; background: rgba(127, 29, 29, 0.28); }
+    @media (max-width: 960px) {
+      .lab-split { grid-template-columns: 1fr; }
+      .prob-sidebar { position: static; max-height: 360px; }
+      .io-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <div class="cyber-robotics-grid" aria-hidden="true"></div>
+
+  <header class="lab-topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <a href="robotics.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to Robotics Hub</a>
+      <strong style="font-family:'Outfit',sans-serif;font-size:17px;">Robotics 100 Practice Lab</strong>
+      <span class="eyebrow-pill"><i class="fa-solid fa-server"></i> FastAPI + Python 3 + G++ Live Runner</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="pill-dark" id="labSolvedBadge" style="color:#34d399;border-color:rgba(16,185,129,0.45);">Solved: 0 / 100</span>
+      <a href="robotics.html#quizSection" class="btn-outline-cyber"><i class="fa-solid fa-stopwatch"></i> Timed Quiz</a>
+    </div>
+  </header>
+
+  <main class="lab-split">
+    <!-- Left Problem List -->
+    <aside class="prob-sidebar">
+      <input type="text" id="probSearchInput" placeholder="Search 100 problems..." style="background:#060a1e;border:1px solid rgba(99,102,241,0.35);color:#fff;padding:8px 12px;border-radius:10px;outline:none;font-size:12.5px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select id="probCatSelect" class="level-select" style="border-radius:10px;padding:7px 8px;font-size:12px;">
+          <option value="all">All Categories (100)</option>
+          <option value="electronics">Electronics &amp; Actuators (15)</option>
+          <option value="mcu">Microcontrollers &amp; PWM (12)</option>
+          <option value="sensors">Sensors &amp; Perception (13)</option>
+          <option value="kinematics">Kinematics &amp; Transforms (15)</option>
+          <option value="pid">PID &amp; Control (15)</option>
+          <option value="plc">PLC &amp; Automation (10)</option>
+          <option value="vision">Vision &amp; SLAM (10)</option>
+          <option value="ros2">ROS 2 &amp; IoT (10)</option>
+        </select>
+        <select id="probDiffSelect" class="level-select" style="border-radius:10px;padding:7px 8px;font-size:12px;">
+          <option value="all">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;" id="filteredCountText">Showing 100 problems</div>
+      <div class="prob-list-scroll" id="probListMount"></div>
+    </aside>
+
+    <!-- Right IDE & Backend Evaluator -->
+    <section class="ide-workspace">
+      <div class="panel-card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pill-dark" id="pNumBadge" style="color:#22d3ee;">Problem #01</span>
+            <span class="pill-dark" id="pCatBadge">Electronics</span>
+            <span class="diff-pill diff-beginner" id="pDiffBadge">Easy</span>
+          </div>
+          <span class="pill-dark" id="pSolvedState" style="display:none;color:#34d399;border-color:#10b981;"><i class="fa-solid fa-check"></i> Verified in MySQL</span>
+        </div>
+
+        <h1 id="pTitle" style="font-family:'Outfit',sans-serif;font-size:22px;margin-bottom:8px;">Loading...</h1>
+        <p id="pStatement" style="color:#e2e8f0;font-size:14px;line-height:1.65;margin-bottom:12px;"></p>
+
+        <details style="margin-bottom:12px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.28);border-radius:10px;padding:8px 12px;">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#67e8f9;">Show Engineering Formula Hint</summary>
+          <p id="pHint" style="margin-top:6px;font-size:13px;color:#cffafe;"></p>
+        </details>
+
+        <div class="io-grid">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Sample Stdin Input</div>
+            <pre class="io-box" id="pSampleIn"></pre>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Expected Stdout Output</div>
+            <pre class="io-box" id="pSampleOut" style="color:#34d399;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <label style="font-size:12.5px;font-weight:700;">Language:</label>
+            <select id="langSelect" class="level-select" style="border-radius:10px;">
+              <option value="python">Python 3 (FastAPI Runner)</option>
+              <option value="cpp">C++ 17 (MinGW G++ Compiler)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="resetCodeBtn" class="btn-outline-cyber"><i class="fa-solid fa-rotate-left"></i> Reset Starter</button>
+            <button type="button" id="runCodeBtn" class="btn-outline-cyber" style="border-color:#22d3ee;color:#67e8f9;"><i class="fa-solid fa-play"></i> Run Sample</button>
+            <button type="button" id="submitCodeBtn" class="btn-glow-primary"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify All Cases</button>
+          </div>
+        </div>
+
+        <textarea id="codeEditor" class="ide-editor" spellcheck="false"></textarea>
+
+        <div class="io-grid" style="margin-top:12px;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Custom Stdin for Run Sample</div>
+            <textarea id="customStdin" class="io-box" style="width:100%;min-height:85px;resize:vertical;outline:none;"></textarea>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Backend Execution Console</div>
+            <pre id="consoleBox" class="io-box" style="min-height:85px;">Ready. Click Run Sample or Submit &amp; Verify.</pre>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">Backend Test Case Verification Results</div>
+          <div class="tc-grid" id="tcResultsMount"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="robotics-coding-questions-data.js?v=20261209"></script>
+  <script src="robotics-coding-practice.js?v=20261209"></script>
+</body>
+</html>
+

@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Projects | AI Career Guidance</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="fullstack-project.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FLOATING BACKGROUND
+    ====================================================== -->
+
+    <div class="background">
+
+        <span class="floating-code code-1">&lt;/&gt;</span>
+
+        <span class="floating-code code-2">{ JS }</span>
+
+        <span class="floating-code code-3">React</span>
+
+        <span class="floating-code code-4">Node.js</span>
+
+        <span class="floating-code code-5">MongoDB</span>
+
+        <span class="floating-code code-6">API</span>
+
+        <span class="floating-code code-7">SQL</span>
+
+        <span class="floating-code code-8">Git</span>
+
+        <span class="floating-code code-9">npm</span>
+
+        <span class="floating-code code-10">Express</span>
+
+    </div>
+
+
+    <!-- PARTICLES -->
+
+    <div id="particles"></div>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <div>
+
+                <strong>
+                    AI Career Guidance
+                </strong>
+
+                <small>
+                    Full Stack Projects
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="../../../index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Home
+
+            </a>
+
+
+            <a href="weekly-test.html">
+
+                <i class="fa-solid fa-clipboard-question"></i>
+
+                Weekly Test
+
+            </a>
+
+
+            <button
+                id="themeButton"
+                class="theme-button"
+                title="Change Theme">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="container">
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                2nd Year • Full Stack Development
+
+            </div>
+
+
+            <h1>
+
+                Build Real-World
+                <span>Full Stack Projects</span>
+
+            </h1>
+
+
+            <p>
+
+                Don't just learn Full Stack Development.
+                Build projects that look like real applications,
+                understand how they work, and prepare yourself
+                for internships and placements.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <button
+                    class="primary-btn"
+                    onclick="scrollToProjects()">
+
+                    <i class="fa-solid fa-rocket"></i>
+
+                    Explore Projects
+
+                </button>
+
+
+                <button
+                    class="secondary-btn"
+                    onclick="showRoadmap()">
+
+                    <i class="fa-solid fa-map"></i>
+
+                    View Roadmap
+
+                </button>
+
+            </div>
+
+
+            <!-- HERO STATS -->
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <strong id="projectCount">
+                        12
+                    </strong>
+
+                    <span>
+                        Projects
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <i class="fa-solid fa-code"></i>
+
+                    <strong>
+                        6+
+                    </strong>
+
+                    <span>
+                        Technologies
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <i class="fa-solid fa-database"></i>
+
+                    <strong>
+                        4
+                    </strong>
+
+                    <span>
+                        Project Levels
+                    </span>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                    <strong>
+                        100%
+                    </strong>
+
+                    <span>
+                        Practical
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FILTER SECTION
+        ================================================== -->
+
+        <section
+            id="projectsSection"
+            class="projects-section">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+
+                        <i class="fa-solid fa-compass"></i>
+
+                        PROJECT EXPLORER
+
+                    </span>
+
+
+                    <h2>
+                        Choose Your Project
+                    </h2>
+
+
+                    <p>
+                        Find a project based on your current skill level.
+                    </p>
+
+                </div>
+
+
+                <div class="project-count-box">
+
+                    <strong id="visibleCount">
+                        12
+                    </strong>
+
+                    Projects Found
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="filter-panel">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search project...">
+
+                </div>
+
+
+                <select id="difficultyFilter">
+
+                    <option value="all">
+                        All Difficulty
+                    </option>
+
+                    <option value="Beginner">
+                        Beginner
+                    </option>
+
+                    <option value="Easy">
+                        Easy
+                    </option>
+
+                    <option value="Intermediate">
+                        Intermediate
+                    </option>
+
+                    <option value="Advanced">
+                        Advanced
+                    </option>
+
+                </select>
+
+
+                <select id="technologyFilter">
+
+                    <option value="all">
+                        All Technologies
+                    </option>
+
+                    <option value="HTML CSS JS">
+                        HTML CSS JS
+                    </option>
+
+                    <option value="React">
+                        React
+                    </option>
+
+                    <option value="MERN">
+                        MERN
+                    </option>
+
+                    <option value="Node Express">
+                        Node / Express
+                    </option>
+
+                    <option value="Python">
+                        Python
+                    </option>
+
+                </select>
+
+
+                <button
+                    id="resetFilter"
+                    class="reset-btn">
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                    Reset
+
+                </button>
+
+            </div>
+
+
+            <!-- CATEGORY TABS -->
+
+            <div class="category-tabs">
+
+                <button
+                    class="category active"
+                    data-category="all">
+
+                    All
+
+                </button>
+
+
+                <button
+                    class="category"
+                    data-category="Management">
+
+                    Management
+
+                </button>
+
+
+                <button
+                    class="category"
+                    data-category="Education">
+
+                    Education
+
+                </button>
+
+
+                <button
+                    class="category"
+                    data-category="Finance">
+
+                    Finance
+
+                </button>
+
+
+                <button
+                    class="category"
+                    data-category="E-Commerce">
+
+                    E-Commerce
+
+                </button>
+
+
+                <button
+                    class="category"
+                    data-category="Social">
+
+                    Social
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 PROJECT GRID
+            ================================================== -->
+
+            <div
+                id="projectGrid"
+                class="project-grid">
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="emptyState"
+                class="empty-state hidden">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <h3>
+                    No Projects Found
+                </h3>
+
+                <p>
+                    Try another search or filter.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LEARNING ROADMAP
+        ================================================== -->
+
+        <section class="roadmap-section">
+
+            <div class="section-heading center">
+
+                <span class="section-label">
+
+                    <i class="fa-solid fa-route"></i>
+
+                    PROJECT ROADMAP
+
+                </span>
+
+                <h2>
+                    How You Should Build Projects
+                </h2>
+
+                <p>
+                    Follow these steps instead of directly copying code.
+                </p>
+
+            </div>
+
+
+            <div class="roadmap">
+
+                <div class="roadmap-line"></div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Choose a Problem
+                        </h3>
+
+                        <p>
+                            Understand what real problem your application
+                            is going to solve.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Design UI
+                        </h3>
+
+                        <p>
+                            Create responsive pages, navigation,
+                            forms and dashboards.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Build Backend
+                        </h3>
+
+                        <p>
+                            Create APIs, authentication, validation
+                            and business logic.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        04
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Connect Database
+                        </h3>
+
+                        <p>
+                            Store users, projects, transactions
+                            and application data.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        05
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Test & Deploy
+                        </h3>
+
+                        <p>
+                            Test every feature and deploy your project
+                            for portfolio demonstration.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SKILLS SECTION
+        ================================================== -->
+
+        <section class="skills-section">
+
+            <div class="section-heading center">
+
+                <span class="section-label">
+                    <i class="fa-solid fa-brain"></i>
+                    SKILLS YOU WILL LEARN
+                </span>
+
+                <h2>
+                    From Project → Developer
+                </h2>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+                <div class="skill-box">
+                    <i class="fa-brands fa-html5"></i>
+                    <span>HTML</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    <span>CSS</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-brands fa-js"></i>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-brands fa-react"></i>
+                    <span>React</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-brands fa-node-js"></i>
+                    <span>Node.js</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-solid fa-database"></i>
+                    <span>MongoDB</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-brands fa-git-alt"></i>
+                    <span>Git</span>
+                </div>
+
+                <div class="skill-box">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Deployment</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         PROJECT DETAILS MODAL
+    ====================================================== -->
+
+    <div
+        id="projectModal"
+        class="modal hidden">
+
+        <div class="modal-overlay"></div>
+
+
+        <div class="modal-content">
+
+            <button
+                id="closeModal"
+                class="close-modal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <div
+                id="modalBody"
+                class="modal-body">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        id="toast"
+        class="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastText">
+            Done
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="fullstack-project.js"></script>
+
+</body>
+
+</html>
+

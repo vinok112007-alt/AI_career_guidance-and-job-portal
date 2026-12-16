@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML 100 Coding Practice Lab | 2nd Year B.Tech</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-coding-practice.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Background Orbs & Code Particles -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-pink"></div>
+        <div class="orb orb-purple"></div>
+        <div class="orb orb-blue"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-box">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+                <span>AIML Coding Lab</span>
+                <small style="display:block; font-size:11px; color:var(--text-dim); font-weight:500;">100 Real-World Python &amp; ML Problems</small>
+            </div>
+        </div>
+
+        <div class="header-stats-badge">
+            <i class="fa-solid fa-circle-check" style="color:var(--success);"></i>
+            <span>Solved: <strong id="solvedCountDisplay">0</strong> / 100</span>
+        </div>
+
+        <nav>
+            <a href="aiml.html"><i class="fa-solid fa-house"></i> AIML Portal</a>
+            <a href="aiml-weekly-test.html"><i class="fa-solid fa-calendar-check"></i> Weekly Tests (52 Wks)</a>
+            <a href="aiml-monthly-test.html"><i class="fa-solid fa-calendar-alt"></i> Monthly Tests (12 Mos)</a>
+            <a href="aiml-coding-practice.html" class="active"><i class="fa-solid fa-code"></i> Coding Lab</a>
+            <a href="aiml-weekly-planner.html"><i class="fa-solid fa-calendar-week"></i> Planner</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="workspace-layout">
+
+            <!-- Sidebar Problem Selector (100 Problems) -->
+            <aside class="problems-sidebar">
+                <div class="sidebar-top-meta">
+                    <h3><i class="fa-solid fa-list-check" style="color:var(--cyan);"></i> 100 AIML Problems</h3>
+                    <span class="badge-pill" id="totalFilteredBadge">100 Problems</span>
+                </div>
+
+                <!-- Search Input -->
+                <div class="problem-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="problemSearchInput" placeholder="Search by name, algorithm..." oninput="handleSearch()">
+                </div>
+
+                <!-- Category Dropdown Filter -->
+                <select class="category-select" id="problemCategorySelect" onchange="filterProblems()">
+                    <option value="all">All 7 Categories (100 Problems)</option>
+                    <option value="python">1. Python Foundations (15)</option>
+                    <option value="numpy">2. NumPy &amp; Data Manipulation (15)</option>
+                    <option value="math">3. Linear Algebra &amp; Optimization (15)</option>
+                    <option value="ml">4. Machine Learning Algorithms (20)</option>
+                    <option value="dl">5. Deep Learning &amp; Neural Nets (15)</option>
+                    <option value="nlp">6. NLP &amp; Transformers (10)</option>
+                    <option value="cv_genai">7. Computer Vision &amp; GenAI (10)</option>
+                </select>
+
+                <!-- Difficulty Filter Chips -->
+                <div class="diff-chips-row">
+                    <button class="diff-chip active" data-diff="all" onclick="filterDifficulty('all')">All</button>
+                    <button class="diff-chip" data-diff="Easy" onclick="filterDifficulty('Easy')">Easy</button>
+                    <button class="diff-chip" data-diff="Medium" onclick="filterDifficulty('Medium')">Medium</button>
+                    <button class="diff-chip" data-diff="Hard" onclick="filterDifficulty('Hard')">Hard</button>
+                </div>
+
+                <!-- Problem List Scroll Area -->
+                <div id="problemsListContainer" class="problems-scroll-list">
+                    <!-- Populated dynamically with 100 problems -->
+                </div>
+            </aside>
+
+            <!-- Editor & Live Runner Workspace -->
+            <section class="editor-panel">
+
+                <!-- Problem Statement Banner -->
+                <div class="problem-desc-box">
+                    <div class="desc-header-row">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span class="badge-tag" id="problemCategoryTag">Python Foundations</span>
+                            <span class="diff-tag pill-easy" id="problemDiffTag">Easy</span>
+                            <span class="xp-badge"><i class="fa-solid fa-bolt"></i> +25 XP</span>
+                        </div>
+                        <button class="btn-hint" onclick="toggleHint()"><i class="fa-solid fa-lightbulb"></i> View Hint</button>
+                    </div>
+
+                    <h2 id="activeProblemTitle"><i class="fa-solid fa-laptop-code" style="color:var(--cyan);"></i> Problem 01: Min-Max Feature Normalization</h2>
+                    <p id="activeProblemStatement">Given a list of numerical features, scale each feature into the range [0.0, 1.0] using the formula (x - min) / (max - min).</p>
+                    
+                    <div id="activeProblemHintBox" class="hint-box" style="display:none;">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="activeProblemHint">Use min(features) and max(features) with list comprehension.</span>
+                    </div>
+                </div>
+
+                <!-- Code Editor Area -->
+                <div class="editor-container-wrapper">
+                    <textarea class="code-editor-area" id="codingEditor" spellcheck="false" placeholder="# Write your Python code solution here..."></textarea>
+                </div>
+
+                <!-- Editor Action Toolbar -->
+                <div class="editor-toolbar">
+                    <div class="env-indicator">
+                        <i class="fa-brands fa-python" style="color:var(--cyan); font-size:16px;"></i>
+                        <span>Python 3.13 Runtime • Safe In-Browser &amp; Backend Execution</span>
+                    </div>
+
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-reset" onclick="resetStarterCode()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                        <button class="btn-run" onclick="runPracticeCode()"><i class="fa-solid fa-play"></i> Run Code</button>
+                        <button class="btn-submit" onclick="submitPracticeCode()"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify</button>
+                    </div>
+                </div>
+
+                <!-- Test Case Results / Console Output Box -->
+                <div class="console-output" id="codingOutput">
+                    <div class="console-welcome">
+                        <i class="fa-solid fa-terminal" style="color:var(--cyan); font-size:24px; margin-bottom:8px;"></i>
+                        <p>Click <strong>Run Code</strong> to execute your Python function, or <strong>Submit &amp; Verify</strong> to validate against test cases.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- 100 Problems Dataset -->
+    <script src="aiml-coding-questions-data.js"></script>
+
+    <!-- Coding Practice Controller -->
+    <script src="aiml-coding-practice.js"></script>
+
+</body>
+</html>

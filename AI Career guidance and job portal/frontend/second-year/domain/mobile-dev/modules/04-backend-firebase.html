@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>04. Backend Integration & Firebase | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_04_firebase_backend">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">Firebase Auth</span>
+        <span style="top:30%; right:14%;">Cloud Firestore</span>
+        <span style="top:48%; left:18%;">Realtime DB Sync</span>
+        <span style="top:66%; right:22%;">Firebase Storage</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 04 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Backend Integration & Firebase</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-amber">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Backend Integration with Firebase Auth, Firestore & Storage</h1>
+                    <p>Power full-stack mobile apps with Firebase Authentication, NoSQL Cloud Firestore queries & real-time streams, Firebase Realtime Database, Cloud Storage media uploads, and role-based Security Rules.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Firebase Authentication</strong>
+                    <span>Email/Password, Google Sign-In, OTP verification & authStateChanges streams.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Cloud Firestore CRUD</strong>
+                    <span>Real-time document snapshots, indexed queries & subcollections.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Realtime DB & Storage</strong>
+                    <span>Low-latency JSON state sync plus user avatar/file uploads with progress.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Security Rules & AuthZ</strong>
+                    <span>Prevent unauthorized reads/writes using request.auth.uid rules.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Reactive Auth & Cloud Firestore Real-Time Stream</h3>
+                    <p>Listen to live database updates cleanly with snapshots() so the UI refreshes immediately whenever documents change.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • firestore_notes.dart</div>
+                        <pre><code>Stream<QuerySnapshot> userNotesStream(String uid) {
+  return FirebaseFirestore.instance
+      .collection('users')
+      .doc(uid)
+      .collection('notes')
+      .orderBy('updatedAt', descending: true)
+      .snapshots();
+}</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Firestore Security Rules (User Authorization)</h3>
+                    <p>Never leave production Firestore rules in open test mode! Enforce strict per-user document ownership on the backend.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Rules • firestore.rules</div>
+                        <pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Build a Firebase Login & Registration App</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Create an authenticated mobile app supporting Sign Up, Login, Password Reset, and personal Cloud Firestore CRUD records locked down by uid Security Rules.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Integrate Firebase Auth StreamBuilder</h4>
+                            <p>Route authenticated users automatically to Home vs Login Screen.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Implement Full Firestore CRUD Operations</h4>
+                            <p>Create, read via real-time snapshots, update, and delete user documents.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Enforce Firestore uid Authorization Rules</h4>
+                            <p>Verify unauthenticated requests are rejected cleanly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Which method subscribes to continuous live updates from a Cloud Firestore query?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">getOnce()</div><div class="quiz-opt" data-correct="true" data-reason="snapshots() returns a reactive Stream pushing updated query results automatically.">snapshots()</div><div class="quiz-opt" data-correct="false">fetchSync()</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. When should you choose Firebase Realtime Database vs Cloud Firestore?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Firestore offers structured collections and compound queries, while Realtime DB is optimized for tiny low-latency state sync.">Firestore for rich querying/indexing & large scaling; Realtime DB for ultra-low-latency simple JSON sync</div><div class="quiz-opt" data-correct="false">Firestore does not support offline caching</div><div class="quiz-opt" data-correct="false">Realtime DB supports SQL JOIN queries</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (Backend & Firebase)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: How does Firestore handle intermittent mobile offline connectivity?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Firestore persists cached documents on-device automatically and queues local writes to sync seamlessly when the phone regains network.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: How do you avoid billing spikes with Firestore reads?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Paginate lists with limit(), avoid attaching listeners to unbounded collections, and cache immutable configuration documents locally.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: Why must authorization be enforced in Firebase Security Rules instead of just client UI?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Client code can be decompiled or bypassed; Firebase Security Rules validate every incoming token and payload server-side before touching storage.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://firebase.google.com/docs" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="res-info">
+                        <h4>Firebase Official Documentation</h4>
+                        <span>Complete guides for Android, iOS & Flutter backend services</span>
+                    </div>
+                </a>
+                <a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-database"></i></div>
+                    <div class="res-info">
+                        <h4>Cloud Firestore Data Model & Queries</h4>
+                        <span>Documents, collections, security rules & offline persistence</span>
+                    </div>
+                </a>
+                <a href="https://firebase.google.com/docs/auth" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-user-lock"></i></div>
+                    <div class="res-info">
+                        <h4>Firebase Authentication Guide</h4>
+                        <span>Email, OAuth social login & phone auth SDKs</span>
+                    </div>
+                </a>
+                <a href="https://firebase.flutter.dev/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-plug"></i></div>
+                    <div class="res-info">
+                        <h4>FlutterFire Official Docs</h4>
+                        <span>Official Flutter plugins for Firebase services</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="03-mobile-app-architecture.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: App Architecture</span>
+            </a>
+            <a href="05-local-storage-offline.html" class="btn-nav-next">
+                <span>Next: Offline & Local DB</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

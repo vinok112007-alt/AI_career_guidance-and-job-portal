@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV 100 Coding Practice Lab | FastAPI Live Runner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="ev.css?v=20261210">
+  <style>
+    .lab-topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:12px 20px; background:rgba(8,12,34,0.94); border-bottom:1px solid rgba(56,189,248,0.3); position:sticky; top:0; z-index:30; }
+    .lab-split { display:grid; grid-template-columns:345px minmax(0,1fr); gap:16px; padding:16px 20px 30px; min-height:calc(100vh - 64px); }
+    .prob-sidebar { background:rgba(12,18,48,0.88); border:1px solid rgba(56,189,248,0.3); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:10px; max-height:calc(100vh - 96px); position:sticky; top:76px; }
+    .prob-list-scroll { overflow-y:auto; display:flex; flex-direction:column; gap:7px; padding-right:4px; }
+    .prob-row-btn { width:100%; text-align:left; background:rgba(16,24,60,0.85); border:1px solid rgba(56,189,248,0.22); border-radius:11px; padding:9px 10px; color:#f8fafc; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .prob-row-btn.active { background:linear-gradient(90deg, rgba(22,163,74,0.35), rgba(37,99,235,0.4)); border-color:#4ade80; }
+    .ide-editor { width:100%; min-height:260px; background:#040714; color:#e2e8f0; border:1px solid rgba(34,211,238,0.35); border-radius:12px; padding:14px; font-family:'Fira Code',monospace; font-size:13px; outline:none; resize:vertical; }
+    .io-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .io-box { background:#040714; border:1px solid rgba(56,189,248,0.28); border-radius:11px; padding:10px; font-family:'Fira Code',monospace; font-size:12px; color:#cbd5e1; white-space:pre-wrap; }
+    .tc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:10px; }
+    .tc-card { background:rgba(8,13,34,0.9); border:1px solid rgba(56,189,248,0.28); border-radius:11px; padding:10px; font-size:12px; }
+    .tc-card.pass { border-color:#22c55e; background:rgba(6,78,59,0.28); }
+    .tc-card.fail { border-color:#ef4444; background:rgba(127,29,29,0.28); }
+    @media(max-width:960px){ .lab-split{grid-template-columns:1fr;} .prob-sidebar{position:static;max-height:360px;} .io-grid{grid-template-columns:1fr;} }
+  </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <header class="lab-topbar">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <a href="ev.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to EV Hub</a>
+      <strong style="font-family:'Outfit',sans-serif;font-size:17px;">EV 100 Practice Lab</strong>
+      <span class="eyebrow-pill"><i class="fa-solid fa-server"></i> Real FastAPI Python 3 + G++ Compiler</span>
+    </div>
+    <span class="pill-dark" id="labSolvedBadge" style="color:#4ade80;">Solved: 0 / 100</span>
+  </header>
+
+  <main class="lab-split">
+    <aside class="prob-sidebar">
+      <input type="text" id="probSearchInput" placeholder="Search 100 EV problems..." style="background:#060a1e;border:1px solid rgba(56,189,248,0.35);color:#fff;padding:8px 11px;border-radius:10px;outline:none;font-size:12.5px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select id="probCatSelect" class="level-select" style="border-radius:10px;font-size:11.5px;">
+          <option value="all">All Categories (100)</option>
+          <option value="circuits">Circuits DC/AC (17)</option>
+          <option value="power-electronics">Power Electronics (17)</option>
+          <option value="machines">Machines &amp; FOC (17)</option>
+          <option value="bms">Smart BMS (17)</option>
+          <option value="control">EV Control &amp; OCPP (16)</option>
+          <option value="hybrid">Hybrid &amp; Range (16)</option>
+        </select>
+        <select id="probDiffSelect" class="level-select" style="border-radius:10px;font-size:11.5px;">
+          <option value="all">All Levels</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+      <div class="muted-xs" id="filteredCountText">Showing 100 problems</div>
+      <div class="prob-list-scroll" id="probListMount"></div>
+    </aside>
+
+    <section style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+      <div class="panel-card" style="margin-bottom:0;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="pill-dark" id="pNumBadge" style="color:#4ade80;">Problem #01</span>
+          <span class="pill-dark" id="pCatBadge">Circuits</span>
+          <span class="pill-dark" id="pDiffBadge">Easy</span>
+          <span class="pill-dark" id="pSolvedState" style="display:none;color:#4ade80;border-color:#22c55e;">✓ Verified in MySQL</span>
+        </div>
+        <h1 id="pTitle" style="font-size:21px;margin-bottom:8px;">Loading...</h1>
+        <p id="pStatement" style="color:#e2e8f0;font-size:14px;margin-bottom:10px;"></p>
+        <details style="margin-bottom:10px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:7px 12px;">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:#4ade80;">Show Formula Hint</summary>
+          <p id="pHint" style="margin-top:5px;font-size:12.5px;color:#d1fae5;"></p>
+        </details>
+        <div class="io-grid">
+          <div><div class="muted-xs" style="margin-bottom:4px;">Sample Stdin</div><pre class="io-box" id="pSampleIn"></pre></div>
+          <div><div class="muted-xs" style="margin-bottom:4px;">Expected Stdout</div><pre class="io-box" id="pSampleOut" style="color:#4ade80;"></pre></div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <select id="langSelect" class="level-select" style="border-radius:10px;">
+            <option value="python">Python 3 (FastAPI Live)</option>
+            <option value="cpp">C++ 17 (MinGW G++)</option>
+          </select>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="resetCodeBtn" class="btn-outline-cyber">Reset Starter</button>
+            <button type="button" id="runCodeBtn" class="btn-outline-cyber" style="border-color:#22d3ee;color:#67e8f9;"><i class="fa-solid fa-play"></i> Run Sample</button>
+            <button type="button" id="submitCodeBtn" class="btn-neon-glow"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify All Cases</button>
+          </div>
+        </div>
+        <textarea id="codeEditor" class="ide-editor" spellcheck="false"></textarea>
+        <div class="io-grid" style="margin-top:10px;">
+          <div><div class="muted-xs" style="margin-bottom:4px;">Custom Stdin</div><textarea id="customStdin" class="io-box" style="width:100%;min-height:80px;outline:none;"></textarea></div>
+          <div><div class="muted-xs" style="margin-bottom:4px;">Backend Execution Output</div><pre id="consoleBox" class="io-box" style="min-height:80px;">Ready.</pre></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="muted-xs" style="margin-bottom:6px;font-weight:700;">Test Case Results</div>
+          <div class="tc-grid" id="tcResultsMount"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="ev-coding-questions-data.js?v=20261210"></script>
+  <script src="ev-coding-practice.js?v=20261210"></script>
+</body>
+</html>
+

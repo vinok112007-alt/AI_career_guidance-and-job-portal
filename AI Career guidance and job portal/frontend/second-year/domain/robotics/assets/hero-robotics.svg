@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <linearGradient id="rbBg" x1="0" y1="0" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#04091b"/>
+      <stop offset="55%" stop-color="#0d1942"/>
+      <stop offset="100%" stop-color="#19103d"/>
+    </linearGradient>
+    <linearGradient id="armMetal" x1="160" y1="70" x2="360" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="420" rx="22" fill="url(#rbBg)"/>
+
+  <!-- Floor Grid Perspective -->
+  <g stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1.2">
+    <line x1="40" y1="320" x2="560" y2="320"/>
+    <line x1="20" y1="355" x2="580" y2="355"/>
+    <line x1="0" y1="390" x2="600" y2="390"/>
+    <line x1="120" y1="300" x2="40" y2="410"/>
+    <line x1="240" y1="300" x2="190" y2="410"/>
+    <line x1="360" y1="300" x2="410" y2="410"/>
+    <line x1="480" y1="300" x2="560" y2="410"/>
+  </g>
+
+  <!-- Trajectory IK Arc -->
+  <path d="M195 210 Q290 65 445 140" stroke="#22d3ee" stroke-dasharray="6 5" stroke-width="2" stroke-opacity="0.65"/>
+  <circle cx="445" cy="140" r="10" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="2">
+    <animate attributeName="r" values="8;14;8" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 6-DOF Articulated Robot Arm -->
+  <rect x="132" y="292" width="128" height="28" rx="8" fill="#111d4a" stroke="#3b82f6" stroke-width="2.5"/>
+  <rect x="166" y="264" width="60" height="30" rx="6" fill="#172554" stroke="#22d3ee" stroke-width="2"/>
+  <line x1="196" y1="266" x2="148" y2="160" stroke="url(#armMetal)" stroke-width="18" stroke-linecap="round"/>
+  <line x1="148" y1="160" x2="292" y2="112" stroke="url(#armMetal)" stroke-width="13" stroke-linecap="round"/>
+  <line x1="292" y1="112" x2="365" y2="142" stroke="#a855f7" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Servo Joints -->
+  <circle cx="196" cy="264" r="14" fill="#09112b" stroke="#22d3ee" stroke-width="3"/>
+  <circle cx="148" cy="160" r="13" fill="#09112b" stroke="#3b82f6" stroke-width="3"/>
+  <circle cx="292" cy="112" r="10" fill="#09112b" stroke="#c084fc" stroke-width="3"/>
+  <!-- Gripper -->
+  <path d="M365 135 L392 126 M365 148 L392 156" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Autonomous SLAM Mobile Rover (Bottom Right) -->
+  <g transform="translate(360,256)">
+    <!-- LiDAR Laser Fan -->
+    <path d="M72 0 L175 -52 L175 45 Z" fill="#22d3ee" fill-opacity="0.14">
+      <animate attributeName="fill-opacity" values="0.08;0.24;0.08" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <rect x="10" y="18" width="132" height="44" rx="12" fill="#111d4a" stroke="#22d3ee" stroke-width="2.5"/>
+    <rect x="52" y="-2" width="40" height="22" rx="7" fill="#1e1b4b" stroke="#a855f7" stroke-width="2"/>
+    <circle cx="72" cy="8" r="5" fill="#22d3ee">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="38" cy="64" r="16" fill="#09112b" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="114" cy="64" r="16" fill="#09112b" stroke="#38bdf8" stroke-width="3"/>
+  </g>
+
+  <!-- Telemetry Pills -->
+  <rect x="28" y="32" width="174" height="30" rx="15" fill="#091234" stroke="#22d3ee" stroke-opacity="0.5"/>
+  <text x="115" y="51" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">ROS 2 + 6-DOF IK + PID</text>
+
+  <rect x="380" y="32" width="186" height="30" rx="15" fill="#091234" stroke="#a855f7" stroke-opacity="0.5"/>
+  <text x="473" y="51" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="11" font-weight="700">2D LiDAR SLAM ACTIVE</text>
+</svg>
+

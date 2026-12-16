@@ -1,0 +1,297 @@
+/* =========================================================
+   AIML MONTHLY PLANNER STYLING
+   Matching glassmorphism theme and Full Stack aesthetics
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --bg-primary: #071421;
+    --bg-card: rgba(255, 255, 255, 0.07);
+    --border-card: rgba(255, 255, 255, 0.12);
+    --cyan: #00d4ff;
+    --purple: #8b5cf6;
+    --blue: #2563eb;
+    --text-white: #ffffff;
+    --text-muted: #dbeafe;
+    --text-dim: #94a3b8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+body {
+    background: var(--bg-primary);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--text-white);
+    min-height: 100vh;
+    padding-bottom: 70px;
+}
+
+.header {
+    background: rgba(7, 20, 33, 0.88);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid var(--border-card);
+    padding: 18px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cyan);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #fff;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a:hover, nav a.active {
+    background: rgba(0, 212, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.container {
+    max-width: 1300px;
+    margin: 35px auto 0 auto;
+    padding: 0 25px;
+}
+
+/* Month Navigation Header */
+.month-controls-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    padding: 24px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.month-display {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.month-nav-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid var(--border-card);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.month-nav-btn:hover {
+    background: var(--cyan);
+    color: #071421;
+}
+
+.month-title {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.month-stats-pill {
+    display: flex;
+    gap: 20px;
+}
+
+.month-stat-box {
+    text-align: right;
+}
+
+.month-stat-box strong {
+    font-size: 20px;
+    color: var(--cyan);
+    display: block;
+}
+
+.month-stat-box span {
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+/* Calendar Grid */
+.calendar-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-card);
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 15px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-cell {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    min-height: 95px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.calendar-cell:hover {
+    background: rgba(0, 212, 255, 0.08);
+    border-color: rgba(0, 212, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.calendar-cell.today {
+    border-color: var(--cyan);
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.calendar-cell.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+.cell-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.calendar-cell.today .cell-date {
+    color: var(--cyan);
+}
+
+.cell-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.cell-task-pill {
+    font-size: 10px;
+    background: rgba(37, 99, 235, 0.25);
+    color: #93c5fd;
+    padding: 2px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cell-task-pill.completed {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    text-decoration: line-through;
+}
+
+/* Monthly Targets & Milestones Section */
+.milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.milestone-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.milestone-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.milestone-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.milestone-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--cyan);
+}

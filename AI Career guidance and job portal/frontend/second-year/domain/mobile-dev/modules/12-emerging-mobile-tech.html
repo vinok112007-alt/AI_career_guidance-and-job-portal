@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>12. Emerging Mobile Tech: GenAI, Chatbots, TFLite & AR/VR | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_12_emerging_ai_ar">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">Gemini AI Chat</span>
+        <span style="top:30%; right:14%;">On-Device TFLite</span>
+        <span style="top:48%; left:18%;">ARCore Scene</span>
+        <span style="top:66%; right:22%;">Streaming SSE AI</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 12 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Emerging Mobile Tech: GenAI, Chatbots, TFLite & AR/VR</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-blue">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>AI-Powered Mobile Apps, Gemini Chatbots, TensorFlow Lite & AR/VR Intro</h1>
+                    <p>Build next-gen intelligent mobile experiences combining Generative AI APIs & streaming chatbots, ultra-fast offline TensorFlow Lite image/text inference, and foundational Google ARCore spatial tracking.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>GenAI Mobile Chatbots</strong>
+                    <span>Proxy Gemini/LLM requests via secure backend with streaming markdown UI.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>On-Device ML (TFLite)</strong>
+                    <span>Run quantized <5MB .tflite models directly on phone NPU/GPU completely offline.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>ML Kit Turnkey Vision</strong>
+                    <span>Barcode, OCR text recognition & face detection out-of-the-box.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>AR/VR Introduction</strong>
+                    <span>Understand ARCore plane detection, anchors & 6DoF spatial mobile rendering.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Secure AI Chatbot Client Pattern (Never Expose API Keys!)</h3>
+                    <p>Mobile apps authenticate the user and call your backend AI proxy endpoint which injects the secret Gemini API key securely.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • ai_assistant_repo.dart</div>
+                        <pre><code>Future<String> askStudyAssistant(String prompt, String jwt) async {
+  final res = await dio.post(
+    'https://api.myapp.com/v1/ai/chat',
+    data: {'prompt': prompt},
+    options: Options(headers: {'Authorization': 'Bearer $jwt'}),
+  );
+  return res.data['reply'];
+}</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Offline TensorFlow Lite Image Classification</h3>
+                    <p>Load a quantized int8 .tflite model from assets and run sub-25ms inference on mobile CPU/GPU delegates cleanly.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • TFLiteClassifier.kt</div>
+                        <pre><code>val interpreter = Interpreter(loadModelFile("mobilenet_v2_quant.tflite"))
+val output = Array(1) { FloatArray(NUM_CLASSES) }
+interpreter.run(preprocessedByteBuffer, output)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: AI Study Chatbot + Offline TFLite Scanner Concept</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Build a streaming AI Assistant screen routed through a backend proxy alongside an offline on-device ML Kit / TFLite text or image classifier module.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Build Streaming Chat Message UI</h4>
+                            <p>Render user & AI bubbles smoothly with loading indicators & error retries.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Protect AI API Keys Server-Side</h4>
+                            <p>Ensure mobile client authenticates with user JWT rather than embedding AI keys.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Explore ARCore Plane Detection Concepts</h4>
+                            <p>Document HitTest raycasting & 3D glTF anchor placement flow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What is the top security mistake developers make when calling Gemini / LLM APIs directly from a mobile app?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Decompiling an APK exposes hardcoded API keys, enabling attackers to drain your billing quota.">Hardcoding the secret AI API key inside the client APK</div><div class="quiz-opt" data-correct="false">Using ListView for chat bubbles</div><div class="quiz-opt" data-correct="false">Sending JSON over HTTPS</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Why convert a TensorFlow model to Quantized TFLite (int8/float16) for mobile deployment?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Quantization reduces model weights from 32-bit float to 8-bit integers with minimal accuracy loss.">Drastically shrinks app APK size (~4x smaller) and accelerates NPU/CPU inference offline</div><div class="quiz-opt" data-correct="false">It removes all permissions</div><div class="quiz-opt" data-correct="false">It converts Kotlin to HTML</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (AI & Emerging Tech)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: On-Device ML (TFLite) vs Cloud GenAI APIs — when to choose each?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Choose On-Device TFLite/ML Kit for offline zero-latency tasks (OCR, barcode, plant/skin classifiers, privacy-sensitive camera frames); choose Cloud GenAI APIs for complex reasoning, summarization, and conversational chatbots.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: How do ARCore / ARKit anchor 3D objects cleanly in the real world?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">They fuse camera feature tracking with IMU gyroscope/accelerometer data (Visual-Inertial Odometry) to detect horizontal planes and maintain stable 6DoF world anchors.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How do you prevent UI freezes during TFLite camera frame inference?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Run image preprocessing and interpreter.run() inside a background Dart Isolate or Kotlin Coroutines Dispatchers.Default.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-sparkles"></i></div>
+                    <div class="res-info">
+                        <h4>Google Gemini API Documentation</h4>
+                        <span>Multimodal prompts, streaming responses & tool calling</span>
+                    </div>
+                </a>
+                <a href="https://ai.google.dev/edge/litert" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="res-info">
+                        <h4>LiteRT / TensorFlow Lite Mobile Guide</h4>
+                        <span>Quantized on-device Android & iOS ML inference</span>
+                    </div>
+                </a>
+                <a href="https://developers.google.com/ml-kit" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-camera"></i></div>
+                    <div class="res-info">
+                        <h4>Google ML Kit for Mobile</h4>
+                        <span>Turnkey offline OCR, Face Detection & Barcode APIs</span>
+                    </div>
+                </a>
+                <a href="https://developers.google.com/ar" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-cube"></i></div>
+                    <div class="res-info">
+                        <h4>Google ARCore Developer Guide</h4>
+                        <span>Spatial tracking, planes & augmented reality on Android</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="11-realtime-app-integrations.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: App Integrations</span>
+            </a>
+            <a href="../mobile-coding-practice.html" class="btn-nav-next">
+                <span>Open 100 Mobile Coding Lab</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

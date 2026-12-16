@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Month Details | AI Career Guidance</title>
+
+
+<link rel="stylesheet" href="../css/month-details.css">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+
+<!-- AI BACKGROUND -->
+
+<div class="ai-grid"></div>
+
+<div id="particles"></div>
+
+
+
+<!-- HEADER -->
+
+
+<header class="header glass">
+
+
+<div class="logo">
+
+
+<i class="fas fa-calendar-days"></i>
+
+
+<h2>
+
+AI Career Guidance
+
+<br>
+
+<span>
+Monthly Learning Dashboard
+</span>
+
+</h2>
+
+
+</div>
+
+
+
+<a href="monthly-planner.html" class="btn">
+
+← Back
+
+</a>
+
+
+</header>
+
+
+
+
+
+<!-- HERO SECTION -->
+
+
+<section class="hero">
+
+
+<div class="hero-content glass">
+
+
+<div class="hero-badge">
+
+🚀 AI Career Roadmap
+
+</div>
+
+
+
+<h1 id="monthTitle">
+
+Month 1
+
+</h1>
+<div class="objectives-section">
+
+    <h2>🎯 Objectives</h2>
+
+    <div id="objectiveList"></div>
+
+</div>
+
+
+
+<p id="monthTopic">
+
+Loading...
+
+</p>
+
+
+
+<div class="hero-stats">
+
+
+<div class="stat-card glass">
+
+
+<i class="fas fa-calendar-check"></i>
+
+
+<h3>
+30
+</h3>
+
+
+<span>
+Learning Days
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card glass">
+
+
+<i class="fas fa-brain"></i>
+
+
+<h3>
+30
+</h3>
+
+
+<span>
+AI Assessment Questions
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card glass">
+
+
+<i class="fas fa-code"></i>
+
+
+<h3>
+30
+</h3>
+
+
+<span>
+Coding Practice
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card glass">
+
+
+<i class="fas fa-chart-line"></i>
+
+
+<h3 id="progressValue">
+
+0%
+
+</h3>
+
+
+<span>
+Progress
+</span>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- MONTHLY DAYS -->
+
+
+<section class="schedule">
+
+
+<h2>
+
+📅 Monthly Learning Schedule
+
+</h2>
+
+
+
+<div id="daysContainer"
+class="days-grid">
+
+
+<!-- JavaScript Creates 30 Days -->
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- ASSIGNMENT -->
+
+
+<section class="assignment">
+
+
+<h2>
+
+📝 Monthly Assignment
+
+</h2>
+
+
+
+<div class="card glass">
+
+
+<p id="assignmentText">
+
+Loading...
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- CODING -->
+
+
+<section class="coding">
+
+
+<h2>
+
+💻 Monthly Coding Challenge
+
+</h2>
+
+
+
+<div class="card glass">
+
+
+<p id="codingQuestion">
+
+Loading...
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- MONTH TEST -->
+
+
+<section class="test-section">
+
+
+<h2>
+
+🧠 Monthly AI Assessment
+
+</h2>
+
+
+
+<form id="monthQuiz">
+
+
+<div id="monthQuestions">
+
+
+</div>
+
+
+
+<button class="btn"
+type="submit">
+
+
+Submit Test
+
+
+</button>
+
+
+</form>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- RESULT -->
+
+
+<section class="result">
+
+
+<h2>
+
+📊 Monthly Performance
+
+</h2>
+
+
+
+
+<div class="card glass">
+
+
+<div class="result-icon">
+
+🏆
+
+</div>
+
+
+
+<h3 id="monthScore">
+
+Score : 0 / 30
+
+</h3>
+
+
+
+<p id="monthFeedback">
+
+Complete the assessment to get AI feedback.
+
+</p>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- NAVIGATION -->
+
+
+<div class="navigation">
+
+
+<button id="prevMonth"
+class="btn">
+
+⬅ Previous Month
+
+</button>
+
+
+
+<button id="nextMonth"
+class="btn">
+
+Next Month ➜
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SCRIPTS -->
+
+
+<script src="../js/monthly-data.js"></script>
+
+
+
+
+<script src="../js/monthly-details.js"></script>
+<script src="../js/particles.js"></script>
+
+
+
+
+</body>
+
+</html>

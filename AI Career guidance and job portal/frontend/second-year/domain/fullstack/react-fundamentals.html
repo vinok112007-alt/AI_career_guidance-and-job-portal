@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="React Fundamentals learning module for second-year students"
+    >
+
+    <title>
+        React Fundamentals | AI Career Guidance
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="react-fundamentals.css"
+    >
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FLOATING REACT TOOLS
+         ===================================================== -->
+
+    <div class="floating-elements">
+
+        <span>const App = () =&gt; {}</span>
+
+        <span>useState()</span>
+
+        <span>useEffect()</span>
+
+        <span>props</span>
+
+        <span>JSX</span>
+
+        <span>map()</span>
+
+        <span>onClick={handleClick}</span>
+
+        <span>return (&lt;Component /&gt;)</span>
+
+        <span>ReactDOM</span>
+
+        <span>npm run dev</span>
+
+        <span>export default App</span>
+
+        <span>import React from "react"</span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+         ===================================================== -->
+
+    <header class="topbar">
+
+        <a
+            href="fullstack.html"
+            class="back-btn"
+        >
+            ← Back to Frontend Roadmap
+        </a>
+
+
+        <div class="page-title">
+
+            <span class="eyebrow">
+                FRONTEND DEVELOPMENT • MODULE 04
+            </span>
+
+            <h1>
+                React Fundamentals
+            </h1>
+
+            <p>
+                Learn component-based development,
+                JSX, props, state, events, hooks and
+                modern React application structure.
+            </p>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <span>
+                MODULE PROGRESS
+            </span>
+
+            <strong id="moduleProgress">
+                0%
+            </strong>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-bar"
+                    id="moduleProgressBar"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="status-badge">
+
+                    <span class="status-dot"></span>
+
+                    Beginner → Intermediate
+
+                </div>
+
+
+                <h2>
+
+                    Build interfaces with
+                    <span>
+                        reusable components.
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    React helps you build modern user
+                    interfaces by breaking a webpage into
+                    reusable components.
+
+                    In this module, you will learn JSX,
+                    components, props, state, events,
+                    hooks, conditional rendering,
+                    lists and API integration.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="startLearningBtn"
+                    >
+                        Start Learning →
+                    </button>
+
+
+                    <button
+                        class="secondary-btn"
+                        id="continueBtn"
+                    >
+                        Continue Learning
+                    </button>
+
+                </div>
+
+
+                <div class="hero-stats">
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            08
+                        </strong>
+
+                        <span>
+                            CORE TOPICS
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            03
+                        </strong>
+
+                        <span>
+                            PRACTICE TASKS
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            01
+                        </strong>
+
+                        <span>
+                            MINI PROJECT
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            10
+                        </strong>
+
+                        <span>
+                            TEST QUESTIONS
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REACT CODE WINDOW
+                 ================================================= -->
+
+            <div class="code-window">
+
+                <div class="window-header">
+
+                    <div class="window-dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <span class="file-name">
+                        App.jsx
+                    </span>
+
+                </div>
+
+
+                <div class="code-content">
+
+<pre><code><span class="keyword">import</span> {
+    useState
+} <span class="keyword">from</span> <span class="string">"react"</span>;
+
+<span class="keyword">function</span> <span class="function">StudentCard</span>() {
+
+    <span class="keyword">const</span>
+        [score, setScore] =
+        <span class="function">useState</span>(<span class="number">0</span>);
+
+    <span class="keyword">return</span> (
+
+        &lt;<span class="tag">div</span>
+            <span class="attribute">className</span>=<span class="string">"student-card"</span>&gt;
+
+            &lt;<span class="tag">h2</span>&gt;
+                Student Dashboard
+            &lt;/<span class="tag">h2</span>&gt;
+
+            &lt;<span class="tag">p</span>&gt;
+                Score: {score}
+            &lt;/<span class="tag">p</span>&gt;
+
+            &lt;<span class="tag">button</span>
+                <span class="attribute">onClick</span>=
+                {() =&gt; <span class="function">setScore</span>(score + 1)}
+            &gt;
+                Increase Score
+            &lt;/<span class="tag">button</span>&gt;
+
+        &lt;/<span class="tag">div</span>&gt;
+
+    );
+
+}
+
+<span class="keyword">export default</span> StudentCard;</code></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             REACT TOPICS
+             ================================================= -->
+
+        <section
+            class="section"
+            id="topics"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        LEARNING PATH
+                    </span>
+
+                    <h2>
+                        Master React step by step
+                    </h2>
+
+                    <p>
+                        Understand why React works before
+                        jumping into advanced libraries
+                        and frameworks.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topic-grid">
+
+
+                <!-- TOPIC 01 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        01
+                    </span>
+
+                    <div class="topic-icon">
+                        ⚛️
+                    </div>
+
+                    <span class="topic-level">
+                        FOUNDATION
+                    </span>
+
+                    <h3>
+                        React & JSX
+                    </h3>
+
+                    <p>
+                        Understand React, JSX syntax and
+                        how JavaScript can be combined
+                        with UI markup.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            React
+                        </span>
+
+                        <span>
+                            JSX
+                        </span>
+
+                        <span>
+                            Vite
+                        </span>
+
+                        <span>
+                            npm
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="1"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 02 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        02
+                    </span>
+
+                    <div class="topic-icon">
+                        🧩
+                    </div>
+
+                    <span class="topic-level">
+                        COMPONENTS
+                    </span>
+
+                    <h3>
+                        Components
+                    </h3>
+
+                    <p>
+                        Learn how to divide an interface into
+                        small, reusable and maintainable
+                        React components.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Components
+                        </span>
+
+                        <span>
+                            Function
+                        </span>
+
+                        <span>
+                            Reusable UI
+                        </span>
+
+                        <span>
+                            export
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="2"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 03 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        03
+                    </span>
+
+                    <div class="topic-icon">
+                        📦
+                    </div>
+
+                    <span class="topic-level">
+                        DATA FLOW
+                    </span>
+
+                    <h3>
+                        Props
+                    </h3>
+
+                    <p>
+                        Pass information from parent components
+                        to child components using props.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Props
+                        </span>
+
+                        <span>
+                            Parent
+                        </span>
+
+                        <span>
+                            Child
+                        </span>
+
+                        <span>
+                            Data Flow
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="3"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 04 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        04
+                    </span>
+
+                    <div class="topic-icon">
+                        🔄
+                    </div>
+
+                    <span class="topic-level">
+                        STATE
+                    </span>
+
+                    <h3>
+                        State & Events
+                    </h3>
+
+                    <p>
+                        Manage changing data and respond
+                        to user interactions using React state
+                        and event handlers.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            useState
+                        </span>
+
+                        <span>
+                            onClick
+                        </span>
+
+                        <span>
+                            onChange
+                        </span>
+
+                        <span>
+                            State
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="4"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 05 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        05
+                    </span>
+
+                    <div class="topic-icon">
+                        🎯
+                    </div>
+
+                    <span class="topic-level">
+                        RENDERING
+                    </span>
+
+                    <h3>
+                        Conditional & List Rendering
+                    </h3>
+
+                    <p>
+                        Dynamically display UI based on
+                        conditions and render collections
+                        using array methods.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            map()
+                        </span>
+
+                        <span>
+                            filter()
+                        </span>
+
+                        <span>
+                            &&
+                        </span>
+
+                        <span>
+                            ternary
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="5"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 06 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        06
+                    </span>
+
+                    <div class="topic-icon">
+                        🪝
+                    </div>
+
+                    <span class="topic-level">
+                        HOOKS
+                    </span>
+
+                    <h3>
+                        React Hooks
+                    </h3>
+
+                    <p>
+                        Learn the most important React hooks
+                        used for state, side effects and
+                        component behaviour.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            useState
+                        </span>
+
+                        <span>
+                            useEffect
+                        </span>
+
+                        <span>
+                            Hooks
+                        </span>
+
+                        <span>
+                            Dependencies
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="6"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 07 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        07
+                    </span>
+
+                    <div class="topic-icon">
+                        🌐
+                    </div>
+
+                    <span class="topic-level">
+                        API
+                    </span>
+
+                    <h3>
+                        React & APIs
+                    </h3>
+
+                    <p>
+                        Connect React applications with
+                        backend APIs and display dynamic
+                        server-side data.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            fetch()
+                        </span>
+
+                        <span>
+                            async
+                        </span>
+
+                        <span>
+                            JSON
+                        </span>
+
+                        <span>
+                            API
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="7"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 08 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        08
+                    </span>
+
+                    <div class="topic-icon">
+                        🚀
+                    </div>
+
+                    <span class="topic-level">
+                        PROJECT
+                    </span>
+
+                    <h3>
+                        React Application Structure
+                    </h3>
+
+                    <p>
+                        Learn how to organize a React
+                        application into components, pages,
+                        assets and reusable logic.
+                    </p>
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Vite
+                        </span>
+
+                        <span>
+                            Components
+                        </span>
+
+                        <span>
+                            Pages
+                        </span>
+
+                        <span>
+                            Routing
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="8"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             WHAT YOU WILL BUILD
+             ================================================= -->
+
+        <section class="section">
+
+            <div class="learning-panel">
+
+                <div class="learning-content">
+
+                    <span class="section-label">
+                        WHAT YOU WILL BUILD
+                    </span>
+
+                    <h2>
+                        From static components
+                        to dynamic React apps.
+                    </h2>
+
+                    <p>
+
+                        By the end of this module,
+                        you should be able to create
+                        reusable React components,
+                        manage state, handle events,
+                        render dynamic data and
+                        communicate with APIs.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="knowledge-list">
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Build reusable components
+                            </strong>
+
+                            <p>
+                                Break large interfaces into
+                                small and maintainable pieces.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Pass data with props
+                            </strong>
+
+                            <p>
+                                Build predictable data flow
+                                between parent and child components.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Manage component state
+                            </strong>
+
+                            <p>
+                                Create interactive interfaces
+                                using useState and events.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Work with React hooks
+                            </strong>
+
+                            <p>
+                                Understand useState, useEffect
+                                and basic hook patterns.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Connect APIs
+                            </strong>
+
+                            <p>
+                                Fetch server data and display
+                                it dynamically in React components.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRACTICE
+             ================================================= -->
+
+        <section
+            class="section"
+            id="practice"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        HANDS-ON PRACTICE
+                    </span>
+
+                    <h2>
+                        Build components. Not just notes.
+                    </h2>
+
+                    <p>
+                        React becomes useful when you
+                        build interfaces from reusable
+                        components and real data.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="practice-grid">
+
+
+                <!-- PRACTICE 01 -->
+
+                <article class="practice-card">
+
+                    <div class="practice-icon">
+                        👤
+                    </div>
+
+                    <span class="practice-label">
+                        PRACTICE 01
+                    </span>
+
+                    <h3>
+                        Build a Student Card
+                    </h3>
+
+                    <p>
+
+                        Create a reusable StudentCard
+                        component that receives student
+                        information using props.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Components
+                        </li>
+
+                        <li>
+                            JSX
+                        </li>
+
+                        <li>
+                            Props
+                        </li>
+
+                        <li>
+                            CSS styling
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="practice-btn"
+                        data-practice="1"
+                    >
+                        Start Practice →
+                    </button>
+
+                </article>
+
+
+
+                <!-- PRACTICE 02 -->
+
+                <article class="practice-card">
+
+                    <div class="practice-icon">
+                        🛒
+                    </div>
+
+                    <span class="practice-label">
+                        PRACTICE 02
+                    </span>
+
+                    <h3>
+                        Build a Counter & Cart
+                    </h3>
+
+                    <p>
+
+                        Create an interactive shopping
+                        cart using state, buttons and
+                        calculated totals.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            useState
+                        </li>
+
+                        <li>
+                            Events
+                        </li>
+
+                        <li>
+                            Arrays
+                        </li>
+
+                        <li>
+                            State updates
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="practice-btn"
+                        data-practice="2"
+                    >
+                        Start Practice →
+                    </button>
+
+                </article>
+
+
+
+                <!-- PRACTICE 03 -->
+
+                <article class="practice-card">
+
+                    <div class="practice-icon">
+                        🌐
+                    </div>
+
+                    <span class="practice-label">
+                        PRACTICE 03
+                    </span>
+
+                    <h3>
+                        Build an API User Explorer
+                    </h3>
+
+                    <p>
+
+                        Fetch users from an API and display
+                        them as reusable React cards with
+                        loading and error states.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            useEffect
+                        </li>
+
+                        <li>
+                            fetch()
+                        </li>
+
+                        <li>
+                            Loading state
+                        </li>
+
+                        <li>
+                            API data
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="practice-btn"
+                        data-practice="3"
+                    >
+                        Start Practice →
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MINI PROJECT
+             ================================================= -->
+
+        <section class="section">
+
+            <div class="assignment-panel">
+
+
+                <div class="assignment-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            MINI PROJECT
+                        </span>
+
+                        <h2>
+                            Student Career Dashboard
+                        </h2>
+
+                    </div>
+
+
+                    <span class="difficulty">
+                        LEVEL • INTERMEDIATE
+                    </span>
+
+                </div>
+
+
+                <p class="assignment-description">
+
+                    Build a React-based career dashboard
+                    for a second-year IT student.
+
+                    The application should contain a
+                    student profile, skill cards,
+                    learning progress, project list,
+                    task tracker and career resources.
+
+                    The important part is that the interface
+                    must be component-based and interactive.
+                    Do not build it as one huge component.
+
+                </p>
+
+
+
+                <div class="requirements">
+
+
+                    <div>
+
+                        <strong>
+                            01
+                        </strong>
+
+                        <span>
+                            Student Profile Component
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            02
+                        </strong>
+
+                        <span>
+                            Skills Components
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            03
+                        </strong>
+
+                        <span>
+                            Progress Tracker
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            04
+                        </strong>
+
+                        <span>
+                            Project Cards
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            05
+                        </strong>
+
+                        <span>
+                            API Integration
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            06
+                        </strong>
+
+                        <span>
+                            Responsive UI
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="assignment-footer">
+
+
+                    <div>
+
+                        <span>
+                            EXPECTED TIME
+                        </span>
+
+                        <strong>
+                            6–8 Hours
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            SKILLS TESTED
+                        </span>
+
+                        <strong>
+                            JSX • Props • State • Hooks
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn"
+                        id="assignmentBtn"
+                    >
+                        Start Assignment →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TEST
+             ================================================= -->
+
+        <section class="section">
+
+            <div class="test-panel">
+
+
+                <div class="test-info">
+
+                    <span class="section-label">
+                        KNOWLEDGE CHECK
+                    </span>
+
+                    <h2>
+                        Can you actually build with React?
+                    </h2>
+
+                    <p>
+
+                        10 questions covering JSX,
+                        components, props, state,
+                        hooks, rendering and API
+                        integration.
+
+                    </p>
+
+
+                    <button
+                        class="primary-btn"
+                        id="startTestBtn"
+                    >
+                        Start React Test 🧠
+                    </button>
+
+                </div>
+
+
+
+                <div class="test-preview">
+
+                    <span class="question-number">
+                        QUESTION 01
+                    </span>
+
+
+                    <h3>
+                        Which React hook is used to
+                        manage component state?
+                    </h3>
+
+
+                    <div class="preview-option">
+                        A. useEffect
+                    </div>
+
+
+                    <div class="preview-option correct">
+                        B. useState
+                    </div>
+
+
+                    <div class="preview-option">
+                        C. useFetch
+                    </div>
+
+
+                    <div class="preview-option">
+                        D. useComponent
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CAREER CONNECTION
+             ================================================= -->
+
+        <section class="section">
+
+            <div class="career-card">
+
+
+                <div class="career-icon">
+                    ⚛️
+                </div>
+
+
+                <div>
+
+                    <span class="section-label">
+                        CAREER CONNECTION
+                    </span>
+
+
+                    <h2>
+                        Why React matters for a Frontend Developer
+                    </h2>
+
+
+                    <p>
+
+                        React is widely used for building
+                        modern component-based web interfaces.
+
+                        Understanding React fundamentals
+                        helps you move from writing individual
+                        HTML, CSS and JavaScript pages to
+                        building structured frontend
+                        applications.
+
+                        React knowledge is also an important
+                        foundation for technologies such as
+                        Next.js and many modern frontend
+                        development workflows.
+
+                    </p>
+
+
+                    <div class="career-points">
+
+                        <span>
+                            React Developer
+                        </span>
+
+                        <span>
+                            Frontend Development
+                        </span>
+
+                        <span>
+                            Component Design
+                        </span>
+
+                        <span>
+                            API Integration
+                        </span>
+
+                        <span>
+                            SPA Development
+                        </span>
+
+                        <span>
+                            Frontend Interviews
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             NEXT MODULE
+             ================================================= -->
+
+        <section class="section">
+
+            <div class="next-section">
+
+
+                <div>
+
+                    <span class="section-label">
+                        NEXT MODULE
+                    </span>
+
+
+                    <h2>
+                        Node.js Fundamentals
+                    </h2>
+
+
+                    <p>
+                        Move beyond the browser and learn
+                        how JavaScript runs on the server.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="next-btn"
+                    id="nextModuleBtn"
+                >
+                    Continue to Node.js →
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         TOPIC MODAL
+         ===================================================== -->
+
+    <div
+        class="modal"
+        id="topicModal"
+    >
+
+        <div class="modal-card">
+
+
+            <button
+                class="close-modal"
+                id="closeModal"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <span
+                class="section-label"
+                id="modalLabel"
+            >
+                TOPIC 01
+            </span>
+
+
+            <h2 id="modalTitle">
+                React & JSX
+            </h2>
+
+
+            <p id="modalDescription">
+                Learn React fundamentals.
+            </p>
+
+
+
+            <div class="modal-content-grid">
+
+
+                <div>
+
+                    <h3>
+                        What you will learn
+                    </h3>
+
+                    <ul id="modalTopics">
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Practical Task
+                    </h3>
+
+                    <p id="modalTask">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="completeTopicBtn"
+            >
+                Mark Topic Complete ✓
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TEST MODAL
+         ===================================================== -->
+
+    <div
+        class="modal"
+        id="testModal"
+    >
+
+        <div class="modal-card test-modal-card">
+
+
+            <button
+                class="close-modal"
+                id="closeTestModal"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <div class="test-top">
+
+
+                <span
+                    class="question-number"
+                    id="testQuestionNumber"
+                >
+                    QUESTION 01 / 10
+                </span>
+
+
+                <span id="testScore">
+                    Score: 0
+                </span>
+
+            </div>
+
+
+            <h2 id="testQuestion">
+                Question goes here
+            </h2>
+
+
+            <div
+                class="test-options"
+                id="testOptions"
+            >
+            </div>
+
+
+            <div class="test-footer">
+
+
+                <span id="testFeedback">
+                    Select an answer
+                </span>
+
+
+                <button
+                    class="primary-btn"
+                    id="nextQuestionBtn"
+                >
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+         ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        Progress updated ✓
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script
+        src="react-fundamentals.js"
+    ></script>
+
+
+</body>
+
+</html>

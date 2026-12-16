@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Study Arena | Game Dev & AR/VR Mastery</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="game-dev-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="module-topbar">
+        <div class="topbar-left">
+            <a href="game-dev.html" class="btn-back-hub">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Hub Dashboard</span>
+            </a>
+            <div class="topbar-module-meta">
+                <span class="topbar-stage-eyebrow" id="topbarStageEyebrow">MODULE 01 OF 12 • CORE ENGINE</span>
+                <h2 class="topbar-module-title" id="topbarModuleTitle">Game Engine (Unity / Unreal)</h2>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="module-progress-capsule">
+                <span class="prog-label">Track Progress:</span>
+                <div class="prog-bar-track">
+                    <div class="prog-bar-fill" id="topbarProgressBar"></div>
+                </div>
+                <strong id="topbarProgressPercent" style="font-size: 13px; color: var(--neon-cyan);">0 / 12 (0%)</strong>
+            </div>
+            <a href="game-dev-coding-practice.html" class="btn-back-hub" style="background: rgba(0, 210, 255, 0.12); border-color: var(--neon-cyan);">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding Lab (100 Qs)</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN PAGE CONTAINER -->
+    <main class="module-page-container">
+        <!-- HERO BANNER -->
+        <section class="module-hero-banner">
+            <div class="hero-info-left">
+                <div class="module-stage-pill" id="heroStagePill">
+                    <i class="fa-brands fa-unity"></i> Module 1 of 12
+                </div>
+                <h1 id="heroModuleTitle">Game Engine (Unity / Unreal)</h1>
+                <p id="heroModuleDesc">
+                    Master game engine architecture, scene graphs, actor-component lifecycles, and the differences between Unity's C# GameObject paradigm and Unreal Engine's C++ / Blueprints Actor architecture.
+                </p>
+                <div class="hero-meta-chips">
+                    <div class="meta-chip" id="heroMetaBadge"><i class="fa-solid fa-layer-group"></i> Core Engine</div>
+                    <div class="meta-chip" id="heroMetaLevel"><i class="fa-solid fa-signal"></i> Beginner to Intermediate</div>
+                    <div class="meta-chip" id="heroMetaDuration"><i class="fa-solid fa-clock"></i> 4 Weeks</div>
+                </div>
+            </div>
+
+            <div class="hero-icon-visual" id="heroIconVisual">
+                <i class="fa-brands fa-unity"></i>
+            </div>
+        </section>
+
+        <!-- STUDY TABS NAVIGATION -->
+        <nav class="study-tabs-nav">
+            <button class="study-tab-btn active" data-tab="concepts">
+                <i class="fa-solid fa-book-open"></i>
+                <span>1. Concepts & Architecture</span>
+            </button>
+            <button class="study-tab-btn" data-tab="code">
+                <i class="fa-solid fa-code"></i>
+                <span>2. Practical Implementation</span>
+            </button>
+            <button class="study-tab-btn" data-tab="quiz">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>3. Practice Quiz & Concept Qs</span>
+            </button>
+            <button class="study-tab-btn" data-tab="notes">
+                <i class="fa-regular fa-file-lines"></i>
+                <span>4. Cheatsheet & PDF Notes</span>
+            </button>
+            <button class="study-tab-btn" data-tab="resources">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>5. Verified Resources & Docs</span>
+            </button>
+        </nav>
+
+        <!-- TAB PANELS CONTAINER -->
+        <div class="tab-panel-container">
+            <!-- TAB 1: CONCEPTS -->
+            <div class="study-tab-panel active" id="tabPane-concepts">
+                <div class="concept-study-card" id="conceptTabContent">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 2: CODE -->
+            <div class="study-tab-panel" id="tabPane-code">
+                <div class="code-study-box">
+                    <div class="code-box-header">
+                        <div class="code-lang-tag">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span>Production Scripting (Unity C# / Unreal C++ / HLSL)</span>
+                        </div>
+                        <button class="btn-copy-code" onclick="copyModuleCode()">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Snippet</span>
+                        </button>
+                    </div>
+                    <pre class="code-pre-container"><code id="codeBlockDisplay">// Loading code snippet...</code></pre>
+                </div>
+            </div>
+
+            <!-- TAB 3: QUIZ -->
+            <div class="study-tab-panel" id="tabPane-quiz">
+                <div class="quiz-study-container" id="quizTabContent">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 4: REVISION NOTES -->
+            <div class="study-tab-panel" id="tabPane-notes">
+                <div class="notes-container-card">
+                    <div class="notes-header-actions">
+                        <div>
+                            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--neon-cyan);">
+                                <i class="fa-regular fa-file-lines"></i> High-Yield Cheatsheet & Revision Notes
+                            </h3>
+                            <p style="font-size: 13px; color: var(--text-dim); margin-top: 4px;">
+                                Essential formulas, lifecycle loops, memory best practices, and interview triggers.
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-back-hub" onclick="window.print()" style="padding: 8px 16px;">
+                                <i class="fa-solid fa-print"></i> Print / PDF
+                            </button>
+                            <button class="btn-complete-mod" onclick="downloadCurrentNotes()" style="padding: 8px 20px; font-size: 13px;">
+                                <i class="fa-solid fa-download"></i> Download Notes (.txt)
+                            </button>
+                        </div>
+                    </div>
+                    <pre class="notes-text-pre" id="notesPreDisplay">Loading notes...</pre>
+                </div>
+            </div>
+
+            <!-- TAB 5: RESOURCES -->
+            <div class="study-tab-panel" id="tabPane-resources">
+                <div class="resources-list-grid" id="resourcesGrid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM ACTION & NAVIGATION BAR -->
+        <footer class="module-bottom-action-bar">
+            <a href="#" class="btn-back-hub" id="prevModBtn">
+                <i class="fa-solid fa-chevron-left"></i>
+                <span>Previous Module</span>
+            </a>
+
+            <button class="btn-complete-mod" id="completeModuleBtn" onclick="toggleModuleCompletion()">
+                <i class="fa-solid fa-check"></i>
+                <span>Mark Module as Completed</span>
+            </button>
+
+            <a href="#" class="btn-back-hub" id="nextModBtn" style="background: rgba(0, 210, 255, 0.15); border-color: var(--neon-cyan); color: #fff;">
+                <span>Next Module</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </footer>
+    </main>
+
+    <!-- Data and Controller Scripts -->
+    <script src="game-dev-data.js"></script>
+    <script src="game-dev-module.js"></script>
+</body>
+</html>

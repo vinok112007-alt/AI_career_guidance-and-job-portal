@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Machine Learning Learning Portal | Third Year (3rd Year)</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Main AIML Stylesheet -->
+    <link rel="stylesheet" href="../../../second-year/domain/aiml/aiml.css">
+    <link rel="stylesheet" href="../../../css/aiml-advanced.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =========================================================
+     FLOATING BACKGROUND & ANIMATED PARTICLES
+========================================================= -->
+<div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-green"></div>
+</div>
+
+<div class="particles" aria-hidden="true">
+    <span>&lt;AI/ML&gt;</span>
+    <span>{Tensors}</span>
+    <span>PyTorch</span>
+    <span>NumPy</span>
+    <span>Pandas</span>
+    <span>f(x)=W·x+b</span>
+    <span>NeuralNet</span>
+    <span>YOLOv8</span>
+    <span>CNN</span>
+    <span>Transformer</span>
+    <span>LLM</span>
+    <span>Backprop</span>
+    <span>Softmax</span>
+    <span>Loss: 0.001</span>
+    <span>Epoch 50</span>
+    <span>ReLU()</span>
+    <span>Scikit-Learn</span>
+    <span>GPU: CUDA</span>
+    <span>RAG</span>
+    <span>Vectors</span>
+</div>
+
+<div class="app-container">
+
+    <!-- =========================================================
+         SIDEBAR NAVIGATION (Exact match to Mockup)
+    ========================================================= -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header" onclick="window.location.href='aiml.html'">
+            <div class="portal-logo-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div class="portal-brand-text">
+                <h2>AI & ML</h2>
+                <span>Learning Portal</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="window.location.href='../../../index.html'">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </li>
+
+                <li class="nav-item active" onclick="window.location.href='aiml.html'">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('core-learning')">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Core Learning</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-planner.html'">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Weekly Plan</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../second-year/domain/aiml/aiml-monthly-planner.html'">
+                    <i class="fa-solid fa-calendar-alt"></i>
+                    <span>Monthly Plan</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html'">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Coding Practice (100)</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>Weekly Tests (52 Wks)</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../second-year/domain/aiml/aiml-monthly-test.html'">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Monthly Tests (12 Mos)</span>
+                </li>
+
+                <li class="nav-item" onclick="openAssignmentsModal()">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Assignments</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../second-year/domain/aiml/aiml-project.html'">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Projects Lab</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('learning-resources')">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>Resources</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('career-prep')">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Career Preparation</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('progress-section')">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Achievements</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('aimlInternshipsSection')">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>AIML Internships</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('aimlProjectsSection')">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Real-Time Projects</span>
+                </li>
+
+                <li class="nav-item" onclick="scrollToSection('aimlDsaSection')">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <span>DSA Concept Resources</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../coding-practice/dsa-practice-lab.html?year=3&domain=aiml'">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>DSA Practice Lab (200)</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../coding-practice/quick-dsa-weekly.html?year=3&domain=aiml'">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Quick Interview (52W)</span>
+                </li>
+
+                <li class="nav-item" onclick="window.location.href='../../../coding-practice/mock-interview-weekly.html?domain=aiml&year=3rd'">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>Mock Interview (12W)</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Sidebar Promo Card -->
+        <div class="sidebar-promo-card">
+            <div class="promo-icon">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+            <p>Small steps every day lead to big results!</p>
+            <button class="keep-learning-btn" onclick="handleContinueLearning()">
+                <span>Keep Learning</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar User Profile -->
+        <div class="sidebar-user-profile" onclick="window.location.href='../../../second-year/profile.html?from=ai-ml'" style="cursor:pointer;" title="Open & Edit Student Profile">
+            <div class="user-avatar-circle">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="user-info-text">
+                <h4 id="sidebarStudentName">Vinothini K</h4>
+                <span id="sidebarStudentYear">3rd Year • AI & ML Track</span>
+            </div>
+            <button class="user-settings-btn" title="Domain Settings" onclick="event.stopPropagation(); window.location.href='../../domain-dashboard.html'">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- =========================================================
+         MAIN VIEWPORT
+    ========================================================= -->
+    <main class="main-viewport">
+
+        <!-- =====================================================
+             TOP HERO BANNER
+        ====================================================== -->
+        <header class="aiml-hero-banner">
+
+            <div class="banner-left">
+                <div class="banner-cap-box">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="banner-title-group">
+                    <h1>AI & Machine Learning</h1>
+                    <div class="banner-tagline">
+                        <span>Learn</span>
+                        <span class="dot">•</span>
+                        <span>Practice</span>
+                        <span class="dot">•</span>
+                        <span>Build</span>
+                        <span class="dot">•</span>
+                        <span>Grow</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glowing Neural Network Visual (Center Artwork) -->
+            <div class="banner-neural-artwork" aria-hidden="true">
+                <svg viewBox="0 0 400 120" class="neural-svg">
+                    <defs>
+                        <linearGradient id="neuralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.9" />
+                            <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.9" />
+                            <stop offset="100%" stop-color="#ec4899" stop-opacity="0.8" />
+                        </linearGradient>
+                        <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <!-- Synapse Connections -->
+                    <path d="M 60 60 Q 120 20 200 40 T 340 50" stroke="url(#neuralGrad)" stroke-width="1.8" fill="none" opacity="0.6" stroke-dasharray="4,4" />
+                    <path d="M 60 60 Q 140 100 220 80 T 340 70" stroke="url(#neuralGrad)" stroke-width="1.8" fill="none" opacity="0.6" />
+                    <path d="M 120 30 L 200 80 L 280 30" stroke="url(#neuralGrad)" stroke-width="1.2" fill="none" opacity="0.45" />
+                    <path d="M 200 40 L 220 80" stroke="url(#neuralGrad)" stroke-width="1.5" fill="none" opacity="0.5" />
+                    <!-- Neural Nodes -->
+                    <circle cx="60" cy="60" r="5" fill="#00d4ff" filter="url(#glowFilter)" class="pulse-node" />
+                    <circle cx="120" cy="30" r="4" fill="#8b5cf6" filter="url(#glowFilter)" class="pulse-node" style="animation-delay: 0.6s;" />
+                    <circle cx="140" cy="90" r="4.5" fill="#ec4899" filter="url(#glowFilter)" class="pulse-node" style="animation-delay: 1.2s;" />
+                    <circle cx="200" cy="40" r="6" fill="#00d4ff" filter="url(#glowFilter)" class="pulse-node" style="animation-delay: 0.3s;" />
+                    <circle cx="220" cy="80" r="5" fill="#8b5cf6" filter="url(#glowFilter)" class="pulse-node" style="animation-delay: 0.9s;" />
+                    <circle cx="280" cy="30" r="4.5" fill="#ec4899" filter="url(#glowFilter)" class="pulse-node" style="animation-delay: 1.5s;" />
+                    <circle cx="340" cy="60" r="6" fill="#00d4ff" filter="url(#glowFilter)" class="pulse-node" style="animation-delay: 0.2s;" />
+                </svg>
+            </div>
+
+            <!-- Target Goal Badge Button -->
+            <button class="banner-goal-btn" onclick="openGoalRoadmap()">
+                <div class="goal-target-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="goal-text">
+                    <small>Your Goal</small>
+                    <span>Become an AI/ML Engineer</span>
+                </div>
+                <i class="fa-solid fa-chevron-right goal-arrow"></i>
+            </button>
+
+        </header>
+
+        <div class="aiml-year-strip">
+            <div class="aiml-year-strip-label">
+                <span class="aiml-year-badge"><i class="fa-solid fa-sparkles"></i> 3rd Year • Pre-Final Internship & DSA Track</span>
+                <span>All 2nd-Year AI &amp; ML Modules + Career-Ready Tracks</span>
+            </div>
+            <div class="aiml-strip-links">
+                <a href="#aimlInternshipsSection" class="aiml-strip-pill"><i class="fa-solid fa-briefcase"></i> Internships</a>
+                <a href="#aimlProjectsSection" class="aiml-strip-pill"><i class="fa-solid fa-diagram-project"></i> Real-Time AI Projects</a>
+                <a href="#aimlDsaSection" class="aiml-strip-pill"><i class="fa-solid fa-code-branch"></i> DSA Concepts &amp; 200 Lab</a>
+                <a href="../../../coding-practice/quick-dsa-weekly.html?year=3&domain=aiml" class="aiml-strip-pill"><i class="fa-solid fa-bolt"></i> 52W Quick Interview</a>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SECTION 1: CORE LEARNING (Exact 8 Modules from Mockup)
+        ====================================================== -->
+        <section class="portal-section" id="core-learning">
+
+            <div class="section-title-bar">
+                <div class="section-title-left">
+                    <div class="section-header-icon icon-blue">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div>
+                        <h2>Core Learning</h2>
+                        <p>Learn AI & ML from fundamentals to advanced concepts</p>
+                    </div>
+                </div>
+                <div class="section-badge-right">
+                    <span class="badge-counter">8 Modules</span>
+                </div>
+            </div>
+
+            <!-- 8 Exact Cards Grid matching Image 4 -->
+            <div class="core-learning-grid">
+
+                <!-- 1. AI Fundamentals -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=6'">
+                    <div class="core-card-icon-wrap icon-glow-purple">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI Fundamentals</h3>
+                    <ul class="core-card-bullets">
+                        <li>• AI concepts</li>
+                        <li>• Search algorithms</li>
+                        <li>• Intelligent systems</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-beginner">Beginner</span>
+                    </div>
+                </article>
+
+                <!-- 2. Python Programming -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=1'">
+                    <div class="core-card-icon-wrap icon-glow-python">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <h3>Python Programming</h3>
+                    <ul class="core-card-bullets">
+                        <li>• Syntax & OOP</li>
+                        <li>• NumPy, Pandas</li>
+                        <li>• Data visualization</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-beginner">Beginner</span>
+                    </div>
+                </article>
+
+                <!-- 3. Mathematics for AI/ML -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=3'">
+                    <div class="core-card-icon-wrap icon-glow-blue">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3>Mathematics for AI/ML</h3>
+                    <ul class="core-card-bullets">
+                        <li>• Linear Algebra</li>
+                        <li>• Probability & Statistics</li>
+                        <li>• Calculus basics</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-beginner-int">Beginner – Intermediate</span>
+                    </div>
+                </article>
+
+                <!-- 4. Machine Learning -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=8'">
+                    <div class="core-card-icon-wrap icon-glow-cyan">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Machine Learning</h3>
+                    <ul class="core-card-bullets">
+                        <li>• Regression & Classification</li>
+                        <li>• Clustering</li>
+                        <li>• Model evaluation</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-intermediate">Intermediate</span>
+                    </div>
+                </article>
+
+                <!-- 5. Deep Learning -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=12'">
+                    <div class="core-card-icon-wrap icon-glow-magenta">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <h3>Deep Learning</h3>
+                    <ul class="core-card-bullets">
+                        <li>• Neural Networks</li>
+                        <li>• CNN, RNN, LSTM</li>
+                        <li>• TensorFlow / PyTorch</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-advanced">Advanced</span>
+                    </div>
+                </article>
+
+                <!-- 6. Generative AI & LLMs -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=16'">
+                    <div class="core-card-icon-wrap icon-glow-pink">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Generative AI & LLMs</h3>
+                    <ul class="core-card-bullets">
+                        <li>• NLP & Transformers</li>
+                        <li>• Prompt Engineering</li>
+                        <li>• RAG & AI Agents</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-advanced">Advanced</span>
+                    </div>
+                </article>
+
+                <!-- 7. Data Science & SQL -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=5'">
+                    <div class="core-card-icon-wrap icon-glow-teal">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3>Data Science & SQL</h3>
+                    <ul class="core-card-bullets">
+                        <li>• EDA & Visualization</li>
+                        <li>• SQL & Databases</li>
+                        <li>• Data Cleaning</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-beginner-int">Beginner – Intermediate</span>
+                    </div>
+                </article>
+
+                <!-- 8. Deployment & MLOps -->
+                <article class="core-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-module.html?id=17'">
+                    <div class="core-card-icon-wrap icon-glow-blue">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Deployment & MLOps</h3>
+                    <ul class="core-card-bullets">
+                        <li>• FastAPI & APIs</li>
+                        <li>• Docker & Cloud</li>
+                        <li>• Monitoring & Versioning</li>
+                    </ul>
+                    <div class="core-card-footer">
+                        <span class="level-pill pill-advanced">Advanced</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             SECTION 2: MIDDLE ROW (3 Panels: Practice, Plans, Projects)
+        ====================================================== -->
+        <section class="portal-tri-row">
+
+            <!-- Panel 1: Practice & Assessments (4 Modules) -->
+            <div class="tri-panel practice-panel" id="practice-assessments">
+
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <div class="panel-icon-box icon-purple">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3>Practice & Assessments</h3>
+                            <p>Sharpen your skills with hands-on practice</p>
+                        </div>
+                    </div>
+                    <span class="panel-counter">4 Modules</span>
+                </div>
+
+                <div class="mini-cards-grid-4">
+
+                    <!-- 1. Coding Practice -->
+                    <div class="mini-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html'">
+                        <div class="mini-card-icon icon-code">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h4>Coding Practice</h4>
+                        <p>100 AIML problems with live test runner</p>
+                        <span class="action-pill pill-blue">100 Qns</span>
+                    </div>
+
+                    <!-- 2. Weekly Tests -->
+                    <div class="mini-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'">
+                        <div class="mini-card-icon icon-test">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <h4>Weekly Tests</h4>
+                        <p>52 weeks • 20 questions in every test</p>
+                        <span class="action-pill pill-purple">52 Weeks</span>
+                    </div>
+
+                    <!-- 3. Assignments -->
+                    <div class="mini-card" onclick="openAssignmentsModal()">
+                        <div class="mini-card-icon icon-assign">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <h4>Assignments</h4>
+                        <p>Real-world tasks &amp; feedback</p>
+                        <span class="action-pill pill-teal">Assignment</span>
+                    </div>
+
+                    <!-- 4. Weekly & Monthly Plans -->
+                    <div class="mini-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-planner.html'">
+                        <div class="mini-card-icon icon-plan">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <h4>Weekly &amp; Monthly Plans</h4>
+                        <p>Structured learning path</p>
+                        <span class="action-pill pill-amber">Plan</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Panel 2: Learning Plans (2 Modules) -->
+            <div class="tri-panel plans-panel">
+
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <div class="panel-icon-box icon-blue">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h3>Learning Plans</h3>
+                            <p>Stay consistent with your goals</p>
+                        </div>
+                    </div>
+                    <span class="panel-counter">2 Modules</span>
+                </div>
+
+                <div class="mini-cards-grid-2">
+
+                    <!-- 1. Weekly Plan -->
+                    <div class="plan-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-planner.html'">
+                        <div class="plan-card-icon">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h4>Weekly Plan</h4>
+                        <ul class="plan-bullets">
+                            <li>• Daily targets</li>
+                            <li>• Video lessons</li>
+                            <li>• Progress tracker</li>
+                        </ul>
+                        <span class="action-pill pill-blue">Plan</span>
+                    </div>
+
+                    <!-- 2. Monthly Tests -->
+                    <div class="plan-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-monthly-test.html'">
+                        <div class="plan-card-icon">
+                            <i class="fa-solid fa-calendar-alt"></i>
+                        </div>
+                        <h4>Monthly Tests</h4>
+                        <ul class="plan-bullets">
+                            <li>• 12 Monthly exams</li>
+                            <li>• 30 Questions in each</li>
+                            <li>• Scores &amp; answer review</li>
+                        </ul>
+                        <span class="action-pill pill-purple">12 Months</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Panel 3: Projects Lab (3 Levels) -->
+            <div class="tri-panel projects-panel" id="projects-lab">
+
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <div class="panel-icon-box icon-purple">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <div>
+                            <h3>Projects Lab</h3>
+                            <p>Build real-world AI/ML projects</p>
+                        </div>
+                    </div>
+                    <span class="panel-counter">3 Levels</span>
+                </div>
+
+                <div class="mini-cards-grid-3">
+
+                    <!-- Level 1: Beginner -->
+                    <div class="project-level-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-project.html?level=beginner'">
+                        <div class="project-level-icon icon-teal">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h4>Beginner Projects</h4>
+                        <ul class="project-bullets">
+                            <li>• House Price Prediction</li>
+                            <li>• Iris Classification</li>
+                            <li>• Data Analysis Dashboard</li>
+                        </ul>
+                        <span class="level-pill pill-beginner">Beginner</span>
+                    </div>
+
+                    <!-- Level 2: Intermediate -->
+                    <div class="project-level-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-project.html?level=intermediate'">
+                        <div class="project-level-icon icon-purple">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+                        <h4>Intermediate Projects</h4>
+                        <ul class="project-bullets">
+                            <li>• Plant Disease Detection</li>
+                            <li>• Churn Prediction</li>
+                            <li>• Recommendation System</li>
+                        </ul>
+                        <span class="level-pill pill-intermediate">Intermediate</span>
+                    </div>
+
+                    <!-- Level 3: Advanced -->
+                    <div class="project-level-card" onclick="window.location.href='../../../second-year/domain/aiml/aiml-project.html?level=advanced'">
+                        <div class="project-level-icon icon-pink">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <h4>Advanced Projects</h4>
+                        <ul class="project-bullets">
+                            <li>• RAG Chatbot</li>
+                            <li>• Career Guidance Portal</li>
+                            <li>• AI Interview Assistant</li>
+                        </ul>
+                        <span class="level-pill pill-advanced">Advanced</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             SECTION 3: BOTTOM ROW (Resources, Career, Progress)
+        ====================================================== -->
+        <section class="portal-tri-row">
+
+            <!-- Panel 1: Learning Resources (8+ Resources) -->
+            <div class="tri-panel resources-panel" id="learning-resources">
+
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <div class="panel-icon-box icon-blue">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <div>
+                            <h3>Learning Resources</h3>
+                            <p>Curated links, notes and datasets</p>
+                        </div>
+                    </div>
+                    <span class="panel-counter">8+ Resources</span>
+                </div>
+
+                <div class="resources-grid-8">
+
+                    <!-- 1. Python Docs -->
+                    <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon python-res-icon">
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>Python</strong>
+                            <small>Docs &amp; Tutorial</small>
+                        </div>
+                    </a>
+
+                    <!-- 2. Kaggle -->
+                    <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon kaggle-res-icon">
+                            <i class="fa-brands fa-kaggle"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>Kaggle</strong>
+                            <small>Courses &amp; Datasets</small>
+                        </div>
+                    </a>
+
+                    <!-- 3. Google ML -->
+                    <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon google-res-icon">
+                            <i class="fa-brands fa-google"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>Google ML</strong>
+                            <small>Crash Course</small>
+                        </div>
+                    </a>
+
+                    <!-- 4. Scikit-learn -->
+                    <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon sklearn-res-icon">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>scikit-learn</strong>
+                            <small>Documentation</small>
+                        </div>
+                    </a>
+
+                    <!-- 5. PyTorch -->
+                    <a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon pytorch-res-icon">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>PyTorch</strong>
+                            <small>Tutorials</small>
+                        </div>
+                    </a>
+
+                    <!-- 6. Hugging Face -->
+                    <a href="https://huggingface.co/learn" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon hugging-res-icon">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>Hugging Face</strong>
+                            <small>AI Courses</small>
+                        </div>
+                    </a>
+
+                    <!-- 7. SQLBolt -->
+                    <a href="https://sqlbolt.com/" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon sql-res-icon">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>SQLBolt</strong>
+                            <small>SQL Lessons</small>
+                        </div>
+                    </a>
+
+                    <!-- 8. HackerRank -->
+                    <a href="https://www.hackerrank.com/domains/python" target="_blank" rel="noopener" class="resource-tile">
+                        <div class="resource-icon hackerrank-res-icon">
+                            <i class="fa-brands fa-hackerrank"></i>
+                        </div>
+                        <div class="resource-text">
+                            <strong>HackerRank</strong>
+                            <small>Practice</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Panel 2: Career Preparation (5 Modules) -->
+            <div class="tri-panel career-panel" id="career-prep">
+
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <div class="panel-icon-box icon-blue">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3>Career Preparation</h3>
+                            <p>Get ready for your dream job</p>
+                        </div>
+                    </div>
+                    <span class="panel-counter">5 Modules</span>
+                </div>
+
+                <div class="career-rows-list">
+
+                    <!-- Row 1: Aptitude & Reasoning -->
+                    <div class="career-row-item" onclick="openCareerModal('aptitude')">
+                        <div class="career-row-icon icon-purple">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="career-row-text">
+                            <strong>Aptitude &amp; Reasoning</strong>
+                            <small>Quantitative, Logical, Verbal</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right career-chevron"></i>
+                    </div>
+
+                    <!-- Row 2: Technical Interview -->
+                    <div class="career-row-item" onclick="openCareerModal('technical')">
+                        <div class="career-row-icon icon-blue">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="career-row-text">
+                            <strong>Technical Interview</strong>
+                            <small>Python, DSA, SQL, ML</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right career-chevron"></i>
+                    </div>
+
+                    <!-- Row 3: Resume & Portfolio Builder -->
+                    <div class="career-row-item" onclick="openCareerModal('resume')">
+                        <div class="career-row-icon icon-cyan">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <div class="career-row-text">
+                            <strong>Resume &amp; Portfolio Builder</strong>
+                            <small>ATS friendly templates</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right career-chevron"></i>
+                    </div>
+
+                    <!-- Row 4: Internship & Job Tracker -->
+                    <div class="career-row-item" onclick="openCareerModal('tracker')">
+                        <div class="career-row-icon icon-teal">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="career-row-text">
+                            <strong>Internship &amp; Job Tracker</strong>
+                            <small>Applications, deadlines, status</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right career-chevron"></i>
+                    </div>
+
+                    <!-- Row 5: Mock Interview Test Question (12 Weeks x 20 Qs) -->
+                    <div class="career-row-item" onclick="window.location.href='../../../coding-practice/mock-interview-weekly.html?domain=aiml&year=3rd'">
+                        <div class="career-row-icon icon-purple">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                        </div>
+                        <div class="career-row-text">
+                            <strong>Mock Interview Test Question</strong>
+                            <small>12 Weeks &bull; 20 Questions/Week (240 Qs)</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right career-chevron"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Panel 3: Your Progress -->
+            <div class="tri-panel progress-panel-container" id="progress-section">
+
+                <div class="panel-header">
+                    <div class="panel-header-left">
+                        <div class="panel-icon-box icon-cyan">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h3>Your Progress</h3>
+                            <p>Track your learning journey</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-details-content">
+
+                    <!-- Top progress metrics -->
+                    <div class="progress-top-row">
+
+                        <!-- Circular Gauge -->
+                        <div class="circular-progress-wrap">
+                            <svg viewBox="0 0 100 100" class="progress-ring-svg">
+                                <circle class="progress-ring-track" cx="50" cy="50" r="40" />
+                                <circle class="progress-ring-bar" id="progressRingBar" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="145.7" />
+                            </svg>
+                            <div class="circular-progress-center">
+                                <strong id="progressPercentDisplay">42%</strong>
+                                <small>Overall Progress</small>
+                            </div>
+                        </div>
+
+                        <!-- 4 Metric Tiles -->
+                        <div class="metrics-grid-4">
+                            <div class="metric-mini-tile">
+                                <i class="fa-solid fa-book-open icon-purple"></i>
+                                <div>
+                                    <strong id="statLessonsCompleted">12</strong>
+                                    <span>Lessons Completed</span>
+                                </div>
+                            </div>
+                            <div class="metric-mini-tile">
+                                <i class="fa-solid fa-code icon-cyan"></i>
+                                <div>
+                                    <strong id="statPracticeProblems">8</strong>
+                                    <span>Practice Problems</span>
+                                </div>
+                            </div>
+                            <div class="metric-mini-tile">
+                                <i class="fa-solid fa-bullseye icon-pink"></i>
+                                <div>
+                                    <strong id="statTestsTaken">3</strong>
+                                    <span>Tests Taken</span>
+                                </div>
+                            </div>
+                            <div class="metric-mini-tile">
+                                <i class="fa-solid fa-award icon-teal"></i>
+                                <div>
+                                    <strong id="statProjectsCompleted">1</strong>
+                                    <span>Projects Completed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Recent Activity Section -->
+                    <div class="recent-activity-section">
+                        <h4>Recent Activity</h4>
+                        <ul class="activity-timeline" id="recentActivityList">
+                            <li>
+                                <div class="activity-check-circle">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <span>Completed Python Basics Lesson</span>
+                                    <small>2 hours ago</small>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="activity-check-circle">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <span>Solved 5 coding problems</span>
+                                    <small>5 hours ago</small>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="activity-check-circle">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <span>Passed Weekly Test (Score: 85%)</span>
+                                    <small>1 day ago</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             CURRICULUM EXPANDER: BROWSE ALL 20 MODULES
+             (Preserving complete 20-module depth for 2nd year students)
+        ====================================================== -->
+        <section class="portal-section full-curriculum-section">
+            <div class="full-curriculum-banner">
+                <div>
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Complete 20-Module AIML Academic Curriculum</h3>
+                    <p>Looking for full semester modules 1 to 20? Expand the full course catalog to access all 239 authenticated lessons.</p>
+                </div>
+                <button class="expand-catalog-btn" id="toggleCatalogBtn" onclick="toggleFullCatalog()">
+                    <span>Browse All 20 Modules</span>
+                    <i class="fa-solid fa-chevron-down" id="catalogChevron"></i>
+                </button>
+            </div>
+
+            <div class="catalog-drawer-content" id="catalogDrawer" style="display: none;">
+                <div class="controls-row">
+                    <div class="stage-filters">
+                        <button class="filter-chip active" data-stage="all" onclick="filterModulesByStage('all')">All 20 Modules</button>
+                        <button class="filter-chip" data-stage="1" onclick="filterModulesByStage(1)">Stage 1: Foundations</button>
+                        <button class="filter-chip" data-stage="2" onclick="filterModulesByStage(2)">Stage 2: Machine Learning</button>
+                        <button class="filter-chip" data-stage="3" onclick="filterModulesByStage(3)">Stage 3: Deep Learning &amp; GenAI</button>
+                        <button class="filter-chip" data-stage="4" onclick="filterModulesByStage(4)">Stage 4: Engineering &amp; Capstone</button>
+                    </div>
+
+                    <div class="search-input-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="moduleSearchInput" placeholder="Search modules &amp; topics..." oninput="handleModuleSearch()">
+                    </div>
+                </div>
+
+                <div class="dashboard-grid" id="modulesGrid">
+                    <!-- Loaded dynamically via aiml.js -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             ADVANCED YEAR TRACK 1: AIML INTERNSHIPS
+        ====================================================== -->
+        <section class="portal-section" id="aimlInternshipsSection">
+            <div class="section-title-bar">
+                <div class="section-title-left">
+                    <div class="section-header-icon" style="background:rgba(16,185,129,0.2); color:#34d399;">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <h2>AI &amp; ML Internships &amp; Research Fellowships</h2>
+                        <p>Curated internship portals across Research Labs, GenAI / LLM teams, Computer Vision &amp; MLOps with personal tracking</p>
+                    </div>
+                </div>
+                <div class="section-badge-right">
+                    <span class="badge-counter">8 Internships</span>
+                </div>
+            </div>
+
+            <div class="aiml-filter-row" id="aimlInternFilters">
+                <button type="button" class="aiml-filter-btn active" data-cat="all">All Tracks (8)</button>
+                <button type="button" class="aiml-filter-btn" data-cat="research">Research Labs</button>
+                <button type="button" class="aiml-filter-btn" data-cat="genai">GenAI &amp; LLM</button>
+                <button type="button" class="aiml-filter-btn" data-cat="cv">Computer Vision</button>
+                <button type="button" class="aiml-filter-btn" data-cat="mlops">MLOps &amp; Edge AI</button>
+            </div>
+
+            <div class="aiml-adv-grid" id="aimlInternshipsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             ADVANCED YEAR TRACK 2: REAL-TIME AI & ML PROJECTS
+        ====================================================== -->
+        <section class="portal-section" id="aimlProjectsSection">
+            <div class="section-title-bar">
+                <div class="section-title-left">
+                    <div class="section-header-icon" style="background:rgba(236,72,153,0.2); color:#ec4899;">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <div>
+                        <h2>Real-Time AI &amp; ML Industry Projects</h2>
+                        <p>Production-grade blueprints covering Hybrid RAG, YOLOv8 Edge Vision, QLoRA Serving, Fraud Scoring &amp; MLOps</p>
+                    </div>
+                </div>
+                <div class="section-badge-right">
+                    <span class="badge-counter">8 Industry Projects</span>
+                </div>
+            </div>
+
+            <div class="aiml-filter-row" id="aimlProjectFilters">
+                <button type="button" class="aiml-filter-btn active" data-cat="all">All Projects (8)</button>
+                <button type="button" class="aiml-filter-btn" data-cat="llm">LLM &amp; RAG</button>
+                <button type="button" class="aiml-filter-btn" data-cat="cv">Computer Vision</button>
+                <button type="button" class="aiml-filter-btn" data-cat="dl">Deep Learning &amp; RecSys</button>
+                <button type="button" class="aiml-filter-btn" data-cat="mlops">Streaming &amp; MLOps</button>
+            </div>
+
+            <div class="aiml-adv-grid" id="aimlProjectsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             ADVANCED YEAR TRACK 3: DSA CONCEPTS + 200 LAB + 52W QUIZ
+        ====================================================== -->
+        <section class="portal-section" id="aimlDsaSection">
+            <div class="section-title-bar">
+                <div class="section-title-left">
+                    <div class="section-header-icon" style="background:rgba(139,92,246,0.22); color:#a78bfa;">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <div>
+                        <h2>DSA Concept Resources &amp; Placement Coding Labs</h2>
+                        <p>Bridge AI/ML algorithms with placement-grade Data Structures, 200 Coding Problems &amp; 52-Week Quick Interview Practice</p>
+                    </div>
+                </div>
+                <div class="section-badge-right">
+                    <span class="badge-counter">200 Lab + 52W Quiz</span>
+                </div>
+            </div>
+
+            <div class="aiml-adv-grid" id="aimlDsaConceptsGrid"></div>
+            <div class="aiml-dsa-modules-host" id="aimlDsaLabContainer"></div>
+        </section>
+
+        <!-- =====================================================
+             MOTIVATIONAL FOOTER BAR
+        ====================================================== -->
+        <footer class="portal-footer-quote">
+            <div class="footer-quote-left">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>AI is not just a technology, it's a mindset. Keep learning, keep building!</span>
+            </div>
+            <div class="footer-quote-right">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Future You • AI/ML Expert</span>
+            </div>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- =========================================================
+     INTERACTIVE POPUP MODALS (Assignments, Projects, Career)
+========================================================= -->
+
+<!-- Modal Overlay -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeActiveModal()"></div>
+
+<!-- Assignments Modal -->
+<div class="interactive-modal" id="assignmentsModal">
+    <div class="modal-header">
+        <div class="modal-header-title">
+            <div class="modal-icon-badge icon-teal">
+                <i class="fa-solid fa-file-pen"></i>
+            </div>
+            <div>
+                <h3>AIML Practical Assignments</h3>
+                <small>Semester 3 &amp; 4 Lab Tasks with Grading Matrix</small>
+            </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="assignment-item-card">
+            <div class="assign-header">
+                <span class="badge-tag">Assignment 01</span>
+                <span class="due-tag">Topic: NumPy &amp; Data Prep</span>
+            </div>
+            <h4>Feature Scaling &amp; Z-Score Standardization</h4>
+            <p>Implement feature scaling and standardization without high-level shortcuts to normalize feature variance for machine learning algorithms.</p>
+            <div class="assign-actions">
+                <button class="btn-primary-glow" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html?id=16&category=numpy'"><i class="fa-solid fa-terminal"></i> Solve in Coding Lab (#16)</button>
+                <button class="btn-outline" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'"><i class="fa-solid fa-clipboard-check"></i> Take Week 9 Test</button>
+            </div>
+        </div>
+
+        <div class="assignment-item-card">
+            <div class="assign-header">
+                <span class="badge-tag">Assignment 02</span>
+                <span class="due-tag">Topic: Machine Learning</span>
+            </div>
+            <h4>Multiple Linear Regression Prediction Function</h4>
+            <p>Compute predictions y_hat = X * w + b for high-dimensional feature matrices using vectorized dot products and residual evaluations.</p>
+            <div class="assign-actions">
+                <button class="btn-primary-glow" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html?id=47&category=ml'"><i class="fa-solid fa-terminal"></i> Solve in Coding Lab (#47)</button>
+                <button class="btn-outline" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'"><i class="fa-solid fa-clipboard-check"></i> Take Week 30 Test</button>
+            </div>
+        </div>
+
+        <div class="assignment-item-card">
+            <div class="assign-header">
+                <span class="badge-tag">Assignment 03</span>
+                <span class="due-tag">Topic: Deep Learning &amp; CNN</span>
+            </div>
+            <h4>2D Convolution Kernel Operation from Scratch</h4>
+            <p>Implement 2D convolution over a single-channel image matrix with arbitrary kernel filter, stride, and valid cross-correlation.</p>
+            <div class="assign-actions">
+                <button class="btn-primary-glow" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html?id=73&category=dl'"><i class="fa-solid fa-terminal"></i> Solve in Coding Lab (#73)</button>
+                <button class="btn-outline" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'"><i class="fa-solid fa-clipboard-check"></i> Take Week 47 Test</button>
+            </div>
+        </div>
+
+        <div class="assignment-item-card">
+            <div class="assign-header">
+                <span class="badge-tag">Assignment 04</span>
+                <span class="due-tag">Topic: NLP &amp; Text Processing</span>
+            </div>
+            <h4>TF-IDF Vectorizer &amp; Term Frequency Calculator</h4>
+            <p>Parse input text corpus, compute word frequencies, inverse document frequencies, and return continuous TF-IDF feature vectors.</p>
+            <div class="assign-actions">
+                <button class="btn-primary-glow" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html?id=85&category=nlp'"><i class="fa-solid fa-terminal"></i> Solve in Coding Lab (#85)</button>
+                <button class="btn-outline" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'"><i class="fa-solid fa-clipboard-check"></i> Take Week 49 Test</button>
+            </div>
+        </div>
+
+        <div class="assignment-item-card">
+            <div class="assign-header">
+                <span class="badge-tag">Assignment 05</span>
+                <span class="due-tag">Topic: Generative AI &amp; RAG</span>
+            </div>
+            <h4>Vector Database Cosine Retrieval for RAG</h4>
+            <p>Compute cosine similarity between query embedding and candidate document vectors, returning top-k most semantically relevant chunks.</p>
+            <div class="assign-actions">
+                <button class="btn-primary-glow" onclick="window.location.href='../../../second-year/domain/aiml/aiml-coding-practice.html?id=99&category=cv_genai'"><i class="fa-solid fa-terminal"></i> Solve in Coding Lab (#99)</button>
+                <button class="btn-outline" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-test.html'"><i class="fa-solid fa-clipboard-check"></i> Take Week 51 Test</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Projects Modal -->
+<div class="interactive-modal" id="projectsModal">
+    <div class="modal-header">
+        <div class="modal-header-title">
+            <div class="modal-icon-badge icon-purple" id="projectModalIcon">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+            <div>
+                <h3 id="projectModalTitle">Projects Lab</h3>
+                <small id="projectModalSubtitle">End-to-End Real World Machine Learning Projects</small>
+            </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="projectModalBody">
+        <!-- Rendered dynamically -->
+    </div>
+</div>
+
+<!-- Career Modal -->
+<div class="interactive-modal" id="careerModal">
+    <div class="modal-header">
+        <div class="modal-header-title">
+            <div class="modal-icon-badge icon-blue" id="careerModalIcon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+                <h3 id="careerModalTitle">Career Preparation</h3>
+                <small id="careerModalSubtitle">Master Your Technical &amp; Placement Milestones</small>
+            </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="careerModalBody">
+        <!-- Rendered dynamically -->
+    </div>
+</div>
+
+<!-- Goal Roadmap Modal -->
+<div class="interactive-modal" id="goalModal">
+    <div class="modal-header">
+        <div class="modal-header-title">
+            <div class="modal-icon-badge icon-glow-cyan">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+                <h3>Target Goal: Become an AI/ML Engineer</h3>
+                <small>2nd Year B.Tech Academic to Placement Blueprint</small>
+            </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeActiveModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="goal-step-timeline">
+            <div class="goal-step active">
+                <div class="step-num">01</div>
+                <div>
+                    <strong>Semester 3: Core Foundations</strong>
+                    <p>Master Python OOP, Linear Algebra, Multivariable Calculus, and Exploratory Data Analysis with NumPy/Pandas.</p>
+                </div>
+            </div>
+            <div class="goal-step active">
+                <div class="step-num">02</div>
+                <div>
+                    <strong>Semester 4: Classical ML &amp; Deep Learning</strong>
+                    <p>Supervised regression/classification, Unsupervised clustering, PyTorch neural networks, CNNs, and Computer Vision.</p>
+                </div>
+            </div>
+            <div class="goal-step">
+                <div class="step-num">03</div>
+                <div>
+                    <strong>Semester 5: Modern GenAI &amp; MLOps</strong>
+                    <p>Transformers, Hugging Face, Retrieval-Augmented Generation (RAG), FastAPI model serving, Docker and MLflow.</p>
+                </div>
+            </div>
+            <div class="goal-step">
+                <div class="step-num">04</div>
+                <div>
+                    <strong>Semester 6-7: Research, Capstone &amp; Placement</strong>
+                    <p>Publish IEEE format conference paper, build ATS resume, complete 50+ LeetCode DSA, and crack AI tech interviews.</p>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:12px;">
+            <button class="btn-primary-glow" onclick="window.location.href='../../../second-year/domain/aiml/aiml-weekly-planner.html'"><i class="fa-solid fa-calendar-check"></i> Open Study Planner</button>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Toast -->
+<div id="dashboardToast" style="position: fixed; bottom: 28px; right: 28px; z-index: 99999; background: rgba(18, 24, 38, 0.95); border: 1px solid rgba(139, 92, 246, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 10px; color: #ffffff; font-size: 13.5px; font-weight: 500; transform: translateY(100px); opacity: 0; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease; pointer-events: none;">
+    <i class="fa-solid fa-circle-check" style="color: #34d399; font-size: 16px;"></i>
+    <span>Saved!</span>
+</div>
+
+<style>
+#dashboardToast.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+</style>
+
+<!-- =========================================================
+     SCRIPTS
+========================================================= -->
+<!-- Curriculum Dataset -->
+<script src="../../../second-year/domain/aiml/aiml-curriculum.js"></script>
+
+<!-- Dashboard Controller -->
+<script>window.AIML_BASE = "../../../second-year/domain/aiml/";</script>
+<script src="../../../second-year/domain/aiml/aiml.js"></script>
+<script src="../../../js/aiml-advanced.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    if (window.initAdvancedAimlHub) {
+        window.initAdvancedAimlHub({ yearMode: "3rd" });
+    }
+});
+</script>
+
+</body>
+</html>

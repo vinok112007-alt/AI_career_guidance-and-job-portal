@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>09. Version Control & Team Development | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_09_git_team">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">git switch -c feat/auth</span>
+        <span style="top:30%; right:14%;">Pull Requests</span>
+        <span style="top:48%; left:18%;">Interactive Rebase</span>
+        <span style="top:66%; right:22%;">Clean Commit History</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 09 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Version Control & Team Development</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-indigo">
+                    <i class="fa-brands fa-git-alt"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Git, GitHub Workflows, Branching, PR Reviews & Team Collaboration</h1>
+                    <p>Collaborate like a real product engineering squad using clean feature branching, conflict-free merges/rebases, scoped Pull Requests, constructive code reviews, and protected main branches.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Git Branching Discipline</strong>
+                    <span>Isolate features & hotfixes in focused branches; protect main with PR rules.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Rebase & Conflict Resolution</strong>
+                    <span>Keep linear readable history with rebase and resolve Gradle/pubspec conflicts.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Structured Pull Requests</strong>
+                    <span>Attach screenshots/GIFs, test output, and clear PR checklists for reviewers.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>.gitignore & Hygiene</strong>
+                    <span>Never commit keystores (.jks), google-services.json secrets, or build/ artifacts.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Clean Feature Branch & Rebase Workflow</h3>
+                    <p>Sync your feature branch cleanly onto latest main before opening a Pull Request to catch conflicts locally.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Bash • git_workflow.sh</div>
+                        <pre><code>git switch -c feat/biometric-login
+git add lib/features/auth/
+git commit -m "feat(auth): add biometric prompt guard"
+git fetch origin && git rebase origin/main
+git push -u origin feat/biometric-login</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Essential Mobile .gitignore Patterns</h3>
+                    <p>Protect app signing keys and skip bulky generated build directories.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Text • .gitignore</div>
+                        <pre><code>build/
+.dart_tool/
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Collaborative Multi-Branch Mobile Repo</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Set up a team GitHub repository with branch protection on main, feature branches per developer, a Pull Request template, and a clean code-review merge.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Protect main Branch & Require PR Reviews</h4>
+                            <p>Block direct force-pushes onto main on GitHub.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Resolve a Simulated Merge Conflict Cleanly</h4>
+                            <p>Resolve conflicting edits cleanly and verify tests still pass.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Use Conventional Commit Prefixes</h4>
+                            <p>Write clear commits (feat:, fix:, refactor:, test:, docs:).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Which file should NEVER be committed publicly into a mobile GitHub repository?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Leaking your upload keystore allows anyone to sign malicious updates claiming to be your app.">Release signing .jks keystore & key.properties</div><div class="quiz-opt" data-correct="false">README.md</div><div class="quiz-opt" data-correct="false">pubspec.yaml</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. When should you avoid running `git push --force`?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Force-pushing shared branches rewrites history other developers depend on.">On shared branches like main or develop where teammates already pulled commits</div><div class="quiz-opt" data-correct="false">Never on any repo</div><div class="quiz-opt" data-correct="false">On empty branches</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (Git & Collaboration)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: git merge vs git rebase — when do mobile teams use each?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Use rebase locally to keep your unshared feature branch linear on top of main; use squash-merge or merge commits on GitHub PRs to keep main tidy.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What makes an effective Mobile Code Review?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Check lifecycle leaks (un-disposed controllers), missing null checks, thread safety (UI off main thread), responsive layouts, and unit test coverage—always giving constructive feedback.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: Why squash commits on PR merge?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Squashing turns 15 messy 'WIP / fix typo' commits into one clean atomic feature commit on main.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-git-alt"></i></div>
+                    <div class="res-info">
+                        <h4>Pro Git Official Book (Free)</h4>
+                        <span>Complete authoritative reference on Git internals & branching</span>
+                    </div>
+                </a>
+                <a href="https://docs.github.com/en/pull-requests" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-github"></i></div>
+                    <div class="res-info">
+                        <h4>GitHub Pull Requests Docs</h4>
+                        <span>Reviews, branch protection rules & collaboration workflows</span>
+                    </div>
+                </a>
+                <a href="https://www.atlassian.com/git/tutorials/comparing-workflows" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <div class="res-info">
+                        <h4>Atlassian Git Branching & Rebase Guide</h4>
+                        <span>Visual workflows comparing Git Flow & Trunk-Based Dev</span>
+                    </div>
+                </a>
+                <a href="https://www.conventionalcommits.org/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-tag"></i></div>
+                    <div class="res-info">
+                        <h4>Conventional Commits Standard</h4>
+                        <span>Clean commit conventions enabling automated changelogs</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="08-testing-debugging-mobile.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Testing & Debugging</span>
+            </a>
+            <a href="10-cicd-app-deployment.html" class="btn-nav-next">
+                <span>Next: CI/CD & Deployment</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>DSA Practice Lab (200 Problems) | AI Career Guidance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/coding-dashboard.css">
+  <link rel="stylesheet" href="../css/coding-app.css">
+  <style>
+    body {
+      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+                  radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16), transparent 40%),
+                  #050a1b;
+      color: #f8fafc;
+      font-family: "Poppins", sans-serif;
+    }
+
+    #dsaParticlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .layout, .main, .sidebar { position: relative; z-index: 2; }
+    .sidebar { position: fixed !important; z-index: 20 !important; }
+
+    .topic-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .topic-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(15, 23, 42, 0.78);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .topic-pill.active, .topic-pill:hover {
+      background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.32);
+    }
+
+    .dsa-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .dsa-controls-row input, .dsa-controls-row select {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(10, 17, 40, 0.9);
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .dsa-controls-row input { flex: 1; min-width: 220px; }
+
+    .dsa-table-card {
+      border-radius: 20px;
+      background: rgba(10, 17, 42, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+    }
+
+    .dsa-problem-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 2fr) 1.3fr 95px 105px 130px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .dsa-problem-row.header {
+      background: rgba(30, 41, 59, 0.72);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7dd3fc;
+      cursor: default;
+    }
+
+    .dsa-problem-row:not(.header):hover {
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .badge-diff {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      width: fit-content;
+    }
+
+    .diff-Easy { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .diff-Medium { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .diff-Hard { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    .btn-solve {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Interactive Workspace Modal/View */
+    .dsa-workspace {
+      display: none;
+      border-radius: 22px;
+      padding: 24px;
+      background: rgba(8, 15, 38, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .dsa-workspace.active { display: block; }
+    .dsa-list-view.hidden { display: none; }
+
+    .ws-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .ws-code {
+      width: 100%;
+      min-height: 270px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #030712;
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .ws-console {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: #a7f3d0;
+      min-height: 84px;
+      white-space: pre-wrap;
+    }
+
+    @keyframes toastPop {
+      0% { transform: translate(-50%, 28px) scale(0.8); opacity: 0; }
+      15% { transform: translate(-50%, 0) scale(1.04); opacity: 1; }
+      85% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, 18px) scale(0.95); opacity: 0; }
+    }
+
+    .celebration-toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100000;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #2563eb, #9333ea);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.5), 0 0 28px rgba(168, 85, 247, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      display: none;
+    }
+
+    .celebration-toast.show {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastPop 3.2s ease forwards;
+    }
+
+    @media (max-width: 960px) {
+      .ws-grid { grid-template-columns: 1fr; }
+      .dsa-problem-row { grid-template-columns: 45px 1fr 80px 95px; }
+      .dsa-problem-row > :nth-child(3),
+      .dsa-problem-row > :nth-child(5) { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+  <canvas id="dsaParticlesCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999;" aria-hidden="true"></canvas>
+  <div id="celebrationToast" class="celebration-toast"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fas fa-brain"></i>
+        <h2>AI Career</h2>
+      </div>
+      <ul>
+        <li class="active" onclick="showProblemList()">
+          <i class="fas fa-code"></i><span>200 DSA Lab</span>
+        </li>
+        <li onclick="location.href='quick-dsa-weekly.html' + location.search">
+          <i class="fas fa-bolt"></i><span>Quick Interview Qns</span>
+        </li>
+        <li onclick="location.href='coding-dashboard.html?language=python'">
+          <i class="fab fa-python"></i><span>Python Practice</span>
+        </li>
+        <li onclick="location.href='coding-dashboard.html?language=sql'">
+          <i class="fas fa-database"></i><span>SQL Practice</span>
+        </li>
+        <li id="backHubLink" onclick="goBackToHub()">
+          <i class="fas fa-arrow-left"></i><span id="sidebarBackHubText">Back Full Stack Hub</span>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1><i class="fa-solid fa-terminal" style="color:#38bdf8;"></i> DSA Practice Lab (200 Questions)</h1>
+          <p id="labSubtitle">Master 200 hand-picked DSA coding questions topic-wise — run Python &amp; grade test cases on FastAPI backend</p>
+        </div>
+        <div class="profile" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div id="backendBadge" class="xp" style="border:1px solid rgba(56,189,248,0.35);white-space:nowrap;">⚡ Checking Backend...</div>
+          <div class="xp" style="white-space:nowrap;">⭐ <span id="xpHeader">0 XP</span></div>
+          <button type="button" id="topBackHubBtn" class="btn-solve" style="white-space:nowrap;" onclick="goBackToHub()"><i class="fa-solid fa-arrow-left"></i> Full Stack Hub</button>
+        </div>
+      </header>
+
+      <!-- KPI STATS -->
+      <section class="stats">
+        <div class="card"><h3>Total DSA Qns</h3><h1 id="statTotal">200</h1></div>
+        <div class="card"><h3>Solved</h3><h1 id="statSolved">0</h1></div>
+        <div class="card"><h3>Topics</h3><h1>10</h1></div>
+        <div class="card"><h3>XP Earned</h3><h1 id="statXp">0</h1></div>
+      </section>
+
+      <!-- LIST VIEW -->
+      <div id="dsaListView" class="dsa-list-view">
+        <div class="topic-pills-bar" id="topicPillsBar"></div>
+
+        <div class="dsa-controls-row">
+          <input type="text" id="dsaSearchInput" placeholder="Search 200 DSA problems by title, topic, or complexity...">
+          <select id="dsaDiffFilter">
+            <option value="all">All Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <select id="dsaSortSelect">
+            <option value="id">Sort: Problem # (1-200)</option>
+            <option value="topic">Sort: Topic Wise (A-Z)</option>
+            <option value="difficulty">Sort: Easy &rarr; Hard</option>
+            <option value="unsolved">Sort: Unsolved First</option>
+          </select>
+        </div>
+
+        <div class="dsa-table-card" id="dsaTableContainer"></div>
+      </div>
+
+      <!-- INTERACTIVE EDITOR WORKSPACE -->
+      <section id="dsaWorkspace" class="dsa-workspace">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="topic-pill" onclick="showProblemList()"><i class="fa-solid fa-arrow-left"></i> All 200 DSA Problems</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="topic-pill" onclick="stepProblem(-1)"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+            <button type="button" class="topic-pill" onclick="stepProblem(1)">Next <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="ws-grid">
+          <div style="padding:18px;border-radius:16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.22);">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span id="wsTopicChip" class="topic-pill active"></span>
+              <span id="wsDiffChip" class="badge-diff"></span>
+              <span id="wsCompChip" class="topic-pill"></span>
+            </div>
+            <h2 id="wsTitle" style="font-size:21px;color:#fff;margin-bottom:10px;"></h2>
+            <p id="wsPrompt" style="font-size:13.5px;color:#e2e8f0;line-height:1.6;margin-bottom:14px;"></p>
+
+            <div style="padding:12px;border-radius:12px;background:#020617;border:1px solid rgba(148,163,184,0.25);margin-bottom:12px;">
+              <strong style="font-size:12px;color:#38bdf8;display:block;margin-bottom:4px;">Test Case 1 (Sample):</strong>
+              <div style="font-family:Consolas,monospace;font-size:12px;color:#cbd5e1;">Input:<br><span id="wsSampleIn" style="white-space:pre-wrap;color:#fde047;"></span></div>
+              <div style="font-family:Consolas,monospace;font-size:12px;color:#cbd5e1;margin-top:6px;">Expected Output:<br><span id="wsSampleOut" style="white-space:pre-wrap;color:#4ade80;"></span></div>
+            </div>
+
+            <button type="button" class="topic-pill" onclick="toggleHint()"><i class="fa-regular fa-lightbulb" style="color:#fbbf24;"></i> Show / Hide Hint</button>
+            <p id="wsHintBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.35);font-size:12.5px;color:#fde68a;"></p>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="wsLangSelect" style="font-size:12.5px;color:#7dd3fc;font-weight:600;">Language:</label>
+                <select id="wsLangSelect" onchange="onLangChange()" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(56,189,248,0.35);background:#0f172a;color:#f8fafc;font-size:12.5px;">
+                  <option value="python">Python 3 (FastAPI)</option>
+                  <option value="java">Java (class Main)</option>
+                  <option value="c">C (GCC C11)</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="topic-pill" onclick="loadCompleteCode()" title="Load Complete Verified Python Code"><i class="fa-solid fa-wand-magic-sparkles" style="color:#38bdf8;"></i> Complete Code</button>
+                <button type="button" class="topic-pill" onclick="clearEditorCode()" title="Clear editor to paste your own solution"><i class="fa-solid fa-eraser"></i> Clear Editor</button>
+              </div>
+            </div>
+            <textarea id="wsCodeEditor" class="ws-code" spellcheck="false" placeholder="Write or paste complete code reading from stdin and printing exact result..."></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" id="wsRunBtn" class="topic-pill active" onclick="runCurrentCode()"><i class="fa-solid fa-play"></i> Run Sample</button>
+              <button type="button" id="wsSubmitBtn" class="btn-solve" onclick="submitCurrentCode()"><i class="fa-solid fa-check-double"></i> Submit &amp; Grade All Test Cases</button>
+              <button type="button" class="topic-pill" onclick="markManualSolved()"><i class="fa-solid fa-bookmark"></i> Toggle Solved</button>
+            </div>
+            <div id="wsConsole" class="ws-console">Ready. Connected to FastAPI backend (/api/code/run &amp; /api/code/submit). Click Run Sample or Submit &amp; Grade.</div>
+            <div id="wsTestResults" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/dsa-200-problems.js?v=20261229"></script>
+  <script>
+    function getCodeApiBases() {
+      const bases = [];
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        if (window.location.port === "8000") {
+          bases.push(window.location.origin);
+        }
+      }
+      if (!bases.includes("http://127.0.0.1:8000")) bases.push("http://127.0.0.1:8000");
+      if (!bases.includes("http://localhost:8000")) bases.push("http://localhost:8000");
+      return bases;
+    }
+
+    async function postCodeApi(endpointPath, payload) {
+      let lastError = null;
+      for (const base of getCodeApiBases()) {
+        try {
+          const response = await fetch(`${base}${endpointPath}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          return await response.json();
+        } catch (err) {
+          lastError = err;
+          if (err && /^HTTP \d+/.test(err.message)) {
+            throw err;
+          }
+        }
+      }
+      throw lastError || new Error("FastAPI backend connection failed on port 8000.");
+    }
+
+    (async function checkBackendHealth() {
+      const badge = document.getElementById("backendBadge");
+      for (const base of getCodeApiBases()) {
+        try {
+          const r = await fetch(`${base}/health`);
+          if (r.ok) {
+            badge.textContent = "🟢 Backend Connected (:8000)";
+            badge.style.color = "#4ade80";
+            return;
+          }
+        } catch (_) {}
+      }
+      badge.textContent = "🔴 Backend Offline (:8000)";
+      badge.style.color = "#fca5a5";
+    })();
+    const urlParams = new URLSearchParams(window.location.search || "");
+    const yearParam = urlParams.get("year") === "4" ? "4" : "3";
+    const DOMAIN_HUBS = {
+      aiml: { label: "AI & ML Hub", path: "domain/aiml/aiml.html" },
+      "cloud-devops": { label: "Cloud & DevOps Hub", path: "domain/cloud-devops/cloud-devops.html" },
+      cybersecurity: { label: "Cyber Security Hub", path: "domain/cybersecurity/cybersecurity.html" },
+      datascience: { label: "Data Science Hub", path: "domain/datascience/datascience.html" },
+      fullstack: { label: "Full Stack Hub", path: "domain/fullstack/fullstack.html" },
+      "mobile-dev": { label: "Mobile App Hub", path: "domain/mobile-dev/mobile-dev.html" }
+    };
+    const rawDomain = urlParams.get("domain") || "fullstack";
+    const domainParam = DOMAIN_HUBS[rawDomain] ? rawDomain : "fullstack";
+    const hubInfo = DOMAIN_HUBS[domainParam];
+    const STORAGE_KEY = "dsa200.solved.v1";
+
+    if (domainParam !== "fullstack") {
+      const sideText = document.getElementById("sidebarBackHubText");
+      const topBtn = document.getElementById("topBackHubBtn");
+      if (sideText) sideText.textContent = "Back " + hubInfo.label;
+      if (topBtn) topBtn.innerHTML = `<i class="fa-solid fa-arrow-left"></i> ${hubInfo.label}`;
+    }
+
+    function goBackToHub() {
+      const yearDir = yearParam === "4" ? "fourth-year" : "third-year";
+      window.location.href = `../${yearDir}/${hubInfo.path}`;
+    }
+
+    const PROBLEMS = window.DSA_200_PROBLEMS || [];
+    const TOPICS = ["All Topics", ...new Set(PROBLEMS.map((p) => p.topic))];
+    let activeTopic = "All Topics";
+    let solvedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeProblem = PROBLEMS[0];
+
+    function saveSolved() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...solvedSet]));
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById("statTotal").textContent = PROBLEMS.length;
+      document.getElementById("statSolved").textContent = solvedSet.size;
+      const xp = solvedSet.size * 25;
+      document.getElementById("statXp").textContent = xp;
+      document.getElementById("xpHeader").textContent = xp + " XP";
+    }
+
+    function renderTopics() {
+      const host = document.getElementById("topicPillsBar");
+      host.innerHTML = TOPICS.map((t) => {
+        const cnt = t === "All Topics" ? PROBLEMS.length : PROBLEMS.filter((p) => p.topic === t).length;
+        return `<button type="button" class="topic-pill ${activeTopic === t ? "active" : ""}" onclick="setTopic('${t.replace(/'/g, "\\'")}')">${t} (${cnt})</button>`;
+      }).join("");
+    }
+
+    window.setTopic = function(t) {
+      activeTopic = t;
+      renderTopics();
+      renderTable();
+    };
+
+    function renderTable() {
+      const q = (document.getElementById("dsaSearchInput").value || "").toLowerCase().trim();
+      const diff = document.getElementById("dsaDiffFilter").value;
+      const sortMode = document.getElementById("dsaSortSelect").value;
+
+      let list = PROBLEMS.filter((p) => {
+        if (activeTopic !== "All Topics" && p.topic !== activeTopic) return false;
+        if (diff !== "all" && p.difficulty !== diff) return false;
+        if (q && !(p.title + " " + p.topic + " " + p.complexity + " " + p.prompt).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const rank = { Easy: 1, Medium: 2, Hard: 3 };
+      if (sortMode === "topic") list.sort((a, b) => a.topic.localeCompare(b.topic) || a.id - b.id);
+      else if (sortMode === "difficulty") list.sort((a, b) => rank[a.difficulty] - rank[b.difficulty] || a.id - b.id);
+      else if (sortMode === "unsolved") list.sort((a, b) => (solvedSet.has(a.id) ? 1 : 0) - (solvedSet.has(b.id) ? 1 : 0) || a.id - b.id);
+      else list.sort((a, b) => a.id - b.id);
+
+      const container = document.getElementById("dsaTableContainer");
+      const header = `
+        <div class="dsa-problem-row header">
+          <span>#</span>
+          <span>Problem Title (${list.length} shown)</span>
+          <span>Topic</span>
+          <span>Difficulty</span>
+          <span>Complexity</span>
+          <span>Action</span>
+        </div>
+      `;
+
+      const rows = list.map((p) => {
+        const isSolved = solvedSet.has(p.id);
+        return `
+          <div class="dsa-problem-row" onclick="openProblem(${p.id})">
+            <span style="font-weight:700;color:${isSolved ? "#4ade80" : "#94a3b8"};">${isSolved ? "✓ " : ""}${p.id}</span>
+            <span style="font-weight:600;color:#f8fafc;">${p.shortTitle}</span>
+            <span style="font-size:12.5px;color:#7dd3fc;">${p.topic}</span>
+            <span><span class="badge-diff diff-${p.difficulty}">${p.difficulty}</span></span>
+            <span style="font-family:Consolas,monospace;font-size:12px;color:#cbd5e1;">${p.complexity}</span>
+            <span><button type="button" class="btn-solve">${isSolved ? "Review" : "Solve"} &rarr;</button></span>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = header + (rows || '<div style="padding:36px;text-align:center;color:#94a3b8;">No matching DSA problems found.</div>');
+    }
+
+    window.openProblem = function(id) {
+      activeProblem = PROBLEMS.find((x) => x.id === id) || PROBLEMS[0];
+      document.getElementById("dsaListView").classList.add("hidden");
+      document.getElementById("dsaWorkspace").classList.add("active");
+      document.getElementById("wsTopicChip").textContent = activeProblem.topic;
+      const diffEl = document.getElementById("wsDiffChip");
+      diffEl.textContent = activeProblem.difficulty;
+      diffEl.className = "badge-diff diff-" + activeProblem.difficulty;
+      document.getElementById("wsCompChip").textContent = activeProblem.complexity;
+      document.getElementById("wsTitle").textContent = activeProblem.title;
+      document.getElementById("wsPrompt").textContent = activeProblem.prompt;
+      document.getElementById("wsSampleIn").textContent = activeProblem.testCases[0].input;
+      document.getElementById("wsSampleOut").textContent = activeProblem.testCases[0].expected;
+      document.getElementById("wsHintBox").textContent = activeProblem.hint;
+      document.getElementById("wsHintBox").style.display = "none";
+      document.getElementById("wsLangSelect").value = "python";
+      document.getElementById("wsCodeEditor").value = activeProblem.starter || activeProblem.solution || "";
+      document.getElementById("wsConsole").textContent = "Ready. Execute against FastAPI backend (/api/code/run & /api/code/submit).";
+      document.getElementById("wsTestResults").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.onLangChange = function() {
+      const lang = document.getElementById("wsLangSelect").value;
+      const ed = document.getElementById("wsCodeEditor");
+      if (lang === "python") {
+        ed.value = activeProblem.solution || activeProblem.starter || "";
+      } else if (lang === "java") {
+        ed.value = `import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    // Read stdin for: ${activeProblem.shortTitle}\n    \n  }\n}\n`;
+      } else if (lang === "c") {
+        ed.value = `#include <stdio.h>\nint main() {\n  // Read stdin for: ${activeProblem.shortTitle}\n  return 0;\n}\n`;
+      }
+    };
+
+    window.loadCompleteCode = function() {
+      document.getElementById("wsLangSelect").value = "python";
+      document.getElementById("wsCodeEditor").value = activeProblem.solution || activeProblem.starter || "";
+      document.getElementById("wsConsole").textContent = "Loaded verified complete Python solution. Click Run Sample or Submit & Grade.";
+    };
+
+    window.clearEditorCode = function() {
+      document.getElementById("wsCodeEditor").value = "";
+      document.getElementById("wsTestResults").innerHTML = "";
+      document.getElementById("wsConsole").textContent = "Editor cleared. Paste your complete code and run.";
+    };
+
+    window.showProblemList = function() {
+      document.getElementById("dsaWorkspace").classList.remove("active");
+      document.getElementById("dsaListView").classList.remove("hidden");
+    };
+
+    window.stepProblem = function(delta) {
+      const idx = PROBLEMS.findIndex((x) => x.id === activeProblem.id);
+      const nextIdx = (idx + delta + PROBLEMS.length) % PROBLEMS.length;
+      openProblem(PROBLEMS[nextIdx].id);
+    };
+
+    window.toggleHint = function() {
+      const box = document.getElementById("wsHintBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    };
+
+    window.markManualSolved = function() {
+      if (solvedSet.has(activeProblem.id)) solvedSet.delete(activeProblem.id);
+      else solvedSet.add(activeProblem.id);
+      saveSolved();
+      renderTable();
+      document.getElementById("wsConsole").textContent = solvedSet.has(activeProblem.id) ? "Marked problem as Solved!" : "Removed Solved mark.";
+    };
+
+    function renderTestResultCards(results) {
+      const host = document.getElementById("wsTestResults");
+      if (!Array.isArray(results) || !results.length) {
+        host.innerHTML = "";
+        return;
+      }
+      host.innerHTML = results.map((tc) => `
+        <div style="padding:10px 12px;border-radius:12px;background:${tc.passed ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)"};border:1px solid ${tc.passed ? "rgba(52,211,153,0.45)" : "rgba(248,113,113,0.45)"};font-family:Consolas,monospace;font-size:12px;">
+          <div style="font-weight:700;color:${tc.passed ? "#4ade80" : "#f87171"};margin-bottom:4px;">
+            ${tc.passed ? "✅" : "❌"} Test Case ${tc.testCase}: ${tc.passed ? "PASSED" : "FAILED"}
+          </div>
+          <div style="color:#cbd5e1;">Expected: <span style="color:#4ade80;">${String(tc.expected || "").replace(/</g, "&lt;")}</span></div>
+          <div style="color:#cbd5e1;">Actual:   <span style="color:${tc.passed ? "#4ade80" : "#fca5a5"};">${String(tc.actual || "").replace(/</g, "&lt;")}</span></div>
+          ${tc.error ? `<div style="color:#fca5a5;margin-top:4px;">Error: ${String(tc.error).replace(/</g, "&lt;")}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    window.runCurrentCode = async function() {
+      const out = document.getElementById("wsConsole");
+      const btn = document.getElementById("wsRunBtn");
+      const code = document.getElementById("wsCodeEditor").value;
+      const language = document.getElementById("wsLangSelect").value;
+      if (!code.trim()) {
+        out.textContent = "Please write or paste complete code first (or click 'Complete Code').";
+        return;
+      }
+      btn.disabled = true;
+      out.textContent = `Executing ${language.toUpperCase()} on FastAPI backend (/api/code/run) ...`;
+      document.getElementById("wsTestResults").innerHTML = "";
+      try {
+        const data = await postCodeApi("/api/code/run", {
+          code,
+          input: activeProblem.testCases[0].input,
+          language
+        });
+        if (data.error || data.success === false) {
+          out.style.color = "#fca5a5";
+          out.textContent = `❌ ERROR:\n${data.error || "Execution failed."}`;
+        } else {
+          const actual = String(data.output || "").replace(/\r/g, "").trim();
+          const expected = String(activeProblem.testCases[0].expected || "").replace(/\r/g, "").trim();
+          const matched = actual === expected;
+          out.style.color = "#a7f3d0";
+          out.textContent = `✅ OUTPUT:\n${actual}\n\nSample Expected: ${expected} ${matched ? " (✓ Matches Sample Test Case 1)" : " (Mismatch)"}`;
+        }
+      } catch (e) {
+        out.style.color = "#fca5a5";
+        out.textContent = "Backend Runner Error: " + e.message + "\nEnsure uvicorn FastAPI server is running on port 8000.";
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    function triggerPaperSparkleBurst(originEl, toastMsg) {
+      const toast = document.getElementById("celebrationToast");
+      if (toast && toastMsg) {
+        toast.classList.remove("show");
+        void toast.offsetWidth;
+        toast.innerHTML = `<i class="fa-solid fa-sparkles"></i> ${toastMsg}`;
+        toast.classList.add("show");
+      }
+
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const colors = [
+        "#ff4d6d", "#ffd166", "#06d6a0", "#38bdf8",
+        "#a855f7", "#f472b6", "#facc15", "#22d3ee", "#fb7185", "#ffffff"
+      ];
+      const pieces = [];
+
+      function spawnBurst(cx, cy, count, power, isSparkle) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (0.35 + Math.random() * 0.95) * power;
+          pieces.push({
+            kind: isSparkle ? "sparkle" : (Math.random() < 0.72 ? "paper" : "sparkle"),
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isSparkle ? 1.5 : 3.2),
+            w: 5 + Math.random() * 6,
+            h: 3 + Math.random() * 4.5,
+            r: 2 + Math.random() * 3,
+            color: colors[(Math.random() * colors.length) | 0],
+            gravity: isSparkle ? 0.14 : 0.22,
+            drag: 0.978,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: (Math.random() - 0.5) * 0.28,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.22,
+            life: 1.0,
+            decay: 0.008 + Math.random() * 0.008
+          });
+        }
+      }
+
+      function spawnCannon(cx, cy, dirX, count) {
+        for (let i = 0; i < count; i++) {
+          const spread = (Math.random() - 0.5) * 0.9;
+          const baseAngle = dirX > 0 ? -Math.PI * 0.34 : -Math.PI * 0.66;
+          const angle = baseAngle + spread * 0.55;
+          const speed = 10 + Math.random() * 11;
+          pieces.push({
+            kind: Math.random() < 0.78 ? "paper" : "sparkle",
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            w: 6 + Math.random() * 6,
+            h: 3.5 + Math.random() * 4,
+            r: 2.2 + Math.random() * 2.5,
+            color: colors[(Math.random() * colors.length) | 0],
+            gravity: 0.24,
+            drag: 0.98,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: (Math.random() - 0.5) * 0.32,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.25,
+            life: 1.0,
+            decay: 0.007 + Math.random() * 0.007
+          });
+        }
+      }
+
+      const rect = originEl ? originEl.getBoundingClientRect() : null;
+      const bx = rect ? rect.left + rect.width / 2 : w * 0.5;
+      const by = rect ? rect.top + rect.height / 2 : h * 0.65;
+
+      // Multi-stage celebratory explosion + small colorful paper bursts + sparkles
+      spawnBurst(bx, by, 95, 13, false);
+      spawnBurst(w * 0.5, h * 0.32, 65, 12, true);
+      spawnCannon(40, h - 30, 1, 55);
+      spawnCannon(w - 40, h - 30, -1, 55);
+      setTimeout(() => {
+        spawnBurst(w * 0.28, h * 0.28, 60, 11, false);
+        spawnBurst(w * 0.72, h * 0.28, 60, 11, true);
+      }, 220);
+      setTimeout(() => {
+        spawnBurst(w * 0.5, h * 0.22, 70, 13, false);
+      }, 450);
+
+      if (window.__dsaConfettiRaf) cancelAnimationFrame(window.__dsaConfettiRaf);
+      function drawStar(cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = pieces.length - 1; i >= 0; i--) {
+          const p = pieces[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.tilt += p.tiltSpeed;
+          p.rot += p.rotSpeed;
+          p.life -= p.decay;
+
+          if (p.life <= 0 || p.y > h + 40) {
+            pieces.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p.life * 1.4);
+          ctx.translate(p.x, p.y);
+          ctx.fillStyle = p.color;
+
+          if (p.kind === "sparkle") {
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 12;
+            ctx.rotate(p.rot);
+            const pulse = 0.7 + 0.45 * Math.sin(p.tilt * 2);
+            drawStar(0, 0, 4, p.r * 2.1 * pulse, p.r * 0.55 * pulse);
+          } else {
+            ctx.rotate(p.rot);
+            ctx.scale(1, Math.cos(p.tilt));
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        }
+        if (pieces.length > 0) {
+          window.__dsaConfettiRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          window.__dsaConfettiRaf = null;
+        }
+      }
+      window.__dsaConfettiRaf = requestAnimationFrame(tick);
+    }
+
+    window.submitCurrentCode = async function() {
+      const out = document.getElementById("wsConsole");
+      const btn = document.getElementById("wsSubmitBtn");
+      const code = document.getElementById("wsCodeEditor").value;
+      const language = document.getElementById("wsLangSelect").value;
+      if (!code.trim()) {
+        out.textContent = "Please write or paste complete code first (or click 'Complete Code').";
+        return;
+      }
+      btn.disabled = true;
+      out.textContent = `Grading ${language.toUpperCase()} across all test cases on FastAPI (/api/code/submit) ...`;
+      try {
+        const data = await postCodeApi("/api/code/submit", {
+          problemId: activeProblem.id,
+          code,
+          testCases: activeProblem.testCases,
+          language
+        });
+        renderTestResultCards(data.testResults || []);
+        if (data.success && data.passed === data.total && data.total > 0) {
+          solvedSet.add(activeProblem.id);
+          saveSolved();
+          renderTable();
+          out.style.color = "#4ade80";
+          out.textContent = `🎉 ACCEPTED! Passed ${data.passed}/${data.total} test cases (+25 XP).`;
+          triggerPaperSparkleBurst(btn, `🎉 All ${data.passed}/${data.total} Test Cases Passed! (+25 XP)`);
+        } else {
+          out.style.color = "#fcd34d";
+          out.textContent = `❌ Passed ${data.passed || 0}/${data.total || 0} test cases. Check expected vs actual below.`;
+        }
+      } catch (e) {
+        out.style.color = "#fca5a5";
+        out.textContent = "Backend Submit Error: " + e.message + "\nEnsure uvicorn FastAPI server is running on port 8000.";
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    function triggerPaperSparkleBurst(originEl, toastMsg) {
+      const toast = document.getElementById("celebrationToast");
+      if (toast && toastMsg) {
+        toast.classList.remove("show");
+        void toast.offsetWidth;
+        toast.innerHTML = `<i class="fa-solid fa-sparkles"></i> ${toastMsg}`;
+        toast.classList.add("show");
+      }
+
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const colors = [
+        "#ff4d6d", "#ffd166", "#06d6a0", "#38bdf8",
+        "#a855f7", "#f472b6", "#facc15", "#22d3ee", "#fb7185", "#ffffff"
+      ];
+      const pieces = [];
+
+      function spawnBurst(cx, cy, count, power, isSparkle) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (0.35 + Math.random() * 0.95) * power;
+          pieces.push({
+            kind: isSparkle ? "sparkle" : (Math.random() < 0.72 ? "paper" : "sparkle"),
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isSparkle ? 1.5 : 3.2),
+            w: 5 + Math.random() * 6,
+            h: 3 + Math.random() * 4.5,
+            r: 2 + Math.random() * 3,
+            color: colors[(Math.random() * colors.length) | 0],
+            gravity: isSparkle ? 0.14 : 0.22,
+            drag: 0.978,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: (Math.random() - 0.5) * 0.28,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.22,
+            life: 1.0,
+            decay: 0.008 + Math.random() * 0.008
+          });
+        }
+      }
+
+      function spawnCannon(cx, cy, dirX, count) {
+        for (let i = 0; i < count; i++) {
+          const spread = (Math.random() - 0.5) * 0.9;
+          const baseAngle = dirX > 0 ? -Math.PI * 0.34 : -Math.PI * 0.66;
+          const angle = baseAngle + spread * 0.55;
+          const speed = 10 + Math.random() * 11;
+          pieces.push({
+            kind: Math.random() < 0.78 ? "paper" : "sparkle",
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            w: 6 + Math.random() * 6,
+            h: 3.5 + Math.random() * 4,
+            r: 2.2 + Math.random() * 2.5,
+            color: colors[(Math.random() * colors.length) | 0],
+            gravity: 0.24,
+            drag: 0.98,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: (Math.random() - 0.5) * 0.32,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.25,
+            life: 1.0,
+            decay: 0.007 + Math.random() * 0.007
+          });
+        }
+      }
+
+      const rect = originEl ? originEl.getBoundingClientRect() : null;
+      const bx = rect ? rect.left + rect.width / 2 : w * 0.5;
+      const by = rect ? rect.top + rect.height / 2 : h * 0.65;
+
+      // Multi-stage celebratory explosion + small colorful paper bursts + sparkles
+      spawnBurst(bx, by, 95, 13, false);
+      spawnBurst(w * 0.5, h * 0.32, 65, 12, true);
+      spawnCannon(40, h - 30, 1, 55);
+      spawnCannon(w - 40, h - 30, -1, 55);
+      setTimeout(() => {
+        spawnBurst(w * 0.28, h * 0.28, 60, 11, false);
+        spawnBurst(w * 0.72, h * 0.28, 60, 11, true);
+      }, 220);
+      setTimeout(() => {
+        spawnBurst(w * 0.5, h * 0.22, 70, 13, false);
+      }, 450);
+
+      if (window.__dsaConfettiRaf) cancelAnimationFrame(window.__dsaConfettiRaf);
+      function drawStar(cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = pieces.length - 1; i >= 0; i--) {
+          const p = pieces[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.tilt += p.tiltSpeed;
+          p.rot += p.rotSpeed;
+          p.life -= p.decay;
+
+          if (p.life <= 0 || p.y > h + 40) {
+            pieces.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p.life * 1.4);
+          ctx.translate(p.x, p.y);
+          ctx.fillStyle = p.color;
+
+          if (p.kind === "sparkle") {
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 12;
+            ctx.rotate(p.rot);
+            const pulse = 0.7 + 0.45 * Math.sin(p.tilt * 2);
+            drawStar(0, 0, 4, p.r * 2.1 * pulse, p.r * 0.55 * pulse);
+          } else {
+            ctx.rotate(p.rot);
+            ctx.scale(1, Math.cos(p.tilt));
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        }
+        if (pieces.length > 0) {
+          window.__dsaConfettiRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          window.__dsaConfettiRaf = null;
+        }
+      }
+      window.__dsaConfettiRaf = requestAnimationFrame(tick);
+    }
+
+    // Particles canvas animation
+    (function initParticles() {
+      const canvas = document.getElementById("dsaParticlesCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+      const pts = Array.from({ length: 42 }, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
+        c: i % 2 === 0 ? "rgba(56,189,248,0.55)" : "rgba(168,85,247,0.55)"
+      }));
+      window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+      (function loop() {
+        ctx.clearRect(0, 0, w, h);
+        pts.forEach((p, i) => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const d = Math.hypot(p.x - pts[j].x, p.y - pts[j].y);
+            if (d < 120) {
+              ctx.strokeStyle = `rgba(56,189,248,${(1 - d / 120) * 0.16})`;
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+            }
+          }
+        });
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    document.getElementById("dsaSearchInput").addEventListener("input", renderTable);
+    document.getElementById("dsaDiffFilter").addEventListener("change", renderTable);
+    document.getElementById("dsaSortSelect").addEventListener("change", renderTable);
+
+    updateStats();
+    renderTopics();
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050819">
+    <title>Student Profile | VP Career Guidance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #050819;
+            --bg-panel: rgba(13, 19, 48, 0.88);
+            --border: rgba(112, 146, 255, 0.25);
+            --cyan: #00e5ff;
+            --purple: #9333ea;
+            --emerald: #10b981;
+            --text: #f4f7ff;
+            --muted: #9eb0db;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+            background:
+                radial-gradient(circle at 14% 12%, rgba(0, 229, 255, 0.14), transparent 36%),
+                radial-gradient(circle at 86% 18%, rgba(147, 51, 234, 0.18), transparent 38%),
+                var(--bg-deep);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+        .floating-bg {
+            position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+        }
+        .float-tag {
+            position: absolute;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            color: rgba(56, 189, 248, 0.34);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            animation: floatRise 20s linear infinite;
+        }
+        @keyframes floatRise {
+            0% { transform: translateY(104vh); opacity: 0; }
+            12%, 88% { opacity: 0.85; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+        .page-wrap {
+            position: relative; z-index: 1;
+            max-width: 1180px; margin: 0 auto; padding: 22px 20px 44px;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            padding: 14px 20px; border-radius: 18px;
+            background: var(--bg-panel); border: 1px solid var(--border); backdrop-filter: blur(16px);
+        }
+        .btn-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 17px; border-radius: 999px;
+            font-size: 0.85rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-pill:hover { transform: translateY(-2px); }
+        .btn-outline { background: rgba(15, 23, 58, 0.9); color: #e2e8f0; border: 1px solid var(--border); }
+        .btn-grad { background: linear-gradient(90deg, #9333ea, #0ea5e9); color: #fff; box-shadow: 0 8px 22px rgba(14, 165, 233, 0.3); }
+        .btn-green { background: linear-gradient(90deg, #10b981, #059669); color: #fff; }
+        .profile-grid {
+            display: grid; grid-template-columns: 0.95fr 1.35fr; gap: 20px; align-items: start;
+        }
+        .glass-card {
+            background: var(--bg-panel); border: 1px solid var(--border); border-radius: 20px;
+            padding: 22px; backdrop-filter: blur(16px); box-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+        }
+        .avatar-circle {
+            width: 88px; height: 88px; border-radius: 24px;
+            display: grid; place-items: center;
+            font-size: 2rem; font-weight: 800; color: #fff;
+            background: linear-gradient(135deg, #00e5ff, #9333ea);
+            box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+            margin-bottom: 14px;
+        }
+        .meta-list { display: flex; flex-direction: column; gap: 9px; margin: 16px 0; }
+        .meta-item {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.86rem; color: var(--muted);
+            padding: 8px 11px; border-radius: 10px; background: rgba(9, 14, 38, 0.72);
+        }
+        .meta-item i { color: var(--cyan); width: 16px; text-align: center; }
+        .skills-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+        .skill-tag {
+            font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
+            background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.35); color: #bae6fd;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+        .form-field { display: flex; flex-direction: column; gap: 5px; }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-field label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+        .form-field input, .form-field select, .form-field textarea {
+            padding: 10px 12px; border-radius: 10px;
+            background: #070b1e; border: 1px solid var(--border);
+            color: #fff; font: inherit; font-size: 0.87rem; outline: none;
+        }
+        .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+            border-color: var(--cyan);
+        }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px;
+        }
+        .stat-tile {
+            background: rgba(9, 14, 38, 0.88); border: 1px solid var(--border); border-radius: 14px; padding: 13px;
+        }
+        .stat-tile span { display: block; font-size: 0.74rem; color: var(--muted); }
+        .stat-tile strong { font-size: 1.3rem; color: var(--cyan); }
+        .save-banner {
+            margin-top: 12px; padding: 10px 13px; border-radius: 10px; font-size: 0.84rem;
+            background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;
+        }
+        @media (max-width: 900px) {
+            .profile-grid, .form-grid, .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="floating-bg" aria-hidden="true">
+        <span class="float-tag" style="left:8%;animation-delay:0s;">STUDENT PROFILE</span>
+        <span class="float-tag" style="left:25%;animation-delay:-5s;">EMBEDDED C</span>
+        <span class="float-tag" style="left:45%;animation-delay:-9s;">IOT SYSTEMS</span>
+        <span class="float-tag" style="left:66%;animation-delay:-3s;">AI &amp; ML</span>
+        <span class="float-tag" style="left:84%;animation-delay:-12s;">FULL STACK</span>
+    </div>
+
+    <div class="page-wrap">
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <a class="btn-pill btn-outline" id="backDomainBtn" href="domain-dashboard.html">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+                <a class="btn-pill btn-outline" href="domain-dashboard.html">
+                    <i class="fa-solid fa-compass"></i> All Domains
+                </a>
+                <h1 style="font-size:1.15rem;margin-left:4px;">My Student Profile</h1>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span id="syncSourceBadge" style="font-size:0.78rem;color:var(--muted);">Loading profile...</span>
+                <a class="btn-pill btn-grad" href="../roadmaps/certificates.html?course=iot">
+                    <i class="fa-solid fa-award"></i> My Certificates
+                </a>
+            </div>
+        </header>
+
+        <div class="profile-grid">
+            <!-- LEFT: PROFILE SUMMARY CARD -->
+            <section class="glass-card">
+                <div class="avatar-circle" id="avatarInitials">V</div>
+                <h2 id="displayFullName" style="font-size:1.45rem;">Second Year Learner</h2>
+                <p id="displayHeadline" style="color:var(--cyan);font-size:0.88rem;font-weight:600;margin-top:2px;">2nd Year · IoT &amp; Smart Systems</p>
+                <p id="displayBio" style="color:var(--muted);font-size:0.85rem;margin-top:10px;"></p>
+
+                <div class="meta-list">
+                    <div class="meta-item"><i class="fa-solid fa-envelope"></i><span id="displayEmail">--</span></div>
+                    <div class="meta-item"><i class="fa-solid fa-phone"></i><span id="displayPhone">--</span></div>
+                    <div class="meta-item"><i class="fa-solid fa-building-columns"></i><span id="displayCollege">--</span></div>
+                    <div class="meta-item"><i class="fa-solid fa-graduation-cap"></i><span id="displayDeptYear">--</span></div>
+                </div>
+
+                <div>
+                    <span style="font-size:0.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Skills</span>
+                    <div class="skills-row" id="displaySkillsRow"></div>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;" id="socialLinksRow"></div>
+            </section>
+
+            <!-- RIGHT: EDITABLE PROFILE FORM -->
+            <section class="glass-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                    <div>
+                        <h2 style="font-size:1.2rem;">Edit Profile Details</h2>
+                        <p style="font-size:0.8rem;color:var(--muted);">Updates sync across all domains, topbars, and your VP Career Guidance certificates.</p>
+                    </div>
+                    <i class="fa-solid fa-user-pen" style="color:var(--cyan);font-size:1.3rem;"></i>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="inputFullName">Full Name</label>
+                            <input id="inputFullName" type="text" required maxlength="100" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputEmail">Email</label>
+                            <input id="inputEmail" type="email" maxlength="100" placeholder="student@college.edu">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputPhone">Phone Number</label>
+                            <input id="inputPhone" type="text" maxlength="20" placeholder="9876543210">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputCollege">College / University</label>
+                            <input id="inputCollege" type="text" maxlength="150" placeholder="Your engineering college">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputDepartment">Department</label>
+                            <input id="inputDepartment" type="text" maxlength="100" placeholder="ECE / CSE / IT">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputYear">Academic Year</label>
+                            <select id="inputYear">
+                                <option value="First Year">First Year</option>
+                                <option value="Second Year">Second Year</option>
+                                <option value="Third Year">Third Year</option>
+                                <option value="Final Year">Final Year</option>
+                            </select>
+                        </div>
+                        <div class="form-field full">
+                            <label for="inputDomain">Primary Career Domain</label>
+                            <select id="inputDomain">
+                                <option value="iot">IoT &amp; Smart Systems</option>
+                                <option value="embedded">Embedded Systems</option>
+                                <option value="ai-ml">AI &amp; Machine Learning</option>
+                                <option value="fullstack">Full Stack Development</option>
+                                <option value="data-science">Data Science &amp; Analytics</option>
+                                <option value="cloud-devops">Cloud &amp; DevOps Engineering</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="mobile-dev">Mobile App Development</option>
+                                <option value="blockchain">Blockchain &amp; Web3</option>
+                                <option value="game-dev">Game Dev &amp; AR/VR</option>
+                            </select>
+                        </div>
+                        <div class="form-field full">
+                            <label for="inputSkills">Skills (comma-separated)</label>
+                            <input id="inputSkills" type="text" placeholder="Embedded C, ESP32, MQTT, Python, Linux">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputGithub">GitHub URL</label>
+                            <input id="inputGithub" type="url" placeholder="https://github.com/username">
+                        </div>
+                        <div class="form-field">
+                            <label for="inputLinkedin">LinkedIn URL</label>
+                            <input id="inputLinkedin" type="url" placeholder="https://linkedin.com/in/username">
+                        </div>
+                        <div class="form-field full">
+                            <label for="inputBio">Career Bio / Learning Goal</label>
+                            <textarea id="inputBio" rows="2" placeholder="Describe your engineering goal..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+                        <button class="btn-pill btn-green" type="submit" id="saveProfileBtn">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                        </button>
+                        <button class="btn-pill btn-outline" type="button" id="openSelectedDomainBtn">
+                            Go to Selected Domain &rarr;
+                        </button>
+                    </div>
+                    <div class="save-banner" id="saveStatusBanner" hidden></div>
+                </form>
+            </section>
+        </div>
+
+        <!-- CROSS-DOMAIN LEARNING PROGRESS -->
+        <section class="glass-card">
+            <h2 style="font-size:1.1rem;">Learning Progress Snapshot Across Domains</h2>
+            <div class="stats-grid">
+                <div class="stat-tile"><span>Embedded C Problems</span><strong id="statEmbeddedC">0 / 100</strong></div>
+                <div class="stat-tile"><span>IoT Modules Completed</span><strong id="statIotModules">0 / 5</strong></div>
+                <div class="stat-tile"><span>Python / Java / SQL</span><strong id="statOtherCoding">0 Solved</strong></div>
+                <div class="stat-tile"><span>IoT Projects Built</span><strong id="statIotProjects">0 / 6</strong></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../js/profile.js"></script>
+</body>
+
+</html>
+

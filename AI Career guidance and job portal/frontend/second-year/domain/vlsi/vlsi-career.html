@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLSI Career Guidance | CareerGuide AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="vlsi.css" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-theme="cyber">
+  <div class="silicon-grid-bg" aria-hidden="true"></div>
+  <div class="floating-vlsi-bg" aria-hidden="true">
+    <span class="float-chip-tag" style="left:9%;animation-delay:0s;">Intel 18A</span>
+    <span class="float-chip-tag purple" style="left:31%;animation-delay:-4s;">NVIDIA GPU</span>
+    <span class="float-chip-tag emerald" style="left:58%;animation-delay:-7s;">Qualcomm SoC</span>
+    <span class="float-chip-tag" style="left:82%;animation-delay:-2s;">TSMC 3nm</span>
+  </div>
+
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;position:relative;z-index:2;">
+    <header class="topbar" style="border-radius:16px;border:1px solid var(--border-subtle);">
+      <div class="topbar-left">
+        <a href="vlsi.html" class="btn-outline-cyber" style="padding:7px 14px;font-size:0.82rem;"><i class="fa-solid fa-arrow-left"></i> Back to VLSI Hub</a>
+        <span class="pill-dark">6 Core Semiconductor Career Tracks</span>
+      </div>
+      <div class="topbar-right">
+        <button class="profile-chip-btn" type="button" onclick="window.location.href='../../profile.html'">
+          <i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i> Profile
+        </button>
+      </div>
+    </header>
+
+    <section class="panel-card">
+      <h1 style="margin-bottom:6px;">Choose Your VLSI Specialization</h1>
+      <p style="color:var(--text-muted);margin-bottom:16px;">Inspect technical skills, EDA toolchains, common technical interview questions, and internship resume playbooks.</p>
+      <div class="lab-tabs" id="careerTabsMount"></div>
+      <div id="careerDetailMount"></div>
+    </section>
+
+    <section class="panel-card">
+      <h2 style="margin-bottom:14px;">Top Global Semiconductor Employers</h2>
+      <div class="grid-3-balanced" id="companiesMount"></div>
+    </section>
+  </div>
+
+  <script src="vlsi-data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.VLSI_DOMAIN_DATA;
+      document.body.dataset.theme = localStorage.getItem("vlsiDomain.theme.v1") || "cyber";
+      function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+      const req = new URLSearchParams(window.location.search).get("role");
+      let activeSlug = (req && DATA.careers.find((c) => c.slug === req)?.slug) || DATA.careers[0].slug;
+
+      function renderTabs() {
+        document.getElementById("careerTabsMount").innerHTML = DATA.careers.map((c) => `
+          <button class="lab-tab-btn ${c.slug === activeSlug ? "active" : ""}" data-rslug="${esc(c.slug)}">${esc(c.title)}</button>
+        `).join("");
+        document.querySelectorAll("[data-rslug]").forEach((b) => {
+          b.addEventListener("click", () => { activeSlug = b.dataset.rslug; renderTabs(); renderDetail(); });
+        });
+      }
+
+      function renderDetail() {
+        const c = DATA.careers.find((x) => x.slug === activeSlug);
+        document.getElementById("careerDetailMount").innerHTML = `
+          <div style="padding:18px;border-radius:16px;background:rgba(8,14,40,0.88);border:1px solid var(--border-subtle);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+              <div>
+                <span class="pill-dark" style="color:var(--cyan);">${esc(c.badge)}</span>
+                <h2 style="margin-top:6px;">${esc(c.title)}</h2>
+              </div>
+              <span class="pill-dark" style="color:#6ee7b7;">${esc(c.comp)}</span>
+            </div>
+            <p style="color:#e2e8f0;margin-bottom:16px;">${esc(c.desc)}</p>
+            <div class="grid-3-balanced">
+              <div class="kpi-mini">
+                <h4 style="color:var(--cyan);margin-bottom:8px;">Core Skills</h4>
+                <ul style="padding-left:18px;font-size:0.84rem;color:#cbd5e1;">
+                  ${c.skills.map((s) => `<li style="margin-bottom:4px;">${esc(s)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="kpi-mini">
+                <h4 style="color:#c4b5fd;margin-bottom:8px;">EDA Tools</h4>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${c.tools.map((t) => `<span class="pill-dark">${esc(t)}</span>`).join("")}
+                </div>
+              </div>
+              <div class="kpi-mini">
+                <h4 style="color:#fde68a;margin-bottom:8px;">Interview Questions &amp; Tip</h4>
+                <ul style="padding-left:18px;font-size:0.82rem;color:#cbd5e1;margin-bottom:8px;">
+                  ${c.qna.map((q) => `<li style="margin-bottom:4px;">${esc(q)}</li>`).join("")}
+                </ul>
+                <p style="font-size:0.8rem;color:#6ee7b7;"><strong>Tip:</strong> ${esc(c.tip)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("companiesMount").innerHTML = DATA.companies.map((co) => `
+        <article class="kpi-mini" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <h3 style="margin-bottom:6px;color:var(--cyan);">${esc(co.name)}</h3>
+            <p style="font-size:0.82rem;color:#cbd5e1;margin-bottom:6px;">${esc(co.focus)}</p>
+            <p style="font-size:0.78rem;color:#c4b5fd;margin-bottom:12px;"><strong>Hiring:</strong> ${esc(co.roles)}</p>
+          </div>
+          <a href="${esc(co.url)}" target="_blank" rel="noopener" class="btn-outline-cyber" style="justify-content:center;padding:7px 12px;font-size:0.78rem;">Official Careers ↗</a>
+        </article>
+      `).join("");
+
+      renderTabs();
+      renderDetail();
+    })();
+  </script>
+</body>
+</html>
+

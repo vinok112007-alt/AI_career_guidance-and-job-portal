@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Power &amp; Electronics | Final Year Placement Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="../../../second-year/domain/ev/ev.css?v=20261212">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <canvas id="evParticlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-emerald"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-magenta"></div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="hub-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a href="ev.html" class="brand-card">
+          <div class="brand-icon-wrap">
+            <img src="../../../second-year/domain/ev/assets/brand_ev_car.png" alt="EV Power Logo" class="brand-logo-img">
+          </div>
+          <div class="brand-text">
+            <strong>EV Power &amp;<br>Electronics</strong>
+            <span class="brand-sub">Final Year · Placement Ready</span>
+          </div>
+        </a>
+
+        <nav class="side-nav" aria-label="4th Year EV Navigation">
+          <a href="#topHero" class="side-link active"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+          <a href="#roadmapSection" class="side-link"><i class="fa-solid fa-book-open"></i><span>Learning Roadmap</span></a>
+          <a href="#modulesSection" class="side-link"><i class="fa-solid fa-table-cells-large"></i><span>Explore Modules</span></a>
+          <a href="#allProjectsSection" class="side-link"><i class="fa-solid fa-code"></i><span>Capstones (22)</span></a>
+          <a href="#evInternshipsSection" class="side-link"><i class="fa-solid fa-building-user"></i><span>Internships &amp; FTE</span></a>
+          <a href="#evReferralsSection" class="side-link"><i class="fa-solid fa-building-columns"></i><span>Company Referrals</span></a>
+          <a href="#evMock105Section" class="side-link"><i class="fa-solid fa-comments"></i><span>105+ Mock Qs</span></a>
+          <a href="../../../coding-practice/mock-interview-weekly.html?domain=ev&year=4th" class="side-link"><i class="fa-solid fa-charging-station"></i><span>Mock Interview (12W)</span><span class="nav-mini-badge">240</span></a>
+          <a href="../../../second-year/domain/ev/ev-coding-practice.html" class="side-link"><i class="fa-solid fa-laptop-code"></i><span>Practice Lab</span><span class="nav-mini-badge">100</span></a>
+          <a href="../../domain-dashboard.html" class="side-link"><i class="fa-solid fa-gear"></i><span>Switch Domain</span></a>
+        </nav>
+
+        <div class="charger-promo-card">
+          <div class="charger-img-wrap">
+            <img src="../../../second-year/domain/ev/assets/sidebar_ev_charger.png" alt="Green EV Charger" class="charger-img">
+          </div>
+          <h4>AUTOSAR, HIL<br>&amp; 800V Careers</h4>
+          <p>Final Year Industry Track</p>
+          <a href="#modulesSection" class="btn-neon-glow btn-full">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="sidebar-progress-box">
+        <div class="sp-row">
+          <span><i class="fa-solid fa-bolt text-green"></i> Final Year EV Progress</span>
+          <strong id="evProgressPct" class="text-green">0%</strong>
+        </div>
+        <div class="sp-bar"><span id="evProgressFill" style="width:0%"></span></div>
+        <div class="sp-stats">
+          <span>Mod: <strong id="evModStat">0/6</strong></span>
+          <span>Mocks: <strong>105+</strong></span>
+          <span>Proj: <strong id="evProjStat">0/22</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar" id="topHero">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+          <nav class="top-nav-links">
+            <a href="#topHero" class="top-pill active"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#modulesSection" class="top-link">Modules</a>
+            <a href="#allProjectsSection" class="top-link">Capstones</a>
+            <a href="#evReferralsSection" class="top-link">Referrals</a>
+            <a href="#evMock105Section" class="top-link">105+ Mocks</a>
+            <a href="../../../coding-practice/mock-interview-weekly.html?domain=ev&year=4th" class="top-link">Mock Interview (12W)</a>
+            <a href="../../../second-year/domain/ev/ev-coding-practice.html" class="top-link">Practice Lab</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <div class="theme-switcher" role="group" aria-label="Switch Theme">
+            <button type="button" class="theme-btn active" data-theme-choice="cyber"><span class="t-dot t-cyber"></span> Cyber</button>
+            <button type="button" class="theme-btn" data-theme-choice="eco"><span class="t-dot t-eco"></span> Green EV</button>
+            <button type="button" class="theme-btn" data-theme-choice="light"><span class="t-dot t-light"></span> Light</button>
+          </div>
+          <label class="top-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="evSearchInput" placeholder="Search AUTOSAR, HIL, V2G, DTC...">
+          </label>
+          <button type="button" class="notif-btn" id="notifBtn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <a href="../../../second-year/profile.html?from=ev" class="profile-chip"><span class="profile-avatar"><i class="fa-solid fa-bolt"></i></span><span class="profile-name">4th Yr</span></a>
+        </div>
+      </header>
+
+      <div class="notif-popover hidden" id="notifPopover">
+        <div class="notif-head"><strong>Final-Year EV Placement Hub</strong><button type="button" id="closeNotifBtn">&times;</button></div>
+        <div class="notif-item"><i class="fa-solid fa-layer-group text-green"></i><span><strong>6 Final-Year Modules</strong> covering 800V Powertrain, AI BMS, Sensorless FOC/DTC, V2G, AUTOSAR &amp; HIL!</span></div>
+        <div class="notif-item"><i class="fa-solid fa-building-columns text-cyan"></i><span><strong>10 Company Referrals + 105+ Mock Interview Qs</strong> ready below!</span></div>
+      </div>
+
+      <main class="main-scroll">
+        <section class="hero-banner">
+          <canvas id="evHeroParticlesCanvas" class="hero-particles-canvas" aria-hidden="true"></canvas>
+          <div class="hero-copy">
+            <span class="power-pill"><i class="fa-solid fa-bolt"></i> Final-Year Industry EV Hub!</span>
+            <h1><span class="ev-green">EV</span> Power &amp;<br><strong>Electronics</strong></h1>
+            <p class="hero-desc">Master Advanced EV Powertrain Design, AI Thermal BMS, Sensorless FOC &amp; DTC, V2G Optimization, AUTOSAR/CAN-FD/ISO 26262 &amp; HIL Validation!</p>
+            <div class="hero-cta-row">
+              <a href="#modulesSection" class="btn-neon-glow">Start Learning <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="#evMock105Section" class="btn-glass-secondary"><i class="fa-solid fa-comments"></i> 105+ Mock Qs</a>
+              <a href="../../../coding-practice/mock-interview-weekly.html?domain=ev&year=4th" class="btn-glass-green"><i class="fa-solid fa-charging-station"></i> Mock Interview (12W &bull; 240 Qs)</a>
+              <a href="#sim3dSection" class="btn-glass-green"><i class="fa-solid fa-cube"></i> 3D Motor Lab</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="../../../second-year/domain/ev/assets/hero_ev_car.png" alt="EV Electric Car Charging Station and Battery-Converter-Motor Pipeline" class="hero-car-img">
+          </div>
+        </section>
+
+        <div class="bento-main-grid">
+          <section class="glass-panel roadmap-panel" id="roadmapSection">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-icon"><i class="fa-solid fa-route"></i></span>
+                <div>
+                  <h2>Your Final-Year Learning Roadmap</h2>
+                  <p>Step 01 to Step 06 matched directly with your Final-Year EV Engineering modules!</p>
+                </div>
+              </div>
+              <button type="button" class="btn-neon-violet" id="viewRoadmapBtn">View Full Roadmap <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="ev-roadmap-row" id="evRoadmapRow"></div>
+          </section>
+
+          <aside class="glass-panel trending-panel">
+            <div class="trio-head"><span class="flame-badge"><i class="fa-solid fa-fire"></i></span><h2>Trending Now</h2></div>
+            <div class="trending-card-inner" id="trendingBox"></div>
+            <div class="trending-dots" id="trendingDots"></div>
+          </aside>
+        </div>
+
+        <div class="bento-main-grid">
+          <section class="glass-panel modules-panel" id="modulesSection">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-icon"><i class="fa-solid fa-layer-group"></i></span>
+                <div>
+                  <h2>Explore Final-Year EV Modules</h2>
+                  <p>Click any Step 01–06 module card to open deep lessons, system diagrams &amp; MCQs!</p>
+                </div>
+              </div>
+              <select id="evLevelFilter" class="level-select" aria-label="Filter modules">
+                <option value="ALL">All Levels</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="ev-modules-grid-6" id="evModulesGrid"></div>
+          </section>
+
+          <aside class="glass-panel practice-panel">
+            <div class="practice-head">
+              <div><h2>Practice Lab</h2><p>Simulate • Experiment • Learn</p></div>
+              <a href="../../../second-year/domain/ev/ev-coding-practice.html" class="btn-green-pulse">Start Lab <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="practice-inner-split">
+              <ol class="practice-track-list" id="practiceTrackList"></ol>
+              <img src="../../../second-year/domain/ev/assets/practice_motor_3d.png" alt="3D EV Traction Motor" class="practice-motor-img">
+            </div>
+          </aside>
+        </div>
+
+        <div class="bottom-trio-grid">
+          <section class="glass-panel" id="careersSection">
+            <div class="panel-header" style="margin-bottom:10px;">
+              <div class="panel-title-group"><span class="panel-icon"><i class="fa-solid fa-briefcase"></i></span><div><h2>Career Path</h2><p>EV OEM &amp; Tier-1 Roles</p></div></div>
+              <a href="../../../second-year/domain/ev/ev-career.html" class="btn-neon-violet">All 6 Guides <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="career-mini-grid" id="evCareerMiniGrid"></div>
+          </section>
+
+          <section class="glass-panel" id="projectsSection">
+            <div class="panel-header" style="margin-bottom:10px;">
+              <div class="panel-title-group"><span class="panel-icon" style="color:#fbbf24;"><i class="fa-solid fa-star"></i></span><div><h2>Featured Capstones</h2><p>Industry-level EV builds</p></div></div>
+              <a href="#allProjectsSection" class="btn-neon-violet">View All (22) <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="featured-ev-proj-grid" id="featuredEvProjectsGrid"></div>
+          </section>
+
+          <div class="resources-community-col" id="resourcesSection">
+            <section class="glass-panel">
+              <div class="trio-head"><i class="fa-solid fa-book-open text-cyan"></i><div><h3>Placement &amp; Docs</h3><p class="muted-xs">Verified Guides &amp; GitHub</p></div></div>
+              <div class="res-mini-list" id="resMiniList"></div>
+            </section>
+            <section class="glass-panel community-trophy-card">
+              <div class="trophy-glow"><i class="fa-solid fa-trophy"></i></div>
+              <h3>Placement Ready...<br>Lead Tomorrow...</h3>
+              <a href="#evMock105Section" class="btn-gold-pulse">Start 105+ Mock Qs <i class="fa-solid fa-arrow-right"></i></a>
+            </section>
+          </div>
+        </div>
+
+        <section class="glass-panel extended-section" id="sim3dSection">
+          <div class="section-banner-head">
+            <div>
+              <span class="eyebrow-pill"><i class="fa-solid fa-cube"></i> Interactive 3D EV Simulation Lab</span>
+              <h2>3D BLDC/PMSM Motor, DC-DC Buck/Boost, BMS Cell Balancer &amp; EV Range Lab</h2>
+              <p>Drag to orbit the 3D stator motor, tune PWM DC-DC waves, step 96S BMS balancing, or simulate EV range.</p>
+            </div>
+            <div class="sim-tabs">
+              <button type="button" class="sim-tab active" data-sim="motor3d">3D EV Traction Motor</button>
+              <button type="button" class="sim-tab" data-sim="buck">Buck / Boost Converter</button>
+              <button type="button" class="sim-tab" data-sim="bms">96S Smart BMS Lab</button>
+              <button type="button" class="sim-tab" data-sim="range">Drive-Cycle Range</button>
+            </div>
+          </div>
+          <div class="sim-pane active" id="sim-motor3d">
+            <div class="sim-grid-2">
+              <div class="canvas-stage-wrap"><canvas id="ev3dMotorCanvas" width="640" height="360"></canvas><div class="canvas-hint"><i class="fa-solid fa-hand-pointer"></i> Drag to orbit 3D stator housing</div></div>
+              <div class="sim-controls-card">
+                <h3>3-Phase PMSM Field-Oriented Control (FOC)</h3>
+                <div class="slider-group"><label>DC Bus Voltage <strong id="valVdc">400 V</strong></label><input type="range" id="evVdc" min="48" max="800" step="8" value="400"></div>
+                <div class="slider-group"><label>q-Axis Torque Current <strong id="valIq">120 A</strong></label><input type="range" id="evIq" min="10" max="320" step="5" value="120"></div>
+                <div class="slider-group"><label>Target Speed <strong id="valRpm">2400 RPM</strong></label><input type="range" id="evRpm" min="300" max="6000" step="100" value="2400"></div>
+                <div class="fk-readout-grid"><div><span>Torque</span><strong id="outTorque">168 N·m</strong></div><div><span>Power</span><strong id="outKw">42.2 kW</strong></div><div><span>FOC Mode</span><strong id="outBemf">Linear FOC</strong></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-pane" id="sim-buck">
+            <div class="sim-grid-2">
+              <div class="canvas-stage-wrap"><canvas id="buckScopeCanvas" width="640" height="340"></canvas></div>
+              <div class="sim-controls-card">
+                <h3>Synchronous Buck DC-DC PWM Scope</h3>
+                <div class="slider-group"><label>Input Vin <strong id="valVin">48 V</strong></label><input type="range" id="convVin" min="12" max="400" step="4" value="48"></div>
+                <div class="slider-group"><label>Duty Cycle <strong id="valDuty">25%</strong></label><input type="range" id="convDuty" min="5" max="95" step="1" value="25"></div>
+                <div class="slider-group"><label>Frequency <strong id="valFreq">100 kHz</strong></label><input type="range" id="convFreq" min="20" max="250" step="10" value="100"></div>
+                <div class="fk-readout-grid"><div><span>Vout</span><strong id="outVout">12.0 V</strong></div><div><span>Eff</span><strong id="outEff">95.2%</strong></div><div><span>Period</span><strong id="outPeriod">10.0 µs</strong></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-pane" id="sim-bms">
+            <div class="sim-grid-2">
+              <div class="canvas-stage-wrap" style="padding:18px;justify-content:flex-start;align-items:stretch;"><h3 style="margin-bottom:10px;color:#67e8f9;">Live Lithium Module Voltages</h3><div id="bmsCellBars" class="bms-bars-wrap"></div></div>
+              <div class="sim-controls-card">
+                <h3>Passive Dissipative BMS Bleed Control</h3>
+                <div class="fk-readout-grid"><div><span>Pack Voltage</span><strong id="bmsPackV">16.43 V</strong></div><div><span>Spread ΔV</span><strong id="bmsDelta">110 mV</strong></div><div><span>State</span><strong id="bmsStatus">Balancing Needed</strong></div></div>
+                <div class="preset-row"><button type="button" class="btn-neon-glow" onclick="stepBmsBalance()">Run 1 Balance Step</button><button type="button" class="btn-chip" onclick="resetBmsCells()">Reset Imbalance</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-pane" id="sim-range">
+            <div class="sim-controls-card">
+              <h3>Longitudinal EV Road-Load &amp; Range Simulator</h3>
+              <div class="slider-group"><label>Pack Size <strong id="valKwh">60 kWh</strong></label><input type="range" id="evKwh" min="15" max="120" step="5" value="60"></div>
+              <div class="slider-group"><label>Cruise Speed <strong id="valSpeed">80 km/h</strong></label><input type="range" id="evSpeed" min="30" max="140" step="5" value="80"></div>
+              <div class="slider-group"><label>Grade <strong id="valGrade">0%</strong></label><input type="range" id="evGrade" min="-5" max="12" step="1" value="0"></div>
+              <div class="fk-readout-grid"><div><span>Road Load</span><strong id="outRoadKw">14.6 kW</strong></div><div><span>Economy</span><strong id="outWhKm">182 Wh/km</strong></div><div><span>Est. Range</span><strong id="outRangeKm">329 km</strong></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="practice-quiz-grid" id="quizSection">
+          <div class="glass-panel lab-promo-panel">
+            <span class="eyebrow-pill"><i class="fa-solid fa-terminal"></i> FastAPI + Python 3 + G++ Compiler</span>
+            <h2>100 EV Power &amp; Electronics Coding Challenges</h2>
+            <p>Practice Buck/Boost Duty Cycles, SiC Inverter Ripple, PMSM FOC Clarke/Park Transforms, Lithium Pack SoC/Balancing &amp; Solar MPPT live on FastAPI + Python 3.</p>
+            <a href="../../../second-year/domain/ev/ev-coding-practice.html" class="btn-neon-glow" style="align-self:flex-start;">Launch 100 EV Practice Lab <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="glass-panel">
+            <div class="quiz-head-row">
+              <div><span class="eyebrow-pill"><i class="fa-solid fa-stopwatch"></i> Timed EV Assessment</span><h2>EV Power &amp; Electronics Quiz</h2></div>
+              <div class="quiz-timer-badge"><i class="fa-regular fa-clock"></i> <span id="evQuizTimer">10:00</span></div>
+            </div>
+            <div class="quiz-toolbar">
+              <select id="evQuizTopicSelect" class="level-select">
+                <option value="All Topics">All Topics</option>
+                <option value="Power Electronics (Switching Devices)">Power Electronics</option>
+                <option value="Electric Machines">Electric Machines</option>
+                <option value="Battery Management Systems">Battery Management Systems</option>
+                <option value="EV Control Systems">EV Control Systems</option>
+              </select>
+              <button type="button" class="btn-neon-violet" id="loadEvQuizBtn">Start New Quiz</button>
+            </div>
+            <div id="evQuizBody"><p class="muted-sm">Click <strong>Start New Quiz</strong> to load verified EV engineering MCQs graded by FastAPI.</p></div>
+          </div>
+        </section>
+
+        <!-- ALL EXPANDED EV CAPSTONES & REAL-TIME PROJECTS -->
+        <section class="glass-panel extended-section" id="allProjectsSection">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-icon"><i class="fa-brands fa-github"></i></span>
+              <div>
+                <h2>Complete EV Projects &amp; Flagship Capstones (<span id="allEvProjectsCount">22 Real EV Builds</span>)</h2>
+                <p>Includes foundational builds plus 800V AWD torque vectoring, AI Thermal BMS, HFI/DTC Drives, V2G ECMS, AUTOSAR ASIL-D &amp; HIL validation benches.</p>
+              </div>
+            </div>
+            <a href="../../../roadmaps/certificates.html?domain=ev" class="btn-gold-pulse">Claim EV Certificate <i class="fa-solid fa-award"></i></a>
+          </div>
+          <div class="all-projects-grid" id="allEvProjectsGrid"></div>
+        </section>
+
+        <!-- INTERNSHIPS & GRADUATE ROLES -->
+        <section class="glass-panel extended-section" id="evInternshipsSection">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-icon"><i class="fa-solid fa-building-user"></i></span>
+              <div>
+                <h2>Final-Year EV Internships &amp; Graduate FTE Roles</h2>
+                <p>Curated Powertrain, BMS, Traction FOC, AUTOSAR ISO 26262, HIL &amp; Fast Charger engineering roles.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ev-adv-cards-grid" id="evInternshipsGrid"></div>
+        </section>
+
+        <!-- COMPANY REFERRALS -->
+        <section class="glass-panel extended-section" id="evReferralsSection">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-icon"><i class="fa-solid fa-building-columns"></i></span>
+              <div>
+                <h2>EV Company Referrals &amp; Placement Targets</h2>
+                <p>Top EV OEM &amp; Tier-1 employers with interview playbooks and direct career portals.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ev-adv-cards-grid" id="evReferralsGrid"></div>
+        </section>
+
+        <!-- 105+ EV MOCK INTERVIEW QUESTIONS -->
+        <section id="evMock105Section"></section>
+
+        <footer class="ev-footer glass-panel">
+          <div class="footer-left"><i class="fa-solid fa-leaf text-green"></i><strong>EV Power &amp; Electronics</strong><span>| Final-Year Placement Hub</span></div>
+          <div class="footer-mid"><span class="footer-italic">Drive Green • Build Smart Powertrains</span></div>
+          <div class="footer-right"><a href="https://github.com/vedderb/bldc" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a><span class="muted-xs">Final-Year EV Hub</span></div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="cyber-modal hidden" id="cyberModal">
+    <div class="cyber-modal-card">
+      <div class="cyber-modal-head"><h3 id="modalTitle">EV Overview</h3><button type="button" id="modalCloseBtn">&times;</button></div>
+      <div class="cyber-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="../../../second-year/domain/ev/ev-data.js?v=20261212"></script>
+  <script src="../../../js/ev-advanced-data.js?v=20261214"></script>
+  <script src="../../../js/ev-105-mock-questions.js?v=20261214"></script>
+  <script src="../../../js/domain-mock-100-renderer.js?v=20261214"></script>
+  <script src="../../../js/ev-advanced.js?v=20261214"></script>
+  <script>window.initEvAdvancedHub({ yearMode: "4th" });</script>
+</body>
+</html>

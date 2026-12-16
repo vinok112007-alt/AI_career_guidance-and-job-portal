@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Weekly Details</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="fullstack-weekly-details.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- ================= FLOATING BACKGROUND ================= -->
+
+    <div class="background">
+
+        <span class="floating-code code-1">&lt;/&gt;</span>
+        <span class="floating-code code-2">{ JS }</span>
+        <span class="floating-code code-3">npm</span>
+        <span class="floating-code code-4">API</span>
+        <span class="floating-code code-5">SQL</span>
+        <span class="floating-code code-6">React</span>
+        <span class="floating-code code-7">Node</span>
+        <span class="floating-code code-8">MongoDB</span>
+
+        <i class="fa-brands fa-react floating-icon icon-1"></i>
+        <i class="fa-brands fa-node-js floating-icon icon-2"></i>
+        <i class="fa-brands fa-github floating-icon icon-3"></i>
+        <i class="fa-brands fa-js floating-icon icon-4"></i>
+        <i class="fa-solid fa-database floating-icon icon-5"></i>
+
+    </div>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="top-header">
+
+        <div class="logo">
+            <i class="fa-solid fa-code"></i>
+            <span>AI Career Guidance</span>
+        </div>
+
+        <nav>
+            <a href="../../../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="fullstack-roadmap.html">
+                <i class="fa-solid fa-road"></i>
+                Roadmap
+            </a>
+
+            <a href="weekly-planner.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                Planner
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+        <!-- Navigation -->
+
+        <div class="week-navigation">
+
+            <button id="backPlanner" class="nav-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Planner
+            </button>
+
+            <button id="previousWeek" class="nav-btn">
+                <i class="fa-solid fa-chevron-left"></i>
+                Previous
+            </button>
+
+            <div class="week-counter">
+                <span id="weekNumber">Week 1</span>
+                <small>/ 52</small>
+            </div>
+
+            <button id="nextWeek" class="nav-btn">
+                Next
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero-section">
+
+            <div class="hero-icon" id="heroIcon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <div class="hero-content">
+
+                <span class="week-label" id="heroWeek">
+                    WEEK 01
+                </span>
+
+                <h1 id="weekTitle">
+                    HTML5 Fundamentals
+                </h1>
+
+                <p id="weekDescription">
+                    Learn the foundation of modern web development
+                    using HTML5.
+                </p>
+
+                <div class="hero-tags" id="heroTags"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROGRESS ================= -->
+
+        <section class="progress-section">
+
+            <div class="progress-header">
+
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-chart-line"></i>
+                        Weekly Progress
+                    </h2>
+
+                    <p id="weekProgressText">
+                        0% Completed
+                    </p>
+                </div>
+
+                <div class="progress-percentage" id="progressPercentage">
+                    0%
+                </div>
+
+            </div>
+
+            <div class="progress-bar">
+                <div
+                    class="progress-fill"
+                    id="weekProgressBar">
+                </div>
+            </div>
+
+
+            <div class="progress-stats">
+
+                <div class="progress-stat">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <div>
+                        <strong id="dayProgress">0 / 7</strong>
+                        <span>Days</span>
+                    </div>
+                </div>
+
+                <div class="progress-stat">
+                    <i class="fa-solid fa-code"></i>
+                    <div>
+                        <strong id="taskProgress">0 / 2</strong>
+                        <span>Tasks</span>
+                    </div>
+                </div>
+
+                <div class="progress-stat">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <div>
+                        <strong id="testProgress">Not Attempted</strong>
+                        <span>Weekly Test</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= OBJECTIVES ================= -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <div>
+                    <span>LEARNING</span>
+                    <h2>Learning Objectives</h2>
+                </div>
+
+            </div>
+
+            <div
+                class="objectives-grid"
+                id="objectivesContainer">
+            </div>
+
+        </section>
+
+
+        <!-- ================= DAILY PLAN ================= -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-calendar-week"></i>
+                </div>
+
+                <div>
+                    <span>7 DAYS PLAN</span>
+                    <h2>Weekly Study Schedule</h2>
+                </div>
+
+            </div>
+
+            <div
+                class="daily-plan"
+                id="dailyPlan">
+            </div>
+
+        </section>
+
+
+        <!-- ================= TOPICS ================= -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <span>CORE CONCEPTS</span>
+                    <h2>Topics to Learn</h2>
+                </div>
+
+            </div>
+
+            <div
+                class="topics-container"
+                id="topicsContainer">
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESOURCES ================= -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div>
+                    <span>LEARNING MATERIAL</span>
+                    <h2>Resources</h2>
+                </div>
+
+            </div>
+
+            <div
+                class="resources-grid"
+                id="resourcesContainer">
+            </div>
+
+        </section>
+
+
+        <!-- ================= CODING TASK ================= -->
+
+        <section class="task-section">
+
+            <div class="task-header">
+
+                <div class="task-icon">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+
+                <div>
+                    <span>PRACTICAL CODING</span>
+                    <h2>Coding Task</h2>
+                </div>
+
+            </div>
+
+            <div class="task-content">
+
+                <h3 id="codingTitle">
+                    Build a Basic Web Page
+                </h3>
+
+                <p id="codingDescription">
+                    Complete the coding task given for this week.
+                </p>
+
+                <div class="task-check">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="codingCompleted"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span>
+                            I have completed the coding task
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ASSIGNMENT ================= -->
+
+        <section class="assignment-section">
+
+            <div class="task-header">
+
+                <div class="task-icon">
+                    <i class="fa-solid fa-file-code"></i>
+                </div>
+
+                <div>
+                    <span>WEEKLY PRACTICE</span>
+                    <h2>Assignment</h2>
+                </div>
+
+            </div>
+
+            <div class="assignment-content">
+
+                <h3 id="assignmentTitle">
+                    Create a Personal Profile Page
+                </h3>
+
+                <p id="assignmentDescription">
+                    Complete the assignment and apply the concepts
+                    learned during the week.
+                </p>
+
+                <div class="task-check">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="assignmentCompleted"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span>
+                            I have completed the assignment
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WEEKLY TEST ================= -->
+
+        <section class="quiz-section">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+
+                <div>
+                    <span>KNOWLEDGE CHECK</span>
+                    <h2>Weekly Test</h2>
+                </div>
+
+            </div>
+
+            <div id="quizContainer">
+                <!-- Quiz generated by JavaScript -->
+            </div>
+
+            <button
+                id="submitTest"
+                class="submit-test-btn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit Weekly Test
+
+            </button>
+
+            <div
+                id="testResult"
+                class="test-result">
+            </div>
+
+        </section>
+
+
+        <!-- ================= COMPLETION ================= -->
+
+        <section class="completion-section">
+
+            <div class="completion-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <h2>Complete This Week</h2>
+
+            <p>
+                Finish the coding task, assignment and weekly test
+                to mark this week as completed.
+            </p>
+
+            <button
+                id="completeWeek"
+                class="complete-btn">
+
+                <i class="fa-solid fa-check-circle"></i>
+                Mark Week as Completed
+
+            </button>
+
+            <div
+                id="completionMessage"
+                class="completion-message">
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI FEEDBACK ================= -->
+
+        <section class="ai-feedback">
+
+            <div class="ai-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <div class="ai-content">
+
+                <span>AI MENTOR</span>
+
+                <h2>Weekly Learning Feedback</h2>
+
+                <p id="aiFeedback">
+                    Start learning this week to receive personalized
+                    feedback from your AI mentor.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOTTOM NAVIGATION ================= -->
+
+        <div class="bottom-navigation">
+
+            <button
+                id="bottomPrevious"
+                class="bottom-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <div>
+                    <small>Previous Week</small>
+                    <strong id="previousTitle">
+                        Previous
+                    </strong>
+                </div>
+
+            </button>
+
+
+            <button
+                id="bottomNext"
+                class="bottom-btn next">
+
+                <div>
+                    <small>Next Week</small>
+                    <strong id="nextTitle">
+                        Next
+                    </strong>
+                </div>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <i class="fa-solid fa-code"></i>
+                <strong>AI Career Guidance</strong>
+            </div>
+
+            <p>
+                Full Stack Development • 2nd Year Engineering
+            </p>
+
+            <span>
+                © 2026 AI Career Guidance
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="fullstack-weekly-details.js"></script>
+
+</body>
+</html>

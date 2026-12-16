@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dart & Flutter Fundamentals | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="mobile-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="dart_flutter_fundamentals">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 12%; left: 10%;">Widget build(BuildContext context)</span>
+        <span style="top: 30%; right: 14%;">setState(() { count++; });</span>
+        <span style="top: 52%; left: 18%;">final response = await http.get()</span>
+        <span style="top: 72%; right: 22%;">Consumer&lt;UserProvider&gt;</span>
+        <span style="top: 86%; left: 32%;">StatelessWidget vs StatefulWidget</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 02 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Dart & Flutter Fundamentals</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-cyan">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="#38bdf8">
+                        <path d="M14.314 0L2.3 12 6 15.7 21.686 0h-7.372zM14.314 11.029L8.343 17 12 20.657l6-6-3.686-3.628zM14.314 24h7.372l-5.686-5.686-3.686 3.657 2 2.029z"/>
+                    </svg>
+                </div>
+                <div class="hero-text">
+                    <h1>Cross-Platform Apps with Flutter & Dart</h1>
+                    <p>Build natively compiled, beautiful mobile applications for both Android and iOS from a single codebase with sub-second hot reload.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Single Codebase</strong>
+                    <span>Write once in Dart and deploy natively to iOS, Android, Web, and Desktop.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Widget-Centric UI</strong>
+                    <span>Everything is a widget. Build reactive layouts using composable Column, Row, Stack & Container.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>State Management</strong>
+                    <span>Separate UI presentation from business logic using Provider, Riverpod, or Bloc.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Sub-Second Hot Reload</strong>
+                    <span>See UI modifications instantly on real devices without recompiling or losing state.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Essential Flutter Architecture</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: StatelessWidget vs StatefulWidget -->
+                <div class="topic-card">
+                    <h3>1. StatelessWidget vs StatefulWidget</h3>
+                    <p>Stateless widgets are immutable and never change once built. Stateful widgets maintain mutable state across rebuild cycles.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • CounterWidget.dart</div>
+                        <pre><code>import 'package:flutter/material.dart';
+
+class CounterApp extends StatefulWidget {
+  const CounterApp({super.key});
+
+  @override
+  State&lt;CounterApp&gt; createState() =&gt; _CounterAppState();
+}
+
+class _CounterAppState extends State&lt;CounterApp&gt; {
+  int _counter = 0;
+
+  void _increment() {
+    setState(() {
+      _counter++; // Triggers build() method rerun
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: _increment,
+      child: Text('Count: $_counter'),
+    );
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Dart Sound Null Safety & Async -->
+                <div class="topic-card">
+                    <h3>2. Dart Null Safety & Async/Await</h3>
+                    <p>Dart provides sound null safety and native asynchronous primitives (<code>Future</code>, <code>async</code>, <code>await</code>, and <code>Stream</code>).</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • AsyncService.dart</div>
+                        <pre><code>import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class ApiClient {
+  Future&lt;Map&lt;String, dynamic&gt;&gt; fetchUser(String id) async {
+    final url = Uri.parse('https://api.example.com/users/$id');
+    final response = await http.get(url);
+
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body) as Map&lt;String, dynamic&gt;;
+    } else {
+      throw Exception('Failed to load user profile');
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Reactive Layouts with Flex & Stack -->
+                <div class="topic-card">
+                    <h3>3. Composable Layouts (Row, Column, Stack)</h3>
+                    <p>Flutter controls every pixel on the canvas using its rendering engine. Master <code>Column</code>, <code>Row</code>, and <code>Expanded</code> to create fluid responsive designs.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Flutter • LayoutDemo.dart</div>
+                        <pre><code>Widget buildProfileCard() {
+  return Card(
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    child: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Row(
+        children: [
+          const CircleAvatar(radius: 28, child: Icon(Icons.person)),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text('Alex Miller', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text('Mobile Developer', style: TextStyle(color: Colors.grey)),
+              ],
+            ),
+          ),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.chevron_right)),
+        ],
+      ),
+    ),
+  );
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: State Management Patterns -->
+                <div class="topic-card">
+                    <h3>4. State Management with Provider / Riverpod</h3>
+                    <p>Passing state down deeply nested widget trees via constructors causes prop drilling. Use Providers or Bloc for scalable global state.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • AppProvider.dart</div>
+                        <pre><code>import 'package:flutter/foundation.dart';
+
+class CartProvider extends ChangeNotifier {
+  final List&lt;String&gt; _items = [];
+
+  List&lt;String&gt; get items =&gt; List.unmodifiable(_items);
+
+  void addItem(String item) {
+    _items.add(item);
+    notifyListeners(); // Tells watching widgets to rebuild
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand the Lifecycle of a StatefulWidget</h4>
+                            <p>Know the sequence: <code>createState()</code> -> <code>initState()</code> -> <code>didChangeDependencies()</code> -> <code>build()</code> -> <code>dispose()</code>.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Master Asynchronous Dart with FutureBuilder & StreamBuilder</h4>
+                            <p>Handle asynchronous snapshot states (Loading, HasData, HasError) cleanly in your UI widgets.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Build Responsive Mobile Layouts with MediaQuery & LayoutBuilder</h4>
+                            <p>Support both phone and tablet screen dimensions seamlessly.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Implement Global App State with Provider or Riverpod</h4>
+                            <p>Avoid rebuilding unnecessary widget subtrees and maintain high 60fps / 120fps UI performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Which method should be used in a `StatefulWidget` to cancel network streams and animations before widget removal?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">initState()</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="dispose() is called when the State object is removed permanently, making it the appropriate place to cancel streams and animation controllers to avoid memory leaks.">dispose()</div>
+                        <div class="quiz-opt" data-correct="false">build()</div>
+                        <div class="quiz-opt" data-correct="false">setState()</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Why does Flutter achieve near-native performance compared to older web-view based hybrid frameworks?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">It executes HTML inside a hidden Chromium WebView</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Flutter draws its own UI widgets directly onto the canvas using Skia/Impeller and compiles Dart straight to native ARM machine code.">It compiles to native ARM machine code and draws UI directly on canvas</div>
+                        <div class="quiz-opt" data-correct="false">It uses JavaScript bridge for each layout frame</div>
+                        <div class="quiz-opt" data-correct="false">It only runs on Android devices</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Flutter Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What are Keys in Flutter and when should you use them?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Keys preserve the state of widgets when they are reordered or moved in the widget tree. Common keys include <code>ValueKey</code>, <code>ObjectKey</code>, and <code>GlobalKey</code>. They are essential when rendering dynamic lists where items can be reordered, deleted, or animated.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is the difference between `mainAxisAlignment` and `crossAxisAlignment`?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        For a <code>Row</code>, the main axis is horizontal and the cross axis is vertical. For a <code>Column</code>, the main axis is vertical and the cross axis is horizontal. <code>mainAxisAlignment</code> distributes children along the primary direction, while <code>crossAxisAlignment</code> aligns them perpendicular to it.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How does Flutter Hot Reload work?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Hot Reload injects updated source code into the running Dart Virtual Machine (VM). The VM re-evaluates the widget tree via <code>build()</code> without restarting the app or resetting state, allowing rapid UI iteration.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.flutter.dev/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Official Documentation</h4>
+                        <span>Google Flutter guides & widget catalog</span>
+                    </div>
+                </a>
+
+                <a href="https://dart.dev/guides" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="res-info">
+                        <h4>Dart Language Tour</h4>
+                        <span>Sound null safety & language syntax</span>
+                    </div>
+                </a>
+
+                <a href="mobile-coding-practice.html?category=dart-flutter" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>25 Dart & Flutter Exercises</h4>
+                        <span>Practice in 100 Coding Practice Lab</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="java-kotlin-fundamentals.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Java & Kotlin</span>
+            </a>
+            <a href="mobile-oop-fundamentals.html" class="btn-nav-next">
+                <span>Next Module: Mobile OOP</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="mobile-module.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

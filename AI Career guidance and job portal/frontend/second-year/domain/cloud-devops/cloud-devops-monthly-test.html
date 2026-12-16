@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030712">
+    <title>Cloud &amp; DevOps Monthly Assessment | 2nd Year Industry Track</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cloud-devops.css">
+    <style>
+        .monthly-layout-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 20px 80px;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        .monthly-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: rgba(10, 20, 42, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-cloud);
+            border-radius: 16px;
+            margin-bottom: 28px;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--cyan), #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #030712;
+            font-size: 18px;
+        }
+
+        .nav-link-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn-link {
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn-link:hover {
+            background: rgba(0, 217, 255, 0.15);
+            border-color: var(--cyan);
+            color: #fff;
+        }
+
+        /* Hero */
+        .monthly-hero {
+            text-align: center;
+            margin-bottom: 36px;
+            padding: 30px 20px;
+            background: radial-gradient(circle at 50% 30%, rgba(0, 217, 255, 0.08), transparent 70%);
+        }
+
+        .monthly-hero-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: rgba(0, 217, 255, 0.12);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--cyan);
+            margin-bottom: 16px;
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.25);
+        }
+
+        .monthly-hero h1 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .monthly-hero p {
+            font-size: 15px;
+            color: var(--text-dim);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Month Cards Grid */
+        .months-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .month-select-card {
+            background: var(--cloud-card);
+            border: 1px solid var(--border-cloud);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-select-card:hover {
+            background: var(--cloud-card-hover);
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), var(--border-cloud-glow);
+        }
+
+        .month-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(0, 217, 255, 0.15);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            display: inline-block;
+        }
+
+        .month-topic-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .month-topic-list li {
+            font-size: 12.5px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .month-topic-list li i {
+            color: var(--cyan);
+            font-size: 10px;
+        }
+
+        /* Test Section */
+        #testSection {
+            display: none;
+        }
+
+        .test-screen-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .test-screen-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .test-card-main {
+            background: var(--cloud-card);
+            border: 1px solid var(--border-cloud);
+            border-radius: 18px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 520px;
+        }
+
+        .question-option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            font-size: 14.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 12px;
+        }
+
+        .question-option-item:hover {
+            background: rgba(0, 217, 255, 0.08);
+            border-color: rgba(0, 217, 255, 0.3);
+        }
+
+        .question-option-item.selected {
+            background: rgba(0, 217, 255, 0.16);
+            border-color: var(--cyan);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(0, 217, 255, 0.2);
+        }
+
+        .option-key-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
+        .q-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .q-nav-cell {
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-dim);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .q-nav-cell:hover {
+            border-color: var(--cyan);
+            color: #fff;
+        }
+
+        .q-nav-cell.current {
+            border-color: var(--cyan);
+            background: rgba(0, 217, 255, 0.2);
+            color: #fff;
+        }
+
+        .q-nav-cell.answered {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--emerald);
+            color: #a7f3d0;
+        }
+
+        /* Result View */
+        #resultCard {
+            display: none;
+            background: var(--cloud-card);
+            border: 1px solid var(--border-cloud);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-quiz-mode="monthly">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+        <div class="orb orb-purple"></div>
+    </div>
+
+    <!-- Floating Background Particles -->
+    <div class="floating-particles" aria-hidden="true">
+        <span>&lt;Month 1: Linux /proc&gt;</span>
+        <span>docker run -p 8080:80</span>
+        <span>kubectl scale deploy/web --replicas=5</span>
+        <span>aws s3 cp s3://backup/ .</span>
+        <span>terraform apply</span>
+        <span>prometheus.yaml: 9090</span>
+    </div>
+
+    <div class="monthly-layout-container">
+
+        <!-- Topbar -->
+        <header class="monthly-header-bar">
+            <a class="brand-link" href="cloud-devops.html">
+                <div class="brand-icon-box"><i class="fa-solid fa-cloud"></i></div>
+                <div>
+                    <div>Cloud &amp; DevOps Track</div>
+                    <div style="font-size: 11px; color: var(--cyan); font-weight: 500;">Monthly Checkpoint Assessments</div>
+                </div>
+            </a>
+
+            <nav class="nav-link-group">
+                <a class="nav-btn-link" href="cloud-devops-coding-practice.html">
+                    <i class="fa-solid fa-code" style="color: var(--cyan);"></i>
+                    <span>100 Coding Lab</span>
+                </a>
+                <a class="nav-btn-link" href="cloud-devops-weekly-test.html">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Weekly Tests</span>
+                </a>
+                <a class="nav-btn-link" href="cloud-devops-roadmap.html">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Roadmap</span>
+                </a>
+                <a class="nav-btn-link" href="cloud-devops.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Hub</span>
+                </a>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="monthly-hero" id="heroBanner">
+            <div class="monthly-hero-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <h1>Cloud &amp; DevOps Monthly Assessment</h1>
+            <p>
+                12 comprehensive monthly benchmark exams · 50 industry questions per month · 35-minute timed simulation
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 16px; flex-wrap: wrap;">
+                <span class="badge-tag badge-category"><i class="fa-solid fa-shield-halved"></i> 100% Real Scenarios</span>
+                <span class="badge-tag badge-level"><i class="fa-solid fa-stopwatch"></i> 35 Mins / Exam</span>
+                <span class="badge-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 11.5px; padding: 4px 10px; border-radius: 20px;">
+                    <i class="fa-solid fa-bolt"></i> +500 XP per Mastered Month
+                </span>
+            </div>
+        </section>
+
+        <!-- Month Selection Screen -->
+        <section id="monthSelection">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h2 style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px;">Choose a Monthly Assessment</h2>
+                    <p style="font-size: 13.5px; color: var(--text-dim); margin: 0;">Select any month from your 2nd Year Cloud &amp; DevOps learning track</p>
+                </div>
+            </div>
+
+            <div class="months-select-grid" id="monthsGridContainer">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Live Exam Arena Screen -->
+        <section id="testSection">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <button class="nav-btn-link" onclick="exitToMonthSelection()" style="cursor: pointer;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back to Months</span>
+                </button>
+
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="padding: 6px 14px; border-radius: 10px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="examTimer">35:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Header -->
+            <div style="background: var(--cloud-card); border: 1px solid var(--border-cloud); border-radius: 16px; padding: 18px 24px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                <div>
+                    <span class="month-badge" id="examMonthBadge">Month 1</span>
+                    <h2 style="font-size: 18px; font-weight: 800; color: #fff; margin: 4px 0 0;" id="examTitle">Linux Foundations &amp; Systems</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <span style="font-size: 13.5px; color: var(--text-dim);">
+                        Question <strong id="currentQuestionNum" style="color: #fff;">1</strong> of <strong style="color: #fff;" id="totalQuestionsNum">50</strong>
+                    </span>
+                    <div style="width: 140px; height: 8px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden;">
+                        <div id="examProgressBar" style="width: 2%; height: 100%; background: linear-gradient(90deg, var(--cyan), #3b82f6); transition: width 0.3s ease;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layout: Question Card (Left) + Navigator Grid (Right) -->
+            <div class="test-screen-layout">
+                <div class="test-card-main">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                            <span style="font-size: 12px; font-family: 'Fira Code', monospace; color: var(--cyan); text-transform: uppercase;">
+                                <i class="fa-solid fa-terminal"></i> QUESTION <span id="qDisplayIndex">1</span>
+                            </span>
+                            <span class="badge-tag badge-category">Scenario Question</span>
+                        </div>
+
+                        <h3 id="questionText" style="font-size: 18px; font-weight: 700; color: #fff; line-height: 1.5; margin-bottom: 24px;">
+                            Loading question...
+                        </h3>
+
+                        <div id="optionsContainer">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation Action Buttons -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+                        <button class="nav-btn-link" id="prevBtn" onclick="navigateQuestion(-1)">
+                            <i class="fa-solid fa-arrow-left"></i> Previous
+                        </button>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="nav-btn-link" id="nextBtn" onclick="navigateQuestion(1)" style="background: rgba(0, 217, 255, 0.15); border-color: var(--cyan); color: #fff;">
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="nav-btn-link" id="submitExamBtn" onclick="submitMonthlyAssessment()" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; color: #fff; font-weight: 700;">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Assessment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Question Navigator Matrix -->
+                <div style="background: var(--cloud-card); border: 1px solid var(--border-cloud); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="font-size: 14px; font-weight: 700; color: #fff; margin: 0;">Question Navigator</h4>
+                        <span style="font-size: 11px; color: var(--text-dim);" id="answeredCountLabel">0 / 50 Answered</span>
+                    </div>
+
+                    <div class="q-nav-grid" id="questionNavGrid">
+                        <!-- Populated with 50 clickable chips -->
+                    </div>
+
+                    <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; display: flex; justify-content: space-around; font-size: 11.5px; color: var(--text-dim);">
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(16, 185, 129, 0.4); border: 1px solid var(--emerald); display: inline-block;"></span> Answered
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(0, 217, 255, 0.3); border: 1px solid var(--cyan); display: inline-block;"></span> Current
+                        </span>
+                        <span style="display: flex; align-items: center; gap: 6px;">
+                            <span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: inline-block;"></span> Unanswered
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="resultCard">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 217, 255, 0.15); border: 2px solid var(--cyan); display: inline-flex; align-items: center; justify-content: center; font-size: 38px; color: var(--cyan); margin-bottom: 20px; box-shadow: 0 0 35px rgba(0, 217, 255, 0.3);">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 6px;" id="resultStatusHeading">
+                Assessment Completed!
+            </h2>
+            <p style="font-size: 14.5px; color: var(--text-dim); margin-bottom: 24px;" id="resultFeedbackText">
+                Great job completing your monthly benchmark assessment.
+            </p>
+
+            <div style="display: flex; justify-content: center; gap: 24px; margin-bottom: 30px; flex-wrap: wrap;">
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px 24px; min-width: 140px;">
+                    <span style="font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 4px;">Score</span>
+                    <strong style="font-size: 28px; color: var(--cyan);" id="scoreDisplay">0 / 50</strong>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px 24px; min-width: 140px;">
+                    <span style="font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 4px;">Accuracy</span>
+                    <strong style="font-size: 28px; color: var(--emerald);" id="accuracyDisplay">0%</strong>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 16px 24px; min-width: 140px;">
+                    <span style="font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 4px;">XP Earned</span>
+                    <strong style="font-size: 28px; color: #fbbf24;" id="xpEarnedDisplay">+0 XP</strong>
+                </div>
+            </div>
+
+            <!-- Review Wrong Answers Accordion Section -->
+            <div id="reviewContainer" style="text-align: left; margin-bottom: 30px; max-height: 420px; overflow-y: auto; padding-right: 8px;">
+                <!-- Populated dynamically with answer review list -->
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                <button class="nav-btn-link" onclick="retakeCurrentMonth()" style="background: rgba(0, 217, 255, 0.15); border-color: var(--cyan); color: #fff; padding: 10px 22px; cursor: pointer;">
+                    <i class="fa-solid fa-rotate-right"></i> Retake Assessment
+                </button>
+                <button class="nav-btn-link" onclick="exitToMonthSelection()" style="padding: 10px 22px; cursor: pointer;">
+                    <i class="fa-solid fa-layer-group"></i> Back to Month Grid
+                </button>
+                <button class="nav-btn-link" onclick="window.location.href='cloud-devops.html'" style="padding: 10px 22px; cursor: pointer;">
+                    <i class="fa-solid fa-house"></i> DevOps Dashboard
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="cloud-devops-monthly-test-data.js"></script>
+    <script src="cloud-devops-monthly-test.js"></script>
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>52-Week Learning Planner | Data Science &amp; Analytics</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="datascience.css">
+    <style>
+        #plannerWeeksContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 640px) {
+            #plannerWeeksContainer {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .planner-week-card {
+            background: rgba(14, 25, 54, 0.84);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--border-radius-card);
+            padding: 22px;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 8px 24px rgba(2, 6, 23, 0.4);
+        }
+
+        .planner-week-card:hover {
+            border-color: rgba(0, 217, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 217, 255, 0.14);
+        }
+
+        .planner-week-card.completed {
+            border-color: rgba(0, 245, 160, 0.48);
+            background: rgba(10, 24, 52, 0.9);
+        }
+
+        .planner-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .planner-badges-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .planner-phase-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .planner-phase-pill.phase-1 {
+            background: rgba(0, 245, 160, 0.14);
+            color: #6ee7b7;
+            border: 1px solid rgba(0, 245, 160, 0.35);
+        }
+
+        .planner-phase-pill.phase-2 {
+            background: rgba(0, 217, 255, 0.14);
+            color: #67e8f9;
+            border: 1px solid rgba(0, 217, 255, 0.35);
+        }
+
+        .planner-phase-pill.phase-3 {
+            background: rgba(139, 92, 246, 0.18);
+            color: #ddd6fe;
+            border: 1px solid rgba(139, 92, 246, 0.38);
+        }
+
+        .planner-phase-pill.phase-4 {
+            background: rgba(245, 158, 11, 0.16);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.36);
+        }
+
+        .week-checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 6px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-sub);
+            line-height: 1.45;
+        }
+
+        .checklist-item i {
+            color: var(--emerald);
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .planner-actions-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid rgba(56, 189, 248, 0.12);
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-emerald"></div>
+    </div>
+
+    <!-- Blinking Stars & Data Nodes Layer -->
+    <div class="stars-field" aria-hidden="true">
+        <div class="star star-cyan" style="top: 8%; left: 12%; width: 5px; height: 5px; animation-delay: 0.2s;"></div>
+        <div class="star star-emerald" style="top: 18%; left: 78%; width: 6px; height: 6px; animation-delay: 0.8s;"></div>
+        <div class="star star-purple" style="top: 28%; left: 35%; width: 4px; height: 4px; animation-delay: 1.4s;"></div>
+        <div class="star star-amber" style="top: 42%; left: 88%; width: 5px; height: 5px; animation-delay: 0.5s;"></div>
+        <div class="star star-cyan" style="top: 55%; left: 6%; width: 6px; height: 6px; animation-delay: 1.8s;"></div>
+        <div class="star star-emerald" style="top: 68%; left: 65%; width: 4px; height: 4px; animation-delay: 1.1s;"></div>
+        <div class="star star-purple" style="top: 79%; left: 22%; width: 5px; height: 5px; animation-delay: 2.1s;"></div>
+        <div class="star star-amber" style="top: 86%; left: 92%; width: 4px; height: 4px; animation-delay: 0.3s;"></div>
+        <div class="star star-cyan" style="top: 92%; left: 45%; width: 6px; height: 6px; animation-delay: 1.6s;"></div>
+        <div class="star star-emerald" style="top: 38%; left: 48%; width: 5px; height: 5px; animation-delay: 2.4s;"></div>
+        <div class="star star-purple" style="top: 14%; left: 94%; width: 4px; height: 4px; animation-delay: 0.9s;"></div>
+        <div class="star star-cyan" style="top: 62%; left: 38%; width: 5px; height: 5px; animation-delay: 1.3s;"></div>
+    </div>
+
+    <div class="particles" aria-hidden="true">
+        <span>&lt;52-Week Curriculum Roadmap&gt;</span>
+        <span>Python</span>
+        <span>SQL</span>
+        <span>EDA</span>
+        <span>Power BI</span>
+        <span>Machine Learning</span>
+    </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header" onclick="window.location.href='datascience.html'">
+                <div class="portal-logo-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="portal-brand-text">
+                    <h2>Data Science</h2>
+                    <span>&amp; Data Analytics</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item" onclick="window.location.href='datascience.html'">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-roadmap.html'">
+                        <i class="fa-solid fa-road"></i>
+                        <span>Visual Roadmap</span>
+                    </li>
+                    <li class="nav-item active" onclick="window.location.href='datascience-weekly-planner.html'">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>52-Week Planner</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-resources.html'">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Study Materials</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-sql-practice.html'">
+                        <i class="fa-solid fa-database"></i>
+                        <span>SQL Query Solver</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-weekly-test.html'">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Weekly Tests (52)</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../fullstack/aptitude-practice.html'">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Aptitude Arena (3,000+)</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../fullstack/technical-interview.html'">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Technical Interview (720 Qs)</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../fullstack/hr-interview.html'">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>HR Interview (18 Cos)</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-interview.html'">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Data Science Interview</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-projects.html'">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Portfolio Projects</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../../domain-dashboard.html'">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Domain Dashboard</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb-trail">
+                        <a href="datascience.html">Data Science</a>
+                        <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                        <span class="current">52-Week Academic &amp; Career Roadmap Planner</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="streak-pill">
+                        <i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i>
+                        <span>Completed: <strong id="plannerCompletedCount">0</strong> / 52 Wks</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <section class="domain-hero-banner" style="padding: 28px 32px; margin-bottom: 24px;">
+                    <div class="hero-tagline">
+                        <span class="pulse-dot"></span>
+                        <span>Complete 2nd Year Syllabus</span>
+                    </div>
+                    <h1>52-Week Learning <span>Planner</span></h1>
+                    <p>
+                        A systematic week-by-week curriculum taking you from zero to job-ready in Data Science &amp; Data Analytics.
+                        Mark weeks as completed, track your study tasks, and jump directly to topic tests.
+                    </p>
+                </section>
+
+                <!-- Filter Controls -->
+                <div class="resource-filter-bar">
+                    <div class="filter-tab-pills">
+                        <button class="resource-tab-btn active" data-phase="all" onclick="filterPlanner(this, 'all')">All 52 Weeks</button>
+                        <button class="resource-tab-btn" data-phase="1" onclick="filterPlanner(this, 1)">Phase 1: Python &amp; Math</button>
+                        <button class="resource-tab-btn" data-phase="2" onclick="filterPlanner(this, 2)">Phase 2: Pandas &amp; EDA</button>
+                        <button class="resource-tab-btn" data-phase="3" onclick="filterPlanner(this, 3)">Phase 3: SQL &amp; BI</button>
+                        <button class="resource-tab-btn" data-phase="4" onclick="filterPlanner(this, 4)">Phase 4: ML &amp; Career</button>
+                    </div>
+
+                    <div class="search-box-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="plannerSearchInput" placeholder="Search weekly topics..." oninput="searchPlanner()">
+                    </div>
+                </div>
+
+                <!-- Weeks List -->
+                <div id="plannerWeeksContainer">
+                    <!-- Populated dynamically -->
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-notice" id="toastNotice">
+        <i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i>
+        <span id="toastNoticeMsg">Success</span>
+    </div>
+
+    <script src="datascience-data.js"></script>
+    <script src="datascience-weekly-planner.js"></script>
+
+</body>
+</html>

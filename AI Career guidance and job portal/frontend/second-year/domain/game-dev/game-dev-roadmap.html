@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>52-Week Visual Roadmap | Game Dev & AR/VR Engineering</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="game-dev.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        .roadmap-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 18px 24px 60px;
+        }
+
+        .roadmap-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: rgba(13, 19, 48, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(80, 75, 150, 0.4);
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .roadmap-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .roadmap-brand h2 {
+            font-family: var(--font-heading);
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .roadmap-brand span {
+            font-size: 11.5px;
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        .roadmap-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .roadmap-hero {
+            text-align: center;
+            padding: 24px 20px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .roadmap-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 16px;
+            box-shadow: 0 0 16px rgba(0, 210, 255, 0.25);
+        }
+
+        .roadmap-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .roadmap-hero h1 span {
+            background: linear-gradient(135deg, #00d2ff 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .roadmap-hero p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* Stats Row */
+        .roadmap-stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .r-stat-box {
+            background: rgba(13, 19, 48, 0.85);
+            border: 1px solid rgba(80, 75, 150, 0.35);
+            border-radius: 14px;
+            padding: 12px 22px;
+            min-width: 150px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .r-stat-box strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--neon-cyan);
+        }
+
+        .r-stat-box span {
+            font-size: 11.5px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        /* Phase Filter Tabs */
+        .phase-tabs-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 36px 0 30px;
+        }
+
+        .phase-pill {
+            background: rgba(13, 19, 48, 0.8);
+            border: 1px solid rgba(80, 75, 150, 0.4);
+            color: #94a3b8;
+            padding: 9px 20px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .phase-pill:hover {
+            color: #ffffff;
+            border-color: var(--neon-cyan);
+            transform: translateY(-1px);
+        }
+
+        .phase-pill.active {
+            background: linear-gradient(135deg, #00d2ff, #6366f1);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 0 16px rgba(0, 210, 255, 0.4);
+        }
+
+        /* Timeline Milestone Cards */
+        .timeline-milestones-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .milestone-card {
+            background: linear-gradient(180deg, rgba(14, 20, 52, 0.95), rgba(8, 12, 36, 0.98));
+            border: 1px solid rgba(80, 75, 150, 0.4);
+            border-radius: 20px;
+            padding: 24px 28px;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            position: relative;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+        }
+
+        .milestone-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 210, 255, 0.6);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .milestone-card.is-completed {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: linear-gradient(180deg, rgba(16, 30, 52, 0.95), rgba(8, 20, 36, 0.98));
+        }
+
+        .m-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            box-shadow: 0 0 16px rgba(0, 210, 255, 0.35);
+        }
+
+        .m-content-col {
+            flex: 1;
+        }
+
+        .m-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .m-badges-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .week-chip {
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            color: #00d2ff;
+        }
+
+        .phase-chip {
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #c084fc;
+        }
+
+        .milestone-card h3 {
+            font-family: var(--font-heading);
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .milestone-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .m-topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px 18px;
+        }
+
+        .m-topic-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: #e2e8f0;
+        }
+
+        .m-topic-item i {
+            font-size: 11px;
+            color: var(--neon-cyan);
+        }
+
+        .m-footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .m-deliverable {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+
+        .m-deliverable strong {
+            color: var(--neon-gold);
+        }
+
+        .m-actions-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-check-milestone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+        }
+
+        .btn-check-milestone:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .btn-check-milestone.checked {
+            background: #10b981;
+            border-color: #10b981;
+            color: #000000;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-m-action {
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            color: var(--neon-cyan);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-m-action:hover {
+            background: var(--neon-cyan);
+            color: #000000;
+            box-shadow: 0 0 14px rgba(0, 210, 255, 0.4);
+        }
+
+        /* Light Theme Adaptation */
+        body.light-theme .roadmap-navbar {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(203, 213, 225, 0.8);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-theme .roadmap-brand h2 {
+            color: #0f172a;
+        }
+
+        body.light-theme .roadmap-hero h1 {
+            color: #0f172a;
+        }
+
+        body.light-theme .roadmap-hero p {
+            color: #475569;
+        }
+
+        body.light-theme .r-stat-box {
+            background: #ffffff;
+            border-color: rgba(203, 213, 225, 0.8);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        body.light-theme .r-stat-box span {
+            color: #64748b;
+        }
+
+        body.light-theme .phase-pill {
+            background: #ffffff;
+            border-color: rgba(203, 213, 225, 0.8);
+            color: #64748b;
+        }
+
+        body.light-theme .milestone-card {
+            background: #ffffff;
+            border-color: rgba(203, 213, 225, 0.8);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        body.light-theme .milestone-card h3 {
+            color: #0f172a;
+        }
+
+        body.light-theme .milestone-card p {
+            color: #475569;
+        }
+
+        body.light-theme .m-topics-grid {
+            background: #f8fafc;
+            border-color: rgba(203, 213, 225, 0.6);
+        }
+
+        body.light-theme .m-topic-item {
+            color: #334155;
+        }
+
+        body.light-theme .m-footer-row {
+            border-top-color: rgba(203, 213, 225, 0.8);
+        }
+
+        body.light-theme .m-deliverable {
+            color: #334155;
+        }
+
+        body.light-theme .btn-check-milestone {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Canvas for Floating Cyber Particles & Click Sparkle Bursts -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <!-- Ambient Glowing Orbs Background -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-pink"></div>
+    </div>
+
+    <div class="roadmap-container">
+        <!-- TOP NAVBAR -->
+        <header class="roadmap-navbar">
+            <a href="game-dev.html" class="roadmap-brand">
+                <img src="assets/sidebar_brand_logo.png" alt="Logo" class="nav-logo-img" style="width: 44px; height: 44px; object-fit: contain;">
+                <div>
+                    <h2>Game Dev & AR/VR Curriculum Roadmap</h2>
+                    <span>52-Week Comprehensive Master Blueprint • 2nd Year Engineering</span>
+                </div>
+            </a>
+
+            <div class="roadmap-nav-actions">
+                <a href="game-dev.html" class="nav-link" style="padding: 8px 14px; text-decoration: none; border-radius: 10px; background: rgba(255,255,255,0.04); color: #cbd5e1; font-size: 13px; font-weight: 600;">
+                    <i class="fa-solid fa-house"></i> Hub
+                </a>
+                <a href="game-dev-coding-practice.html" class="nav-link" style="padding: 8px 14px; text-decoration: none; border-radius: 10px; background: rgba(255,255,255,0.04); color: #cbd5e1; font-size: 13px; font-weight: 600;">
+                    <i class="fa-solid fa-code"></i> Coding Lab
+                </a>
+                <a href="game-dev-project.html" class="nav-link" style="padding: 8px 14px; text-decoration: none; border-radius: 10px; background: rgba(255,255,255,0.04); color: #cbd5e1; font-size: 13px; font-weight: 600;">
+                    <i class="fa-solid fa-rocket"></i> Projects
+                </a>
+
+                <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span class="theme-text">Cyber Dark</span>
+                </button>
+
+                <div class="user-account-capsule">
+                    <div class="user-avatar-badge">V</div>
+                    <div class="user-details-mini">
+                        <span class="user-name">Vinothini K</span>
+                        <span class="user-role">2nd Year • Game Dev</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="roadmap-hero">
+            <div class="roadmap-badge">
+                <i class="fa-solid fa-route"></i> 52-Week Step-by-Step Learning Pathway
+            </div>
+            <h1>From Novice to AAA & XR<br><span>Gameplay Systems Architect</span></h1>
+            <p>Master linear algebra, game physics, Unity C#, Unreal Engine 5 C++, spatial OpenXR computing, HLSL shaders, and client-server multiplayer networking. Track your weekly milestones and build an industry-ready portfolio.</p>
+
+            <div class="roadmap-stats-row">
+                <div class="r-stat-box">
+                    <strong>52</strong>
+                    <span>Total Weeks</span>
+                </div>
+                <div class="r-stat-box">
+                    <strong>4</strong>
+                    <span>Core Phases</span>
+                </div>
+                <div class="r-stat-box">
+                    <strong id="completedMilestonesStat">0 / 8</strong>
+                    <span>Milestones Mastered</span>
+                </div>
+                <div class="r-stat-box">
+                    <strong id="xpEarnedStat" style="color: var(--neon-gold);">1,250 XP</strong>
+                    <span>Total XP Earned</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE FILTER TABS -->
+        <div class="phase-tabs-row">
+            <button class="phase-pill active" onclick="filterMilestones('all')">All 52 Weeks (8 Milestones)</button>
+            <button class="phase-pill" onclick="filterMilestones('p1')">Phase 1: Math & C# / C++ (W1-12)</button>
+            <button class="phase-pill" onclick="filterMilestones('p2')">Phase 2: Physics & Architecture (W13-26)</button>
+            <button class="phase-pill" onclick="filterMilestones('p3')">Phase 3: Spatial AR/VR & Shaders (W27-40)</button>
+            <button class="phase-pill" onclick="filterMilestones('p4')">Phase 4: Multiplayer & Launch (W41-52)</button>
+        </div>
+
+        <!-- TIMELINE MILESTONES CONTAINER -->
+        <div class="timeline-milestones-grid" id="milestonesContainer">
+            <!-- Dynamically populated via JS below -->
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="game-dev.js"></script>
+    <script src="game-dev-particles.js"></script>
+    <script>
+        const roadmapMilestones = [
+            {
+                id: 1,
+                phase: "p1",
+                phaseName: "Phase 1: Math & Scripting Core",
+                weeks: "Weeks 1 - 6",
+                title: "3D Vector Math, Transformations & Game Loop Foundations",
+                desc: "Establish firm mastery of vector algebra, dot and cross products, quaternions for gimbal lock-free rotations, and deterministic tick loops in Unity and Unreal Engine.",
+                icon: "fa-solid fa-compass-drafting",
+                color: "#00d2ff",
+                topics: [
+                    "Vector3 Magnitude, Normalization & Projections",
+                    "Dot Product: FOV & Surface Lighting",
+                    "Cross Product: Normal Vectors & Tangent Spaces",
+                    "Quaternions, Euler Angles & SLERP Interpolation",
+                    "Variable vs Fixed Timestep Game Loops",
+                    "Coordinate Spaces: World vs Local vs View"
+                ],
+                deliverable: "Custom 3D Vector Math Library & Kinematic Controller",
+                practiceUrl: "game-dev-coding-practice.html?cat=Vector Math & Physics",
+                testUrl: "game-dev-weekly-test.html"
+            },
+            {
+                id: 2,
+                phase: "p1",
+                phaseName: "Phase 1: Math & Scripting Core",
+                weeks: "Weeks 7 - 12",
+                title: "Object-Oriented Architecture, Events & C# / C++ Gameplay Code",
+                desc: "Deep-dive into game architecture patterns: Observer, Command, State, Object Pooling, and ScriptableObject architecture in Unity C# or Actor Components in Unreal C++.",
+                icon: "fa-solid fa-code",
+                color: "#38bdf8",
+                topics: [
+                    "C# Delegates, Actions & C++ Dynamic Multicast Delegates",
+                    "ScriptableObject Architecture & Modular Data Containers",
+                    "Zero-GC Object Pooling for Projectiles & Decals",
+                    "Command Pattern for Undo/Redo & Input Buffering",
+                    "Component-Based Gameplay Architecture",
+                    "Profiling CPU Frame Spikes in Unity Profiler & Unreal Unreal Insights"
+                ],
+                deliverable: "Modular Combat Input & Event Bus System",
+                practiceUrl: "game-dev-coding-practice.html?cat=Unity & C# Scripting",
+                testUrl: "game-dev-weekly-test.html"
+            },
+            {
+                id: 3,
+                phase: "p2",
+                phaseName: "Phase 2: Physics & Architecture",
+                weeks: "Weeks 13 - 19",
+                title: "Rigidbody Physics, Collision Detection & Character Dynamics",
+                desc: "Master PhysX / Chaos solvers, continuous collision detection (CCD), raycasts, capsule colliders, physics materials, bouncing restitution, and kinematic triggers.",
+                icon: "fa-solid fa-atom",
+                color: "#8b5cf6",
+                topics: [
+                    "Euler Integration & Verlet Velocity Solvers",
+                    "Raycast Sweeps vs Continuous Collision Detection",
+                    "Custom Rigidbody Character Controllers (Slide on Slopes)",
+                    "Joint Constraints: Hinge, Configurable & Ragdolls",
+                    "Physics Layers, Collision Matrices & Trigger Zones",
+                    "Vehicle Physics & Suspension Spring Dampers"
+                ],
+                deliverable: "Playable 3D Hovercraft & Platformer Rig",
+                practiceUrl: "game-dev-coding-practice.html?cat=Vector Math & Physics",
+                testUrl: "game-dev-monthly-test.html"
+            },
+            {
+                id: 4,
+                phase: "p2",
+                phaseName: "Phase 2: Physics & Architecture",
+                weeks: "Weeks 20 - 26",
+                title: "AI Pathfinding, Navigation Meshes & Finite State Machines",
+                desc: "Implement intelligent NPC behavior using A* pathfinding, NavMesh dynamic obstacle carving, behavior trees, finite state machines, and sensory detection cones.",
+                icon: "fa-solid fa-robot",
+                color: "#a855f7",
+                topics: [
+                    "A* (A-Star) Pathfinding on 2D Grids and 3D Polygons",
+                    "NavMesh Baking, Agent Avoidance & Off-Mesh Links",
+                    "Hierarchical Finite State Machines (FSM)",
+                    "Behavior Trees: Composites, Decorators & Blackboards",
+                    "Vision Cones & Hearing Audio Perception Systems",
+                    "Crowd Simulation & Flocking Boids Algorithms"
+                ],
+                deliverable: "Procedural Dungeon with Patrolling & Chasing AI Squads",
+                practiceUrl: "game-dev-coding-practice.html?cat=Unreal Engine & C++",
+                testUrl: "game-dev-weekly-test.html"
+            },
+            {
+                id: 5,
+                phase: "p3",
+                phaseName: "Phase 3: Spatial AR/VR & Shaders",
+                weeks: "Weeks 27 - 33",
+                title: "Spatial Computing, OpenXR & 6-DoF Virtual Reality Immersion",
+                desc: "Build immersive virtual reality titles targeting Meta Quest and Apple Vision Pro using OpenXR, XR Interaction Toolkit, 6-DoF grab physics, and 90 FPS rendering budgets.",
+                icon: "fa-solid fa-vr-cardboard",
+                color: "#ec4899",
+                topics: [
+                    "OpenXR Standard & XR Origin Architecture",
+                    "6-DoF Direct & Distance Ray Grabbing Physics",
+                    "Smooth Locomotion vs Teleportation & Vignetting Anti-Nausea",
+                    "Single Pass Instanced Stereo Rendering Optimization",
+                    "Hand Tracking & Gesture Pose Recognition",
+                    "Binaural 3D Spatial Audio Occlusion"
+                ],
+                deliverable: "Interactive VR Physics Escape Room (90 FPS Locked)",
+                practiceUrl: "game-dev-coding-practice.html?cat=AR/VR & Graphics Shaders",
+                testUrl: "game-dev-monthly-test.html"
+            },
+            {
+                id: 6,
+                phase: "p3",
+                phaseName: "Phase 3: Spatial AR/VR & Shaders",
+                weeks: "Weeks 34 - 40",
+                title: "Mobile Augmented Reality (ARCore/ARKit) & Custom HLSL Shaders",
+                desc: "Harness SLAM camera tracking, horizontal/vertical plane detection, real-world light estimation, and custom vertex/fragment HLSL shaders in Unity URP & Unreal Material Editor.",
+                icon: "fa-solid fa-wand-magic-sparkles",
+                color: "#f43f5e",
+                topics: [
+                    "AR Foundation, ARCore & ARKit SLAM Feature Tracking",
+                    "Plane Detection, Polygon Anchors & Touch Raycasts",
+                    "Real-World Ambient Light Estimation & Contact Shadows",
+                    "HLSL Vertex & Fragment Shader Pipeline",
+                    "Holographic Scanlines, Rim Lighting & Dissolve FX",
+                    "Post-Processing: Bloom, Tonemapping, Screen Space Reflections"
+                ],
+                deliverable: "Spatial AR Furniture Placer App + Custom Hologram Shaders",
+                practiceUrl: "game-dev-coding-practice.html?cat=AR/VR & Graphics Shaders",
+                testUrl: "game-dev-weekly-test.html"
+            },
+            {
+                id: 7,
+                phase: "p4",
+                phaseName: "Phase 4: Multiplayer & Launch",
+                weeks: "Weeks 41 - 46",
+                title: "Client-Server Networking, Lag Compensation & Tick Simulation",
+                desc: "Develop authoritative multiplayer games using Photon Fusion / Mirror / Unreal GAS. Implement client-side prediction, tick reconciliation, and lag compensation rewind.",
+                icon: "fa-solid fa-network-wired",
+                color: "#10b981",
+                topics: [
+                    "Authoritative Server vs P2P Peer Topologies",
+                    "Tick-Based Deterministic Simulation & State Synchronization",
+                    "Client Prediction & Server Reconciliation Algorithms",
+                    "Lag Compensation: Hitbox Rewind Buffers",
+                    "Delta Compression & Network Snapshot Serialization",
+                    "Matchmaking Lobbies & Dedicated Headless Linux Servers"
+                ],
+                deliverable: "16-Player Online Cyber Arena Shooter",
+                practiceUrl: "game-dev-project.html?id=4",
+                testUrl: "game-dev-monthly-test.html"
+            },
+            {
+                id: 8,
+                phase: "p4",
+                phaseName: "Phase 4: Multiplayer & Launch",
+                weeks: "Weeks 47 - 52",
+                title: "Cross-Platform Build Pipeline, Steam / Quest Publishing & Portfolio",
+                desc: "Complete production polish: LOD pipelines, draw call batching, memory leak audits, Steam / Meta Quest Store submission builds, and technical interview demonstrations.",
+                icon: "fa-solid fa-rocket",
+                color: "#f59e0b",
+                topics: [
+                    "Draw Call Batching (Static / Dynamic / GPU Instancing)",
+                    "Occlusion Culling & LOD Generation (Nanite / Hierarchical LOD)",
+                    "Memory Profiling & Asset Bundle Streaming Optimization",
+                    "Steamworks SDK & Meta Quest Platform Integration",
+                    "CI/CD Automated Multiplatform Build Pipelines",
+                    "Technical Game Dev Portfolio & Live Demo Preparation"
+                ],
+                deliverable: "Shipped Capstone on GitHub & Live WebGL Demo",
+                practiceUrl: "game-dev-project.html",
+                testUrl: "game-dev-arvr-interview.html"
+            }
+        ];
+
+        const ROADMAP_STORAGE_KEY = "gamedev_completed_milestones";
+
+        function getCompletedMilestones() {
+            try {
+                return JSON.parse(localStorage.getItem(ROADMAP_STORAGE_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function toggleMilestone(id) {
+            const list = getCompletedMilestones();
+            const idx = list.indexOf(id);
+            if (idx > -1) {
+                list.splice(idx, 1);
+            } else {
+                list.push(id);
+                if (typeof confetti === "function") {
+                    confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
+                }
+            }
+            try {
+                localStorage.setItem(ROADMAP_STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+
+            renderMilestones();
+            updateRoadmapStats();
+        }
+
+        let currentPhaseFilter = "all";
+
+        function filterMilestones(phase) {
+            currentPhaseFilter = phase;
+            document.querySelectorAll(".phase-pill").forEach(p => p.classList.remove("active"));
+            event.target.classList.add("active");
+            renderMilestones();
+        }
+
+        function renderMilestones() {
+            const container = document.getElementById("milestonesContainer");
+            if (!container) return;
+            container.innerHTML = "";
+
+            const completed = getCompletedMilestones();
+            const filtered = roadmapMilestones.filter(m => currentPhaseFilter === "all" || m.phase === currentPhaseFilter);
+
+            filtered.forEach(m => {
+                const isDone = completed.includes(m.id);
+                const card = document.createElement("div");
+                card.className = `milestone-card ${isDone ? 'is-completed' : ''}`;
+
+                card.innerHTML = `
+                    <div class="m-icon-box" style="background: rgba(${m.color === '#00d2ff' ? '0,210,255' : m.color === '#8b5cf6' ? '139,92,246' : m.color === '#ec4899' ? '236,72,153' : '16,185,129'}, 0.15); border: 1px solid ${m.color}; color: ${m.color};">
+                        <i class="${m.icon}"></i>
+                    </div>
+
+                    <div class="m-content-col">
+                        <div class="m-header-row">
+                            <div>
+                                <div class="m-badges-wrap">
+                                    <span class="week-chip">${m.weeks}</span>
+                                    <span class="phase-chip">${m.phaseName}</span>
+                                </div>
+                                <h3>${m.title}</h3>
+                            </div>
+                            <button class="btn-check-milestone ${isDone ? 'checked' : ''}" onclick="toggleMilestone(${m.id})">
+                                <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-circle'}"></i>
+                                <span>${isDone ? 'Milestone Completed' : 'Mark Complete'}</span>
+                            </button>
+                        </div>
+
+                        <p>${m.desc}</p>
+
+                        <div class="m-topics-grid">
+                            ${m.topics.map(t => `<div class="m-topic-item"><i class="fa-solid fa-chevron-right"></i> ${t}</div>`).join('')}
+                        </div>
+
+                        <div class="m-footer-row">
+                            <div class="m-deliverable">
+                                <i class="fa-solid fa-trophy" style="color: var(--neon-gold);"></i>
+                                <span>Hands-on Project: <strong>${m.deliverable}</strong></span>
+                            </div>
+
+                            <div class="m-actions-wrap">
+                                <a href="${m.practiceUrl}" class="btn-m-action">
+                                    <i class="fa-solid fa-code"></i> Practice Lab &rarr;
+                                </a>
+                                <a href="${m.testUrl}" class="btn-m-action" style="border-color: rgba(139, 92, 246, 0.4); color: #c084fc; background: rgba(139, 92, 246, 0.1);">
+                                    <i class="fa-solid fa-calendar-check"></i> Test Knowledge &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function updateRoadmapStats() {
+            const completed = getCompletedMilestones();
+            const total = roadmapMilestones.length;
+            const count = completed.length;
+
+            const statEl = document.getElementById("completedMilestonesStat");
+            if (statEl) statEl.textContent = `${count} / ${total}`;
+
+            const xpEl = document.getElementById("xpEarnedStat");
+            if (xpEl) xpEl.textContent = `${1250 + (count * 250)} XP`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initTheme();
+            renderMilestones();
+            updateRoadmapStats();
+        });
+    </script>
+</body>
+</html>
+

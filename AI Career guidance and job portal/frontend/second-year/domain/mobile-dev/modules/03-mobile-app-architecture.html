@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>03. Mobile App Architecture (MVVM, Clean, DI, SOLID) | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_03_architecture">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">MVVM + ViewModel</span>
+        <span style="top:30%; right:14%;">Clean Architecture</span>
+        <span style="top:48%; left:18%;">Repository Pattern</span>
+        <span style="top:66%; right:22%;">Hilt / get_it DI</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 03 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Mobile App Architecture (MVVM, Clean, DI, SOLID)</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-indigo">
+                    <i class="fa-solid fa-sitemap"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Mobile App Architecture: MVC, MVVM, Clean Architecture & SOLID</h1>
+                    <p>Structure production mobile codebases for maintainability and unit testing using MVVM, Clean Architecture layers, Repository Pattern abstraction, Dependency Injection (Hilt / get_it), and SOLID principles.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>MVC vs MVVM</strong>
+                    <span>Move UI logic out of Activities/Widgets into lifecycle-aware ViewModels.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Clean Architecture</strong>
+                    <span>Isolate Domain UseCases & Entities from Data Sources and UI frameworks.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Repository Pattern</strong>
+                    <span>Provide a single source of truth combining Remote API and Local Cache.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Dependency Injection & SOLID</strong>
+                    <span>Inject interfaces via Hilt (Android) or get_it (Flutter) for easy mocking.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Clean Architecture + Repository Pattern (Kotlin MVVM)</h3>
+                    <p>ViewModel calls a Domain UseCase or Repository interface rather than directly invoking Retrofit or Room.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • OrderViewModel.kt</div>
+                        <pre><code>@HiltViewModel
+class OrderViewModel @Inject constructor(
+    private val repo: OrderRepository
+) : ViewModel() {
+    val uiState = MutableStateFlow<Result<List<Order>>>(Result.Loading)
+    fun loadOrders() = viewModelScope.launch {
+        uiState.value = repo.fetchLatestOrders()
+    }
+}</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Service Locator / Dependency Injection (Dart get_it)</h3>
+                    <p>Register abstract contracts cleanly so unit tests can swap in fake repositories without touching UI code.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • service_locator.dart</div>
+                        <pre><code>final sl = GetIt.instance;
+void setupDependencies() {
+  sl.registerLazySingleton<AuthRepository>(() => FirebaseAuthRepoImpl());
+  sl.registerFactory(() => LoginBloc(authRepo: sl<AuthRepository>()));
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Structure a Scalable Mobile Application</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Refactor a flat app into clean feature-first folders (`data/`, `domain/`, `presentation/`) with a Repository interface, Dependency Injection, and MVVM ViewModel/Bloc.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Separate Domain Entities & Data DTOs</h4>
+                            <p>Keep API JSON parsing inside data/mappers rather than UI screens.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Implement Repository Interface Contract</h4>
+                            <p>Expose clean domain methods backed by remote + local data sources.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Wire Dependency Injection (Hilt / get_it)</h4>
+                            <p>Eliminate direct class instantiation inside UI widgets & ViewModels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Which SOLID principle states that high-level Business Rules should depend on abstractions rather than concrete database/API classes?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Single Responsibility Principle</div><div class="quiz-opt" data-correct="true" data-reason="Dependency Inversion (the 'D' in SOLID) decouples Domain logic from volatile Data/Framework implementations.">Dependency Inversion Principle</div><div class="quiz-opt" data-correct="false">Open/Closed Principle</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. What is the main responsibility of the Repository Pattern in mobile apps?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Drawing XML layouts on screen</div><div class="quiz-opt" data-correct="true" data-reason="Repositories coordinate remote APIs and local databases behind a single source of truth.">Abstracting data sources (network/cache) behind a unified clean API</div><div class="quiz-opt" data-correct="false">Encrypting APK signatures</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (App Architecture)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: Why does MVVM scale better than MVC on Android/Flutter?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">MVC often bloats Activity/Controller files with network and state logic ('Massive View Controller'). MVVM isolates UI state inside ViewModels/Blocs that survive configuration changes and unit-test without an emulator.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: Explain the 3 core layers of Clean Architecture.</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">1) Domain (Entities, UseCases, Repository Interfaces — pure Kotlin/Dart), 2) Data (API clients, Room/Hive local DB, Repository implementations), 3) Presentation (UI Widgets, Activities, ViewModels/Blocs).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How do Hilt or get_it make testing easier?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">By injecting dependencies through constructors, unit tests can pass in mock repositories to verify ViewModel behavior deterministically without hitting live servers.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://developer.android.com/topic/architecture" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Android Official App Architecture Guide</h4>
+                        <span>Google's recommended UI, Domain & Data layer architecture</span>
+                    </div>
+                </a>
+                <a href="https://docs.flutter.dev/app-architecture" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Official Architecture Case Study</h4>
+                        <span>MVVM, Repository & Command patterns for scalable Flutter apps</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/training/dependency-injection/hilt-android" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-plug"></i></div>
+                    <div class="res-info">
+                        <h4>Dependency Injection with Hilt (Android)</h4>
+                        <span>Official Jetpack Hilt guide for clean DI</span>
+                    </div>
+                </a>
+                <a href="https://www.geeksforgeeks.org/solid-principle-in-programming-understand-with-real-life-examples/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <div class="res-info">
+                        <h4>SOLID Design Principles (GFG)</h4>
+                        <span>Clear object-oriented examples for all 5 SOLID rules</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="02-advanced-flutter-state.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Advanced Flutter & State</span>
+            </a>
+            <a href="04-backend-firebase.html" class="btn-nav-next">
+                <span>Next: Backend & Firebase</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

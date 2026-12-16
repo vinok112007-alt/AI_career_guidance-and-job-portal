@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile HR Interview Lab | Placement Preparation</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="../fullstack/hr-interview.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+  <!-- BACKGROUND -->
+  <div class="bg">
+    <span></span>
+    <span></span>
+    <span></span>
+    <div id="particles"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="mobile-dev.html" style="display:inline-flex; align-items:center; gap:6px; color:#9aa9c3; text-decoration:none; font-size:0.85rem; font-weight:600; padding:6px 14px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04);">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Mobile Hub</span>
+      </a>
+      <a class="brand" href="#home">
+        <span class="brand-icon">AI</span>
+        <span>Mobile HR Interview Lab</span>
+      </a>
+    </div>
+
+    <nav class="nav">
+      <a href="../../domain-dashboard.html">Domains</a>
+      <a href="#home">Home</a>
+      <a href="#companies">Companies</a>
+      <a href="#practice">Practice</a>
+      <a href="#resources">Resources</a>
+    </nav>
+
+    <button id="themeBtn" class="icon-btn" title="Change theme">☾</button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero section">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          2nd Year → Placement Preparation
+        </div>
+        <h1>
+          HR Interview <span>Lab</span>
+        </h1>
+        <p>
+          Master behavioral questions, project ownership storytelling, STAR methodology, and company culture alignment for mobile app developer campus drives.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn primary" id="quickPracticeBtn">⚡ Quick Practice</button>
+          <button class="btn ghost" id="resumeBtn">▶ Continue Practice</button>
+        </div>
+
+        <div class="hero-pills">
+          <span>18 Companies</span>
+          <span>20 Prompts / Company</span>
+          <span>STAR Method & Hints</span>
+          <span>Self-Review & Bookmarks</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="live-dot"></div>
+        <span>HR INTERVIEW PREP ROOMS</span>
+        <h3>Targeted Company Preparation</h3>
+        <div class="mini-row"><b id="heroCompanyCount">18</b><small>Company rooms</small></div>
+        <div class="mini-row"><b id="heroPromptCount">360</b><small>Curated HR questions</small></div>
+        <div class="mini-row"><b id="heroSolvedCount">0</b><small>Completed prompts</small></div>
+        <div class="progress"><i id="heroProgress"></i></div>
+      </div>
+    </section>
+
+    <!-- COMPANIES SECTION -->
+    <section id="companies" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Target Your Dream Company</div>
+          <h2>Company HR Rooms</h2>
+          <p>Practice company-specific HR questions, culture tips, and role expectations.</p>
+        </div>
+        <div class="stats">
+          <span><b id="companyCount">18</b> companies</span>
+          <span><b id="overallSolved">0</b> reviewed</span>
+          <span><b id="overallBookmarked">0</b> saved</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="companySearch" type="text" placeholder="Search company...">
+        <select id="companyFilter">
+          <option value="all">All Industries</option>
+          <option value="IT Services">IT Services</option>
+          <option value="Product / Cloud">Product / Cloud</option>
+          <option value="Consulting">Consulting</option>
+        </select>
+        <button id="resetFilters" class="btn small ghost">Reset</button>
+      </div>
+
+      <div id="companyGrid" class="company-grid"></div>
+    </section>
+
+    <!-- PRACTICE ROOM -->
+    <section id="practice" class="section hidden">
+      <div class="room-head">
+        <div>
+          <button id="backToCompanies" class="text-btn">← Back to All Companies</button>
+          <div class="eyebrow">Interactive HR Room</div>
+          <h2 id="roomTitle">Company</h2>
+          <p id="roomSubtitle"></p>
+        </div>
+
+        <div class="room-actions">
+          <a id="officialCareers" class="btn small ghost" target="_blank" rel="noopener noreferrer">Official Careers ↗</a>
+          <button id="bookmarkBtn" class="icon-btn" title="Bookmark current question">☆</button>
+        </div>
+      </div>
+
+      <div class="room-grid">
+        <aside class="question-list-card">
+          <div class="panel-head">
+            <h3>HR Questions</h3>
+            <span id="roomSolvedSummary">0/20</span>
+          </div>
+          <div class="filter-pills">
+            <button class="pill active" data-type="all">All</button>
+            <button class="pill" data-type="Behavioral">Behavioral</button>
+            <button class="pill" data-type="Situational">Situational</button>
+            <button class="pill" data-type="Company Fit">Company Fit</button>
+          </div>
+          <div id="questionList" class="question-list"></div>
+        </aside>
+
+        <div class="question-view-card">
+          <div class="q-header">
+            <div>
+              <span id="currentType" class="badge">Type</span>
+              <span id="currentDifficulty" class="badge">Round</span>
+            </div>
+            <button id="markSolvedBtn" class="btn small primary">✓ Mark as Reviewed</button>
+          </div>
+
+          <h3 id="currentQuestionText" class="question-title">
+            Select a question from the sidebar to begin.
+          </h3>
+
+          <div class="hint-panel">
+            <h4><i class="fa-solid fa-lightbulb"></i> Recommended Structure (STAR)</h4>
+            <p id="currentHintText">Structure your response using Situation, Task, Action, and Result.</p>
+          </div>
+
+          <div class="notes-panel">
+            <h4><i class="fa-solid fa-pen"></i> Your Response Notes</h4>
+            <textarea id="candidateNotes" placeholder="Draft your answer points here..."></textarea>
+            <div class="notes-footer">
+              <span id="saveStatus">Auto-saved to browser</span>
+              <button id="clearNotesBtn" class="text-btn">Clear Notes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Placement Preparation</div>
+          <h2>HR Interview Best Practices</h2>
+          <p>Master these core principles before attending campus placement drives.</p>
+        </div>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card">
+          <span>01</span>
+          <h3>STAR Method</h3>
+          <p>Describe the Situation, Task, Action taken, and Result achieved with quantifiable impact.</p>
+        </article>
+        <article class="resource-card">
+          <span>02</span>
+          <h3>Tell Me About Yourself</h3>
+          <p>Formula: Current status (2nd year Mobile Dev) → Key projects built → Technical passions → Why this company.</p>
+        </article>
+        <article class="resource-card">
+          <span>03</span>
+          <h3>Strengths & Weaknesses</h3>
+          <p>Highlight real engineering strengths and demonstrate active improvement on genuine weaknesses.</p>
+        </article>
+        <article class="resource-card">
+          <span>04</span>
+          <h3>Questions to Ask HR</h3>
+          <p>Inquire about team tech stack, mentorship for interns, and engineering culture.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="../fullstack/hr-interview.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

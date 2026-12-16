@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12-Month Comprehensive Test Suite | Game Dev & AR/VR</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="game-dev.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        .test-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px 28px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .test-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 26px;
+            background: rgba(13, 19, 48, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(20px);
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .month-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 210px;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .month-card:hover {
+            border-color: var(--neon-magenta);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), var(--shadow-purple);
+        }
+
+        .month-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(236, 72, 153, 0.15);
+            color: var(--neon-magenta);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+        }
+
+        /* Test Arena */
+        #testArenaView {
+            display: none;
+        }
+
+        .test-arena-layout {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 950px) {
+            .test-arena-layout { grid-template-columns: 1fr; }
+        }
+
+        .arena-main-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 480px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .option-item:hover {
+            background: rgba(236, 72, 153, 0.08);
+            border-color: var(--neon-magenta);
+            color: #fff;
+        }
+
+        .option-item.selected {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: var(--neon-magenta);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+            font-weight: 700;
+        }
+
+        .opt-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .opt-letter {
+            background: var(--neon-magenta);
+            color: #fff;
+        }
+
+        .q-palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .q-palette-btn {
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .q-palette-btn:hover {
+            border-color: var(--neon-magenta);
+            color: #fff;
+        }
+
+        .q-palette-btn.current {
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+            color: #fff;
+        }
+
+        .q-palette-btn.answered {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        /* Results */
+        #resultsView {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+        }
+
+        .review-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+            margin-bottom: 14px;
+        }
+
+        .review-item.is-correct { border-color: rgba(16, 185, 129, 0.3); }
+        .review-item.is-wrong { border-color: rgba(239, 68, 68, 0.3); }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Canvas for Floating Cyber Particles & Click Burst -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-pink"></div>
+    </div>
+
+    <div class="test-wrapper">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="test-header-bar">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <a href="game-dev.html" class="nav-back-btn" style="text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Hub</span>
+                </a>
+                <a href="game-dev-roadmap.html" class="nav-back-btn" style="text-decoration: none; border-color: rgba(139, 92, 246, 0.4); color: #c084fc;">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Roadmap</span>
+                </a>
+                <div>
+                    <h1 style="font-family: var(--font-heading); font-size: 18px; font-weight: 800;">12-Month Comprehensive Tests</h1>
+                    <span style="font-size: 11.5px; color: var(--neon-magenta);">30 Questions per Month • Full Domain Mastery Simulation</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div class="streak-capsule">
+                    <i class="fa-solid fa-award" style="color: var(--neon-gold);"></i>
+                    <span id="monthsPassedStat">0 / 12 Months Tested</span>
+                </div>
+                <a href="game-dev-weekly-test.html" class="btn-interview-link">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Weekly Tests (20 Qs)</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- VIEW 1: MONTHS SELECTION GRID -->
+        <section id="selectionView">
+            <div class="months-grid" id="monthsGridContainer">
+                <!-- Injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- VIEW 2: TEST ARENA -->
+        <section id="testArenaView">
+            <div class="test-arena-layout">
+                <div class="arena-main-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                            <div>
+                                <span class="month-badge" id="arenaMonthBadge">Month 1</span>
+                                <span style="font-size: 14px; font-weight: 700; color: #fff; margin-left: 10px;" id="arenaMonthTopic">Topic</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;" id="qCounterText">
+                                Question 1 of 30
+                            </div>
+                        </div>
+
+                        <div style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.5; color: #f8fafc; margin-bottom: 24px;" id="arenaQuestionText">
+                            Question text...
+                        </div>
+
+                        <div id="arenaOptionsList">
+                            <!-- Options -->
+                        </div>
+                    </div>
+
+                    <div class="arena-controls" style="display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08);">
+                        <button class="btn-test-nav btn-test-prev" onclick="prevQuestion()" id="prevQBtn">
+                            <i class="fa-solid fa-arrow-left"></i> <span>Previous</span>
+                        </button>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <button class="btn-test-clear" onclick="clearAnswer()"><i class="fa-regular fa-trash-can"></i> Clear</button>
+                            <button class="btn-test-nav btn-test-next" onclick="nextQuestion()" id="nextQBtn" style="background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #00d2ff 100%);">
+                                <span>Next</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="btn-test-nav btn-test-submit" onclick="submitTest()" id="submitTestBtn" style="display: none;">
+                                <i class="fa-solid fa-check"></i> <span>Submit Test</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arena Sidebar -->
+                <aside style="display: flex; flex-direction: column; gap: 20px;">
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px;">
+                        <div style="font-size: 12px; color: var(--text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 8px; text-align: center;">Time Remaining</div>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-code); font-size: 24px; font-weight: 800; color: var(--neon-gold); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: var(--radius-md); padding: 12px;" id="timerDisplay">40:00</div>
+                    </div>
+
+                    <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #cbd5e1;">
+                            <span>Questions Palette</span>
+                            <span id="answeredCountText">0 / 30 Answered</span>
+                        </div>
+                        <div class="q-palette-grid" id="paletteContainer">
+                            <!-- 30 buttons -->
+                        </div>
+                    </div>
+
+                    <button class="btn-tool" onclick="exitToSelection()" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-door-open"></i> Exit Test
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS & EXPLANATION REVIEW -->
+        <section id="resultsView">
+            <div style="text-align: center; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 30px;">
+                <div style="font-size: 48px; color: var(--neon-green); margin-bottom: 8px;">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 900; margin-bottom: 6px;">Monthly Assessment Complete!</h2>
+                <p id="resultsScoreHeadline" style="font-size: 16px; color: #cbd5e1; margin-bottom: 18px;">Score summary</p>
+                <button class="btn-complete-module" onclick="exitToSelection()" style="margin: 0 auto;">
+                    <i class="fa-solid fa-arrow-left"></i> Return to Month Selection
+                </button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800;">Question-by-Question Analysis</h3>
+                <span style="font-size: 13px; color: var(--neon-magenta);">Comprehensive Engine Explanations</span>
+            </div>
+
+            <div id="reviewContainer">
+                <!-- 30 review items -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Data and Controller -->
+    <script src="game-dev-monthly-test-data.js"></script>
+    <script>
+        const MONTHLY_STORAGE_KEY = "gamedev_monthly_scores";
+
+        let currentMonthData = null;
+        let currentQIndex = 0;
+        let userAnswers = {};
+        let timerInterval = null;
+        let remainingSeconds = 40 * 60;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderMonthsGrid();
+            updatePassedStat();
+        });
+
+        function getSavedScores() {
+            try {
+                return JSON.parse(localStorage.getItem(MONTHLY_STORAGE_KEY) || "{}");
+            } catch(e) {
+                return {};
+            }
+        }
+
+        function saveMonthScore(monthNum, score, total) {
+            const scores = getSavedScores();
+            scores[monthNum] = { score, total, date: new Date().toLocaleDateString() };
+            localStorage.setItem(MONTHLY_STORAGE_KEY, JSON.stringify(scores));
+
+            // Also increment tests count in main dashboard
+            try {
+                const dashProg = JSON.parse(localStorage.getItem("gamedev_progress") || '{"completedModules":[],"solvedCoding":0,"testsTaken":0,"projectsBuilt":0}');
+                dashProg.testsTaken = (dashProg.testsTaken || 0) + 1;
+                localStorage.setItem("gamedev_progress", JSON.stringify(dashProg));
+            } catch(e){}
+
+            updatePassedStat();
+        }
+
+        function updatePassedStat() {
+            const scores = getSavedScores();
+            const count = Object.keys(scores).length;
+            const el = document.getElementById("monthsPassedStat");
+            if (el) el.textContent = `${count} / 12 Months Tested`;
+        }
+
+        function renderMonthsGrid() {
+            const container = document.getElementById("monthsGridContainer");
+            if (!container || typeof gameDevMonthlyTests === "undefined") return;
+
+            container.innerHTML = "";
+            const scores = getSavedScores();
+            const allMonths = Array.isArray(gameDevMonthlyTests) ? gameDevMonthlyTests : Object.values(gameDevMonthlyTests);
+
+            allMonths.forEach(m => {
+                const scoreObj = scores[m.month];
+                const card = document.createElement("div");
+                card.className = "month-card";
+                card.onclick = () => startMonthTest(m.month);
+
+                const topicTitle = m.topic || m.title || `Month ${m.month} Practice`;
+                const focusDesc = m.focus || "30 Comprehensive Assessment Questions • Engine Architecture & XR Systems";
+
+                card.innerHTML = `
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <span class="month-badge">Month ${m.month}</span>
+                            ${scoreObj ? `<span style="color: var(--neon-green); font-size: 12px; font-weight: 700;"><i class="fa-solid fa-circle-check"></i> ${scoreObj.score} / ${scoreObj.total} (${Math.round(scoreObj.score/scoreObj.total*100)}%)</span>` : `<span style="font-size: 11px; color: var(--text-dim);">30 Questions</span>`}
+                        </div>
+                        <h3 style="font-family: var(--font-heading); font-size: 17px; font-weight: 800; margin-bottom: 6px;">${topicTitle}</h3>
+                        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">${focusDesc}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 18px;">
+                        <span style="font-size: 12px; font-weight: 700; color: var(--neon-magenta);">${scoreObj ? 'Retake Test' : 'Start Test (30 Qs)'} &rarr;</span>
+                        <div class="module-action-btn" style="width: 28px; height: 28px;">
+                            <i class="fa-solid fa-play" style="font-size: 10px;"></i>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function startMonthTest(monthNum) {
+            const m = (gameDevMonthlyTests && gameDevMonthlyTests[monthNum])
+                ? gameDevMonthlyTests[monthNum]
+                : (Array.isArray(gameDevMonthlyTests) ? gameDevMonthlyTests.find(item => item.month === monthNum) : Object.values(gameDevMonthlyTests).find(item => item.month === monthNum));
+            if (!m) return;
+
+            currentMonthData = m;
+            currentQIndex = 0;
+            userAnswers = {};
+            remainingSeconds = 40 * 60;
+
+            document.getElementById("selectionView").style.display = "none";
+            document.getElementById("resultsView").style.display = "none";
+            document.getElementById("testArenaView").style.display = "block";
+
+            document.getElementById("arenaMonthBadge").textContent = `Month ${m.month}`;
+            document.getElementById("arenaMonthTopic").textContent = m.topic || m.title || `Month ${m.month}`;
+
+            renderQuestion();
+            renderPalette();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time has elapsed! Submitting your test answers.");
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = remainingSeconds % 60;
+            document.getElementById("timerDisplay").textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function renderQuestion() {
+            if (!currentMonthData) return;
+            const q = currentMonthData.questions[currentQIndex];
+
+            document.getElementById("qCounterText").textContent = `Question ${currentQIndex + 1} of ${currentMonthData.questions.length}`;
+            document.getElementById("arenaQuestionText").textContent = q.question || q.q;
+
+            const optsContainer = document.getElementById("arenaOptionsList");
+            optsContainer.innerHTML = "";
+
+            // Smooth question transition animation
+            const mainCard = document.querySelector(".arena-main-card");
+            if (mainCard) {
+                mainCard.classList.remove("question-anim-wrap");
+                void mainCard.offsetWidth; // trigger reflow
+                mainCard.classList.add("question-anim-wrap");
+            }
+
+            q.options.forEach((optText, optIdx) => {
+                const optItem = document.createElement("div");
+                const isSelected = userAnswers[currentQIndex] === optIdx;
+                optItem.className = `option-item ${isSelected ? 'selected' : ''}`;
+                optItem.onclick = () => selectOption(optIdx);
+
+                optItem.innerHTML = `
+                    <div class="opt-letter">${String.fromCharCode(65 + optIdx)}</div>
+                    <div>${optText}</div>
+                `;
+                optsContainer.appendChild(optItem);
+            });
+
+            document.getElementById("prevQBtn").disabled = currentQIndex === 0;
+            const isLast = currentQIndex === currentMonthData.questions.length - 1;
+            document.getElementById("nextQBtn").style.display = isLast ? "none" : "flex";
+            document.getElementById("submitTestBtn").style.display = isLast ? "flex" : "none";
+
+            renderPalette();
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQIndex] = optIdx;
+            renderQuestion();
+        }
+
+        function clearAnswer() {
+            delete userAnswers[currentQIndex];
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < currentMonthData.questions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentQIndex = idx;
+            renderQuestion();
+        }
+
+        function renderPalette() {
+            const container = document.getElementById("paletteContainer");
+            if (!container || !currentMonthData) return;
+            container.innerHTML = "";
+
+            let answeredCount = 0;
+            currentMonthData.questions.forEach((q, idx) => {
+                const isAnswered = userAnswers[idx] !== undefined;
+                if (isAnswered) answeredCount++;
+                const isCurrent = currentQIndex === idx;
+
+                const btn = document.createElement("button");
+                btn.className = `q-palette-btn ${isAnswered ? 'answered' : ''} ${isCurrent ? 'current' : ''}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+
+                container.appendChild(btn);
+            });
+
+            document.getElementById("answeredCountText").textContent = `${answeredCount} / ${currentMonthData.questions.length} Answered`;
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            if (!currentMonthData) return;
+
+            let score = 0;
+            const total = currentMonthData.questions.length;
+
+            currentMonthData.questions.forEach((q, idx) => {
+                const correctAns = q.correct !== undefined ? q.correct : q.ans;
+                if (userAnswers[idx] === correctAns) {
+                    score++;
+                }
+            });
+
+            saveMonthScore(currentMonthData.month, score, total);
+
+            document.getElementById("testArenaView").style.display = "none";
+            document.getElementById("resultsView").style.display = "block";
+
+            const percent = Math.round((score / total) * 100);
+            const topicTitle = currentMonthData.topic || currentMonthData.title || `Month ${currentMonthData.month}`;
+            document.getElementById("resultsScoreHeadline").textContent = 
+                `Month ${currentMonthData.month}: ${topicTitle} — You scored ${score} out of ${total} (${percent}%)`;
+
+            if (percent >= 70 && typeof confetti === "function") {
+                confetti({ particleCount: 90, spread: 80, origin: { y: 0.5 } });
+            }
+
+            const reviewContainer = document.getElementById("reviewContainer");
+            reviewContainer.innerHTML = "";
+
+            currentMonthData.questions.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                const correctAns = q.correct !== undefined ? q.correct : q.ans;
+                const isCorrect = userChoice === correctAns;
+
+                const card = document.createElement("div");
+                card.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: #fff; font-size: 14px;">Q${idx + 1}: ${q.question || q.q}</strong>
+                        <span style="font-size: 12px; font-weight: 700; color: ${isCorrect ? 'var(--neon-green)' : '#ef4444'};">
+                            ${isCorrect ? '<i class="fa-solid fa-check"></i> Correct' : '<i class="fa-solid fa-xmark"></i> Incorrect'}
+                        </span>
+                    </div>
+                    <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 6px;">
+                        <strong>Your Answer:</strong> ${userChoice !== undefined ? `<strong>${String.fromCharCode(65 + userChoice)}.</strong> ${q.options[userChoice]}` : '<span style="color: #f87171;">Skipped</span>'}
+                    </div>
+                    <div style="font-size: 13px; color: var(--neon-green); margin-bottom: 8px;">
+                        <strong>Correct Answer:</strong> <strong>${String.fromCharCode(65 + correctAns)}.</strong> ${q.options[correctAns]}
+                    </div>
+                    <div style="font-size: 12px; color: var(--neon-cyan); background: rgba(0, 210, 255, 0.05); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(0, 210, 255, 0.15);">
+                        <i class="fa-solid fa-circle-info"></i> <strong>Explanation:</strong> ${q.explanation || q.exp}
+                    </div>
+                `;
+
+                reviewContainer.appendChild(card);
+            });
+        }
+
+        function exitToSelection() {
+            clearInterval(timerInterval);
+            document.getElementById("testArenaView").style.display = "none";
+            document.getElementById("resultsView").style.display = "none";
+            document.getElementById("selectionView").style.display = "block";
+            renderMonthsGrid();
+        }
+    </script>
+    <script src="game-dev-particles.js"></script>
+</body>
+</html>

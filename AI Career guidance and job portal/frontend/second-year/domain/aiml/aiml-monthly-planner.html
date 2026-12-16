@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML Monthly Planner | AI Career Guidance</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-monthly-planner.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- FLOATING PARTICLES & AMBIENT GLOW ORBS -->
+<div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-green"></div>
+</div>
+
+<div class="particles" aria-hidden="true">
+    <span>&lt;AI/ML&gt;</span>
+    <span>{Tensors}</span>
+    <span>PyTorch</span>
+    <span>NumPy</span>
+    <span>Pandas</span>
+    <span>f(x)=W·x+b</span>
+    <span>NeuralNet</span>
+    <span>YOLOv8</span>
+    <span>CNN</span>
+    <span>Transformer</span>
+    <span>LLM</span>
+    <span>Backprop</span>
+    <span>Softmax</span>
+    <span>Loss: 0.001</span>
+    <span>Epoch 50</span>
+    <span>ReLU()</span>
+    <span>Scikit-Learn</span>
+    <span>GPU: CUDA</span>
+    <span>RAG</span>
+    <span>Vectors</span>
+</div>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>AI Career Guidance</span>
+        </div>
+
+        <nav>
+            <a href="../../../index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="aiml.html"><i class="fa-solid fa-brain"></i> AIML Dashboard</a>
+            <a href="aiml-weekly-planner.html"><i class="fas fa-calendar-week"></i> Weekly Planner</a>
+            <a href="aiml-monthly-planner.html" class="active"><i class="fas fa-calendar-alt"></i> Monthly Planner</a>
+            <a href="aiml-coding-practice.html"><i class="fas fa-code"></i> Coding Lab</a>
+            <a href="aiml-quiz.html"><i class="fas fa-clipboard-check"></i> Assessments</a>
+            <a href="aiml-paper-presentation.html"><i class="fas fa-file-alt"></i> Paper Studio</a>
+        </nav>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Month Navigation Controls -->
+        <div class="month-controls-card">
+            <div class="month-display">
+                <button class="month-nav-btn" onclick="navigateMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="month-title" id="currentMonthTitle">October 2026</div>
+                <button class="month-nav-btn" onclick="navigateMonth(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="month-stats-pill">
+                <div class="month-stat-box">
+                    <strong id="monthTasksCompleted">0</strong>
+                    <span>Completed Tasks</span>
+                </div>
+                <div class="month-stat-box">
+                    <strong id="monthTotalTasks">0</strong>
+                    <span>Total Planned</span>
+                </div>
+                <div class="month-stat-box">
+                    <strong id="monthRecordedHours">0.0 hrs</strong>
+                    <span>Recorded Study Time</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Calendar Grid -->
+        <div class="calendar-card">
+            <div class="calendar-days-header">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarDaysGrid">
+                <!-- Rendered dynamically by aiml-monthly-planner.js -->
+            </div>
+        </div>
+
+        <!-- Monthly Goals & Curriculum Milestones -->
+        <div style="margin-bottom: 25px;">
+            <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 6px;">
+                <i class="fas fa-bullseye" style="color:var(--cyan);"></i> Monthly Learning Milestones
+            </h2>
+            <p style="color:var(--text-dim); font-size: 13px;">Curriculum targets and project deadlines for this month.</p>
+        </div>
+
+        <div class="milestones-grid">
+            <div class="milestone-card">
+                <h3><i class="fas fa-flag-checkered" style="color:var(--cyan);"></i> Milestone 1: Core Fundamentals</h3>
+                <p>Complete Python programming exercises, object-oriented concepts, and basic data structures.</p>
+                <span class="milestone-status">Week 1-2 Focus</span>
+            </div>
+
+            <div class="milestone-card">
+                <h3><i class="fas fa-calculator" style="color:var(--purple);"></i> Milestone 2: Mathematics for AI</h3>
+                <p>Master vector spaces, dot products, matrix algebra, and gradient descent optimization.</p>
+                <span class="milestone-status">Week 3 Focus</span>
+            </div>
+
+            <div class="milestone-card">
+                <h3><i class="fas fa-chart-line" style="color:var(--blue);"></i> Milestone 3: EDA & Statistics</h3>
+                <p>Analyze tabular datasets with Pandas, compute statistical distributions, and detect outliers.</p>
+                <span class="milestone-status">Week 4 Focus</span>
+            </div>
+
+            <div class="milestone-card">
+                <h3><i class="fas fa-trophy" style="color:var(--success);"></i> Milestone 4: Monthly Assessment</h3>
+                <p>Complete the comprehensive Stage 1 diagnostic assessment and push mini-project code to GitHub.</p>
+                <span class="milestone-status">End of Month</span>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="aiml-monthly-planner.js"></script>
+
+</body>
+</html>

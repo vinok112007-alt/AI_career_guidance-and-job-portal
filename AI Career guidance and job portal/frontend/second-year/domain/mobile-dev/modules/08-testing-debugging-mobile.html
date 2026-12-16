@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>08. Mobile App Testing, Debugging & Performance | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_08_testing_debugging">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">flutter test / JUnit</span>
+        <span style="top:30%; right:14%;">WidgetTester UI Tests</span>
+        <span style="top:48%; left:18%;">Flutter DevTools</span>
+        <span style="top:66%; right:22%;">Firebase Crashlytics</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 08 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Mobile App Testing, Debugging & Performance</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-green">
+                    <i class="fa-solid fa-bug-slash"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Unit, Widget & Integration Testing + Crash & Performance Profiling</h1>
+                    <p>Ship crash-free releases with automated Unit tests, Flutter Widget/Compose UI tests, end-to-end Integration tests, Flutter DevTools frame/memory profiling, and production Firebase Crashlytics monitoring.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Testing Pyramid</strong>
+                    <span>Fast Unit tests for ViewModels/Blocs, Widget tests for UI & E2E integration tests.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Emulator & Device Matrix</strong>
+                    <span>Validate layouts on small phones, foldables, dark mode & slow networks.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Crash Analysis</strong>
+                    <span>De-obfuscate production stack traces using Crashlytics & symbol files.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>60/120fps Performance</strong>
+                    <span>Eliminate UI jank, overdraw, and memory leaks via DevTools Flame Charts.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Flutter Widget Test (Automated UI Verification)</h3>
+                    <p>Pump widgets into memory in milliseconds, simulate taps cleanly, and assert exact UI text transitions.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • counter_widget_test.dart</div>
+                        <pre><code>testWidgets('Counter increments when + button tapped', (tester) async {
+  await tester.pumpWidget(const MaterialApp(home: CounterApp()));
+  expect(find.text('0'), findsOneWidget);
+  await tester.tap(find.byIcon(Icons.add));
+  await tester.pump();
+  expect(find.text('1'), findsOneWidget);
+});</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Kotlin ViewModel Unit Test with Mock Repository</h3>
+                    <p>Test loading -> success -> error UI states cleanly using coroutines runTest without launching an emulator.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • OrderViewModelTest.kt</div>
+                        <pre><code>@Test
+fun `loadOrders emits Success state when repo succeeds`() = runTest {
+    val vm = OrderViewModel(FakeSuccessRepo())
+    vm.loadOrders()
+    assertTrue(vm.uiState.value is Result.Success)
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Write Unit & Widget Tests + Profile Jank</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Add 5 unit tests for your business logic, 3 Widget/Compose UI tests verifying login validation errors, and capture a clean DevTools frame timing snapshot under 16ms/frame.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Write Mocked ViewModel / Bloc Unit Tests</h4>
+                            <p>Cover both happy paths and network failure states cleanly.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Automate UI Login Form Widget Tests</h4>
+                            <p>Assert empty password validation message renders on Submit tap.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Profile Frame Times in DevTools / Profiler</h4>
+                            <p>Check for shader jank, redundant rebuilds, or un-disposed controllers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What is the 16ms budget rule in mobile UI performance?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="At 60Hz refresh rate, frames taking >16.6ms drop frames visually ('UI jank').">Each frame must finish build + layout + rasterization under ~16.6ms to hold smooth 60fps</div><div class="quiz-opt" data-correct="false">Network APIs must respond in 16ms</div><div class="quiz-opt" data-correct="false">App APK size must be 16MB</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Which Flutter DevTools tab locates retained objects causing RAM growth over time?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="The Memory Profiler snapshots heap allocations and detects retained listeners/controllers.">Memory Profiler</div><div class="quiz-opt" data-correct="false">Network Tab</div><div class="quiz-opt" data-correct="false">Manifest Editor</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (Testing & Debugging)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: Difference between Unit, Widget, and Integration tests in Flutter?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Unit tests verify pure functions/Blocs in isolation; Widget tests render single widgets headlessly in milliseconds; Integration tests launch the real compiled app on an emulator/device to verify full multi-screen flows.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: How do you diagnose UI jank (dropped frames) cleanly?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Profile in Profile/Release mode (never Debug mode!), inspect DevTools Performance Flame Chart for heavy build() methods, cache images, use ListView.builder instead of eager Columns, and offload heavy JSON parsing to Isolates/compute().</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: Why test with Crashlytics enabled in staging?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Crashlytics groups non-fatal API exceptions and fatal crashes by OS version and device model with full breadcrumbs before reaching Play Store users.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.flutter.dev/testing/overview" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-vial"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Official Testing Docs</h4>
+                        <span>Unit, Widget & Integration testing cookbooks</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/training/testing/fundamentals" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Android Testing Fundamentals</h4>
+                        <span>Local JUnit tests, Espresso & Compose UI testing</span>
+                    </div>
+                </a>
+                <a href="https://docs.flutter.dev/tools/devtools/overview" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter DevTools Performance Suite</h4>
+                        <span>Inspect frame jank, widget rebuilds & memory leaks</span>
+                    </div>
+                </a>
+                <a href="https://firebase.google.com/docs/crashlytics" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
+                    <div class="res-info">
+                        <h4>Firebase Crashlytics Docs</h4>
+                        <span>Real-time mobile crash reporting & symbol uploads</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="07-advanced-mobile-features.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Advanced Features</span>
+            </a>
+            <a href="09-version-control-team-dev.html" class="btn-nav-next">
+                <span>Next: Git & Collaboration</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3rd-Year VLSI &amp; Chip Design Portal | CareerGuide AI</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="../../../second-year/domain/vlsi/vlsi.css?v=20261207" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-theme="cyber">
+  <div class="silicon-grid-bg" aria-hidden="true"></div>
+  <div class="floating-vlsi-bg" aria-hidden="true">
+    <span class="float-chip-tag" style="left:6%;animation-delay:0s;animation-duration:19s;">Verilog RTL</span>
+    <span class="float-chip-tag purple" style="left:19%;animation-delay:-4s;animation-duration:23s;">SystemVerilog</span>
+    <span class="float-chip-tag emerald" style="left:33%;animation-delay:-9s;animation-duration:21s;">OpenSTA / SDC</span>
+    <span class="float-chip-tag" style="left:47%;animation-delay:-2s;animation-duration:24s;">Logic Synthesis</span>
+    <span class="float-chip-tag purple" style="left:61%;animation-delay:-12s;animation-duration:20s;">Physical Design</span>
+    <span class="float-chip-tag emerald" style="left:75%;animation-delay:-6s;animation-duration:22s;">DRC / LVS</span>
+    <span class="float-chip-tag" style="left:89%;animation-delay:-14s;animation-duration:18s;">Cadence / Synopsys</span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="vlsiSidebar">
+      <div>
+        <a class="brand-box" href="#heroSection">
+          <div class="brand-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div><div class="brand-title">3rd-Year VLSI Hub</div><span class="brand-sub">RTL · SV · STA · PnR · EDA</span></div>
+        </a>
+        <ul class="sidebar-menu">
+          <li><a class="side-link active" href="#heroSection"><i class="fa-solid fa-house"></i><span>3rd Yr Overview</span></a></li>
+          <li><a class="side-link" href="#modulesSection"><i class="fa-solid fa-layer-group"></i><span>8 Learning Modules</span><span class="side-badge" id="sideModsBadge">0/8</span></a></li>
+          <li><a class="side-link" href="#vlsiPracticeDashSection"><i class="fa-solid fa-laptop-code"></i><span>Practice Dashboard (122)</span></a></li>
+          <li><a class="side-link" href="#projectsSection"><i class="fa-solid fa-folder-open"></i><span>Hands-On Projects (6)</span></a></li>
+          <li><a class="side-link" href="#internshipsSection"><i class="fa-solid fa-briefcase"></i><span>VLSI Internships</span></a></li>
+          <li><a class="side-link" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd"><i class="fa-solid fa-brain"></i><span>Aptitude Practice</span></a></li>
+          <li><a class="side-link" href="../../../fourth-year/domain/vlsi/vlsi.html"><i class="fa-solid fa-rocket"></i><span>Switch to 4th Year</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <a class="back-domains-link" href="../../domain-dashboard.html"><i class="fa-solid fa-arrow-left"></i> 3rd Year Domains</a>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"><i class="fa-solid fa-bars"></i></button>
+          <a class="nav-pill active" href="#heroSection">3rd Year VLSI</a>
+          <a class="nav-pill" href="#modulesSection">8 Modules</a>
+          <a class="nav-pill" href="#vlsiPracticeDashSection">Practice Dashboard</a>
+          <a class="nav-pill" href="#projectsSection">Projects</a>
+          <a class="nav-pill" href="#vlsiAptitudeSection">Aptitude</a>
+        </div>
+        <div class="topbar-right">
+          <div class="theme-pills" title="Switch Theme">
+            <button class="theme-dot cyber active" data-theme-set="cyber"></button>
+            <button class="theme-dot silicon" data-theme-set="silicon"></button>
+            <button class="theme-dot plasma" data-theme-set="plasma"></button>
+          </div>
+          <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="vlsiGlobalSearch" placeholder="Search RTL, SystemVerilog, STA, CTS..."></div>
+          <button class="profile-chip-btn" type="button" onclick="window.location.href='../../../second-year/profile.html'"><i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i> Profile</button>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <section class="hero-banner" id="heroSection">
+          <div class="hero-bg-art" style="background-image:url('../../../second-year/domain/vlsi/assets/vlsi-hero-chip.jpg');"></div>
+          <div class="hero-content">
+            <p class="hero-tagline">3RD-YEAR VLSI ENGINEERING • CORE TO PRE-FINAL READY</p>
+            <h1 class="hero-title"><span class="grad-span">VLSI &amp; Chip Design</span><br />Third Year Portal</h1>
+            <p class="hero-sub">Advance from digital fundamentals into Advanced Digital System Design, Verilog RTL, SystemVerilog &amp; SVA, Functional Verification, STA &amp; SDC, Logic Synthesis, Physical Design PnR &amp; EDA Tools.</p>
+            <div class="hero-btn-row">
+              <a href="#modulesSection" class="btn-glow-primary"><i class="fa-solid fa-play"></i> Explore 8 Core Modules</a>
+              <a href="../../../coding-practice/domain-tech-lab.html?domain=vlsi&year=3rd" class="btn-outline-cyber"><i class="fa-solid fa-laptop-code"></i> Open 122-Q Practice Dashboard</a>
+              <a href="#internshipsSection" class="btn-outline-cyber"><i class="fa-solid fa-briefcase"></i> 3rd Yr Internships</a>
+            </div>
+          </div>
+          <div class="hero-visual-panel">
+            <img src="../../../second-year/domain/vlsi/assets/vlsi-hero-chip.jpg" alt="3D Silicon Microchip Die" />
+          </div>
+        </section>
+
+        <section class="kpi-grid-4" id="kpiStripMount"></section>
+
+        <section class="panel-card" id="modulesSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <h3>3rd-Year VLSI Learning Modules (01 – 08)</h3>
+                <small style="color:var(--text-muted);">Click any module for detailed engineering concepts, labs, quizzes &amp; verified EDA documentation</small>
+              </div>
+            </div>
+            <select id="vlsiLevelFilter" class="pill-dark" style="padding:7px 12px;cursor:pointer;">
+              <option value="all">All Levels (8)</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiModulesGrid"></div>
+        </section>
+
+        <section class="panel-card" id="vlsiPracticeDashSection"></section>
+
+        <section class="panel-card" id="projectsSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-folder-open"></i></div>
+              <div><h3>3rd-Year Hands-On VLSI Projects (6 Real Builds)</h3><small style="color:var(--text-muted);">Sync FIFO, UART 8N1, SPI Master, Booth MAC, OpenLane Sky130 GDSII &amp; Tcl Regression</small></div>
+            </div>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiProjectsGrid"></div>
+        </section>
+
+        <section class="panel-card" id="internshipsSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <div><h3>3rd-Year Semiconductor &amp; EDA Internships (6 Portals)</h3><small style="color:var(--text-muted);">Intel • Qualcomm • Texas Instruments • Synopsys • Cadence • AMD</small></div>
+            </div>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiInternshipsGrid"></div>
+        </section>
+
+        <section class="panel-card" id="vlsiAptitudeSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-brain"></i></div>
+              <div><h3>Aptitude Practice Arena (Full Stack Placement Portal)</h3><small style="color:var(--text-muted);">990+ Quantitative, Logical Reasoning, Verbal Ability &amp; Timed Assessment</small></div>
+            </div>
+            <a href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd" class="btn-glow-primary" style="padding:8px 16px;">Open Aptitude Arena &rarr;</a>
+          </div>
+          <div class="vlsi-adv-grid">
+            <article class="vlsi-box" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd'">
+              <div><span class="vlsi-chip">QUANTITATIVE</span><h4 style="margin:8px 0 4px;">Quantitative Aptitude (990+ Qs)</h4><p style="font-size:0.82rem;opacity:.86;margin:0;">Time &amp; Work, Probability, Percentages, Ratios &amp; Number Systems.</p></div>
+              <a class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+            </article>
+            <article class="vlsi-box" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd'">
+              <div><span class="vlsi-chip amber">LOGICAL &amp; DI</span><h4 style="margin:8px 0 4px;">Logical Reasoning &amp; Data Interpretation</h4><p style="font-size:0.82rem;opacity:.86;margin:0;">Puzzles, Syllogisms, Pattern Sequences &amp; Timed Semiconductor Tests.</p></div>
+              <a class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+            </article>
+            <article class="vlsi-box" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd'">
+              <div><span class="vlsi-chip green">VERBAL &amp; TIMED</span><h4 style="margin:8px 0 4px;">Verbal Ability &amp; Timed Assessment</h4><p style="font-size:0.82rem;opacity:.86;margin:0;">Bookmarks, XP Progress, Streak &amp; Mixed Placement Rounds.</p></div>
+              <a class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=3rd" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="portal-footer">
+        <span>3rd-Year VLSI &amp; Chip Design Portal • CareerGuide AI</span>
+        <span>8 Modules • 122 Practice Challenges • Verified EDA Docs</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../../js/vlsi-advanced-data.js?v=20261214"></script>
+  <script src="../../../js/vlsi-120-lab.js?v=20261214"></script>
+  <script src="../../../js/vlsi-advanced.js?v=20261214"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initAdvancedVlsiHub) window.initAdvancedVlsiHub({ yearMode: "3rd" });
+    });
+  </script>
+</body>
+</html>

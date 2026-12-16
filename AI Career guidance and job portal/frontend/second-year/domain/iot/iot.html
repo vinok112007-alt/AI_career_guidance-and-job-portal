@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050819">
+    <title>IoT &amp; Smart Systems | CareerGuide AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="iot.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="cosmic-grid" aria-hidden="true"></div>
+    <div class="ambient-aura" aria-hidden="true">
+        <div class="aura-orb aura-1"></div>
+        <div class="aura-orb aura-2"></div>
+        <div class="aura-orb aura-3"></div>
+    </div>
+    <div class="floating-iot-bg" aria-hidden="true">
+        <span class="float-chip-bg" style="left:6%;animation-delay:0s;animation-duration:19s;">ESP32</span>
+        <span class="float-chip-bg purple" style="left:18%;animation-delay:-4s;animation-duration:23s;">MQTT v5</span>
+        <span class="float-chip-bg emerald" style="left:29%;animation-delay:-8s;animation-duration:21s;">GPIO_OUT</span>
+        <span class="float-chip-bg" style="left:41%;animation-delay:-2s;animation-duration:24s;">I2C / SDA</span>
+        <span class="float-chip-bg purple" style="left:54%;animation-delay:-11s;animation-duration:20s;">FreeRTOS</span>
+        <span class="float-chip-bg emerald" style="left:66%;animation-delay:-6s;animation-duration:22s;">ADC 12-bit</span>
+        <span class="float-chip-bg" style="left:78%;animation-delay:-14s;animation-duration:18s;">PWM 50Hz</span>
+        <span class="float-chip-bg purple" style="left:88%;animation-delay:-9s;animation-duration:25s;">TinyML</span>
+        <span class="float-chip-bg emerald" style="left:93%;animation-delay:-16s;animation-duration:21s;">TLS 1.3</span>
+        <span class="float-orb-particle" style="left:12%;animation-delay:-3s;animation-duration:15s;"></span>
+        <span class="float-orb-particle p2" style="left:35%;animation-delay:-9s;animation-duration:17s;"></span>
+        <span class="float-orb-particle" style="left:59%;animation-delay:-1s;animation-duration:14s;"></span>
+        <span class="float-orb-particle p2" style="left:73%;animation-delay:-7s;animation-duration:16s;"></span>
+        <span class="float-orb-particle" style="left:85%;animation-delay:-12s;animation-duration:13s;"></span>
+    </div>
+
+    <div class="app-shell">
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="sidebar" id="sidebar" aria-label="IoT Sidebar Navigation">
+            <a class="brand-box" href="#heroSection">
+                <div class="brand-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div>
+                    <div class="brand-title">IoT &amp; Smart Systems</div>
+                    <span class="brand-sub">LEARN · PRACTICE · INNOVATE</span>
+                </div>
+            </a>
+
+            <ul class="sidebar-menu" id="sidebarMenu">
+                <li><a class="side-link active" href="#heroSection"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li><a class="side-link" href="#roadmapSection"><i class="fa-solid fa-map-location-dot"></i><span>Learning Roadmap</span></a></li>
+                <li><a class="side-link" href="#telemetrySection"><i class="fa-solid fa-satellite-dish"></i><span>Live Telemetry</span><span class="side-badge">LIVE</span></a></li>
+                <li><a class="side-link" href="#practiceSection"><i class="fa-solid fa-code"></i><span>Practice Labs</span><span class="side-badge" id="sideSolvedBadge">0/100</span></a></li>
+                <li><a class="side-link" href="#projectsSection"><i class="fa-solid fa-folder-open"></i><span>Projects</span></a></li>
+                <li><a class="side-link" href="iot-career.html"><i class="fa-solid fa-briefcase"></i><span>Career Guidance</span></a></li>
+                <li><a class="side-link" href="#certificateSection"><i class="fa-solid fa-award"></i><span>Certifications</span></a></li>
+                <li><a class="side-link" href="#resourcesSection"><i class="fa-solid fa-users"></i><span>Community</span></a></li>
+                <li><button class="side-link" type="button" id="openSettingsBtn"><i class="fa-solid fa-gear"></i><span>Settings</span></button></li>
+            </ul>
+
+            <div class="sidebar-promo">
+                <div class="promo-card">
+                    <div class="promo-rocket"><i class="fa-solid fa-rocket"></i></div>
+                    <h4>Learn · Build · Grow</h4>
+                    <p>Your Future in Smart Tech!</p>
+                    <button class="promo-btn" type="button" id="promoGetStartedBtn">Get Started &rarr;</button>
+                </div>
+                <a class="back-domains-link" href="../../domain-dashboard.html">
+                    <i class="fa-solid fa-arrow-left"></i> All Career Domains
+                </a>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+        <div class="main-workspace">
+            <!-- TOP NAVBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <a class="nav-pill active" href="#heroSection"><i class="fa-solid fa-house"></i> Home</a>
+
+                    <div class="nav-dropdown" data-dropdown>
+                        <button class="nav-pill" type="button" data-dropdown-toggle>
+                            Learn <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#roadmapSection"><span>5-Step IoT Roadmap</span><i class="fa-solid fa-arrow-right"></i></a>
+                            <a class="dropdown-item" href="#modulesSection"><span>5 Core Modules</span><i class="fa-solid fa-arrow-right"></i></a>
+                            <a class="dropdown-item" href="#telemetrySection"><span>Live Sensor Telemetry</span><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown" data-dropdown>
+                        <button class="nav-pill" type="button" data-dropdown-toggle>
+                            Practice <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#cWorkbenchSection"><span>Inline Embedded C Compiler</span><i class="fa-solid fa-terminal"></i></a>
+                            <a class="dropdown-item" href="../../../coding-practice/coding-dashboard.html?language=c"><span>100 Embedded C Problems</span><i class="fa-solid fa-code"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown" data-dropdown>
+                        <button class="nav-pill" type="button" data-dropdown-toggle>
+                            Projects <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="iot-project.html?id=smart-irrigation"><span>Smart Irrigation System</span><i class="fa-solid fa-seedling"></i></a>
+                            <a class="dropdown-item" href="iot-project.html?id=smart-home-automation"><span>Smart Home Automation</span><i class="fa-solid fa-house-signal"></i></a>
+                            <a class="dropdown-item" href="iot-project.html?id=health-monitoring"><span>Health Monitoring System</span><i class="fa-solid fa-heart-pulse"></i></a>
+                            <a class="dropdown-item" href="iot-project.html?id=smart-robot-car"><span>Smart Robot Car</span><i class="fa-solid fa-car-side"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown" data-dropdown>
+                        <button class="nav-pill" type="button" data-dropdown-toggle>
+                            Career <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="iot-career.html?tab=roles"><span>Job Roles &amp; Readiness</span><i class="fa-solid fa-briefcase"></i></a>
+                            <a class="dropdown-item" href="iot-career.html?tab=resume"><span>IoT Resume Builder</span><i class="fa-solid fa-file-lines"></i></a>
+                            <a class="dropdown-item" href="iot-career.html?tab=tips"><span>Interview Simulator</span><i class="fa-solid fa-comments"></i></a>
+                            <a class="dropdown-item" href="#certificateSection"><span>Earn Certification</span><i class="fa-solid fa-award"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown" data-dropdown>
+                        <button class="nav-pill" type="button" data-dropdown-toggle>
+                            Resources <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#resourcesSection" data-resource-jump="ebooks"><span>E-Books &amp; Notes</span><i class="fa-solid fa-book"></i></a>
+                            <a class="dropdown-item" href="#resourcesSection" data-resource-jump="videos"><span>Video Tutorials</span><i class="fa-solid fa-play"></i></a>
+                            <a class="dropdown-item" href="#resourcesSection" data-resource-jump="datasheets"><span>Datasheets &amp; Guides</span><i class="fa-solid fa-file-pdf"></i></a>
+                            <a class="dropdown-item" href="#resourcesSection" data-resource-jump="community"><span>Community Forums</span><i class="fa-solid fa-comments"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="theme-switcher" role="group" aria-label="Multicolor theme switcher">
+                        <span class="theme-switcher-label"><i class="fa-solid fa-palette"></i> Theme</span>
+                        <button class="theme-swatch swatch-cyber active" type="button" data-theme-btn="cyber" title="Cyber Neon (Cyan & Violet)"></button>
+                        <button class="theme-swatch swatch-aurora" type="button" data-theme-btn="aurora" title="Aurora Emerald"></button>
+                        <button class="theme-swatch swatch-solar" type="button" data-theme-btn="solar" title="Solar Amber & Rose"></button>
+                        <button class="theme-swatch swatch-synthwave" type="button" data-theme-btn="synthwave" title="Synthwave Magenta"></button>
+                        <button class="theme-swatch swatch-prism" type="button" data-theme-btn="prism" title="Live Multicolor Prism"></button>
+                    </div>
+                    <div class="search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="globalSearch" type="search" placeholder="Search anything..." aria-label="Search modules, projects, resources">
+                        <div class="search-results" id="searchResults" hidden></div>
+                    </div>
+                    <div class="live-status-pill" id="liveStatusPill" title="Live Open-Meteo & ThingSpeak connection">
+                        <span class="pulse-dot"></span>
+                        <span id="liveStatusText">CONNECTING LIVE DATA...</span>
+                    </div>
+                    <a class="profile-chip" id="openProfileBtn" href="../../profile.html?from=iot" title="Open & Edit Student Profile">
+                        <i class="fa-solid fa-user"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- SCROLLABLE CONTENT -->
+            <main class="content-wrapper">
+                <!-- ================= HERO BANNER ================= -->
+                <section class="glass-panel hero-banner section-block" id="heroSection">
+                    <div class="hero-copy">
+                        <h1><span class="cyan-text">IoT</span> and <span class="violet-text">Smart Systems</span></h1>
+                        <div class="hero-tagline">
+                            <span class="tag-learn">Learn.</span>
+                            <span class="tag-practice">Practice.</span>
+                            <span class="tag-innovate">Innovate.</span>
+                        </div>
+                        <p class="hero-desc">
+                            Explore the world of Internet of Things, Embedded Systems and Smart Technologies with
+                            real-time sensor telemetry, GCC-backed Embedded C coding labs, verified datasheets, and hands-on projects!
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn-pill btn-primary-grad hero-btn-lg" type="button" id="startLearningBtn">
+                                Start Learning <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="btn-pill btn-outline-glow hero-btn-lg" type="button" id="watchIntroBtn">
+                                <i class="fa-solid fa-circle-play"></i> Watch Intro
+                            </button>
+                            <a class="btn-pill btn-emerald-grad hero-btn-lg" href="../../../coding-practice/coding-dashboard.html?language=c">
+                                <i class="fa-solid fa-laptop-code"></i> 100 Embedded C Labs
+                            </a>
+                        </div>
+                        <div class="hero-quick-stats">
+                            <span class="quick-stat-chip"><i class="fa-solid fa-microchip" style="color:var(--cyan);"></i> <strong>5</strong> Core Modules</span>
+                            <span class="quick-stat-chip"><i class="fa-solid fa-terminal" style="color:var(--emerald);"></i> <strong id="heroSolvedCount">0 / 100</strong> Embedded C Solved</span>
+                            <span class="quick-stat-chip"><i class="fa-solid fa-tower-broadcast" style="color:var(--amber);"></i> <strong id="heroNodeLabel">ESP32-CHN-01</strong> Live Stream</span>
+                        </div>
+                    </div>
+
+                    <!-- Smart Home + ESP32 Hardware Artwork + Live Telemetry Badges -->
+                    <div class="hero-visual-scene" aria-label="Smart Home and IoT Microcontroller Live Visualization" style="min-height:315px;">
+                        <img class="hero-artwork-img" src="assets/iot-hero-smart-home.jpg" alt="Smart Home and ESP32 Microcontroller Connected IoT Illustration">
+                        <div class="hero-visual-overlay" aria-hidden="true"></div>
+                        <div class="hero-live-strip">
+                            <div class="hero-sensor-pill">
+                                <span>Live Temp</span>
+                                <strong id="heroTemp">-- &deg;C</strong>
+                            </div>
+                            <div class="hero-sensor-pill">
+                                <span>Live Humidity</span>
+                                <strong id="heroHumidity">-- %</strong>
+                            </div>
+                            <div class="hero-sensor-pill">
+                                <span>Live US AQI</span>
+                                <strong id="heroAqi">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= ROW 1: LEARNING ROADMAP + TRENDING NOW ================= -->
+                <section class="grid-roadmap-trending section-block" id="roadmapSection">
+                    <div class="glass-panel panel-pad">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon"><i class="fa-solid fa-route"></i></div>
+                                <div>
+                                    <h2>Learning Roadmap</h2>
+                                    <p>Your step-by-step journey from basics to advanced! Click any step to inspect milestones.</p>
+                                </div>
+                            </div>
+                            <button class="btn-pill btn-primary-grad" type="button" id="viewFullRoadmapBtn">
+                                View Full Roadmap <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="roadmap-steps" id="roadmapSteps"></div>
+
+                        <div class="roadmap-detail-bar" id="roadmapDetailBar">
+                            <p>Select a stage above to inspect topics, milestones, and official documentation.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel panel-pad trending-card">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon" style="color:#fb923c;background:rgba(251,146,60,0.16);border-color:rgba(251,146,60,0.35);">
+                                    <i class="fa-solid fa-fire"></i>
+                                </div>
+                                <div>
+                                    <h2>Trending Now</h2>
+                                    <p>Popular hands-on IoT builds</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="trendingSlideContainer"></div>
+
+                        <div class="carousel-controls">
+                            <div class="carousel-dots" id="trendingDots"></div>
+                            <div class="carousel-arrows">
+                                <button class="icon-circle-btn" type="button" id="trendingPrev" aria-label="Previous trending project">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button class="icon-circle-btn" type="button" id="trendingNext" aria-label="Next trending project">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= ROW 2: COURSE MODULES + PRACTICE LAB ================= -->
+                <section class="grid-modules-lab section-block" id="modulesSection">
+                    <div class="glass-panel panel-pad">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon"><i class="fa-solid fa-layer-group"></i></div>
+                                <div>
+                                    <h2>Course Modules</h2>
+                                    <p>Choose a module to open interactive study notes, C snippets &amp; verified docs.</p>
+                                </div>
+                            </div>
+                            <select class="level-select" id="moduleLevelFilter" aria-label="Filter modules by difficulty">
+                                <option value="all">All Levels</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="modules-grid" id="modulesGrid"></div>
+                    </div>
+
+                    <div class="glass-panel panel-pad practice-lab-card" id="practiceSection">
+                        <div class="section-header" style="margin-bottom:10px;">
+                            <div class="section-title-group">
+                                <div class="section-icon" style="color:#34d399;background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);">
+                                    <i class="fa-solid fa-terminal"></i>
+                                </div>
+                                <div>
+                                    <h2>Practice Lab</h2>
+                                    <p>Code &middot; Simulate &middot; Test (GCC C11)</p>
+                                </div>
+                            </div>
+                            <a class="btn-pill btn-emerald-grad" href="../../../coding-practice/coding-dashboard.html?language=c">
+                                Start Lab &rarr;
+                            </a>
+                        </div>
+
+                        <div class="code-preview-box">
+                            <div class="code-preview-toolbar">
+                                <div class="code-dots"><span></span><span></span><span></span></div>
+                                <select class="snippet-select" id="labSnippetSelect" aria-label="Choose Embedded C preset">
+                                    <option value="hello">Hello IoT Device Banner</option>
+                                    <option value="bitmask">GPIO Register Bitmask</option>
+                                    <option value="adc">12-bit ADC Voltage Scaling</option>
+                                    <option value="moving_avg">Sensor Moving Average</option>
+                                    <option value="ring_buf">Telemetry Ring Buffer</option>
+                                </select>
+                            </div>
+                            <pre class="code-preview-pre" id="labPreviewCode"></pre>
+                        </div>
+
+                        <div class="lab-action-row">
+                            <a class="btn-pill btn-primary-grad" href="#cWorkbenchSection">
+                                <i class="fa-solid fa-play"></i> Try Live GCC Compiler
+                            </a>
+                            <a class="btn-pill btn-outline-glow" href="../../../coding-practice/coding-dashboard.html?language=c">
+                                <i class="fa-solid fa-list-check"></i> All 100 C Questions
+                            </a>
+                        </div>
+                        <div class="lab-c-status">
+                            <span>Embedded C Progress: <strong id="labSolvedStatus">0 / 100 Solved</strong></span>
+                            <span id="labXpStatus">0 XP</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= REAL-TIME LIVE TELEMETRY & SMART AUTOMATION ================= -->
+                <section class="glass-panel panel-pad section-block" id="telemetrySection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:var(--cyan);"><i class="fa-solid fa-satellite-dish"></i></div>
+                            <div>
+                                <h2>Live Real-Time IoT Telemetry &amp; Smart Automation Hub</h2>
+                                <p>Real sensor feeds from <strong>Open-Meteo Weather &amp; CAMS Air Quality</strong>, <strong>MathWorks ThingSpeak Channel #12397</strong>, and <strong>GitHub IoT Repos</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="telemetry-controls">
+                            <select class="level-select" id="citySelect" aria-label="Select live sensor city">
+                                <option value="chennai">Chennai, India (ESP32-CHN-01)</option>
+                                <option value="bengaluru">Bengaluru, India (ESP32-BLR-02)</option>
+                                <option value="hyderabad">Hyderabad, India (ESP32-HYD-03)</option>
+                                <option value="mumbai">Mumbai, India (ESP32-BOM-04)</option>
+                                <option value="delhi">New Delhi, India (ESP32-DEL-05)</option>
+                                <option value="natick">Natick, MA (ThingSpeak Lab)</option>
+                            </select>
+                            <button class="btn-pill btn-outline-glow" type="button" id="geoBtn" title="Read live telemetry for your GPS coordinates">
+                                <i class="fa-solid fa-location-crosshairs"></i> My Location
+                            </button>
+                            <button class="btn-pill btn-primary-grad" type="button" id="refreshTelemetryBtn">
+                                <i class="fa-solid fa-rotate"></i> Refresh Live
+                            </button>
+                            <label class="quick-stat-chip" style="cursor:pointer;">
+                                <input type="checkbox" id="autoRefreshToggle" checked> Auto (30s)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-grid" id="telemetryCards">
+                        <div class="telemetry-kpi">
+                            <div class="telemetry-kpi-top"><span>Ambient Temperature</span><i class="fa-solid fa-temperature-half" style="color:#fbbf24;"></i></div>
+                            <div class="telemetry-kpi-val" id="kpiTemp">-- &deg;C</div>
+                            <div class="telemetry-kpi-sub" id="kpiTempSub">Waiting for Open-Meteo...</div>
+                        </div>
+                        <div class="telemetry-kpi">
+                            <div class="telemetry-kpi-top"><span>Relative Humidity &amp; Pressure</span><i class="fa-solid fa-droplet" style="color:#38bdf8;"></i></div>
+                            <div class="telemetry-kpi-val" id="kpiHum">-- %</div>
+                            <div class="telemetry-kpi-sub" id="kpiHumSub">Pressure: -- hPa</div>
+                        </div>
+                        <div class="telemetry-kpi">
+                            <div class="telemetry-kpi-top"><span>Air Quality (PM2.5 / US AQI)</span><i class="fa-solid fa-wind" style="color:#34d399;"></i></div>
+                            <div class="telemetry-kpi-val" id="kpiAqi">--</div>
+                            <div class="telemetry-kpi-sub" id="kpiAqiSub">PM2.5: -- &mu;g/m&sup3;</div>
+                        </div>
+                        <div class="telemetry-kpi">
+                            <div class="telemetry-kpi-top"><span>ThingSpeak Station #12397</span><i class="fa-solid fa-tower-broadcast" style="color:#e879f9;"></i></div>
+                            <div class="telemetry-kpi-val" id="kpiTsWind">-- mph</div>
+                            <div class="telemetry-kpi-sub" id="kpiTsSub">Loading MathWorks feed...</div>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-split">
+                        <div class="telemetry-subpanel">
+                            <h3>
+                                <i class="fa-solid fa-chart-line" style="color:var(--cyan);"></i>
+                                ThingSpeak Channel #12397 Live Feed History
+                                <a href="https://thingspeak.mathworks.com/channels/12397" target="_blank" rel="noopener noreferrer" style="margin-left:auto;font-size:0.76rem;color:var(--cyan);">
+                                    Open Channel &nearr;
+                                </a>
+                            </h3>
+                            <p style="font-size:0.78rem;color:var(--text-muted);" id="tsChannelMeta">Real hardware pressure/wind telemetry entries fetched directly from MathWorks ThingSpeak.</p>
+                            <div class="sparkline-box" id="thingspeakChart"></div>
+                            <div style="font-size:0.74rem;color:var(--text-soft);" id="telemetryTimestamp">Last updated: --</div>
+                        </div>
+
+                        <div class="telemetry-subpanel">
+                            <h3><i class="fa-solid fa-sliders" style="color:var(--emerald);"></i> Live Smart Home Rule Engine (Real Values)</h3>
+                            <p style="font-size:0.78rem;color:var(--text-muted);">Set thresholds — actuators react live to the real Open-Meteo readings above.</p>
+                            <div class="rule-controls">
+                                <div class="rule-field">
+                                    <label for="tempThresholdInput">Cooling Fan ON above (&deg;C)</label>
+                                    <input type="number" id="tempThresholdInput" value="29" step="0.5">
+                                </div>
+                                <div class="rule-field">
+                                    <label for="aqiThresholdInput">Air Purifier ON above (US AQI)</label>
+                                    <input type="number" id="aqiThresholdInput" value="50" step="5">
+                                </div>
+                            </div>
+                            <div class="actuator-badges" id="actuatorStatusRow"></div>
+                            <pre class="mqtt-log" id="mqttLivePayload">Waiting for live sensor telemetry...</pre>
+                        </div>
+                    </div>
+
+                    <div class="ecosystem-row" id="ecosystemRow">
+                        <div class="repo-pill"><strong>Loading Open-Source IoT Stats...</strong><span>Connecting GitHub API</span></div>
+                    </div>
+                </section>
+
+                <!-- ================= INLINE EMBEDDED C COMPILER WORKBENCH ================= -->
+                <section class="glass-panel panel-pad section-block" id="cWorkbenchSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:var(--emerald);background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h2>Live Embedded C Firmware Workbench (GCC C11)</h2>
+                                <p>Edit &amp; run real C code directly against our FastAPI MinGW GCC backend, or jump to the 100-problem LeetCode-style arena.</p>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button class="btn-pill btn-emerald-grad" type="button" id="runCWorkbenchBtn">
+                                <i class="fa-solid fa-play"></i> Compile &amp; Run C
+                            </button>
+                            <a class="btn-pill btn-primary-grad" id="openFullCPracticeBtn" href="../../../coding-practice/coding-dashboard.html?language=c">
+                                <i class="fa-solid fa-code"></i> Open 100 C Challenges &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="c-workbench-grid">
+                        <div>
+                            <textarea class="c-editor-textarea" id="cWorkbenchInput" spellcheck="false" aria-label="Embedded C Code Editor"></textarea>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            <div>
+                                <label for="cStdinInput" style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">Standard Input (stdin):</label>
+                                <textarea class="c-stdin-textarea" id="cStdinInput" spellcheck="false" placeholder="Enter sample input values if your program uses scanf..."></textarea>
+                            </div>
+                            <div style="flex:1;display:flex;flex-direction:column;">
+                                <span style="font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">GCC Compiler &amp; Execution Output:</span>
+                                <pre class="c-console-out" id="cWorkbenchOutput">Click "Compile & Run C" to execute with real MinGW GCC.</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= ROW 3: CAREER PATH + FEATURED PROJECTS ================= -->
+                <section class="grid-career-projects section-block" id="careerSection">
+                    <div class="glass-panel panel-pad">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon" style="color:#fbbf24;background:rgba(251,191,36,0.16);border-color:rgba(251,191,36,0.35);">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <div>
+                                    <h2>Career Path</h2>
+                                    <p>Build skills for a better embedded &amp; IoT career</p>
+                                </div>
+                            </div>
+                            <a class="btn-pill btn-primary-grad" id="exploreCareerBtn" href="iot-career.html">
+                                Explore Career &rarr;
+                            </a>
+                        </div>
+
+                        <div class="career-cards" id="careerCardsGrid">
+                            <a class="career-mini-card" href="iot-career.html?tab=roles">
+                                <div class="career-mini-icon"><i class="fa-solid fa-users-gear"></i></div>
+                                <h3>Job Roles</h3>
+                                <p>IoT Developer, Firmware Engineer, Edge AI</p>
+                                <span class="career-card-tag">Open Roles &rarr;</span>
+                            </a>
+                            <a class="career-mini-card" href="iot-career.html?tab=skills">
+                                <div class="career-mini-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                                <h3>Skills to Learn</h3>
+                                <p>C, Python, RTOS, MQTT, Cloud</p>
+                                <span class="career-card-tag">Skills Matrix &rarr;</span>
+                            </a>
+                            <a class="career-mini-card" href="iot-career.html?tab=certs">
+                                <div class="career-mini-icon"><i class="fa-solid fa-award"></i></div>
+                                <h3>Certifications</h3>
+                                <p>Cisco NetAcad, AWS IoT, Azure AZ-220</p>
+                                <span class="career-card-tag">View Certs &rarr;</span>
+                            </a>
+                            <a class="career-mini-card" href="iot-career.html?tab=tips">
+                                <div class="career-mini-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                                <h3>Career Tips</h3>
+                                <p>Resume Builder &amp; Interview Simulator</p>
+                                <span class="career-card-tag">Prepare Now &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel panel-pad" id="projectsSection">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon" style="color:#fde047;background:rgba(250,204,21,0.16);border-color:rgba(250,204,21,0.35);">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div>
+                                    <h2>Featured Projects</h2>
+                                    <p>Build real-world hardware &amp; cloud systems</p>
+                                </div>
+                            </div>
+                            <button class="btn-pill btn-primary-grad" type="button" id="toggleAllProjectsBtn">
+                                View All &rarr;
+                            </button>
+                        </div>
+
+                        <div class="projects-grid" id="projectsGrid"></div>
+                    </div>
+                </section>
+
+                <!-- ================= ROW 4: LEARNING RESOURCES + EARN CERTIFICATES ================= -->
+                <section class="grid-resources-cert section-block" id="resourcesSection">
+                    <div class="glass-panel panel-pad">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon"><i class="fa-solid fa-book-open"></i></div>
+                                <div>
+                                    <h2>Learning Resources</h2>
+                                    <p>Verified live online E-Books, Video Tutorials, Datasheets &amp; Community Forums (every link opens in a new tab).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-filter-tabs" id="resourceTabs">
+                            <button class="res-tab-btn active" type="button" data-res-cat="all"><i class="fa-solid fa-layer-group"></i> All Resources</button>
+                            <button class="res-tab-btn" type="button" data-res-cat="ebooks"><i class="fa-solid fa-book"></i> E-Books &amp; Notes</button>
+                            <button class="res-tab-btn" type="button" data-res-cat="videos"><i class="fa-solid fa-circle-play"></i> Video Tutorials</button>
+                            <button class="res-tab-btn" type="button" data-res-cat="datasheets"><i class="fa-solid fa-file-lines"></i> Datasheets &amp; Guides</button>
+                            <button class="res-tab-btn" type="button" data-res-cat="community"><i class="fa-solid fa-comments"></i> Community Forum</button>
+                        </div>
+
+                        <div class="resources-list-grid" id="resourcesGrid"></div>
+                    </div>
+
+                    <div class="glass-panel certificate-card" id="certificateSection">
+                        <div class="trophy-glow" id="certLockIconWrap"><i class="fa-solid fa-lock" id="certLockIcon"></i></div>
+                        <h2 id="certCardTitle">Certificate Locked</h2>
+                        <p id="certCardDesc" style="font-size:0.84rem;color:rgba(241,245,249,0.88);">
+                            Complete all 5 IoT Course Modules to unlock your VP Career Guidance certificate &amp; download PDF.
+                        </p>
+                        <div class="cert-progress-bar">
+                            <div class="cert-progress-fill" id="certProgressFill"></div>
+                        </div>
+                        <div style="font-size:0.78rem;color:#fde047;" id="certProgressText">0 / 5 Modules Completed (Locked)</div>
+                        <a class="btn-pill btn-amber-grad hero-btn-lg" id="getCertifiedBtn" href="../../../roadmaps/certificates.html?course=iot" style="margin-top:4px;">
+                            <i class="fa-solid fa-lock"></i> View Locked Certificate
+                        </a>
+                    </div>
+                </section>
+            </main>
+
+            <!-- ================= FOOTER ================= -->
+            <footer class="portal-footer">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <i class="fa-solid fa-microchip" style="color:var(--cyan);"></i>
+                    <strong>IoT &amp; Smart Systems</strong>
+                </div>
+                <span class="footer-motto">Innovate Today... Build a Smarter Tomorrow...</span>
+                <div class="footer-links">
+                    <a class="footer-social" href="https://www.youtube.com/results?search_query=ESP32+IoT+smart+systems+full+course" target="_blank" rel="noopener noreferrer" title="YouTube IoT Courses"><i class="fa-brands fa-youtube"></i></a>
+                    <a class="footer-social" href="https://github.com/espressif/esp-idf" target="_blank" rel="noopener noreferrer" title="ESP-IDF GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a class="footer-social" href="https://forum.arduino.cc/" target="_blank" rel="noopener noreferrer" title="Arduino Forum"><i class="fa-solid fa-comments"></i></a>
+                    <a class="footer-social" href="https://www.esp32.com/" target="_blank" rel="noopener noreferrer" title="ESP32 Forum"><i class="fa-solid fa-microchip"></i></a>
+                    <a class="footer-social" href="#heroSection" title="Back to Top"><i class="fa-solid fa-arrow-up"></i></a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ================= UNIVERSAL INTERACTIVE MODAL ================= -->
+    <div class="modal-backdrop" id="iotModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <div>
+                    <span style="font-size:0.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em;" id="modalKicker">IoT Studio</span>
+                    <h2 id="modalTitle">Details</h2>
+                </div>
+                <button class="modal-close-btn" type="button" id="closeModalBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body-stack" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="iot-data.js"></script>
+    <script src="iot.js"></script>
+</body>
+
+</html>
+

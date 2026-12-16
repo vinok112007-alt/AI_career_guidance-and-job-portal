@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Power &amp; Electronics Projects Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="ev.css?v=20261211">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;">
+    <header class="topbar" style="border-radius:16px;margin-bottom:16px;border:1px solid rgba(56,189,248,0.35);">
+      <div class="topbar-left"><a href="ev.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to EV Hub</a><span class="pill-dark" id="projCountPill">0 / 12 Built</span></div>
+      <div class="topbar-right"><a href="ev-coding-practice.html" class="btn-outline-cyber"><i class="fa-solid fa-code"></i> 100 Practice Lab</a></div>
+    </header>
+    <section class="panel-card" id="projViewerCard" style="display:none;"></section>
+    <section class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h1 style="margin:0;">All 12 EV Power &amp; Electronics Builds</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="lab-tab-btn active" onclick="filterEvProjects('All', this)">All Projects (12)</button>
+          <button type="button" class="lab-tab-btn" onclick="filterEvProjects('Intermediate', this)">Intermediate</button>
+          <button type="button" class="lab-tab-btn" onclick="filterEvProjects('Advanced', this)">Advanced</button>
+        </div>
+      </div>
+      <div class="all-projects-grid" id="projCardsMount"></div>
+    </section>
+  </div>
+  <div class="toast-box" id="botToastBox"></div>
+  <script src="ev-data.js?v=20261211"></script>
+  <script>
+    (function () {
+      const DATA = window.EV_DOMAIN_DATA;
+      const API_BASE = "http://127.0.0.1:8000/api/ev";
+      const PROJ_KEY = "evDomain.projects.v1";
+      function getDone() { try { return new Set(JSON.parse(localStorage.getItem(PROJ_KEY) || "[]")); } catch { return new Set(); } }
+      function saveDone(s) { localStorage.setItem(PROJ_KEY, JSON.stringify([...s])); }
+      function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      function toast(m) { const b=document.getElementById("botToastBox"); const d=document.createElement("div"); d.className="toast-item"; d.textContent=m; b.appendChild(d); setTimeout(()=>d.remove(),3200); }
+
+      let activeDiff = "All";
+      window.filterEvProjects = function (diff, btn) {
+        activeDiff = diff;
+        document.querySelectorAll(".lab-tab-btn").forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        renderCards();
+      };
+
+      function renderCards() {
+        const done = getDone();
+        document.getElementById("projCountPill").textContent = `${done.size} / ${DATA.projects.length} Built`;
+        const list = DATA.projects.filter((p) => activeDiff === "All" || p.difficulty === activeDiff);
+        document.getElementById("projCardsMount").innerHTML = list.map((p) => `
+          <article class="full-proj-card" style="cursor:pointer;" onclick="showEvProject('${esc(p.slug)}')">
+            <div class="full-proj-top">
+              <img src="${esc(p.image)}" alt="${esc(p.title)}" class="full-proj-img">
+              <div><span class="pill-dark" style="color:#4ade80;">${esc(p.difficulty)}</span><h3 style="font-size:15px;margin-top:4px;">${esc(p.title)}</h3></div>
+            </div>
+            <p class="muted-sm">${esc(p.desc)}</p>
+            <div class="proj-links-row">
+              <span class="btn-neon-glow" style="padding:6px 12px;font-size:11px;">Open Build &amp; GitHub →</span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      window.showEvProject = function (slug) {
+        const p = DATA.projects.find((x) => x.slug === slug) || DATA.projects[0];
+        const done = getDone().has(p.slug);
+        const card = document.getElementById("projViewerCard");
+        card.style.display = "block";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;gap:14px;align-items:center;">
+              <img src="${esc(p.image)}" alt="${esc(p.title)}" style="width:110px;height:74px;border-radius:12px;object-fit:cover;">
+              <div><span class="pill-dark" style="color:#4ade80;">${esc(p.difficulty)} • ${esc(p.category)}</span><h1 style="margin-top:6px;">${esc(p.title)}</h1></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline-cyber"><i class="fa-brands fa-github"></i> GitHub Repo</a>
+              <a href="${esc(p.docsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline-cyber"><i class="fa-solid fa-book"></i> Docs</a>
+              <button id="evProjDoneBtn" class="btn-neon-glow">${done ? "✓ Marked Built" : "Mark Project Built"}</button>
+            </div>
+          </div>
+          <p style="margin-bottom:12px;color:#e2e8f0;"><strong>Objective:</strong> ${esc(p.objective)}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div class="quiz-q-card"><h4 style="color:#4ade80;">Hardware &amp; Stack</h4><ul style="padding-left:18px;font-size:12.5px;">${p.components.map((c)=>`<li>${esc(c)}</li>`).join("")}</ul></div>
+            <div class="quiz-q-card"><h4 style="color:#22d3ee;">Build Steps</h4><ol style="padding-left:18px;font-size:12.5px;">${p.steps.map((s)=>`<li>${esc(s)}</li>`).join("")}</ol></div>
+          </div>
+          <pre style="background:#030714;border:1px solid rgba(56,189,248,0.28);border-radius:12px;padding:12px;font-family:'Fira Code',monospace;font-size:12px;color:#a5f3fc;overflow:auto;margin-bottom:12px;">${esc(p.code)}</pre>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <strong style="color:#facc15;font-size:13px;">Verified Online Links:</strong>
+            ${p.refs.map((r)=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="btn-outline-cyber">${esc(r.label)} ↗</a>`).join("")}
+          </div>
+        `;
+        document.getElementById("evProjDoneBtn").addEventListener("click", async () => {
+          const s = getDone();
+          const nowDone = !s.has(p.slug);
+          if (nowDone) s.add(p.slug); else s.delete(p.slug);
+          saveDone(s);
+          try {
+            await fetch(`${API_BASE}/project/submit`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: p.slug, github_url: p.githubUrl, completed: nowDone }) });
+          } catch {}
+          toast(nowDone ? `Saved "${p.title}" to MySQL!` : "Project unmarked.");
+          renderCards();
+          window.showEvProject(p.slug);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      renderCards();
+      const slug = new URLSearchParams(window.location.search).get("slug") || DATA.projects[0].slug;
+      window.showEvProject(slug);
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,194 @@
+/* =========================================
+   CAREER ROADMAP
+========================================= */
+
+.career-roadmap{
+    padding:100px 8%;
+    background:linear-gradient(135deg,#081421,#0b2035);
+    position:relative;
+    overflow:hidden;
+}
+
+.career-roadmap::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#00d4ff20;
+    border-radius:50%;
+    top:-180px;
+    left:-150px;
+    filter:blur(100px);
+}
+
+.career-roadmap::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#2563eb25;
+    border-radius:50%;
+    bottom:-180px;
+    right:-150px;
+    filter:blur(100px);
+}
+
+.career-roadmap .section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.career-roadmap .section-title h2{
+    font-size:50px;
+    color:#fff;
+    margin-bottom:15px;
+}
+
+.career-roadmap .section-title p{
+    color:#cbd5e1;
+    font-size:18px;
+}
+
+/* ===========================
+   YEAR CARDS
+=========================== */
+
+.roadmap-years{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.year-card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.year-card::before{
+
+content:"";
+
+position:absolute;
+
+width:180px;
+
+height:180px;
+
+background:#00d4ff15;
+
+border-radius:50%;
+
+top:-70px;
+
+right:-70px;
+
+transition:.5s;
+
+}
+
+.year-card:hover::before{
+
+transform:scale(1.5);
+
+}
+
+.year-card:hover{
+
+transform:translateY(-15px);
+
+box-shadow:0 0 35px #00d4ff;
+
+}
+
+.year-card img{
+
+width:120px;
+
+height:120px;
+
+object-fit:contain;
+
+margin-bottom:20px;
+
+transition:.4s;
+
+}
+
+.year-card:hover img{
+
+transform:scale(1.1) rotate(5deg);
+
+}
+
+.year-card h3{
+
+color:#fff;
+
+font-size:28px;
+
+margin-bottom:10px;
+
+}
+
+.year-card p{
+
+color:#dbeafe;
+
+margin-bottom:20px;
+
+font-size:17px;
+
+}
+
+.year-card button{
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:30px;
+
+background:linear-gradient(135deg,#00d4ff,#2563eb);
+
+color:#fff;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.year-card button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 20px #00d4ff;
+
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | VLSI LearnHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="register">
+  <header id="navbarMount"></header>
+
+  <main class="auth-wrapper">
+    <section class="glass-card auth-card" style="width:min(580px, 100%);">
+      <span class="badge badge-purple">Start Your Silicon Journey</span>
+      <h1 style="margin:10px 0 6px;font-size:1.75rem;">Create Student Account</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:22px;">
+        Register once to track all 9 VLSI modules, Verilog HDL submissions, mini projects, and assessment scores in MySQL.
+      </p>
+
+      <div id="registerAlert" style="display:none;"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g. Arjun Kumar" required minlength="2" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="arjun@college.edu" required />
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label for="regCollege">College / University</label>
+            <input type="text" id="regCollege" class="form-control" placeholder="e.g. NIT Trichy / Anna Univ" />
+          </div>
+          <div class="form-group">
+            <label for="regDept">Department</label>
+            <input type="text" id="regDept" class="form-control" value="Electronics & Communication (ECE)" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label for="regSemester">Current Semester</label>
+            <select id="regSemester" class="form-control">
+              <option value="3" selected>Semester 3 (2nd Year)</option>
+              <option value="4">Semester 4 (2nd Year)</option>
+              <option value="5">Semester 5 (3rd Year)</option>
+              <option value="6">Semester 6 (3rd Year)</option>
+              <option value="7">Semester 7 (Final Year)</option>
+              <option value="8">Semester 8 (Placement)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regRole">Target VLSI Role</label>
+            <select id="regRole" class="form-control">
+              <option value="RTL Design Engineer">RTL Design Engineer</option>
+              <option value="ASIC Design Engineer">ASIC Design Engineer</option>
+              <option value="Design Verification Engineer">Design Verification Engineer</option>
+              <option value="Physical Design Engineer">Physical Design Engineer</option>
+              <option value="FPGA Engineer">FPGA Engineer</option>
+              <option value="DFT Engineer">DFT Engineer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label for="regPassword">Password (min 6 chars) *</label>
+            <input type="password" id="regPassword" class="form-control" required minlength="6" placeholder="Create strong password" />
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password *</label>
+            <input type="password" id="regConfirm" class="form-control" required minlength="6" placeholder="Re-enter password" />
+          </div>
+        </div>
+
+        <button type="submit" id="regSubmitBtn" class="btn btn-neon" style="width:100%;margin-top:6px;">
+          <i data-lucide="user-plus" width="17" height="17"></i>
+          Create My VLSI Account
+        </button>
+      </form>
+
+      <p style="text-align:center;color:var(--text-muted);font-size:0.88rem;margin-top:20px;">
+        Already registered? <a href="/login.html" style="color:var(--cyan);font-weight:600;">Log in here</a>
+      </p>
+    </section>
+  </main>
+
+  <footer id="footerMount"></footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
+

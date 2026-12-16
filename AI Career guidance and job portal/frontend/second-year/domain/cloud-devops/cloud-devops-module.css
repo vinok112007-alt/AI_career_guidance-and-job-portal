@@ -1,0 +1,326 @@
+/* =========================================================
+   CLOUD & DEVOPS MODULE LEARNING STYLESHEET
+   Aesthetics: Cyber-Cloud Glassmorphism, Fira Code, Interactive Tabs
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root {
+    --cloud-bg: #060b18;
+    --cloud-card: rgba(14, 25, 54, 0.82);
+    --cloud-panel: rgba(10, 19, 44, 0.88);
+    --border-cloud: rgba(56, 189, 248, 0.18);
+    --cyan: #00d9ff;
+    --cyan-glow: rgba(0, 217, 255, 0.35);
+    --sky: #38bdf8;
+    --emerald: #00f5a0;
+    --emerald-glow: rgba(0, 245, 160, 0.3);
+    --purple: #8b5cf6;
+    --amber: #f59e0b;
+    --text-white: #ffffff;
+    --text-sub: #cbd5e1;
+    --text-dim: #94a3b8;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    background: var(--cloud-bg);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 217, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.module-nav {
+    background: rgba(6, 11, 24, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-cloud);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: rgba(0, 217, 255, 0.15);
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+}
+
+/* Hero */
+.module-hero {
+    background: linear-gradient(135deg, rgba(8, 15, 36, 0.95), rgba(13, 27, 62, 0.95));
+    border: 1px solid var(--border-cloud);
+    border-radius: 24px;
+    padding: 36px 32px;
+    margin-bottom: 32px;
+    position: relative;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.module-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(0, 217, 255, 0.12);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.module-hero h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+
+.module-hero h1 span {
+    background: linear-gradient(135deg, var(--cyan), var(--sky), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.module-hero p {
+    font-size: 15px;
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 900px;
+}
+
+.hero-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.stat-box {
+    background: rgba(4, 9, 22, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-box i {
+    font-size: 22px;
+    color: var(--cyan);
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 16px;
+    color: #fff;
+}
+
+.stat-box span {
+    font-size: 11.5px;
+    color: var(--text-dim);
+}
+
+/* Sections */
+.learning-section {
+    background: var(--cloud-card);
+    border: 1px solid var(--border-cloud);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(14px);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 14px;
+}
+
+.section-title i {
+    color: var(--cyan);
+}
+
+/* Syllabus Accordion */
+.syllabus-item {
+    background: rgba(4, 9, 22, 0.6);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.syllabus-item:hover {
+    border-color: rgba(0, 217, 255, 0.4);
+}
+
+.syllabus-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+}
+
+.syllabus-body {
+    padding: 0 20px 20px;
+    color: var(--text-sub);
+    font-size: 13.5px;
+    line-height: 1.7;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 14px;
+}
+
+/* Code Snippet Box */
+.code-box {
+    background: #030712;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: #67e8f9;
+    overflow-x: auto;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Resource Grid */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.resource-card {
+    background: rgba(4, 9, 22, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.resource-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+.resource-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.resource-card p {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.resource-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(0, 217, 255, 0.12);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    color: var(--cyan);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.resource-link-btn:hover {
+    background: var(--cyan);
+    color: #060b18;
+}
+
+/* Lab Card */
+.lab-card {
+    background: linear-gradient(135deg, rgba(8, 28, 64, 0.9), rgba(4, 14, 34, 0.9));
+    border: 1.5px solid var(--cyan);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 0 25px rgba(0, 217, 255, 0.2);
+}
+
+.lab-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--cyan);
+    color: #060b18;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .module-nav { padding: 12px 16px; }
+    .container { padding: 16px; }
+    .module-hero { padding: 24px 18px; }
+    .module-hero h1 { font-size: 26px; }
+}

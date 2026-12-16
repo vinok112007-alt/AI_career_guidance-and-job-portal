@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | VLSI LearnHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header id="navbarMount"></header>
+
+  <section class="page-banner">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div>
+        <span class="badge badge-cyan">MySQL-Backed Student Telemetry</span>
+        <h1>Student Learning Dashboard</h1>
+        <p id="dashWelcomeSub">Loading your VLSI learning profile and progress metrics...</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button id="editProfileToggleBtn" class="btn btn-outline btn-sm"><i data-lucide="user-cog" width="16" height="16"></i> Edit Profile &amp; Goal</button>
+        <button id="dashLogoutBtn" class="btn btn-ghost btn-sm"><i data-lucide="log-out" width="16" height="16"></i> Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:26px;">
+    <div id="dashErrorBanner" style="display:none;"></div>
+
+    <!-- Profile Editor Drawer (hidden until toggled) -->
+    <section id="profileEditCard" class="glass-card" style="display:none;margin-bottom:24px;">
+      <h3 style="margin-bottom:14px;">Update Student Profile &amp; Daily Goal</h3>
+      <form id="profileUpdateForm" class="grid-3" style="gap:14px;">
+        <div class="form-group">
+          <label for="profName">Full Name</label>
+          <input type="text" id="profName" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="profCollege">College / Institute</label>
+          <input type="text" id="profCollege" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="profDept">Department</label>
+          <input type="text" id="profDept" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="profSem">Semester</label>
+          <select id="profSem" class="form-control">
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profRole">Target Role</label>
+          <input type="text" id="profRole" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="profGoal">Daily Goal (Minutes)</label>
+          <input type="number" id="profGoal" class="form-control" min="10" max="480" />
+        </div>
+        <div class="form-group">
+          <label for="profGithub">GitHub URL</label>
+          <input type="url" id="profGithub" class="form-control" placeholder="https://github.com/username" />
+        </div>
+        <div class="form-group">
+          <label for="profLinkedin">LinkedIn URL</label>
+          <input type="url" id="profLinkedin" class="form-control" placeholder="https://linkedin.com/in/username" />
+        </div>
+        <div class="form-group">
+          <label for="profBio">Learning Bio</label>
+          <input type="text" id="profBio" class="form-control" placeholder="Aspiring Silicon Architect..." />
+        </div>
+        <div style="grid-column:1 / -1;display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" id="cancelProfileEdit" class="btn btn-ghost btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-neon btn-sm">Save Profile</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Summary KPI Cards -->
+    <div id="dashKpiGrid" class="grid-4" style="margin-bottom:24px;"></div>
+
+    <!-- Profile Summary + Weekly Activity Stats -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <section class="glass-card" id="dashProfileCard"></section>
+      <section class="glass-card" id="dashWeeklyCard"></section>
+    </div>
+
+    <!-- Modules Progress (Completed vs Pending) -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <section class="glass-card" id="dashCompletedMods"></section>
+      <section class="glass-card" id="dashPendingMods"></section>
+    </div>
+
+    <!-- Achievements Badges -->
+    <section class="glass-card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Achievement Badges</h3>
+        <span id="achSummaryPill" class="badge badge-purple">0 Unlocked</span>
+      </div>
+      <div id="dashAchievementsGrid" class="grid-4"></div>
+    </section>
+
+    <!-- Coding History, Quiz Scores, Project Submissions -->
+    <div class="grid-3">
+      <section class="glass-card" id="dashCodingHistory"></section>
+      <section class="glass-card" id="dashQuizScores"></section>
+      <section class="glass-card" id="dashProjectSubs"></section>
+    </div>
+  </main>
+
+  <footer id="footerMount"></footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
+

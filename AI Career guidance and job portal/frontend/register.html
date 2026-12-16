@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account</title>
+
+<link rel="stylesheet" href="css/register.css?v=20261215b">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="register-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="register-left">
+
+        <img src="assets/images/register-ai.png" alt="AI Image">
+
+        <div class="overlay">
+
+            <h1>
+                Join <span>AI</span> Career Portal
+            </h1>
+
+            <p>
+                Build your career with AI Guidance,
+                Resume Builder,
+                Placement Preparation,
+                Job Recommendation.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="register-right">
+
+        <form id="registerForm">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Start your career journey today.
+            </p>
+
+            <!-- Full Name -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Full Name"
+                    required>
+
+            </div>
+
+            <div class="input-box" id="recruiterCompanyGroup" hidden>
+
+                <i class="fa-solid fa-building"></i>
+
+                <input
+                    type="text"
+                    id="companyName"
+                    placeholder="Company Name"
+                    autocomplete="organization">
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    required>
+
+            </div>
+
+            <!-- Phone -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    required>
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required>
+
+                <i
+                    class="fa-solid fa-eye togglePassword"
+                    id="togglePassword">
+                </i>
+
+            </div>
+
+            <!-- Password Strength -->
+
+            <div class="password-strength">
+
+                <div class="strength-bar">
+
+                    <div id="strengthFill"></div>
+
+                </div>
+
+                <small id="strengthText">
+                    Password Strength
+                </small>
+
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    required>
+
+            </div>
+
+            <!-- Role -->
+
+            <div class="role-selection">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="role"
+                        value="Student"
+                        checked>
+
+                    Student
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="role"
+                        value="Recruiter">
+
+                    Recruiter
+
+                </label>
+
+            </div>
+
+            <!-- Student Academic Fields (shown when Student is selected) -->
+            <div id="studentAcademicGroup">
+                <div class="input-box">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <input type="text" id="studentCollege" placeholder="College Name (e.g. Anna University)">
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-code-branch"></i>
+                    <input type="text" id="studentDepartment" placeholder="Department (e.g. CSE, IT, ECE)">
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-calendar"></i>
+                    <input type="text" id="studentYear" placeholder="Academic Year (e.g. Second Year, Third Year)">
+                </div>
+            </div>
+
+            <!-- Recruiter Extra Fields (shown when Recruiter is selected) -->
+            <div id="recruiterCompanyGroup" hidden>
+                <div class="input-box">
+                    <i class="fa-solid fa-building"></i>
+                    <input type="text" id="companyName" placeholder="Company Name (e.g. TechNova Solutions)">
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" id="companyLocation" placeholder="Company Location (e.g. Bengaluru)">
+                </div>
+            </div>
+
+            <!-- Button -->
+
+            <button
+                type="submit"
+                class="register-btn">
+
+                Create Account
+
+            </button>
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="login.html">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/register.js?v=20261215"></script>
+
+</body>
+</html>

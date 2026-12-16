@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HR &amp; Behavioral Interview Lab | Cloud &amp; DevOps Engineering</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="cloud-devops-hr-interview.css">
+  <style>
+    /* Cloud & DevOps Topbar Styling */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d9ff, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
+    .topbar .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .topbar .nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+  <!-- ================= BACKGROUND ================= -->
+  <div class="bg">
+    <span></span>
+    <span></span>
+    <span></span>
+    <div id="particles"></div>
+  </div>
+
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="cloud-devops.html">
+      <span class="brand-icon"><i class="fa-solid fa-cloud"></i></span>
+      <div>
+        <div>AI Career Guidance</div>
+        <div style="font-size: 11px; color: #00d9ff; font-weight: 500;">Cloud &amp; DevOps HR Lab</div>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="cloud-devops.html"><i class="fa-solid fa-house"></i> Hub</a>
+      <a href="cloud-devops-coding-practice.html"><i class="fa-solid fa-code" style="color: #00d9ff;"></i> 100 Coding Lab</a>
+      <a href="cloud-devops-aptitude.html"><i class="fa-solid fa-brain"></i> Aptitude Arena</a>
+      <a href="cloud-devops-weekly-test.html"><i class="fa-solid fa-calendar-week"></i> Weekly Tests</a>
+      <a href="cloud-devops-monthly-test.html"><i class="fa-solid fa-award"></i> Monthly Tests</a>
+      <a href="#companies"><i class="fa-solid fa-building"></i> Companies</a>
+      <a href="#resources"><i class="fa-solid fa-book"></i> Resources</a>
+      <a href="../../domain-dashboard.html"><i class="fa-solid fa-compass"></i> Domains</a>
+    </nav>
+
+    <button id="themeBtn" class="icon-btn" title="Toggle theme">
+      ☾
+    </button>
+  </header>
+
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero section">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          2nd Year → Placement &amp; SRE Behavioral Preparation
+        </div>
+
+        <h1>
+          HR &amp; Behavioral
+          <span>Interview Lab</span>
+        </h1>
+
+        <p>
+          Pick a target company, enter its dedicated interview room, practice company-focused behavioral HR questions, master STAR-method responses, and track your readiness across IT Services and top Product/Cloud tech giants.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn primary" id="quickPracticeBtn">
+            ⚡ Quick Practice
+          </button>
+          <button class="btn ghost" id="resumeBtn">
+            ▶ Continue Practice
+          </button>
+        </div>
+
+        <div class="hero-pills">
+          <span>18+ Companies</span>
+          <span>20 Prompts / Company</span>
+          <span>STAR Hints + Model Answers</span>
+          <span>Auto-Saved Notes</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="live-dot"></div>
+        <span>INTERVIEW SIMULATOR</span>
+        <h3>Company-wise preparation</h3>
+
+        <div class="mini-row">
+          <b id="heroCompanyCount">18</b>
+          <small>Company rooms</small>
+        </div>
+
+        <div class="mini-row">
+          <b id="heroPromptCount">360</b>
+          <small>Practice prompts</small>
+        </div>
+
+        <div class="mini-row">
+          <b id="heroSolvedCount">0</b>
+          <small>Completed by you</small>
+        </div>
+
+        <div class="progress">
+          <i id="heroProgress"></i>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= COMPANY SECTION ================= -->
+    <section id="companies" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">
+            Choose your target company
+          </div>
+          <h2>
+            Placement &amp; Enterprise Interview Rooms
+          </h2>
+          <p>
+            Click any company card to prepare specifically with tailored questions, official hiring focus, and STAR answers.
+          </p>
+        </div>
+
+        <div class="stats">
+          <span><b id="companyCount">18</b> companies</span>
+          <span><b id="overallSolved">0</b> solved</span>
+          <span><b id="overallBookmarked">0</b> saved</span>
+        </div>
+      </div>
+
+      <!-- COMPANY FILTER -->
+      <div class="toolbar">
+        <input id="companySearch" type="text" placeholder="Search company by name (e.g., TCS, Amazon, Google, Infosys)...">
+
+        <select id="companyFilter">
+          <option value="all">All companies</option>
+          <option value="IT Services">IT Services (TCS, Infosys, Wipro, Accenture...)</option>
+          <option value="Product / Cloud">Product / Cloud (Amazon, Google, Microsoft, Zoho...)</option>
+          <option value="Consulting">Consulting (Deloitte, Accenture...)</option>
+        </select>
+
+        <button class="btn small ghost" id="resetFilters">
+          Reset
+        </button>
+      </div>
+
+      <!-- COMPANY CARDS GRID -->
+      <div id="companyGrid" class="company-grid"></div>
+    </section>
+
+
+    <!-- ================= PRACTICE ROOM ================= -->
+    <section id="practice" class="section hidden">
+      <div class="room-head">
+        <div>
+          <button id="backToCompanies" class="text-btn">
+            ← All Companies
+          </button>
+          <div class="eyebrow">
+            Interview Room
+          </div>
+          <h2 id="roomTitle">
+            Company
+          </h2>
+          <p id="roomSubtitle"></p>
+        </div>
+
+        <div class="room-actions">
+          <a id="officialCareers" class="btn small ghost" target="_blank" rel="noopener noreferrer">
+            Official Careers ↗
+          </a>
+          <button id="bookmarkBtn" class="icon-btn" title="Bookmark company">
+            ☆
+          </button>
+        </div>
+      </div>
+
+      <div class="room-grid">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="side-panel">
+          <div class="company-logo large" id="roomLogo">
+            C
+          </div>
+
+          <h3 id="sideCompany">Company</h3>
+          <p id="sideType">Software / Cloud</p>
+
+          <div class="side-links">
+            <button class="side-tab active" data-tab="questions">
+              🎤 HR Practice
+            </button>
+            <button class="side-tab" data-tab="about">
+              🏢 Company Prep
+            </button>
+            <button class="side-tab" data-tab="score">
+              📊 My Progress
+            </button>
+          </div>
+
+          <div class="side-tip">
+            <b>Interview Tip</b>
+            <span id="sideTip">Use STAR for behavioural answers.</span>
+          </div>
+        </aside>
+
+        <!-- ================= MAIN ROOM ================= -->
+        <div class="room-main">
+
+          <!-- ================= QUESTIONS TAB ================= -->
+          <div id="tab-questions" class="tab-page active">
+            <div class="question-head">
+              <div>
+                <span id="qBadge" class="tag">HR</span>
+                <span id="qNumber" class="qnum">Question 1 / 20</span>
+              </div>
+              <div class="room-progress">
+                <i id="roomProgress"></i>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-icon">Q</div>
+              <h3 id="questionText">Loading question...</h3>
+
+              <div class="question-meta">
+                <span id="difficultyTag">Medium</span>
+                <span id="questionKind">Company Focus</span>
+              </div>
+
+              <div class="answer-area">
+                <label for="answerInput">Your Draft Answer (Auto-Saved locally):</label>
+                <textarea id="answerInput" placeholder="Type the answer you would give in a real HR round... Use STAR: Situation, Task, Action, Result."></textarea>
+              </div>
+
+              <div class="question-actions">
+                <button id="hintBtn" class="btn ghost">
+                  💡 Show STAR Hint
+                </button>
+                <button id="saveQuestionBtn" class="btn ghost">
+                  ☆ Save
+                </button>
+                <button id="checkBtn" class="btn primary">
+                  ✓ Review Answer
+                </button>
+              </div>
+
+              <div id="hintBox" class="hint-box hidden"></div>
+              <div id="feedbackBox" class="feedback hidden"></div>
+            </div>
+
+            <div class="nav-row">
+              <button id="prevQ" class="btn ghost">
+                ← Previous
+              </button>
+              <button id="nextQ" class="btn primary">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- ================= ABOUT TAB ================= -->
+          <div id="tab-about" class="tab-page">
+            <div class="info-grid">
+              <div class="info-card">
+                <span>Focus areas</span>
+                <h3 id="focusText"></h3>
+              </div>
+
+              <div class="info-card">
+                <span>What to research</span>
+                <h3 id="researchText"></h3>
+              </div>
+
+              <div class="info-card">
+                <span>Answer strategy</span>
+                <h3 id="strategyText"></h3>
+              </div>
+
+              <div class="info-card">
+                <span>Campus / Fresher Note</span>
+                <h3>
+                  Be ready to discuss real projects, ownership, adaptability to cloud tools, and teamwork.
+                </h3>
+              </div>
+            </div>
+
+            <div class="prep-checklist">
+              <h3>My Preparation Checklist</h3>
+
+              <label>
+                <input type="checkbox" data-check="company">
+                I researched the company culture, core values, and tech stack
+              </label>
+
+              <label>
+                <input type="checkbox" data-check="role">
+                I read the exact job description &amp; Cloud/DevOps responsibilities
+              </label>
+
+              <label>
+                <input type="checkbox" data-check="projects">
+                I can explain my Linux, Docker, or Cloud projects and my exact contribution
+              </label>
+
+              <label>
+                <input type="checkbox" data-check="resume">
+                I can defend every bullet point on my resume without hesitation
+              </label>
+
+              <label>
+                <input type="checkbox" data-check="questions">
+                I prepared 2 thoughtful questions to ask the interviewer at the end
+              </label>
+            </div>
+          </div>
+
+          <!-- ================= SCORE TAB ================= -->
+          <div id="tab-score" class="tab-page">
+            <div class="score-hero">
+              <div>
+                <span>Company completion progress</span>
+                <strong id="scorePercent">0%</strong>
+              </div>
+              <div class="big-progress">
+                <i id="scoreProgress"></i>
+              </div>
+            </div>
+
+            <div class="score-grid">
+              <div>
+                <b id="scoreSolved">0</b>
+                <span>Reviewed</span>
+              </div>
+              <div>
+                <b id="scoreSaved">0</b>
+                <span>Saved</span>
+              </div>
+              <div>
+                <b id="scoreHints">0</b>
+                <span>Hints used</span>
+              </div>
+              <div>
+                <b id="scoreStrong">0</b>
+                <span>Strong answers</span>
+              </div>
+            </div>
+
+            <button id="resetCompanyBtn" class="btn danger">
+              Reset this company progress
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESOURCES ================= -->
+    <section id="resources" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">
+            Placement Toolkit
+          </div>
+          <h2>
+            Behavioral Interview Master Guide
+          </h2>
+        </div>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card">
+          <span>01</span>
+          <h3>STAR Method</h3>
+          <p>
+            Situation → Task → Action → Result. Structure every behavioral and conflict scenario with measurable outcomes.
+          </p>
+        </article>
+
+        <article class="resource-card">
+          <span>02</span>
+          <h3>60-Second Elevator Pitch</h3>
+          <p>
+            Name + degree + core skills + standout project + measurable impact + why this specific company &amp; role.
+          </p>
+        </article>
+
+        <article class="resource-card">
+          <span>03</span>
+          <h3>Blameless Culture</h3>
+          <p>
+            When asked about mistakes or outages, focus on systemic safeguards, root cause analysis, and prevention.
+          </p>
+        </article>
+
+        <article class="resource-card">
+          <span>04</span>
+          <h3>Questions to Ask HR</h3>
+          <p>
+            Inquire about team deployment practices, on-call support culture, mentorship programs, and first 90-day expectations.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="toast"></div>
+
+  <script src="cloud-devops-hr-interview.js"></script>
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive AIML Paper Presentation and Capstone Research Studio for B.Tech Students">
+  <title>AIML Paper Presentation Studio | AI Career Platform</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="aiml-paper-presentation.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="aiml.html" aria-label="AIML Dashboard">
+        <span class="brand-logo"><i class="fas fa-brain"></i></span>
+        <span>
+          <strong>AIML <span class="gradient-text">Studio</span></strong>
+          <small>Paper & Capstone Workspace</small>
+        </span>
+      </a>
+
+      <div class="side-label">NAVIGATION</div>
+      <a class="nav-item" href="aiml.html"><span><i class="fas fa-th-large"></i></span> AIML Dashboard</a>
+      <a class="nav-item" href="aiml-weekly-planner.html"><span><i class="fas fa-calendar-alt"></i></span> Weekly Planner</a>
+      <a class="nav-item" href="aiml-coding-practice.html"><span><i class="fas fa-laptop-code"></i></span> Coding Lab</a>
+      <a class="nav-item" href="aiml-quiz.html"><span><i class="fas fa-clipboard-check"></i></span> Assessments</a>
+
+      <div class="side-label">RESEARCH WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span><i class="fas fa-home"></i></span> Overview</button>
+      <button class="nav-item" data-view="explore"><span><i class="fas fa-compass"></i></span> Explore Topics</button>
+      <button class="nav-item" data-view="editor"><span><i class="fas fa-feather-alt"></i></span> Paper Editor</button>
+      <button class="nav-item" data-view="planner"><span><i class="fas fa-file-powerpoint"></i></span> Slide Planner</button>
+      <button class="nav-item" data-view="practice"><span><i class="fas fa-stopwatch"></i></span> Practice Room</button>
+      <button class="nav-item" data-view="saved"><span><i class="fas fa-bookmark"></i></span> My Papers <span id="savedCount" class="nav-count">0</span></button>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <strong><i class="fas fa-lightbulb"></i> AI Research Tip</strong>
+          <p>Ground your claims with authentic citations (arXiv, IEEE, NeurIPS). Never fabricate benchmark percentages.</p>
+        </div>
+        <button class="nav-item" id="themeToggle"><span><i class="fas fa-sun"></i></span> Toggle Theme</button>
+        <div class="profile">
+          <div class="avatar">AI</div>
+          <div>
+            <strong style="font-size:12px; color:#fff;">Student Researcher</strong>
+            <small>Second Year B.Tech</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ACADEMIC & RESEARCH WORKSPACE</div>
+          <div class="top-title" id="pageTitle">Research Dashboard</div>
+        </div>
+        <div class="top-actions">
+          <span class="date-pill" id="todayDate"></span>
+          <button class="primary-btn" id="createTop" onclick="switchView('editor')">
+            <i class="fas fa-plus"></i> Draft New Paper
+          </button>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD OVERVIEW VIEW -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div>
+            <span class="hero-badge"><span class="live-dot"></span> SECOND-YEAR AIML CAPSTONE & PAPERS</span>
+            <h1>From Research Idea to <br><span class="gradient-text">Defensible Presentation</span></h1>
+            <p>Explore high-impact AI/ML topics, organize your methodology, structure presentation slides, rehearse with live timers, and prepare for academic viva questions.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" onclick="switchView('explore')">
+                Explore AIML Topics <i class="fas fa-arrow-right"></i>
+              </button>
+              <button class="outline-btn" onclick="switchView('editor')">
+                Start Paper Draft
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">STUDENT ACTIVITY</span>
+            <h2>Workspace Summary</h2>
+          </div>
+          <span style="font-size:12px; color:var(--muted);">Saved locally & synced</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon purple"><i class="fas fa-book"></i></span>
+            <span class="stat-label">Saved Papers</span>
+            <strong id="statPapers">0</strong>
+            <small>Active drafts in workspace</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green"><i class="fas fa-check-circle"></i></span>
+            <span class="stat-label">Completed Sections</span>
+            <strong id="statSections">0</strong>
+            <small>Drafted paper sections</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon cyan"><i class="fas fa-stopwatch"></i></span>
+            <span class="stat-label">Practice Sessions</span>
+            <strong id="statSessions">0</strong>
+            <small>Rehearsals completed</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon orange"><i class="fas fa-brain"></i></span>
+            <span class="stat-label">Verified Topics</span>
+            <strong id="statTopics">14</strong>
+            <small>Curated AIML research topics</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="section-heading">
+              <h2>Featured AIML Research Topics</h2>
+              <button class="text-btn" onclick="switchView('explore')">View all 14 →</button>
+            </div>
+            <div id="featuredTopics" class="topic-grid"></div>
+          </div>
+          <div class="panel">
+            <div class="section-heading">
+              <h2>Recent Paper Drafts</h2>
+            </div>
+            <div id="recentPapersList" style="font-size:13px; color:var(--muted);">
+              No active drafts yet. Click "Draft New Paper" to begin!
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="display:flex; align-items:center; justify-content:space-between; gap:20px; background:linear-gradient(135deg, rgba(0,212,255,0.06), rgba(16,185,129,0.06));">
+          <div>
+            <span class="eyebrow">THE SCIENTIFIC METHOD</span>
+            <h2 style="font-size:18px; margin: 4px 0 6px 0; color:#fff;">Standard Paper Presentation Pipeline</h2>
+            <p style="font-size:13px; color:var(--muted);">Choose Topic → Literature Review (arXiv) → Problem Formulation → Architecture & Math → Experiments → Slides & Rehearsal → Viva Voce.</p>
+          </div>
+          <button class="outline-btn" onclick="switchView('planner')">Plan Slides <i class="fas fa-external-link-alt"></i></button>
+        </div>
+      </section>
+
+      <!-- 2. EXPLORE TOPICS VIEW -->
+      <section class="view" id="view-explore">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">CURATED RESEARCH DIRECTIONS</span>
+            <h1>Explore <span class="gradient-text">AIML Topics</span></h1>
+            <p style="color:var(--muted); font-size:14px; margin-top:4px;">14 vetted topics with methodology, mathematical intuition, viva questions, and verified literature references.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <span><i class="fas fa-search"></i></span>
+            <input id="topicSearch" type="search" placeholder="Search topics, keywords (e.g. Transformers, YOLO, RAG, XAI)...">
+          </div>
+          <select id="domainFilter">
+            <option value="all">All Sub-Domains</option>
+            <option value="Natural Language Processing">Natural Language Processing</option>
+            <option value="Computer Vision">Computer Vision</option>
+            <option value="Explainable AI">Explainable AI & Healthcare</option>
+            <option value="Edge AI & IoT">Edge AI & IoT</option>
+            <option value="Generative AI & LLMs">Generative AI & LLMs</option>
+            <option value="AI Ethics & Fairness">AI Ethics & Fairness</option>
+          </select>
+          <select id="levelFilter">
+            <option value="all">All Difficulties</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="topic-grid" id="topicsGrid"></div>
+      </section>
+
+      <!-- 3. PAPER EDITOR VIEW -->
+      <section class="view" id="view-editor">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">AUTHORING STUDIO</span>
+            <h1>Paper <span class="gradient-text">Draft Editor</span></h1>
+            <p style="color:var(--muted); font-size:13.5px;">Structure your conference paper or capstone synopsis before presentation.</p>
+          </div>
+          <span style="font-size:11px; padding:4px 10px; border-radius:10px; background:rgba(0,212,255,0.15); color:var(--cyan); font-weight:700;" id="draftStatusBadge">
+            NEW DRAFT
+          </span>
+        </div>
+
+        <form id="paperForm" class="panel" onsubmit="savePaper(event)">
+          <input type="hidden" id="paperId">
+
+          <div class="form-grid">
+            <label class="field full">
+              Paper Title *
+              <input id="paperTitle" required placeholder="e.g. Privacy-Preserving Federated Learning for Medical Image Classification">
+            </label>
+
+            <label class="field">
+              Sub-Domain *
+              <select id="paperDomain" required>
+                <option value="Natural Language Processing">Natural Language Processing</option>
+                <option value="Computer Vision">Computer Vision</option>
+                <option value="Explainable AI">Explainable AI & Healthcare</option>
+                <option value="Edge AI & IoT">Edge AI & IoT</option>
+                <option value="Generative AI & LLMs">Generative AI & LLMs</option>
+                <option value="AI Ethics & Fairness">AI Ethics & Fairness</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Target Level
+              <select id="paperLevel">
+                <option value="Intermediate">Intermediate (Recommended for 2nd Year)</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </label>
+
+            <label class="field full">
+              Abstract * (State the problem, methodology, and significance)
+              <textarea id="paperAbstract" rows="5" required placeholder="Summarize your research problem, proposed approach, architecture, and expected findings..."></textarea>
+            </label>
+
+            <label class="field full">
+              Keywords (Comma separated)
+              <input id="paperKeywords" placeholder="e.g. Federated Learning, PyTorch, Differential Privacy, Healthcare">
+            </label>
+
+            <label class="field full">
+              Problem Statement
+              <textarea id="paperProblem" rows="3" placeholder="What limitation in current models or data privacy does this study solve?"></textarea>
+            </label>
+
+            <label class="field full">
+              Proposed Methodology & Architecture
+              <textarea id="paperMethod" rows="4" placeholder="Detail the dataset, feature pipelines, model selection, loss functions, and evaluation metrics..."></textarea>
+            </label>
+
+            <label class="field full">
+              Verified References (URLs, DOIs, arXiv papers consulted)
+              <textarea id="paperReferences" rows="3" placeholder="e.g. McMahan et al., 'Communication-Efficient Learning of Deep Networks', arXiv:1602.05629"></textarea>
+            </label>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:25px; border-top:1px solid rgba(255,255,255,0.08); padding-top:20px;">
+            <button type="button" class="outline-btn" onclick="previewPaper()">
+              <i class="fas fa-eye"></i> Preview Draft
+            </button>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="outline-btn" onclick="resetEditorForm()">Clear</button>
+              <button type="submit" class="primary-btn">
+                <i class="fas fa-save"></i> Save Paper Draft
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Preview Modal/Panel -->
+        <div id="paperPreviewPanel" class="panel" style="display:none; margin-top:20px; border-color:var(--cyan);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="font-size:18px; color:var(--cyan);"><i class="fas fa-file-alt"></i> Paper Preview</h2>
+            <button class="text-btn" onclick="document.getElementById('paperPreviewPanel').style.display='none'">Close Preview ×</button>
+          </div>
+          <div id="previewContent"></div>
+        </div>
+      </section>
+
+      <!-- 4. SLIDE PLANNER VIEW -->
+      <section class="view" id="view-planner">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">STRUCTURE YOUR PRESENTATION</span>
+            <h1>Slide <span class="gradient-text">Planner</span></h1>
+            <p style="color:var(--muted); font-size:13.5px;">Organize an 8-to-10 slide presentation deck for your college symposium or capstone review.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="outline-btn" onclick="addCustomSlide()"><i class="fas fa-plus"></i> Add Slide</button>
+            <button class="primary-btn" onclick="saveSlidePlan()"><i class="fas fa-save"></i> Save Slide Deck</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px;">
+          <label class="field" style="max-width:400px;">
+            Associate with Paper Draft:
+            <select id="slideDraftSelect" onchange="loadSlidePlanForDraft()">
+              <option value="default">General AIML Presentation Deck</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="slidesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+
+      <!-- 5. PRACTICE ROOM VIEW -->
+      <section class="view" id="view-practice">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">VIVA & REHEARSAL ROOM</span>
+            <h1>Presentation <span class="gradient-text">Practice Room</span></h1>
+            <p style="color:var(--muted); font-size:13.5px;">Rehearse your presentation aloud, keep strictly to the time limit, and tick off your defense checklist.</p>
+          </div>
+        </div>
+
+        <div class="practice-grid">
+          <!-- Timer Panel -->
+          <div class="panel">
+            <span class="eyebrow">REHEARSAL STOPWATCH</span>
+            <h2 style="font-size:18px; margin:4px 0 12px 0;">Presentation Timer</h2>
+
+            <div class="duration-options">
+              <button class="selected" onclick="setTimerDuration(3, this)">3 Mins (Pitch)</button>
+              <button onclick="setTimerDuration(5, this)">5 Mins (Standard)</button>
+              <button onclick="setTimerDuration(10, this)">10 Mins (Symposium)</button>
+            </div>
+
+            <div class="timer" id="timerDisplay">03:00</div>
+
+            <div style="display:flex; justify-content:center; gap:12px;">
+              <button class="primary-btn" id="startTimerBtn" onclick="toggleTimer()">
+                <i class="fas fa-play"></i> Start Rehearsal
+              </button>
+              <button class="outline-btn" onclick="resetTimer()">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Readiness Checklist -->
+          <div class="panel">
+            <span class="eyebrow">EVALUATION READINESS</span>
+            <h2 style="font-size:18px; margin:4px 0 12px 0;">Viva Voce Checklist</h2>
+
+            <div id="checklistItems">
+              <label class="checklist-item">
+                <input type="checkbox" onchange="updateChecklistProgress()">
+                <span>Can explain the real-world problem and motivation clearly without reading slides.</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" onchange="updateChecklistProgress()">
+                <span>Understand mathematical intuition (e.g. Cross-Entropy loss, Attention weights, Convolution kernel).</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" onchange="updateChecklistProgress()">
+                <span>Can justify why this model was chosen over traditional baselines.</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" onchange="updateChecklistProgress()">
+                <span>Can address potential ethical concerns, data leakage, and dataset bias.</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" onchange="updateChecklistProgress()">
+                <span>Prepared to answer "What are the limitations and future scope of your work?"</span>
+              </label>
+            </div>
+
+            <div style="margin-top:20px; font-size:13px; color:var(--cyan); font-weight:600;" id="checklistProgressText">
+              0 of 5 checkpoints satisfied
+            </div>
+          </div>
+        </div>
+
+        <!-- Reflection Form -->
+        <div class="panel">
+          <span class="eyebrow">POST-SESSION SELF-ASSESSMENT</span>
+          <h2 style="font-size:18px; margin:4px 0 15px 0;">Rehearsal Reflection</h2>
+
+          <div class="form-grid">
+            <label class="field">
+              Confidence Rating:
+              <select id="reflectionConfidence">
+                <option value="5">5/5 — Very Confident & Ready for Stage</option>
+                <option value="4">4/5 — Confident with Minor Stumbles</option>
+                <option value="3" selected>3/5 — Decent, Need More Flow</option>
+                <option value="2">2/5 — Struggled with Timing/Jargon</option>
+                <option value="1">1/5 — Need Thorough Review</option>
+              </select>
+            </label>
+            <label class="field">
+              Recorded Timing:
+              <input id="reflectionTiming" placeholder="e.g. Finished in 4m 45s">
+            </label>
+            <label class="field full">
+              Key Strengths & Points to Polish:
+              <textarea id="reflectionNotes" rows="3" placeholder="What parts went smoothly? Which viva questions tripped you up?"></textarea>
+            </label>
+          </div>
+
+          <button class="primary-btn" style="margin-top:15px;" onclick="savePracticeReflection()">
+            <i class="fas fa-check"></i> Record Practice Session
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. MY PAPERS LIBRARY VIEW -->
+      <section class="view" id="view-saved">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">STORED RESEARCH ARTIFACTS</span>
+            <h1>My <span class="gradient-text">Papers Library</span></h1>
+            <p style="color:var(--muted); font-size:13.5px;">All drafts and slides saved during your academic journey.</p>
+          </div>
+          <button class="primary-btn" onclick="switchView('editor')">
+            <i class="fas fa-plus"></i> New Paper
+          </button>
+        </div>
+
+        <div id="savedPapersGrid" class="topic-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Detailed Topic Modal -->
+  <div class="modal-backdrop hidden" id="topicDetailModal">
+    <div class="modal-content-panel">
+      <button class="modal-close" onclick="closeTopicModal()">×</button>
+      <div id="topicModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="aiml-paper-presentation.js"></script>
+</body>
+</html>

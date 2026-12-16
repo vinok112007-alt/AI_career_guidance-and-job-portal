@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" fill="none">
+  <rect width="560" height="210" rx="16" fill="#04091b" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="20" y="28" fill="#67e8f9" font-family="monospace" font-size="12" font-weight="700">AUTONOMOUS AMR + 360° LiDAR SLAM PERCEPTION</text>
+  <rect x="26" y="138" width="90" height="44" rx="8" fill="#1e293b" stroke="#f43f5e"/>
+  <text x="71" y="164" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="10">OBSTACLE</text>
+  <rect x="435" y="64" width="94" height="54" rx="8" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="482" y="95" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10">GOAL ZONE</text>
+  <path d="M250 112 L435 90" stroke="#10b981" stroke-dasharray="5 4" stroke-width="2.5"/>
+  <path d="M225 112 L116 148 M225 112 L145 70 M225 112 L340 60" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="180" y="96" width="84" height="46" rx="12" fill="#111d4a" stroke="#22d3ee" stroke-width="2.5"/>
+  <circle cx="222" cy="96" r="10" fill="#1e1b4b" stroke="#a855f7" stroke-width="2"/>
+  <circle cx="200" cy="144" r="11" fill="#09112b" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="244" cy="144" r="11" fill="#09112b" stroke="#38bdf8" stroke-width="2.5"/>
+</svg>
+

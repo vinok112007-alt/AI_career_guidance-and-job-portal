@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#07131f;
+color:white;
+
+}
+
+.header{
+
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+padding:70px 20px;
+text-align:center;
+
+}
+
+.header h1{
+
+font-size:50px;
+margin-bottom:15px;
+
+}
+
+.header p{
+
+font-size:20px;
+
+}
+
+.program-grid{
+
+padding:60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+
+}
+
+.program-card{
+
+background:#10263d;
+padding:30px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+cursor:pointer;
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.program-card:hover{
+
+transform:translateY(-12px);
+box-shadow:0 20px 40px rgba(0,255,255,.35);
+
+}
+
+.program-card i{
+
+font-size:55px;
+color:#00d9ff;
+margin-bottom:20px;
+
+}
+
+.program-card h2{
+
+margin-bottom:12px;
+font-size:26px;
+
+}
+
+.program-card p{
+
+color:#cfd8dc;
+line-height:1.7;
+
+}
+
+.premium{
+
+background:linear-gradient(135deg,#ff9800,#ff5722);
+
+}
+
+.premium i{
+
+color:white;
+
+}
+
+@media(max-width:768px){
+
+.header h1{
+
+font-size:36px;
+
+}
+
+.program-grid{
+
+padding:25px;
+
+}
+
+}

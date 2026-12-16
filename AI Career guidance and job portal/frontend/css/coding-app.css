@@ -1,0 +1,66 @@
+.problem-item {
+    gap: 18px;
+}
+
+.problem-row-details {
+    flex: 1.5;
+    min-width: 0;
+}
+
+.problem-row-details .category {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.problem-row-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #a8b4c6;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.problem-item .solved,
+.problem-item .unsolved {
+    min-width: 82px;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: right;
+}
+
+.problem-item .solved {
+    color: #4ade80;
+}
+
+#languageFilter {
+    border-color: #38bdf8;
+}
+
+@media (max-width: 760px) {
+    .problem-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .problem-title {
+        flex-basis: calc(100% - 100px);
+    }
+
+    .problem-row-details {
+        flex: 1 1 100%;
+        order: 2;
+    }
+
+    .problem-item .problem-difficulty,
+    .problem-item .solved,
+    .problem-item .unsolved {
+        order: 1;
+        min-width: auto;
+    }
+}

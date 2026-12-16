@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 04: DeFi & DAOs | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="defi_daos_module">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">x * y = k (Uniswap AMM)</span>
+        <span style="top: 25%; right: 12%;">interface IERC20 { transferFrom(...) }</span>
+        <span style="top: 52%; left: 16%;">HealthFactor = (Collateral * LTV) / Debt</span>
+        <span style="top: 72%; right: 20%;">GovernorCountingSimple.propose(...)</span>
+        <span style="top: 86%; left: 30%;">FlashLoanReceiver.executeOperation()</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="blockchain.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 04 • YOUR LEARNING PATH</span>
+                <h1 class="module-page-title">DeFi & DAOs</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-pink">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Decentralized Finance & On-Chain Governance</h1>
+                    <p>Explore permissionless financial protocols. Master the ERC-20 token standard, Automated Market Makers (AMMs), decentralized lending platforms, and DAO voting.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>ERC-20 Token Standard</strong>
+                    <span>The universal standard for fungible tokens powering stablecoins (USDT/USDC) and governance assets.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Constant Product AMMs</strong>
+                    <span>Automated liquidity pools executing trades mathematically via <code>x * y = k</code> without central order books.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Overcollateralized Lending</strong>
+                    <span>Deposit ETH to borrow stablecoins; smart contracts trigger liquidation when the Health Factor drops below 1.0.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>DAO Governance</strong>
+                    <span>Token-weighted democratic voting on proposals, treasury spending, and contract upgrades.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h2 class="section-title">DeFi Architecture</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: ERC-20 Token Implementation -->
+                <div class="topic-card">
+                    <h3>1. ERC-20 Token Standard</h3>
+                    <p>OpenZeppelin's standard implementation handles balances, allowances, and safe transfers with built-in protection against integer overflows.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • MyToken.sol (ERC-20)</div>
+                        <pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract CampusToken is ERC20, Ownable {
+    constructor() ERC20("CampusCoin", "CMP") Ownable(msg.sender) {
+        // Mint 1,000,000 tokens to deployer (18 decimals)
+        _mint(msg.sender, 1000000 * 10 ** decimals());
+    }
+
+    function mint(address to, uint256 amount) external onlyOwner {
+        _mint(to, amount);
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Automated Market Makers (AMM) -->
+                <div class="topic-card">
+                    <h3>2. Uniswap Automated Market Maker (AMM)</h3>
+                    <p>DeFi removes centralized order-matching engines. Liquidity providers deposit pairs of tokens, and prices adjust automatically following $x \times y = k$.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">AMM Swap Logic • x * y = k</div>
+                        <pre><code>// Constant Product Formula:
+// reserveA * reserveB = k (Constant invariant)
+
+function getAmountOut(uint amountIn, uint reserveIn, uint reserveOut) 
+    public pure returns (uint amountOut) {
+    // 0.3% trading fee deduction
+    uint amountInWithFee = amountIn * 997;
+    uint numerator = amountInWithFee * reserveOut;
+    uint denominator = (reserveIn * 1000) + amountInWithFee;
+    return numerator / denominator;
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Decentralized Lending & Health Factors -->
+                <div class="topic-card">
+                    <h3>3. Collateralized Lending & Liquidations</h3>
+                    <p>Protocols like Aave and Compound require borrowers to lock up collateral exceeding the loan value (e.g. 150% Loan-To-Value). If market price drops, third-party liquidators repay debt to claim collateral discounts.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">DeFi Health Factor Formula</div>
+                        <pre><code>// Health Factor (HF) Equation:
+// HF = (Total Collateral in ETH * Liquidation Threshold) / Total Borrows in ETH
+
+// If HF >= 1.0: Safe loan position
+// If HF < 1.0: Eligible for liquidation auction!</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: DAO Governance Protocols -->
+                <div class="topic-card">
+                    <h3>4. On-Chain DAO Governance</h3>
+                    <p>Decentralized Autonomous Organizations (DAOs) manage billions in treasuries. Token holders submit proposals, vote on-chain, and a Timelock contract queues execution.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">OpenZeppelin • Governor Lifecycle</div>
+                        <pre><code>[1. Proposal Created]
+        ↓
+[2. Voting Delay (e.g. 1 day to inspect code)]
+        ↓
+[3. Voting Period (Holders vote For / Against / Abstain)]
+        ↓
+[4. Quorum Reached & Passed?]
+     /       \
+ (Yes)       (No -> Proposal Defeated)
+   ↓
+[5. Timelock Delay (2 days for users to exit if disagree)]
+        ↓
+[6. Executed On-Chain Automatically!]</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand the 6 Core ERC-20 Interface Functions</h4>
+                            <p>Explain the difference between <code>transfer()</code> and <code>approve()</code> + <code>transferFrom()</code>.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Calculate Slippage & Pricing in Constant Product AMMs</h4>
+                            <p>Understand why large swaps relative to pool size cause severe price slippage.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Explain How Flash Loans Work (Zero Collateral in 1 Block)</h4>
+                            <p>Describe how a borrower borrows millions in tokens, performs arbitrage, and repays within the same transaction.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Set Up a DAO Governance Proposal with Timelock</h4>
+                            <p>Enforce delays before executing treasury payouts to protect community funds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What happens if a Flash Loan borrower fails to return the borrowed principal plus fee at the end of the transaction?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">The borrower's real-world credit score is damaged</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="In Ethereum, transactions are atomic. If the loan is not repaid by the end of execution, the entire transaction reverts, undoing all actions as if they never happened.">The entire transaction reverts atomically; the funds never leave the pool</div>
+                        <div class="quiz-opt" data-correct="false">The protocol owner pays the difference</div>
+                        <div class="quiz-opt" data-correct="false">The transaction succeeds with negative balance</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In an ERC-20 contract, why must a dApp call `approve(spender, amount)` before an exchange contract can call `transferFrom`?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">To pay the Ethereum miner fees upfront</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Smart contracts cannot pull tokens from your wallet without explicit allowance permissions to prevent unauthorized theft.">To grant explicit permission to the exchange contract to withdraw up to the allowed token amount</div>
+                        <div class="quiz-opt" data-correct="false">To convert the ERC-20 into Bitcoin</div>
+                        <div class="quiz-opt" data-correct="false">To generate a new wallet seed phrase</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top DeFi Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is Impermanent Loss in DeFi Liquidity Providing?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Impermanent loss happens when the price ratio of tokens deposited in an AMM pool diverges compared to when they were deposited. Because arbitrageurs continuously balance the pool, the liquidity provider would have had more dollar value simply holding the individual tokens outside the pool. It is called "impermanent" because the loss disappears if the relative price returns to the initial ratio.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is an Oracle and how does Chainlink prevent Oracle Manipulation attacks?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Smart contracts cannot make external HTTP API calls to fetch real-world asset prices. An Oracle bridges this gap. Decentralized Oracle Networks (like Chainlink Price Feeds) aggregate price data across dozens of independent node operators and multiple off-chain exchanges, preventing flash loan price manipulation attacks on single on-chain AMM spot prices.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: What are Flash Loans and what are their legitimate vs malicious use cases?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Flash loans allow borrowing any amount of collateral without upfront capital, provided the loan is repaid within the same transaction block. Legitimate use cases include DEX arbitrage, collateral swapping, and self-liquidations. Malicious use cases involve using flash loan capital to artificially manipulate spot prices on vulnerable AMMs to exploit undercollateralized lending protocols.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-coins"></i></div>
+                    <div class="res-info">
+                        <h4>Uniswap V2 Protocol Concepts</h4>
+                        <span>Deep-dive into Constant Product AMMs</span>
+                    </div>
+                </a>
+
+                <a href="https://docs.aave.com/developers" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="res-info">
+                        <h4>Aave Protocol Documentation</h4>
+                        <span>Flash loans, interest rate models & lending pools</span>
+                    </div>
+                </a>
+
+                <a href="blockchain-technical-interview.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-user-gear"></i></div>
+                    <div class="res-info">
+                        <h4>Web3 Technical Interview Lab</h4>
+                        <span>Practice DeFi & smart contract security questions</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="web3-fundamentals-module.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Web3 Fundamentals</span>
+            </a>
+            <a href="nfts-digital-assets-module.html" class="btn-nav-next">
+                <span>Next Module: NFTs & Digital Assets</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

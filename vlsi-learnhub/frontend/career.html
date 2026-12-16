@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLSI Career Guidance | VLSI LearnHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="career">
+  <header id="navbarMount"></header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="badge badge-cyan">Semiconductor Career Intelligence</span>
+      <h1>VLSI &amp; Semiconductor Career Guidance</h1>
+      <p>Explore 6 core chip-design engineering specializations, required EDA skills, interview questions, resume strategies, and top recruiters.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:26px;">
+    <section style="margin-bottom:40px;">
+      <div class="section-head" style="margin-bottom:18px;">
+        <div>
+          <h2>6 Core VLSI Career Tracks</h2>
+          <p>Click any specialization to inspect skills, languages, tools, semester roadmap, interview questions, and resume tips.</p>
+        </div>
+      </div>
+      <div id="careerRolesTabs" class="filter-bar"></div>
+      <div id="careerRoleDetailMount" class="glass-card">
+        <div class="state-box">Loading career tracks...</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <span class="badge badge-purple">Industry Research Examples</span>
+          <h2>Leading Semiconductor Companies</h2>
+          <p>Major global employers hiring fresh ECE/EE interns and graduate VLSI engineers.</p>
+        </div>
+      </div>
+      <div id="companiesGridMount" class="grid-3"></div>
+    </section>
+  </main>
+
+  <footer id="footerMount"></footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/career.js"></script>
+</body>
+</html>
+

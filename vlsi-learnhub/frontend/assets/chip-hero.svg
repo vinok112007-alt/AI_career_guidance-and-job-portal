@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#111d4a"/>
+      <stop offset="100%" stop-color="#060b1e"/>
+    </linearGradient>
+    <linearGradient id="dieBorder" x1="150" y1="90" x2="410" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="185" y1="125" x2="375" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="560" height="420" rx="22" fill="url(#bgGlow)"/>
+
+  <!-- PCB Traces Left -->
+  <g stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round">
+    <path d="M25 135 H115 L140 155 H165"/>
+    <path d="M25 180 H165"/>
+    <path d="M25 225 H125 L145 208 H165"/>
+    <path d="M25 270 H110 L140 245 H165"/>
+    <circle cx="25" cy="135" r="4" fill="#22d3ee"/>
+    <circle cx="25" cy="180" r="4" fill="#3b82f6"/>
+    <circle cx="25" cy="225" r="4" fill="#22d3ee"/>
+    <circle cx="25" cy="270" r="4" fill="#a855f7"/>
+  </g>
+
+  <!-- PCB Traces Right -->
+  <g stroke="#a855f7" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round">
+    <path d="M395 155 H425 L455 125 H535"/>
+    <path d="M395 190 H535"/>
+    <path d="M395 225 H440 L465 250 H535"/>
+    <path d="M395 260 H425 L450 285 H535"/>
+    <circle cx="535" cy="125" r="4" fill="#a855f7"/>
+    <circle cx="535" cy="190" r="4" fill="#22d3ee"/>
+    <circle cx="535" cy="250" r="4" fill="#3b82f6"/>
+    <circle cx="535" cy="285" r="4" fill="#a855f7"/>
+  </g>
+
+  <!-- Top & Bottom Pins -->
+  <g stroke="#3b82f6" stroke-width="3">
+    <line x1="205" y1="68" x2="205" y2="96"/>
+    <line x1="235" y1="68" x2="235" y2="96"/>
+    <line x1="265" y1="68" x2="265" y2="96"/>
+    <line x1="295" y1="68" x2="295" y2="96"/>
+    <line x1="325" y1="68" x2="325" y2="96"/>
+    <line x1="355" y1="68" x2="355" y2="96"/>
+    <line x1="205" y1="324" x2="205" y2="352"/>
+    <line x1="235" y1="324" x2="235" y2="352"/>
+    <line x1="265" y1="324" x2="265" y2="352"/>
+    <line x1="295" y1="324" x2="295" y2="352"/>
+    <line x1="325" y1="324" x2="325" y2="352"/>
+    <line x1="355" y1="324" x2="355" y2="352"/>
+  </g>
+
+  <!-- IC Package Frame -->
+  <rect x="165" y="96" width="230" height="228" rx="22" fill="#09112c" stroke="url(#dieBorder)" stroke-width="3"/>
+  <rect x="184" y="115" width="192" height="190" rx="14" fill="url(#coreGrad)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Internal SoC Blocks -->
+  <rect x="198" y="130" width="76" height="54" rx="8" fill="#0c4a6e" fill-opacity="0.55" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="236" y="154" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">RTL CORE</text>
+  <text x="236" y="170" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">RV32IM</text>
+
+  <rect x="286" y="130" width="76" height="54" rx="8" fill="#312e81" fill-opacity="0.6" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="324" y="154" text-anchor="middle" fill="#c7d2fe" font-family="monospace" font-size="11" font-weight="700">6T SRAM</text>
+  <text x="324" y="170" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9">L1 CACHE</text>
+
+  <rect x="198" y="196" width="164" height="42" rx="8" fill="#1e1b4b" fill-opacity="0.7" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="280" y="216" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="11" font-weight="700">AMBA AXI4 INTERCONNECT</text>
+  <text x="280" y="230" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">STA: +0.18ns SLACK | CTS</text>
+
+  <rect x="198" y="250" width="76" height="42" rx="8" fill="#064e3b" fill-opacity="0.55" stroke="#34d399" stroke-width="1.2"/>
+  <text x="236" y="275" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10" font-weight="700">ALU / FPU</text>
+
+  <rect x="286" y="250" width="76" height="42" rx="8" fill="#451a03" fill-opacity="0.55" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="324" y="275" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10" font-weight="700">DFT SCAN</text>
+
+  <!-- Corner Clock Waveform Badge -->
+  <rect x="190" y="368" width="180" height="30" rx="15" fill="#0b1538" stroke="#22d3ee" stroke-opacity="0.45"/>
+  <text x="280" y="387" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="600">5nm CMOS | RTL -> GDSII</text>
+</svg>
+

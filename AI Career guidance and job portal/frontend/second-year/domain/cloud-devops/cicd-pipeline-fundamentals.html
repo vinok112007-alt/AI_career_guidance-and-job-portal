@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuous Integration & Delivery (CI/CD) with GitHub Actions | Cloud &amp; DevOps Engineering</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn" style="border-color:rgba(0,217,255,0.4); color:var(--cyan); background:rgba(0,217,255,0.08);">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Coding Practice Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero Section -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>MODULE 07 • 2ND YEAR INDUSTRY TRACK</span>
+            </div>
+            <h1>Continuous Integration & Delivery (CI/CD) with GitHub Actions</h1>
+            <p>Master modern CI/CD automation: GitHub Actions workflows, jobs, steps, runners, event triggers (push, pull_request, schedule), matrix builds, secret masking, Docker build & push to container registries, and automated deployment pipelines.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Deep Dive Curriculum</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>15+ Commands</strong>
+                        <span>Production Tooling</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>1 Hands-on Lab</strong>
+                        <span>Portfolio Mission</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>100% Free</strong>
+                        <span>Verified Resources</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: What is it & Why Learn It? -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. What is GitHub Actions CI/CD &amp; Why is it Critical?</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                High-performing engineering teams deploy code to production multiple times per day. Continuous Integration catches software bugs within seconds of a git push, while Continuous Delivery packages and deploys changes safely without human manual intervention.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Demand:</strong> Over 85% of Cloud, DevOps, and SRE campus placement technical interview rounds directly evaluate this domain skill.
+            </div>
+        </section>
+
+        <!-- Section 2: How to Study (4-Phase Roadmap) -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. How to Master this Module: 4-Phase Study Plan</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">PHASE 1: CONCEPTS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Fundamentals &amp; Architecture</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Understand core theory, underlying kernel/platform architecture, and terminology.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">PHASE 2: HANDS-ON</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">CLI &amp; Local Labs</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Execute terminal commands, write configs/manifests, and debug error codes locally.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">PHASE 3: CODING LAB</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Solve 100 Coding Problems</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Solve practical scripting and automation challenges in the 100 Coding Practice Lab.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">PHASE 4: PLACEMENT</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Weekly Tests &amp; Interviews</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Test your knowledge in weekly sprint assessments and practice technical interview questions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons & Commands -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Deep Dive Lessons &amp; Production Tooling</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Click any lesson below to inspect in-depth explanations and copy production-ready command syntax:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 1: Anatomy of a GitHub Actions Workflow</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Understand the workflow YAML hierarchy: Workflows (.github/workflows/*.yaml), Triggers ('on: [push, pull_request]'), Jobs (run in parallel on runners), and Steps (run sequentially). Learn environment variables and GitHub context expressions.</p>
+                <div class="code-box"><pre><code>name: CI Pipeline
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 2: Dependency Caching & Matrix Strategy Builds</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Accelerate pipeline execution times by caching package dependencies (npm, pip, maven) using 'actions/cache'. Leverage build matrices to execute tests across multiple operating systems (Ubuntu, Windows) and language versions simultaneously.</p>
+                <div class="code-box"><pre><code>jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [18, 20]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 3: Docker Container Build & Registry Push</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Authenticate securely to container registries (Docker Hub, GitHub Container Registry ghcr.io, Amazon ECR). Use Docker Buildx with layer cache exports to build, tag with git commit SHAs, and publish immutable production container images.</p>
+                <div class="code-box"><pre><code>- name: Log in to Registry
+  uses: docker/login-action@v3
+  with:
+    username: ${{ secrets.DOCKER_USER }}
+    password: ${{ secrets.DOCKER_TOKEN }}
+- name: Build & Push Image
+  uses: docker/build-push-action@v5
+  with:
+    push: true
+    tags: user/app:${{ github.sha }}</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 4: Safe Continuous Delivery & Environment Gates</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Implement environment protection rules requiring manual team approvals before deploying to production. Implement automated rollback triggers on healthcheck failures, and post deployment notifications to Slack or Microsoft Teams.</p>
+                <div class="code-box"><pre><code>deploy-prod:
+  needs: test
+  environment: production
+  runs-on: ubuntu-latest
+  steps:
+    - run: echo "Deploying version ${{ github.sha }} to production cluster..."</code></pre></div>
+            </div>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 4: Hands-on Lab Challenge -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Hands-on Portfolio Lab Mission</span>
+            </div>
+            <div class="lab-card">
+                <span class="lab-badge">PORTFOLIO LAB CHALLENGE</span>
+                <h3 style="font-size: 18px; color: #fff; margin-bottom: 10px;">Production Engineering Challenge</h3>
+                <p style="font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 16px;">
+                    Construct an end-to-end GitHub Actions workflow: on pull request, checkout code, install dependencies with caching, run unit tests, execute a security vulnerability scan with Trivy, build a Docker image tagged with the short commit SHA, and output build metrics.
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="cloud-devops-terminal.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18;">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Open Interactive Terminal Lab</span>
+                    </a>
+                    <a href="cloud-devops-coding-practice.html" class="resource-link-btn">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Solve in 100 Coding Lab</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Documentation & Free Guides -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Documentation &amp; Free Guides</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>GitHub Actions Official Documentation</h4>
+                <p>Complete workflow syntax and action guides</p>
+            </div>
+            <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>GitHub Actions Marketplace</h4>
+                <p>Over 20,000 verified open source actions for CI/CD</p>
+            </div>
+            <a href="https://github.com/marketplace?type=actions" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Docker Buildx GitHub Action</h4>
+                <p>Official guide to caching Docker builds in GitHub pipelines</p>
+            </div>
+            <a href="https://github.com/docker/build-push-action" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Google Cloud SRE Delivery Principles</h4>
+                <p>Production practices for canary releases and deployment gates</p>
+            </div>
+            <a href="https://sre.google/sre-book/release-engineering/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Actions -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Ready to Test Your Knowledge?</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Jump directly into the 100 Coding Practice Lab to write and run code, or take the 52-Week sprint assessment to record your verified XP.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                <a href="cloud-devops-coding-practice.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18; padding: 10px 22px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Practice in 100 Coding Lab</span>
+                </a>
+                <a href="cloud-devops-weekly-test.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Take Weekly Test</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Deployment & Cloud Basics | AI Career Guidance</title>
+
+    <link rel="stylesheet"
+        href="deployment-cloud-basics.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-glow glow-three"></div>
+
+    <canvas id="particlesCanvas"></canvas>
+
+    <div class="floating-elements">
+
+        <span class="float-item item-one">
+            <i class="fas fa-cloud"></i>
+        </span>
+
+        <span class="float-item item-two">
+            <i class="fas fa-server"></i>
+        </span>
+
+        <span class="float-item item-three">
+            <i class="fas fa-code"></i>
+        </span>
+
+        <span class="float-item item-four">
+            <i class="fas fa-rocket"></i>
+        </span>
+
+        <span class="float-item item-five">
+            <i class="fas fa-database"></i>
+        </span>
+
+        <span class="float-item item-six">
+            <i class="fas fa-globe"></i>
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CONTAINER
+    ====================================================== -->
+
+    <div class="page-container">
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <header class="hero-section">
+
+            <div class="hero-badge">
+                <i class="fas fa-cloud-arrow-up"></i>
+                Full Stack Development
+            </div>
+
+            <h1>
+                Deployment
+                <span>&</span>
+                Cloud Basics
+            </h1>
+
+            <p class="hero-description">
+                Learn hosting, deployment, cloud computing,
+                frontend deployment, backend deployment,
+                databases, environment variables and CI/CD.
+            </p>
+
+            <div class="hero-stats">
+
+                <div class="stat-card">
+                    <i class="fas fa-book-open"></i>
+
+                    <div>
+                        <strong>7</strong>
+                        <span>Lessons</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-circle-question"></i>
+
+                    <div>
+                        <strong>10</strong>
+                        <span>Quiz Questions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-code"></i>
+
+                    <div>
+                        <strong>6+</strong>
+                        <span>Commands</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-rocket"></i>
+
+                    <div>
+                        <strong>100%</strong>
+                        <span>Practical</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             PROGRESS
+        ================================================== -->
+
+        <section class="progress-section">
+
+            <div class="progress-top">
+
+                <div>
+                    <span class="progress-label">
+                        Your Progress
+                    </span>
+
+                    <h3 id="progressText">
+                        0% Complete
+                    </h3>
+                </div>
+
+                <div class="progress-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div id="progressFill"
+                    class="progress-fill">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CONTENT LAYOUT
+        ================================================== -->
+
+        <div class="content-layout">
+
+
+            <!-- =============================================
+                 SIDEBAR
+            ============================================== -->
+
+            <aside class="sidebar">
+
+                <div class="sidebar-title">
+
+                    <i class="fas fa-list-check"></i>
+
+                    <div>
+                        <h3>Learning Path</h3>
+                        <p>7 lessons</p>
+                    </div>
+
+                </div>
+
+                <div id="lessonList"
+                    class="lesson-list">
+                </div>
+
+            </aside>
+
+
+            <!-- =============================================
+                 MAIN CONTENT
+            ============================================== -->
+
+            <main class="main-content">
+
+
+                <!-- =========================================
+                     OVERVIEW
+                ========================================== -->
+
+                <section class="content-section reveal">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+
+                        <div>
+                            <span>START HERE</span>
+                            <h2>Module Overview</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="overviewContent"
+                        class="overview-box">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     CONCEPTS
+                ========================================== -->
+
+                <section class="content-section reveal">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <span>LEARN</span>
+                            <h2>Core Concepts</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="conceptGrid"
+                        class="concept-grid">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     COMMANDS
+                ========================================== -->
+
+                <section class="content-section reveal">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+
+                        <div>
+                            <span>PRACTICE</span>
+                            <h2>Useful Commands</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="commandGrid"
+                        class="command-grid">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     WORKFLOW
+                ========================================== -->
+
+                <section class="content-section reveal">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+
+                        <div>
+                            <span>REAL WORLD</span>
+                            <h2>Deployment Workflow</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="stepsContainer"
+                        class="workflow-container">
+                    </div>
+
+
+                    <div class="workflow-code">
+
+                        <div class="code-header">
+
+                            <div class="code-title">
+
+                                <i class="fas fa-terminal"></i>
+
+                                <span>
+                                    Basic Deployment Flow
+                                </span>
+
+                            </div>
+
+                            <button
+                                onclick="copyWorkflowCode()"
+                                class="copy-btn">
+
+                                <i class="fas fa-copy"></i>
+
+                                Copy
+
+                            </button>
+
+                        </div>
+
+<pre id="deploymentWorkflowCode"><code>npm install
+
+npm run build
+
+git add .
+
+git commit -m "Prepare application for deployment"
+
+git push origin main
+
+# Deploy the application
+# Configure environment variables
+# Connect database
+# Test production application</code></pre>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     RESOURCES
+                ========================================== -->
+
+                <section class="content-section reveal">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+
+                        <div>
+                            <span>EXPLORE</span>
+                            <h2>Learning Resources</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="resourcesGrid"
+                        class="resources-grid">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     QUIZ
+                ========================================== -->
+
+                <section class="content-section quiz-section reveal">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+
+                        <div>
+                            <span>TEST YOUR KNOWLEDGE</span>
+                            <h2>Deployment Quiz</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="quiz-info">
+
+                        <i class="fas fa-circle-info"></i>
+
+                        <p>
+                            Answer all 10 questions.
+                            You need at least 70% to complete
+                            the module.
+                        </p>
+
+                    </div>
+
+                    <div id="quizContainer"
+                        class="quiz-container">
+                    </div>
+
+                    <button
+                        class="primary-btn quiz-submit"
+                        onclick="submitDeploymentQuiz()">
+
+                        <i class="fas fa-paper-plane"></i>
+
+                        Submit Quiz
+
+                    </button>
+
+                    <div id="quizResult"></div>
+
+                </section>
+
+
+                <!-- =========================================
+                     ASSIGNMENT
+                ========================================== -->
+
+                <section class="assignment-section reveal">
+
+                    <div class="assignment-icon">
+
+                        <i class="fas fa-laptop-code"></i>
+
+                    </div>
+
+                    <div class="assignment-content">
+
+                        <span class="assignment-label">
+                            PRACTICAL ASSIGNMENT
+                        </span>
+
+                        <h2>
+                            Deploy Your Own Web Application
+                        </h2>
+
+                        <p>
+                            Create a simple frontend application
+                            and prepare it for production deployment.
+                            Build the project, push it to GitHub,
+                            configure environment variables and
+                            deploy it using a hosting platform.
+                        </p>
+
+                        <div class="assignment-tasks">
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                Create a production build
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                Push project to GitHub
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                Configure environment variables
+                            </div>
+
+                            <div>
+                                <i class="fas fa-check"></i>
+                                Deploy the application
+                            </div>
+
+                        </div>
+
+                        <button
+                            id="assignmentButton"
+                            class="primary-btn"
+                            onclick="completeAssignment()">
+
+                            <i class="fas fa-check"></i>
+
+                            Complete Assignment
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     COMPLETE MODULE
+                ========================================== -->
+
+                <section class="complete-section reveal">
+
+                    <div class="complete-icon">
+
+                        <i class="fas fa-rocket"></i>
+
+                    </div>
+
+                    <h2>
+                        Ready for Production?
+                    </h2>
+
+                    <p>
+                        Complete all lessons, pass the quiz
+                        and finish the practical assignment.
+                    </p>
+
+                    <button
+                        class="complete-btn"
+                        onclick="completeModule()">
+
+                        <i class="fas fa-graduation-cap"></i>
+
+                        Complete Module
+
+                    </button>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NOTES MODAL
+    ====================================================== -->
+
+    <div id="notesModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                onclick="closeNotes()">
+
+                <i class="fas fa-xmark"></i>
+
+            </button>
+
+            <div id="notesIcon"
+                class="modal-icon">
+
+                <i class="fas fa-book"></i>
+
+            </div>
+
+            <h2 id="notesTitle">
+                Notes
+            </h2>
+
+            <div id="notesContent"
+                class="modal-body">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div id="cloudToast"
+        class="toast">
+
+        <i class="fas fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Success
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="deployment-cloud-basics.js"></script>
+
+</body>
+
+</html>

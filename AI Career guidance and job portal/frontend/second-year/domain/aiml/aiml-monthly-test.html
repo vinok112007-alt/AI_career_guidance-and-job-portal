@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML 12-Month Comprehensive Test Portal | Second Year</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS (re-using same sleek theme and adding monthly specifics) -->
+    <link rel="stylesheet" href="aiml-weekly-test.css">
+    <link rel="stylesheet" href="aiml-monthly-planner.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Background Orbs & Code Particles -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-pink"></div>
+        <div class="orb orb-purple"></div>
+        <div class="orb orb-blue"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-box">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+                <span>AIML Monthly Exams</span>
+                <small style="display:block; font-size:11px; color:var(--text-dim); font-weight:500;">12 Months • 30 Questions in Every Exam</small>
+            </div>
+        </div>
+
+        <div class="header-stats-badge">
+            <i class="fa-solid fa-trophy" style="color:var(--cyan);"></i>
+            <span>Completed: <strong id="headerMonthsCompleted">0</strong> / 12 Months</span>
+        </div>
+
+        <nav>
+            <a href="aiml.html"><i class="fa-solid fa-house"></i> AIML Portal</a>
+            <a href="aiml-weekly-test.html"><i class="fa-solid fa-calendar-check"></i> Weekly Tests (52)</a>
+            <a href="aiml-monthly-test.html" class="active"><i class="fa-solid fa-calendar-alt"></i> Monthly Tests (12)</a>
+            <a href="aiml-coding-practice.html"><i class="fa-solid fa-code"></i> Coding Lab (100)</a>
+            <a href="aiml-monthly-planner.html"><i class="fa-solid fa-calendar-days"></i> Monthly Plan</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================
+             VIEW 1: 12-MONTH SELECTION GRID
+        ====================================================== -->
+        <section id="monthSelectionSection">
+
+            <!-- Hero Title -->
+            <div class="hero-banner">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-medal"></i>
+                    <span>Semester 3 &amp; 4 Monthly Benchmarks</span>
+                </div>
+                <h1>12-Month Comprehensive AIML Exams</h1>
+                <p>Select any month card and click <strong>Open Month</strong> to take the 30-question milestone assessment, evaluate your cumulative mastery, and review detailed answer solutions.</p>
+
+                <!-- 3 Top Metric Cards -->
+                <div class="hero-metric-row">
+                    <div class="hero-metric-card">
+                        <i class="fa-solid fa-calendar-check icon-cyan"></i>
+                        <div>
+                            <strong id="statMonthsAttempted">0 / 12</strong>
+                            <span>Months Attempted</span>
+                        </div>
+                    </div>
+                    <div class="hero-metric-card">
+                        <i class="fa-solid fa-chart-line icon-purple"></i>
+                        <div>
+                            <strong id="statMonthAverageScore">0.0%</strong>
+                            <span>Average Score</span>
+                        </div>
+                    </div>
+                    <div class="hero-metric-card">
+                        <i class="fa-solid fa-certificate icon-pink"></i>
+                        <div>
+                            <strong id="statMilestoneBadges">0 Badges</strong>
+                            <span>Milestone Badges</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 Month Cards Container -->
+            <div class="weeks-grid" id="monthsGrid">
+                <!-- Rendered dynamically from window.AIML_12_MONTHS_TEST_DATA -->
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             VIEW 2: INTERACTIVE TEST WORKSPACE
+        ====================================================== -->
+        <section id="monthWorkspaceSection" class="test-workspace-card" style="display: none;">
+
+            <!-- Top Header & Back -->
+            <div class="test-nav-header">
+                <button class="btn-back-weeks" onclick="backToMonthsGrid()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to 12 Months
+                </button>
+
+                <div class="timer-badge" id="monthTimerBadge">
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="monthTimerDisplay">45:00</span>
+                </div>
+            </div>
+
+            <div class="test-title-bar">
+                <div>
+                    <span class="active-week-pill" id="activeMonthPill">Month 01</span>
+                    <h2 id="activeMonthTitle">Python Core &amp; OOP Mastery</h2>
+                </div>
+                <div class="q-counter-box">
+                    Question <strong id="currMonthQNum">1</strong> of <strong id="totalMonthQNum">30</strong>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="quiz-progress-track">
+                <div class="quiz-progress-fill" id="monthQuizProgressFill" style="width: 3.3%;"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-container-card">
+                <div class="q-index-tag">QUESTION <span id="monthQIndexText">1</span> OF 30</div>
+                <h3 class="q-text" id="monthQuestionTextDisplay">Loading question...</h3>
+
+                <!-- Multiple Choice Options -->
+                <div class="options-group" id="monthOptionsContainer">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <!-- Navigation Action Buttons -->
+                <div class="test-action-buttons">
+                    <button class="nav-btn btn-prev" id="prevMonthQBtn" onclick="navigateMonthQuestion(-1)">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="nav-btn btn-next" id="nextMonthQBtn" onclick="navigateMonthQuestion(1)">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="nav-btn btn-submit-test" id="submitMonthTestBtn" onclick="submitActiveMonthTest()" style="display: none;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Exam
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Card (Shown after submitting) -->
+            <div class="test-result-card" id="monthResultCard" style="display: none;">
+                <div class="result-trophy-pulse">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <h2>Monthly Benchmark Exam Completed!</h2>
+                <p id="monthResultStatusMessage">Outstanding! You have passed the monthly benchmark exam.</p>
+
+                <!-- Score Radial / Circle -->
+                <div class="score-circle-display">
+                    <span class="score-number" id="finalMonthScoreNumber">26</span>
+                    <small>/ <span id="finalMonthScoreTotal">30</span></small>
+                </div>
+
+                <div class="score-details-row">
+                    <div class="score-chip correct-chip">
+                        <i class="fa-solid fa-circle-check"></i> Correct: <strong id="monthScoreCorrectCount">26</strong>
+                    </div>
+                    <div class="score-chip wrong-chip">
+                        <i class="fa-solid fa-circle-xmark"></i> Incorrect: <strong id="monthScoreWrongCount">4</strong>
+                    </div>
+                    <div class="score-chip percent-chip">
+                        <i class="fa-solid fa-percent"></i> Percentage: <strong id="monthScorePercentageVal">86.7%</strong>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="result-actions">
+                    <button class="btn-review-answers" onclick="toggleMonthAnswersReview()">
+                        <i class="fa-solid fa-list-check"></i> <span id="monthReviewToggleText">Review All Answers &amp; Explanations</span>
+                    </button>
+                    <button class="btn-retake" onclick="retakeCurrentMonthTest()">
+                        <i class="fa-solid fa-rotate-right"></i> Retake Exam
+                    </button>
+                    <button class="btn-back-weeks-alt" onclick="backToMonthsGrid()">
+                        Back to 12 Months
+                    </button>
+                </div>
+
+                <!-- Review Section Container -->
+                <div class="review-answers-container" id="monthReviewAnswersContainer" style="display: none;">
+                    <!-- Question by question review items -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 12 Months Dataset -->
+    <script src="aiml-monthly-test-data.js"></script>
+
+    <!-- Monthly Test Controller -->
+    <script src="aiml-monthly-test.js"></script>
+
+</body>
+</html>

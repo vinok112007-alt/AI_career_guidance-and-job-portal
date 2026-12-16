@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Module Study Arena | Game Dev &amp; AR/VR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="game-dev-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+    <style>
+      .adv-mod-art-frame {
+        width: 300px;
+        height: 106px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1.5px solid rgba(56, 189, 248, 0.45);
+        box-shadow: 0 12px 32px rgba(0, 210, 255, 0.25);
+        flex-shrink: 0;
+        background: #040818;
+      }
+      .adv-mod-art-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        image-rendering: -webkit-optimize-contrast;
+        display: block;
+      }
+      .adv-quick-mod-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .adv-quick-pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #cbd5e1;
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition: all 0.2s ease;
+      }
+      .adv-quick-pill.active, .adv-quick-pill:hover {
+        color: #fff;
+        border-color: #00d2ff;
+        background: rgba(0, 210, 255, 0.2);
+      }
+      .concept-breakdown code {
+        background: rgba(0, 210, 255, 0.14);
+        color: #7dd3fc;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-family: "Fira Code", monospace;
+        font-size: 13px;
+      }
+    </style>
+</head>
+<body>
+
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <header class="module-topbar">
+        <div class="topbar-left">
+            <a href="../../../third-year/domain/game-dev/game-dev.html" id="backToHubLink" class="btn-back-hub">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span id="backToHubText">3rd Year Hub</span>
+            </a>
+            <div class="topbar-module-meta">
+                <span class="topbar-stage-eyebrow" id="topbarStageEyebrow">MODULE 01 OF 12</span>
+                <h2 class="topbar-module-title" id="topbarModuleTitle">Loading Module...</h2>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <div class="module-progress-capsule">
+                <span class="prog-label">Track Progress:</span>
+                <div class="prog-bar-track">
+                    <div class="prog-bar-fill" id="topbarProgressBar"></div>
+                </div>
+                <strong id="topbarProgressPercent" style="font-size: 13px; color: var(--neon-cyan);">0 / 12 (0%)</strong>
+            </div>
+            <a href="game-dev-coding-practice.html?year=3" id="codingLabLink" class="btn-back-hub" style="background: rgba(0, 210, 255, 0.12); border-color: var(--neon-cyan);">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding Lab (100+ Qs)</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="module-page-container">
+        <div class="adv-quick-mod-bar" id="advQuickModBar"></div>
+
+        <section class="module-hero-banner">
+            <div class="hero-info-left">
+                <div class="module-stage-pill" id="heroStagePill">
+                    <i class="fa-solid fa-gamepad"></i> Module 1 of 12
+                </div>
+                <h1 id="heroModuleTitle">Loading...</h1>
+                <p id="heroModuleDesc"></p>
+                <div class="hero-meta-chips">
+                    <div class="meta-chip" id="heroMetaBadge"></div>
+                    <div class="meta-chip" id="heroMetaLevel"></div>
+                    <div class="meta-chip" id="heroMetaDuration"></div>
+                </div>
+            </div>
+
+            <div class="adv-mod-art-frame" id="heroArtFrame">
+                <img id="heroModImg" src="" alt="Module Visual">
+            </div>
+        </section>
+
+        <nav class="study-tabs-nav">
+            <button class="study-tab-btn active" data-tab="concepts"><i class="fa-solid fa-book-open"></i> <span>1. Concepts &amp; Architecture</span></button>
+            <button class="study-tab-btn" data-tab="code"><i class="fa-solid fa-code"></i> <span>2. Practical Implementation</span></button>
+            <button class="study-tab-btn" data-tab="quiz"><i class="fa-solid fa-circle-question"></i> <span>3. Practice Quiz</span></button>
+            <button class="study-tab-btn" data-tab="notes"><i class="fa-regular fa-file-lines"></i> <span>4. Cheatsheet &amp; Notes</span></button>
+            <button class="study-tab-btn" data-tab="resources"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span>5. Online Resources &amp; Docs</span></button>
+        </nav>
+
+        <div class="tab-panel-container">
+            <div class="study-tab-panel active" id="tabPane-concepts">
+                <div class="concept-study-card" id="conceptTabContent"></div>
+                <div class="concept-study-card" style="margin-top: 22px;">
+                    <h3 style="margin-bottom: 6px;"><i class="fa-solid fa-book-bookmark" style="color: var(--neon-cyan);"></i> Verified Online Resources, Tutorials &amp; Practice</h3>
+                    <p style="font-size: 13.5px; color: #94a3b8; margin-bottom: 16px;">Direct official docs, GitHub source code, video masterclasses &amp; coding practice for this module:</p>
+                    <div class="resources-list-grid" id="inlineResourcesGrid"></div>
+                </div>
+            </div>
+
+            <div class="study-tab-panel" id="tabPane-code">
+                <div class="code-study-box">
+                    <div class="code-box-header">
+                        <div class="code-lang-tag"><i class="fa-solid fa-laptop-code"></i> <span>Production Engine Script (Unity C# / Unreal C++ / HLSL)</span></div>
+                        <button class="btn-copy-code" id="copySnippetBtn"><i class="fa-regular fa-copy"></i> <span>Copy Snippet</span></button>
+                    </div>
+                    <pre class="code-pre-container"><code id="codeBlockDisplay"></code></pre>
+                </div>
+            </div>
+
+            <div class="study-tab-panel" id="tabPane-quiz">
+                <div class="quiz-study-container" id="quizTabContent"></div>
+            </div>
+
+            <div class="study-tab-panel" id="tabPane-notes">
+                <div class="notes-container-card">
+                    <div class="notes-header-actions">
+                        <div>
+                            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--neon-cyan);">
+                                <i class="fa-regular fa-file-lines"></i> High-Yield Cheatsheet &amp; Revision Notes
+                            </h3>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-back-hub" onclick="window.print()" style="padding: 8px 16px;"><i class="fa-solid fa-print"></i> Print / PDF</button>
+                            <button class="btn-complete-mod" id="downloadNotesBtn" style="padding: 8px 20px; font-size: 13px;"><i class="fa-solid fa-download"></i> Download Notes (.txt)</button>
+                        </div>
+                    </div>
+                    <pre class="notes-text-pre" id="notesPreDisplay"></pre>
+                </div>
+            </div>
+
+            <div class="study-tab-panel" id="tabPane-resources">
+                <div class="resources-list-grid" id="resourcesGrid"></div>
+            </div>
+        </div>
+
+        <footer class="module-bottom-action-bar">
+            <a href="#" class="btn-back-hub" id="prevModBtn"><i class="fa-solid fa-chevron-left"></i> <span>Previous Module</span></a>
+            <button class="btn-complete-mod" id="completeModuleBtn"><i class="fa-solid fa-check"></i> <span>Mark Module as Completed</span></button>
+            <a href="#" class="btn-back-hub" id="nextModBtn" style="background: rgba(0, 210, 255, 0.15); border-color: var(--neon-cyan); color: #fff;"><span>Next Module</span> <i class="fa-solid fa-chevron-right"></i></a>
+        </footer>
+    </main>
+
+    <script src="../../../js/gamedev-advanced-data.js?v=20261214"></script>
+    <script>
+      (function () {
+        function esc(s) {
+          return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        function fmtMd(txt) {
+          return esc(txt)
+            .replace(/### (.*?)(\r?\n|$)/g, '<h4 style="color: var(--neon-cyan); margin: 20px 0 8px; font-family: var(--font-heading); font-size: 18px;">$1</h4>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong style="color: #fff;">$1</strong>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/^- (.*?)$/gm, '<li style="margin-left: 20px; margin-bottom: 6px;">$1</li>')
+            .replace(/\n\n/g, '<br><br>');
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const year = params.get("year") === "4" ? "4" : "3";
+        const modList = (window.GAMEDEV_ADVANCED_MODULES && window.GAMEDEV_ADVANCED_MODULES[year]) || [];
+        const modId = Math.max(1, Math.min(modList.length || 12, parseInt(params.get("mod") || "1", 10) || 1));
+        const mod = modList.find((m) => m.id === modId) || modList[0];
+        if (!mod) return;
+
+        const storageKey = `gamedev_adv_progress_y${year}`;
+        function getDone() {
+          try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch { return []; }
+        }
+        function saveDone(arr) {
+          try { localStorage.setItem(storageKey, JSON.stringify(arr)); } catch {}
+        }
+
+        const hubUrl = year === "4"
+          ? "../../../fourth-year/domain/game-dev/game-dev.html"
+          : "../../../third-year/domain/game-dev/game-dev.html";
+        document.getElementById("backToHubLink").href = hubUrl;
+        document.getElementById("backToHubText").textContent = year === "4" ? "Final Year Hub" : "3rd Year Hub";
+        document.getElementById("codingLabLink").href = `game-dev-coding-dashboard.html?year=${year}`;
+        document.getElementById("codingLabLink").querySelector("span").textContent = "Coding Problems (105+)";
+
+        document.title = `${mod.title} | Game Dev ${year === "4" ? "Final Year" : "3rd Year"}`;
+        document.getElementById("topbarStageEyebrow").textContent = `MODULE ${String(mod.id).padStart(2, "0")} OF ${modList.length} • ${mod.badge.toUpperCase()}`;
+        document.getElementById("topbarModuleTitle").textContent = mod.title;
+        document.getElementById("heroStagePill").innerHTML = `<i class="${mod.icon}"></i> Module ${mod.id} of ${modList.length}`;
+        document.getElementById("heroModuleTitle").textContent = mod.title;
+        document.getElementById("heroModuleDesc").textContent = mod.description;
+        document.getElementById("heroMetaBadge").innerHTML = `<i class="fa-solid fa-layer-group"></i> ${esc(mod.badge)}`;
+        document.getElementById("heroMetaLevel").innerHTML = `<i class="fa-solid fa-signal"></i> ${esc(mod.level)}`;
+        document.getElementById("heroMetaDuration").innerHTML = `<i class="fa-solid fa-clock"></i> ${esc(mod.duration)}`;
+
+        const imgEl = document.getElementById("heroModImg");
+        imgEl.src = mod.img;
+        imgEl.alt = mod.title;
+
+        // Quick Module Switcher
+        document.getElementById("advQuickModBar").innerHTML = modList.map((m) => `
+          <a href="game-dev-advanced-module.html?year=${year}&mod=${m.id}" class="adv-quick-pill ${m.id === mod.id ? "active" : ""}">
+            M${String(m.id).padStart(2, "0")}: ${esc(m.title)}
+          </a>
+        `).join("");
+
+        // Tabs
+        document.getElementById("conceptTabContent").innerHTML = `
+          <h3>${esc(mod.title)} — Architecture &amp; Concept Deep Dive</h3>
+          <p style="font-size: 16px; color: #cbd5e1; margin-bottom: 18px;">${esc(mod.description)}</p>
+          <div class="concept-breakdown">${fmtMd(mod.conceptDetails)}</div>
+        `;
+        document.getElementById("codeBlockDisplay").textContent = mod.codeSnippet || "";
+        document.getElementById("notesPreDisplay").textContent = mod.cheatsheetNotes || "";
+
+        const quizBox = document.getElementById("quizTabContent");
+        quizBox.innerHTML = (mod.quiz || []).map((q, qi) => `
+          <div class="quiz-card" id="qCard${qi}">
+            <div class="quiz-q-title">Question ${qi + 1}: ${esc(q.q)}</div>
+            <div class="quiz-options-grid">
+              ${q.options.map((opt, oi) => `
+                <button type="button" class="quiz-btn-opt" data-qi="${qi}" data-oi="${oi}" data-ans="${q.answer}">
+                  <strong style="width:22px;font-weight:800;">${String.fromCharCode(65 + oi)}.</strong>
+                  <span>${esc(opt)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="quiz-feedback-box" id="qFb${qi}"></div>
+          </div>
+        `).join("");
+
+        quizBox.querySelectorAll(".quiz-btn-opt").forEach((b) => {
+          b.addEventListener("click", () => {
+            const qi = parseInt(b.dataset.qi, 10);
+            const oi = parseInt(b.dataset.oi, 10);
+            const ans = parseInt(b.dataset.ans, 10);
+            const card = document.getElementById(`qCard${qi}`);
+            const btns = card.querySelectorAll(".quiz-btn-opt");
+            btns.forEach((x) => x.disabled = true);
+            const fb = document.getElementById(`qFb${qi}`);
+            const exp = (mod.quiz[qi] && mod.quiz[qi].explanation) || "";
+            fb.style.display = "block";
+            if (oi === ans) {
+              b.classList.add("correct");
+              fb.style.color = "var(--neon-green)";
+              fb.innerHTML = `<strong><i class="fa-solid fa-check"></i> Correct!</strong> ${esc(exp)}`;
+              if (typeof confetti === "function") confetti({ particleCount: 45, spread: 55, origin: { y: 0.7 } });
+            } else {
+              b.classList.add("wrong");
+              btns[ans].classList.add("correct");
+              fb.style.color = "#f87171";
+              fb.innerHTML = `<strong><i class="fa-solid fa-xmark"></i> Incorrect.</strong> ${esc(exp)}`;
+            }
+          });
+        });
+
+        const builtResourcesHtml = (mod.resources || []).map((r) => `
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-card-item">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.06);display:grid;place-items:center;font-size:20px;color:${r.type === "video" ? "#ef4444" : (r.type === "github" ? "#a855f7" : "var(--neon-blue)")};">
+                <i class="${r.type === "video" ? "fa-brands fa-youtube" : (r.type === "github" ? "fa-brands fa-github" : "fa-solid fa-book")}"></i>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:#fff;">${esc(r.title)}</div>
+                <div style="font-size:11.5px;color:var(--neon-cyan);text-transform:uppercase;">${r.type === "video" ? "Video Tutorial" : (r.type === "github" ? "GitHub Repo / Spec" : "Official Documentation")}</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--text-dim);font-size:13px;"></i>
+          </a>
+        `).join("") + `
+          <a href="game-dev-coding-dashboard.html?year=${year}" class="resource-card-item">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:44px;height:44px;border-radius:10px;background:rgba(0,210,255,0.12);display:grid;place-items:center;font-size:20px;color:#00d2ff;">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:#fff;">105+ C#, Unity &amp; 3D Math Coding Dashboard</div>
+                <div style="font-size:11.5px;color:var(--neon-cyan);">BROWSE &amp; SOLVE 105 PROBLEMS</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-right" style="color:var(--neon-cyan);font-size:13px;"></i>
+          </a>
+        `;
+        document.getElementById("resourcesGrid").innerHTML = builtResourcesHtml;
+        const inlineResEl = document.getElementById("inlineResourcesGrid");
+        if (inlineResEl) inlineResEl.innerHTML = builtResourcesHtml;
+
+        // Prev / Next links
+        const prevBtn = document.getElementById("prevModBtn");
+        const nextBtn = document.getElementById("nextModBtn");
+        if (mod.id > 1) prevBtn.href = `game-dev-advanced-module.html?year=${year}&mod=${mod.id - 1}`;
+        else prevBtn.style.visibility = "hidden";
+        if (mod.id < modList.length) nextBtn.href = `game-dev-advanced-module.html?year=${year}&mod=${mod.id + 1}`;
+        else nextBtn.style.visibility = "hidden";
+
+        // Progress UI
+        const completeBtn = document.getElementById("completeModuleBtn");
+        function refreshDone() {
+          const done = getDone();
+          const isDone = done.includes(mod.id);
+          completeBtn.className = `btn-complete-mod ${isDone ? "is-completed" : ""}`;
+          completeBtn.innerHTML = isDone
+            ? '<i class="fa-solid fa-circle-check"></i> Completed!'
+            : '<i class="fa-solid fa-check"></i> Mark Module as Completed';
+          const pct = Math.round((done.length / modList.length) * 100);
+          document.getElementById("topbarProgressBar").style.width = `${pct}%`;
+          document.getElementById("topbarProgressPercent").textContent = `${done.length} / ${modList.length} (${pct}%)`;
+        }
+        refreshDone();
+
+        completeBtn.addEventListener("click", () => {
+          const done = getDone();
+          const idx = done.indexOf(mod.id);
+          if (idx > -1) done.splice(idx, 1);
+          else {
+            done.push(mod.id);
+            if (typeof confetti === "function") confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+          }
+          saveDone(done);
+          refreshDone();
+        });
+
+        // Tab Switching
+        document.querySelectorAll(".study-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".study-tab-btn").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll(".study-tab-panel").forEach((p) => p.classList.remove("active"));
+            btn.classList.add("active");
+            const pane = document.getElementById(`tabPane-${btn.dataset.tab}`);
+            if (pane) pane.classList.add("active");
+          });
+        });
+
+        // Copy & Download Notes
+        document.getElementById("copySnippetBtn").addEventListener("click", () => {
+          navigator.clipboard && navigator.clipboard.writeText(document.getElementById("codeBlockDisplay").textContent);
+        });
+        document.getElementById("downloadNotesBtn").addEventListener("click", () => {
+          const blob = new Blob([`${mod.title}\n\n${mod.description}\n\n${mod.cheatsheetNotes}`], { type: "text/plain" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `${mod.slug}_notes.txt`;
+          a.click();
+        });
+      })();
+    </script>
+</body>
+</html>

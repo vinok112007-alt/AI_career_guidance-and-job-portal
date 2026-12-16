@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071329">
+    <title>Embedded Module — 4th Year | CareerGuide AI</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../../second-year/domain/embedded/module-study.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+    <div class="lesson-floaters" aria-hidden="true"><span>AUTOSAR</span><span>CAN FD</span><span>Yocto</span><span>TinyML</span><span>Verilog</span><span>MCUboot</span><span>TrustZone</span></div>
+    <div class="lesson-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header class="lesson-topbar">
+        <a class="back-dashboard" href="embedded.html#modules"><i class="fa-solid fa-arrow-left"></i><span>4th Yr Modules</span></a>
+        <a class="lesson-brand" href="embedded.html#overview"><span><i class="fa-solid fa-microchip"></i></span> EMBEDDED <small>FINAL YR STUDY LAB</small></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><i class="fa-solid fa-sun"></i></button>
+        <div class="lesson-top-progress"><span>MODULE PROGRESS</span><strong id="topProgress">0 / 4</strong></div>
+    </header>
+    <aside class="lesson-rail" aria-label="Module contents">
+        <a class="rail-link active" href="#lessonOverview"><i class="fa-solid fa-compass"></i><span>Overview</span></a>
+        <a class="rail-link" href="#lessonNotes"><i class="fa-solid fa-book-open"></i><span>Study notes</span></a>
+        <a class="rail-link" href="#lessonSequence"><i class="fa-solid fa-list-check"></i><span>Study sequence</span></a>
+        <a class="rail-link" href="#lessonLab"><i class="fa-solid fa-screwdriver-wrench"></i><span>Practical lab</span></a>
+        <a class="rail-link" href="#lessonQuiz"><i class="fa-solid fa-circle-question"></i><span>Quick check</span></a>
+        <a class="rail-link" href="#lessonResources"><i class="fa-solid fa-link"></i><span>Online resources</span></a>
+    </aside>
+    <main class="lesson-main" id="lessonOverview">
+        <div class="lesson-crumb"><a href="embedded.html#modules">EMBEDDED 4TH YEAR</a><i class="fa-solid fa-chevron-right"></i><span id="moduleCrumb">MODULE</span></div>
+        <section class="lesson-hero">
+            <div class="lesson-copy">
+                <span class="lesson-eyebrow"><span class="live-dot"></span><span id="moduleLevel">MODULE 01</span></span>
+                <h1 id="moduleTitle">Loading module...</h1>
+                <p id="moduleSummary"></p>
+                <div class="lesson-tags" id="moduleTags"></div>
+                <a class="lesson-start" href="#lessonNotes"><i class="fa-solid fa-book-open"></i> Open study notes <i class="fa-solid fa-arrow-down"></i></a>
+            </div>
+            <div class="lesson-cover">
+                <img id="moduleCover" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=85" alt="Embedded hardware">
+                <div class="cover-shade"></div>
+                <span class="cover-chip cover-chip-a">FINAL YEAR TRACK</span><span class="cover-chip cover-chip-b">MODULE <strong id="moduleNumber">01</strong></span>
+                <div class="cover-caption"><span id="coverTopic">INDUSTRY STUDY</span><span>ARCHITECT &rarr; VALIDATE &rarr; SHIP</span></div>
+            </div>
+        </section>
+        <nav class="lesson-tabs" aria-label="Jump to lesson section">
+            <a class="active" href="#lessonNotes">Study notes</a><a href="#lessonSequence">Learning path</a><a href="#lessonLab">Practical lab</a><a href="#lessonQuiz">Knowledge check</a><a href="#lessonResources">Online resources</a>
+        </nav>
+        <section class="lesson-section notes-section" id="lessonNotes">
+            <div class="section-heading"><div><span class="section-kicker">01 / ARCHITECTURE CONCEPTS</span><h2>Master <em>production standards.</em></h2></div><span class="section-count">4 KEY CONCEPTS</span></div>
+            <div class="notes-layout"><div class="notes-list" id="notesList"></div><aside class="notes-aside"><span class="aside-visual"><i class="fa-solid fa-lightbulb"></i><span>INDUSTRY RULE</span></span><h3>Design for failure &amp; determinism.</h3><p>Validate timing margins, anti-rollback counters, and HIL recovery matrices on every firmware build.</p></aside></div>
+        </section>
+        <section class="lesson-section sequence-section" id="lessonSequence">
+            <div class="section-heading"><div><span class="section-kicker">02 / ACTION SEQUENCE</span><h2>Step-by-step <em>milestones.</em></h2></div><span class="section-count" id="sequenceCount">0 / 4 DONE</span></div>
+            <div class="sequence-list" id="sequenceList"></div>
+            <div class="sequence-progress"><span id="sequenceProgressBar"></span></div>
+        </section>
+        <section class="lesson-section lab-section" id="lessonLab">
+            <div class="section-heading"><div><span class="section-kicker">03 / CAPSTONE LAB</span><h2>Hands-on <em>industry brief.</em></h2></div><span class="section-count">PRACTICAL</span></div>
+            <div class="lab-layout"><article class="lab-brief"><div class="lab-label"><i class="fa-solid fa-flask"></i> YOUR LAB BRIEF</div><p id="moduleLab"></p><label class="lab-complete"><input type="checkbox" id="labCompleted"> I completed this lab</label></article><div class="lab-photo"><img id="labPhoto" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1000&q=80" alt="Firmware engineering"><span>PRODUCE INTERVIEW-READY BENCHMARKS.</span></div></div>
+        </section>
+        <section class="lesson-section quiz-section" id="lessonQuiz">
+            <div class="section-heading"><div><span class="section-kicker">04 / KNOWLEDGE CHECK</span><h2>Quick <em>concept test.</em></h2></div><span class="section-count">CHECK</span></div>
+            <article class="module-quiz"><div class="quiz-label"><i class="fa-solid fa-bolt"></i> MODULE CHECK</div><h3 id="moduleQuestion"></h3><div class="quiz-options" id="moduleOptions"></div><p class="quiz-explanation" id="quizExplanation"></p><button class="quiz-retry" id="quizRetry" type="button" hidden><i class="fa-solid fa-rotate-right"></i> Try again</button></article>
+        </section>
+        <section class="lesson-section resources-section" id="lessonResources">
+            <div class="section-heading"><div><span class="section-kicker">05 / ONLINE RESOURCES</span><h2>Official manuals &amp; <em>specs.</em></h2></div><span class="section-count" id="resourceCount">0 LINKS</span></div>
+            <div class="lesson-resources" id="lessonResourcesGrid"></div>
+        </section>
+        <section class="lesson-footer"><div><span class="section-kicker">PLACEMENT READY</span><h2>Test yourself on <em>105+ Mock Questions.</em></h2></div><div class="footer-actions"><a class="back-dashboard" href="embedded.html#modules"><i class="fa-solid fa-arrow-left"></i><span>All modules</span></a><button class="module-done-button" id="moduleDoneButton" type="button"><i class="fa-solid fa-check"></i> Mark module complete</button></div></section>
+    </main>
+    <script src="../../../second-year/domain/embedded/embedded-theme.js"></script>
+    <script src="../../../js/embedded-advanced-data.js?v=20261214"></script>
+    <script src="../../../js/embedded-advanced.js?v=20261214"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.initEmbeddedAdvModulePage) window.initEmbeddedAdvModulePage({ yearMode: "4th" });
+      });
+    </script>
+</body>
+</html>

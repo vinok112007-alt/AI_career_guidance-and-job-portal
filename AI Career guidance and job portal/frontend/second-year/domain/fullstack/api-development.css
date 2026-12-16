@@ -1,0 +1,273 @@
+.api-learning-page {
+    --api-cyan: #22d3ee;
+    --api-blue: #60a5fa;
+    --api-violet: #a78bfa;
+}
+
+.api-learning-page .learning-layout {
+    grid-template-columns: minmax(300px, 330px) minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+}
+
+.api-learning-page .lesson-sidebar {
+    overflow: hidden;
+    padding: 22px 18px 20px;
+    border-color: rgba(34, 211, 238, .2);
+    box-shadow: 0 18px 55px rgba(2, 132, 199, .08);
+}
+
+.api-learning-page .path-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 6px 16px;
+}
+
+.api-learning-page .path-heading h3 {
+    margin: 0;
+}
+
+.api-learning-page .path-progress {
+    color: var(--api-cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+
+.api-learning-page .lesson-list {
+    position: relative;
+    display: grid;
+    gap: 8px;
+}
+
+.api-learning-page .lesson-list::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 25px;
+    width: 1px;
+    background: linear-gradient(var(--api-cyan), rgba(96, 165, 250, .08));
+}
+
+.api-learning-page .lesson-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 9px 10px 9px 7px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, .28);
+    color: #94a3b8;
+    text-align: left;
+    line-height: 1.35;
+}
+
+.api-learning-page .lesson-item span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(148, 163, 184, .18);
+    border-radius: 50%;
+    background: #0f172a;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.api-learning-page .lesson-item::after {
+    content: "→";
+    color: #475569;
+    font-size: 16px;
+    opacity: .8;
+    transition: .3s ease;
+}
+
+.api-learning-page .lesson-item:hover,
+.api-learning-page .lesson-item:focus-visible {
+    outline: none;
+    transform: translateX(6px);
+    border-color: rgba(34, 211, 238, .26);
+    background: rgba(34, 211, 238, .08);
+    color: #f8fafc;
+    box-shadow: 0 10px 25px rgba(8, 145, 178, .12);
+}
+
+.api-learning-page .lesson-item:hover span,
+.api-learning-page .lesson-item:focus-visible span {
+    border-color: var(--api-cyan);
+    color: var(--api-cyan);
+    transform: rotate(8deg) scale(1.06);
+}
+
+.api-learning-page .lesson-item:hover::after,
+.api-learning-page .lesson-item:focus-visible::after {
+    color: var(--api-cyan);
+    transform: translateX(3px);
+}
+
+.api-learning-page .lesson-item.active {
+    border-color: rgba(96, 165, 250, .38);
+    background: linear-gradient(100deg, rgba(34, 211, 238, .16), rgba(139, 92, 246, .1));
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, .14);
+}
+
+.api-learning-page .lesson-item.active span {
+    border-color: var(--api-cyan);
+    background: linear-gradient(135deg, #0891b2, #2563eb);
+    color: #fff;
+}
+
+.api-learning-page .lesson-item.active::after {
+    content: "●";
+    color: var(--api-cyan);
+    font-size: 10px;
+    text-align: center;
+    animation: apiPulse 1.8s ease-in-out infinite;
+}
+
+.api-learning-page .lesson-item.completed::after {
+    content: "✓";
+    color: #4ade80;
+    font-weight: 800;
+}
+
+.api-learning-page .concept-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.api-learning-page .concept-card:focus-visible {
+    outline: 2px solid var(--api-cyan);
+    outline-offset: 4px;
+}
+
+.api-learning-page .concept-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    color: var(--api-cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    opacity: .82;
+    transition: .3s ease;
+}
+
+.api-learning-page .concept-card:hover .concept-link,
+.api-learning-page .concept-card:focus-visible .concept-link {
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+.api-learning-page .resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 255px;
+    border-color: rgba(34, 211, 238, .16);
+    background: linear-gradient(145deg, rgba(15, 23, 42, .82), rgba(8, 47, 73, .4));
+}
+
+.api-learning-page .resource-card > p {
+    flex: 1;
+}
+
+.api-learning-page .resource-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    margin-top: 20px;
+    padding: 0 16px;
+    border: 1px solid rgba(34, 211, 238, .45);
+    border-radius: 11px;
+    background: linear-gradient(110deg, rgba(8, 145, 178, .28), rgba(37, 99, 235, .3));
+    color: #e0f2fe;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    transition: .3s ease;
+}
+
+.api-learning-page .resource-btn i:last-child {
+    color: var(--api-cyan);
+    transition: .3s ease;
+}
+
+.api-learning-page .resource-btn:hover,
+.api-learning-page .resource-btn:focus-visible {
+    outline: none;
+    border-color: var(--api-cyan);
+    background: linear-gradient(110deg, rgba(8, 145, 178, .55), rgba(37, 99, 235, .55));
+    box-shadow: 0 0 24px rgba(34, 211, 238, .2);
+    transform: translateY(-3px);
+}
+
+.api-learning-page .resource-btn:hover i:last-child,
+.api-learning-page .resource-btn:focus-visible i:last-child {
+    transform: translateX(4px);
+}
+
+@keyframes apiPulse {
+    0%, 100% { opacity: .55; transform: scale(.85); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@media (max-width: 900px) {
+    .api-learning-page .learning-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .api-learning-page .lesson-sidebar {
+        position: sticky;
+        top: 78px;
+        z-index: 10;
+        padding: 16px;
+    }
+
+    .api-learning-page .lesson-list {
+        display: flex;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scrollbar-width: thin;
+    }
+
+    .api-learning-page .lesson-list::before {
+        display: none;
+    }
+
+    .api-learning-page .lesson-item {
+        flex: 0 0 220px;
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .api-learning-page .lesson-sidebar {
+        top: 64px;
+        border-radius: 16px;
+    }
+
+    .api-learning-page .lesson-item {
+        flex-basis: 205px;
+    }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML 52-Week Assessment Portal | Second Year</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-weekly-test.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Background Orbs & Code Particles -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-pink"></div>
+        <div class="orb orb-purple"></div>
+        <div class="orb orb-blue"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-box">
+                <i class="fa-solid fa-clipboard-question"></i>
+            </div>
+            <div>
+                <span>AIML Weekly Tests</span>
+                <small style="display:block; font-size:11px; color:var(--text-dim); font-weight:500;">52 Weeks • 20 Questions in Every Test</small>
+            </div>
+        </div>
+
+        <div class="header-stats-badge">
+            <i class="fa-solid fa-award" style="color:var(--cyan);"></i>
+            <span>Completed: <strong id="headerTestsCompleted">0</strong> / 52 Weeks</span>
+        </div>
+
+        <nav>
+            <a href="aiml.html"><i class="fa-solid fa-house"></i> AIML Portal</a>
+            <a href="aiml-weekly-test.html" class="active"><i class="fa-solid fa-calendar-check"></i> Weekly Tests (52)</a>
+            <a href="aiml-monthly-test.html"><i class="fa-solid fa-calendar-alt"></i> Monthly Tests (12)</a>
+            <a href="aiml-coding-practice.html"><i class="fa-solid fa-code"></i> Coding Lab (100)</a>
+            <a href="aiml-weekly-planner.html"><i class="fa-solid fa-calendar-week"></i> Planner</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================
+             VIEW 1: 52-WEEK SELECTION GRID
+        ====================================================== -->
+        <section id="weekSelectionSection">
+
+            <!-- Hero Title -->
+            <div class="hero-banner">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>2nd Year Academic Track</span>
+                </div>
+                <h1>52-Week AIML Assessment Portal</h1>
+                <p>Select any week box and click <strong>Open Week</strong> to attend the 20-question test, evaluate your score, review explanations and track genuine progress.</p>
+
+                <!-- 3 Top Metric Cards -->
+                <div class="hero-metric-row">
+                    <div class="hero-metric-card">
+                        <i class="fa-solid fa-list-check icon-cyan"></i>
+                        <div>
+                            <strong id="statWeeksAttempted">0 / 52</strong>
+                            <span>Weeks Attempted</span>
+                        </div>
+                    </div>
+                    <div class="hero-metric-card">
+                        <i class="fa-solid fa-chart-line icon-purple"></i>
+                        <div>
+                            <strong id="statAverageScore">0.0%</strong>
+                            <span>Average Score</span>
+                        </div>
+                    </div>
+                    <div class="hero-metric-card">
+                        <i class="fa-solid fa-trophy icon-pink"></i>
+                        <div>
+                            <strong id="statEarnedXP">0 XP</strong>
+                            <span>Assessment XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage Filter Chips -->
+            <div class="filter-controls-row">
+                <div class="stage-tabs">
+                    <button class="stage-tab active" data-stage="all" onclick="filterWeeks('all')">All 52 Weeks</button>
+                    <button class="stage-tab" data-stage="1" onclick="filterWeeks(1)">Weeks 1-13 (Foundations)</button>
+                    <button class="stage-tab" data-stage="2" onclick="filterWeeks(2)">Weeks 14-26 (Data &amp; Math)</button>
+                    <button class="stage-tab" data-stage="3" onclick="filterWeeks(3)">Weeks 27-39 (Machine Learning)</button>
+                    <button class="stage-tab" data-stage="4" onclick="filterWeeks(4)">Weeks 40-52 (Deep Learning &amp; GenAI)</button>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="weekSearchInput" placeholder="Search week topic..." oninput="handleWeekSearch()">
+                </div>
+            </div>
+
+            <!-- 52 Week Cards Container -->
+            <div class="weeks-grid" id="weeksGrid">
+                <!-- Rendered dynamically from window.AIML_52_WEEKS_TEST_DATA -->
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             VIEW 2: INTERACTIVE TEST WORKSPACE (Hidden initially)
+        ====================================================== -->
+        <section id="testWorkspaceSection" class="test-workspace-card" style="display: none;">
+
+            <!-- Top Header & Back -->
+            <div class="test-nav-header">
+                <button class="btn-back-weeks" onclick="backToWeeksGrid()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to 52 Weeks
+                </button>
+
+                <div class="timer-badge" id="testTimerBadge">
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="testTimerDisplay">25:00</span>
+                </div>
+            </div>
+
+            <div class="test-title-bar">
+                <div>
+                    <span class="active-week-pill" id="activeWeekPill">Week 01</span>
+                    <h2 id="activeTestTitle">Python Core Syntax &amp; Data Types</h2>
+                </div>
+                <div class="q-counter-box">
+                    Question <strong id="currentQuestionNum">1</strong> of <strong id="totalQuestionsNum">20</strong>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="quiz-progress-track">
+                <div class="quiz-progress-fill" id="quizProgressFill" style="width: 5%;"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-container-card">
+                <div class="q-index-tag">QUESTION <span id="qIndexText">1</span></div>
+                <h3 class="q-text" id="questionTextDisplay">Loading question...</h3>
+
+                <!-- Multiple Choice Options -->
+                <div class="options-group" id="optionsContainer">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <!-- Navigation Action Buttons -->
+                <div class="test-action-buttons">
+                    <button class="nav-btn btn-prev" id="prevQuestionBtn" onclick="navigateQuestion(-1)">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="nav-btn btn-next" id="nextQuestionBtn" onclick="navigateQuestion(1)">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="nav-btn btn-submit-test" id="submitTestBtn" onclick="submitActiveTest()" style="display: none;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Test
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Card (Shown after submitting) -->
+            <div class="test-result-card" id="testResultCard" style="display: none;">
+                <div class="result-trophy-pulse">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2>Weekly Assessment Completed!</h2>
+                <p id="resultStatusMessage">Great performance! You met the passing benchmark for this week.</p>
+
+                <!-- Score Radial / Circle -->
+                <div class="score-circle-display">
+                    <span class="score-number" id="finalScoreNumber">18</span>
+                    <small>/ <span id="finalScoreTotal">20</span></small>
+                </div>
+
+                <div class="score-details-row">
+                    <div class="score-chip correct-chip">
+                        <i class="fa-solid fa-circle-check"></i> Correct: <strong id="scoreCorrectCount">18</strong>
+                    </div>
+                    <div class="score-chip wrong-chip">
+                        <i class="fa-solid fa-circle-xmark"></i> Incorrect: <strong id="scoreWrongCount">2</strong>
+                    </div>
+                    <div class="score-chip percent-chip">
+                        <i class="fa-solid fa-percent"></i> Percentage: <strong id="scorePercentageVal">90%</strong>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="result-actions">
+                    <button class="btn-review-answers" onclick="toggleAnswersReview()">
+                        <i class="fa-solid fa-list-check"></i> <span id="reviewToggleText">Review All Answers &amp; Explanations</span>
+                    </button>
+                    <button class="btn-retake" onclick="retakeCurrentTest()">
+                        <i class="fa-solid fa-rotate-right"></i> Retake Test
+                    </button>
+                    <button class="btn-back-weeks-alt" onclick="backToWeeksGrid()">
+                        Back to 52 Weeks
+                    </button>
+                </div>
+
+                <!-- Review Section Container -->
+                <div class="review-answers-container" id="reviewAnswersContainer" style="display: none;">
+                    <!-- Question by question review items -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 52 Weeks Dataset -->
+    <script src="aiml-weekly-test-data.js"></script>
+
+    <!-- Weekly Test Controller -->
+    <script src="aiml-weekly-test.js"></script>
+
+</body>
+</html>

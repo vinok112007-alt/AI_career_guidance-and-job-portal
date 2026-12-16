@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050819">
+    <title>IoT Project Blueprint | CareerGuide AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="iot.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="cosmic-grid" aria-hidden="true"></div>
+    <div class="ambient-aura" aria-hidden="true">
+        <div class="aura-orb aura-1"></div>
+        <div class="aura-orb aura-2"></div>
+        <div class="aura-orb aura-3"></div>
+    </div>
+    <div class="floating-iot-bg" aria-hidden="true">
+        <span class="float-chip-bg" style="left:6%;animation-delay:0s;animation-duration:19s;">ESP32</span>
+        <span class="float-chip-bg purple" style="left:19%;animation-delay:-4s;animation-duration:23s;">MQTT</span>
+        <span class="float-chip-bg emerald" style="left:32%;animation-delay:-8s;animation-duration:21s;">DHT22</span>
+        <span class="float-chip-bg" style="left:47%;animation-delay:-2s;animation-duration:24s;">I2C Bus</span>
+        <span class="float-chip-bg purple" style="left:62%;animation-delay:-11s;animation-duration:20s;">Opto Relay</span>
+        <span class="float-chip-bg emerald" style="left:77%;animation-delay:-6s;animation-duration:22s;">ADC 12-bit</span>
+        <span class="float-chip-bg" style="left:90%;animation-delay:-14s;animation-duration:18s;">PWM</span>
+        <span class="float-orb-particle" style="left:12%;animation-delay:-3s;animation-duration:15s;"></span>
+        <span class="float-orb-particle p2" style="left:41%;animation-delay:-9s;animation-duration:17s;"></span>
+        <span class="float-orb-particle" style="left:69%;animation-delay:-1s;animation-duration:14s;"></span>
+        <span class="float-orb-particle p2" style="left:85%;animation-delay:-7s;animation-duration:16s;"></span>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="IoT Projects Sidebar">
+            <a class="brand-box" href="iot.html">
+                <div class="brand-icon"><i class="fa-solid fa-wrench"></i></div>
+                <div>
+                    <div class="brand-title">IoT Project Lab</div>
+                    <span class="brand-sub">HARDWARE · FIRMWARE · CLOUD</span>
+                </div>
+            </a>
+
+            <ul class="sidebar-menu" id="projectSidebarMenu"></ul>
+
+            <div class="sidebar-promo">
+                <a class="btn-pill btn-emerald-grad" style="width:100%;justify-content:center;margin-bottom:10px;" href="../../../coding-practice/coding-dashboard.html?language=c">
+                    <i class="fa-solid fa-code"></i> 100 Embedded C Labs
+                </a>
+                <a class="back-domains-link" href="iot.html#projectsSection">
+                    <i class="fa-solid fa-arrow-left"></i> Back to IoT Hub
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-workspace">
+            <header class="module-page-topbar">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <a class="btn-pill btn-outline-glow" href="iot.html#projectsSection">
+                        <i class="fa-solid fa-arrow-left"></i> All Projects
+                    </a>
+                    <span id="projectCrumb" style="font-size:0.84rem;color:var(--cyan);font-weight:700;">PROJECT BLUEPRINT</span>
+                </div>
+
+                <nav class="module-jump-nav" aria-label="Project sections">
+                    <a class="nav-pill active" href="#bomSection">Hardware BOM</a>
+                    <a class="nav-pill" href="#wiringSection">Pinout &amp; Wiring</a>
+                    <a class="nav-pill" href="#firmwareSection">Firmware GCC Lab</a>
+                    <a class="nav-pill" href="#checklistSection">Build Steps</a>
+                    <div class="theme-switcher" role="group" aria-label="Multicolor theme switcher">
+                        <span class="theme-switcher-label"><i class="fa-solid fa-palette"></i></span>
+                        <button class="theme-swatch swatch-cyber active" type="button" data-theme-btn="cyber" title="Cyber Neon"></button>
+                        <button class="theme-swatch swatch-aurora" type="button" data-theme-btn="aurora" title="Aurora Emerald"></button>
+                        <button class="theme-swatch swatch-solar" type="button" data-theme-btn="solar" title="Solar Amber & Rose"></button>
+                        <button class="theme-swatch swatch-synthwave" type="button" data-theme-btn="synthwave" title="Synthwave Magenta"></button>
+                        <button class="theme-swatch swatch-prism" type="button" data-theme-btn="prism" title="Live Multicolor Prism"></button>
+                    </div>
+                    <a class="profile-chip" href="../../profile.html?from=iot" title="Open & Edit Student Profile"><i class="fa-solid fa-user"></i></a>
+                </nav>
+            </header>
+
+            <main class="content-wrapper">
+                <!-- PROJECT HERO -->
+                <section class="glass-panel module-hero-card section-block">
+                    <div>
+                        <span class="quick-stat-chip" id="projectBadge" style="margin-bottom:8px;">IOT HARDWARE BUILD</span>
+                        <h1 id="projectTitle">Loading Project...</h1>
+                        <p id="projectLevel" style="color:var(--cyan);font-weight:600;margin-bottom:10px;"></p>
+                        <p id="projectSummary" style="color:var(--text-muted);font-size:0.94rem;margin-bottom:18px;"></p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button class="btn-pill btn-emerald-grad hero-btn-lg" type="button" id="markProjectBuiltBtn">
+                                <i class="fa-solid fa-check"></i> Mark Project Built
+                            </button>
+                            <a class="btn-pill btn-primary-grad hero-btn-lg" id="projectDocLink" href="https://randomnerdtutorials.com/" target="_blank" rel="noopener noreferrer">
+                                Official Guide &amp; Reference &nearr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="module-meta-grid" id="projectStatsGrid"></div>
+                </section>
+
+                <!-- BILL OF MATERIALS + WIRING -->
+                <section class="grid-career-projects section-block">
+                    <div class="glass-panel panel-pad" id="bomSection">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon"><i class="fa-solid fa-microchip"></i></div>
+                                <div>
+                                    <h2>Hardware Bill of Materials (BOM)</h2>
+                                    <p>Required sensors, drivers, and microcontroller parts.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="chapter-bullets" id="bomList"></ul>
+                    </div>
+
+                    <div class="glass-panel panel-pad" id="wiringSection">
+                        <div class="section-header">
+                            <div class="section-title-group">
+                                <div class="section-icon" style="color:var(--amber);background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.35);">
+                                    <i class="fa-solid fa-plug"></i>
+                                </div>
+                                <div>
+                                    <h2>Pinout &amp; Wiring Safety Rules</h2>
+                                    <p>GPIO connections, voltage levels, and protection notes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="chapter-bullets" id="wiringList"></ul>
+                    </div>
+                </section>
+
+                <!-- FIRMWARE CONTROL LOGIC + GCC RUNNER -->
+                <section class="glass-panel panel-pad section-block" id="firmwareSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:var(--emerald);background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <div>
+                                <h2>Project Firmware Control Logic (Live GCC C11)</h2>
+                                <p>Test and modify the core control decision code directly on our FastAPI GCC backend.</p>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button class="btn-pill btn-emerald-grad" type="button" id="runProjectCBtn">
+                                <i class="fa-solid fa-play"></i> Compile &amp; Run Firmware Logic
+                            </button>
+                            <a class="btn-pill btn-primary-grad" href="iot-career.html?tab=resume">
+                                Add to IoT Resume &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="c-workbench-grid">
+                        <textarea class="c-editor-textarea" id="projectCInput" spellcheck="false" aria-label="Project C Firmware"></textarea>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            <textarea class="c-stdin-textarea" id="projectCStdin" spellcheck="false" placeholder="Optional stdin values..."></textarea>
+                            <pre class="c-console-out" id="projectCOutput">Click "Compile & Run Firmware Logic" to execute with MinGW GCC.</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BUILD CHECKLIST -->
+                <section class="glass-panel panel-pad section-block" id="checklistSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon"><i class="fa-solid fa-list-check"></i></div>
+                            <div>
+                                <h2>Build &amp; Validation Checklist</h2>
+                                <p>Verify power, normal readings, boundary limits, and disconnect safety before deploying.</p>
+                            </div>
+                        </div>
+                        <span class="quick-stat-chip" id="projectChecklistChip">0 / 4 Verified</span>
+                    </div>
+                    <div class="lab-checklist-grid" id="projectChecklistGrid"></div>
+                </section>
+
+                <!-- PREV / NEXT PROJECT -->
+                <section class="glass-panel panel-pad module-switcher-bar section-block">
+                    <a class="btn-pill btn-outline-glow" id="prevProjectLink" href="iot.html">&larr; Previous Project</a>
+                    <a class="btn-pill btn-outline-glow" href="iot.html#projectsSection"><i class="fa-solid fa-house"></i> All IoT Projects</a>
+                    <a class="btn-pill btn-primary-grad" id="nextProjectLink" href="iot.html">Next Project &rarr;</a>
+                </section>
+            </main>
+
+            <footer class="portal-footer">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <i class="fa-solid fa-microchip" style="color:var(--cyan);"></i>
+                    <strong>IoT &amp; Smart Systems · Project Lab</strong>
+                </div>
+                <span class="footer-motto">Innovate Today... Build a Smarter Tomorrow...</span>
+                <a class="btn-pill btn-outline-glow" href="iot.html">Back to IoT Hub &rarr;</a>
+            </footer>
+        </div>
+    </div>
+
+    <script src="iot-data.js"></script>
+    <script src="iot-project.js"></script>
+</body>
+
+</html>
+

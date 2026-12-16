@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 05: NFTs & Digital Assets | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="nfts_digital_assets_module">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">ipfs://QmZtmD2qtqBPkyq.../metadata.json</span>
+        <span style="top: 25%; right: 12%;">interface IERC721 { safeTransferFrom(...) }</span>
+        <span style="top: 52%; left: 16%;">ERC-1155 MultiToken Batch Mint</span>
+        <span style="top: 72%; right: 20%;">EIP-2981 Royalty Standard</span>
+        <span style="top: 86%; left: 30%;">MerkleProof.verify(proof, root, leaf)</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="blockchain.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 05 • YOUR LEARNING PATH</span>
+                <h1 class="module-page-title">NFTs & Digital Assets</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-amber">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>ERC-721, ERC-1155, IPFS & Metadata Architecture</h1>
+                    <p>Master digital property rights on the blockchain. Learn to mint Non-Fungible Tokens, pin metadata to IPFS, build marketplace contracts, and enforce on-chain royalties.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>ERC-721 Standard</strong>
+                    <span>Unique, non-fungible digital assets where every token has an immutable <code>tokenId</code> and an <code>ownerOf</code> address.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Decentralized IPFS Storage</strong>
+                    <span>Storing images directly on Ethereum costs thousands in gas. Store images on IPFS and link them via Content Identifiers (CIDs).</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>ERC-1155 Multi-Token</strong>
+                    <span>Gas-efficient gaming standard handling both fungible (gold coins) and non-fungible items (swords) in a single contract.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>EIP-2981 Royalties</strong>
+                    <span>Universal royalty standard ensuring digital artists receive creator fee shares on secondary marketplace sales.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <h2 class="section-title">NFT Smart Contract Architecture</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: ERC-721 Contract -->
+                <div class="topic-card">
+                    <h3>1. ERC-721 NFT Smart Contract</h3>
+                    <p>Using OpenZeppelin's ERC-721 with <code>ERC721URIStorage</code>, we assign a unique IPFS metadata URI to each freshly minted token.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • ArtNFT.sol (ERC-721)</div>
+                        <pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+contract ArtNFT is ERC721URIStorage, Ownable {
+    uint256 public nextTokenId;
+    uint256 public constant MINT_PRICE = 0.05 ether;
+
+    constructor() ERC721("CyberArt", "CART") Ownable(msg.sender) {}
+
+    function mintItem(address recipient, string memory tokenURI) 
+        external payable returns (uint256) {
+        require(msg.value >= MINT_PRICE, "Insufficient ETH sent");
+
+        uint256 tokenId = nextTokenId;
+        _safeMint(recipient, tokenId);
+        _setTokenURI(tokenId, tokenURI);
+        nextTokenId++;
+
+        return tokenId;
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: IPFS Metadata JSON Standard -->
+                <div class="topic-card">
+                    <h3>2. OpenSea-Compatible Metadata Schema</h3>
+                    <p>The token's <code>tokenURI</code> returns an IPFS link to a JSON object detailing the artwork's name, description, image hash, and trait attributes.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">metadata.json (Stored on IPFS via Pinata)</div>
+                        <pre><code>{
+  "name": "Cyber Samurai #042",
+  "description": "Exclusive generative cyber art on Ethereum.",
+  "image": "ipfs://QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG",
+  "attributes": [
+    { "trait_type": "Class", "value": "Warrior" },
+    { "trait_type": "Weapon", "value": "Laser Katana" },
+    { "trait_type": "Armor Rarity", "value": "Legendary" },
+    { "trait_type": "Level", "value": 85 }
+  ]
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Whitelist Minting with Merkle Proofs -->
+                <div class="topic-card">
+                    <h3>3. Gas-Efficient Merkle Tree Whitelists</h3>
+                    <p>Storing an array of 5,000 whitelist addresses on-chain costs thousands of dollars in gas. Merkle trees verify whitelisted addresses on-chain in O(log N) operations with a single 32-byte Merkle root.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • MerkleWhitelist.sol</div>
+                        <pre><code>import "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
+
+bytes32 public merkleRoot; // Stored once during deployment
+
+function whitelistMint(bytes32[] calldata proof) external payable {
+    bytes32 leaf = keccak256(bytes.concat(keccak256(abi.encode(msg.sender))));
+    require(MerkleProof.verify(proof, merkleRoot, leaf), "Not on whitelist!");
+    
+    _safeMint(msg.sender, nextTokenId++);
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: ERC-1155 Multi-Token Standard -->
+                <div class="topic-card">
+                    <h3>4. ERC-1155 for Web3 Gaming</h3>
+                    <p>Instead of deploying a new contract for every game sword, potion, and shield, ERC-1155 manages multiple token IDs with batch minting in a single deployment.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • GameItems.sol (ERC-1155)</div>
+                        <pre><code>import "@openzeppelin/contracts/token/ERC1155/ERC1155.sol";
+
+contract GameItems is ERC1155 {
+    uint256 public constant GOLD_COIN = 0;   // Fungible (count: 1,000,000)
+    uint256 public constant EXCALIBUR = 1;   // Non-fungible (count: 1)
+
+    constructor() ERC1155("https://game.api/api/item/{id}.json") {
+        _mint(msg.sender, GOLD_COIN, 1000000, "");
+        _mint(msg.sender, EXCALIBUR, 1, "");
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand the Difference between transferFrom and safeTransferFrom</h4>
+                            <p>Explain how <code>safeTransferFrom</code> verifies that a recipient contract implements <code>IERC721Receiver</code> to prevent tokens from being permanently lost.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Upload Artwork and Metadata JSON to IPFS</h4>
+                            <p>Pin assets to decentralized storage using Pinata or Web3.Storage and format <code>ipfs://</code> URIs.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Implement EIP-2981 On-Chain Royalties</h4>
+                            <p>Return royalty fee percentages and artist payout addresses to marketplaces like OpenSea.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Compare ERC-721 and ERC-1155 for Gaming Assets</h4>
+                            <p>Understand why batch transfers save over 60% in gas fees when equipping game inventory items.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Why is storing 5MB image files directly inside Ethereum smart contract storage considered bad practice?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Ethereum only supports text and numbers, no images</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Writing 1MB of storage on Ethereum Mainnet would cost hundreds of thousands of dollars in gas fees. Instead, store images on IPFS and store only the small 32-byte content hash in the contract.">EVM storage is extremely expensive; 1MB would cost thousands of dollars in gas</div>
+                        <div class="quiz-opt" data-correct="false">Metamask blocks any contract that contains image files</div>
+                        <div class="quiz-opt" data-correct="false">It violates copyright laws automatically</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. What happens if you call `safeTransferFrom` to send an NFT to a smart contract that does NOT implement `IERC721Receiver`?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">The token is permanently burned and deleted from existence</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="safeTransferFrom checks if the recipient is a contract; if so, it calls onERC721Received. If the contract doesn't implement it, the transaction reverts to protect the NFT from being locked forever.">The transaction automatically reverts to prevent the NFT from being locked forever</div>
+                        <div class="quiz-opt" data-correct="false">The contract owner receives the NFT instead</div>
+                        <div class="quiz-opt" data-correct="false">The gas fee is doubled</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top NFT Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is the ERC721A optimization created by the Azuki team?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Standard ERC-721 updates the owner storage slot for each individual token when minting in batch (e.g., minting 5 NFTs triggers 5 expensive SSTORE writes). ERC721A writes the owner once for the first token in the batch and assumes subsequent sequential IDs belong to the same owner until transferred, making minting 10 NFTs cost nearly the same gas as minting 1!
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is Content Addressing in IPFS and how does it prevent rug-pulls?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        In IPFS, file URLs are derived directly from the cryptographic hash of their content (Content Identifier - CID). If the creator attempts to replace a high-value artwork image with a placeholder, the hash changes completely. This ensures that an immutable <code>ipfs://CID</code> link can never be swapped or altered.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How do NFT Marketplace contracts (like Seaport) handle escrow-less trades?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Sellers sign off-chain cryptographic listings (EIP-712 orders) giving approval to the marketplace contract without spending gas. When a buyer submits payment, the marketplace contract matches the signature, pulls the buyer's ETH, transfers the seller's NFT via <code>transferFrom</code>, and distributes royalties simultaneously in one atomic transaction.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-image"></i></div>
+                    <div class="res-info">
+                        <h4>EIP-721 Non-Fungible Token Standard</h4>
+                        <span>The official Ethereum standard specification</span>
+                    </div>
+                </a>
+
+                <a href="https://docs.pinata.cloud/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div class="res-info">
+                        <h4>Pinata IPFS Documentation</h4>
+                        <span>Decentralized media pinning for dApps</span>
+                    </div>
+                </a>
+
+                <a href="blockchain-technical-interview.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-user-gear"></i></div>
+                    <div class="res-info">
+                        <h4>Web3 Technical Interview Lab</h4>
+                        <span>Practice NFT standards & marketplace questions</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="defi-daos-module.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: DeFi & DAOs</span>
+            </a>
+            <a href="build-deploy-module.html" class="btn-nav-next">
+                <span>Next Module: Build & Deploy</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

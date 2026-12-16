@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Weekly Test</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="weekly-test.css">
+    <link rel="stylesheet" href="monthly-test.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body data-quiz-mode="weekly">
+
+    <!-- Floating Background -->
+    <div class="particles">
+
+        <span>&lt;/&gt;</span>
+        <span>{ }</span>
+        <span>JS</span>
+        <span>CSS</span>
+        <span>HTML</span>
+        <span>React</span>
+        <span>Node</span>
+        <span>API</span>
+        <span>MongoDB</span>
+        <span>Git</span>
+        <span>npm</span>
+        <span>SQL</span>
+
+    </div>
+
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-code"></i>
+            Full Stack Learning
+        </div>
+
+        <nav>
+            <a href="weekly-planner.html">
+                <i class="fa-solid fa-calendar"></i>
+                Planner
+            </a>
+
+            <a href="../../../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="container">
+
+        <!-- PAGE TITLE -->
+        <section class="hero">
+
+            <div class="hero-icon">
+                <i class="fa-solid fa-clipboard-question"></i>
+            </div>
+
+            <h1>
+                Full Stack Weekly Test
+            </h1>
+
+            <p>
+                Select a week and attend the 20-question Full Stack test
+            </p>
+
+            <div class="hero-line"></div>
+
+        </section>
+
+
+        <!-- WEEK SELECTION -->
+        <section id="weekSelection">
+
+            <div class="section-title">
+
+                <span>
+                    <i class="fa-solid fa-layer-group"></i>
+                </span>
+
+                <div>
+                    <h2>Select Your Week</h2>
+                    <p>52 weeks of Full Stack practice, with 20 questions in every test</p>
+                </div>
+
+            </div>
+
+
+            <!-- 52 boxes will appear here -->
+            <div id="weeksGrid" class="weeks-grid"></div>
+
+        </section>
+
+
+        <section id="testSection" class="test-section hidden">
+            <button id="backButton" class="back-btn" type="button">
+                <i class="fa-solid fa-arrow-left"></i> Back to Weeks
+            </button>
+
+            <div id="testHeader" class="test-header">
+                <div>
+                    <span id="testWeek">Week 1</span>
+                    <h2 id="testTitle">Full Stack Weekly Test</h2>
+                </div>
+                <div class="question-counter">
+                    Question <strong id="currentQuestion">1</strong> / <strong id="totalQuestions">20</strong>
+                </div>
+            </div>
+
+            <div id="progressContainer" class="progress-container">
+                <div class="progress-bar"><div id="progressBar"></div></div>
+                <p id="answerStatus" class="answer-status" aria-live="polite">Choose an answer to continue.</p>
+            </div>
+
+            <div id="questionCard" class="question-card">
+                <div class="question-number">QUESTION <span id="questionNumber">1</span></div>
+                <h3 id="questionText">Question will appear here</h3>
+                <div id="optionsContainer" class="options-container"></div>
+                <div class="navigation-buttons">
+                    <button id="previousBtn" class="nav-btn previous" type="button">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <button id="nextBtn" class="nav-btn next" type="button">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button id="submitTest" class="nav-btn submit-test hidden" type="button">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Test
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultCard" class="result-card hidden" aria-live="polite">
+                <div class="result-icon"><i class="fa-solid fa-trophy"></i></div>
+                <h2>Test Completed!</h2>
+                <p id="resultText"></p>
+                <div class="score-circle"><span id="score">0</span><small>/<span id="scoreTotal">20</span></small></div>
+                <button id="retakeBtn" class="retake-btn" type="button">
+                    <i class="fa-solid fa-rotate-right"></i> Retake Test
+                </button>
+                <button id="backResultBtn" class="back-result-btn" type="button">Back to Weeks</button>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="fullstack-test-data.js"></script>
+    <script src="fullstack-quiz.js"></script>
+
+</body>
+</html>

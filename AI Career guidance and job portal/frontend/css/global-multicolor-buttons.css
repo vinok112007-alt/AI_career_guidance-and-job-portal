@@ -1,0 +1,467 @@
+/* ==========================================================================
+   Global Animated Multicolor Glowing Buttons
+   Unified across all dashboards, domains, year portals, labs & auth pages.
+   Matches the signature Data Science shifting neon gradient aesthetic.
+   ========================================================================== */
+
+@keyframes globalMultiGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes globalMultiGlowPulse {
+  0% {
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.42), 0 0 24px rgba(0, 245, 160, 0.24);
+  }
+  33% {
+    box-shadow: 0 0 16px rgba(0, 245, 160, 0.48), 0 0 28px rgba(139, 92, 246, 0.34);
+  }
+  66% {
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.48), 0 0 28px rgba(236, 72, 153, 0.34);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.42), 0 0 24px rgba(245, 158, 11, 0.28);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Primary & CTA Buttons -> Full Shifting Multicolor Gradient + Neon Glow
+   Cleanly excludes quiz options, theme swatches, close/icon buttons, tabs,
+   and secondary/outline controls handled in Section 2.
+   -------------------------------------------------------------------------- */
+:is(
+  button:not(.modal-close):not(.modal-close-btn):not(.close-btn):not(.close-modal):not(.notes-close):not(.close):not(.card-dots-btn):not(.bell-btn):not(.notif-btn):not(.user-settings-btn):not(.menu-toggle):not(.mobile-menu):not(.mobile-menu-btn):not(.icon-btn):not(.icon-circle-btn):not(.icon-action-btn):not(.dot-btn):not(.theme-btn):not(.theme-button):not(.theme-dot):not(.theme-dot-btn):not(.theme-swatch):not(.theme-toggle):not(.theme-toggle-btn):not(.acad-theme-toggle):not(.btn-theme-toggle):not([class*="swatch-"]):not(.quiz-opt):not(.quiz-opt-btn):not(.quiz-btn-opt):not(.quiz-option):not(.quiz-option-btn):not(.mcq-opt):not(.mcq-opt-btn):not(.answer-option):not(.palette-btn):not(.q-nav-btn):not(.faq-question):not(.nav-item):not(.side-link):not(.side-tab):not(.top-link):not(.back-link):not(.text-btn):not(.link-btn):not(.mode-switch):not(.filter-btn):not(.aiml-filter-btn):not(.cyber-filter-btn):not(.ds-filter-btn):not(.fs-filter-pill):not(.fs-jump-pill):not(.topic-filter-btn):not(.filter-chip):not(.filter-pill):not(.filter):not(.tab):not(.tab-btn):not(.res-tab-btn):not(.lab-tab-btn):not(.day-tab-btn):not(.cat-tab-btn):not(.study-tab-btn):not(.resource-tab):not(.resource-tab-btn):not(.domain-tab-btn):not(.stage-tab):not(.sim-tab):not(.type-tab):not(.mode-nav-btn):not(.month-nav-btn):not(.phase-btn):not(.phase-pill):not(.diff-btn):not(.diff-chip):not(.topic-btn):not(.topic-chip):not(.topic-pill):not(.chip-btn):not(.btn-chip):not(.cat-pill):not(.category-pill):not(.res-pill):not(.qb-pill):not(.fc-btn):not(.btn-secondary):not(.secondary-btn):not(.secondary):not(.action-btn-secondary):not(.ds-btn-outline):not(.aiml-btn-outline):not(.cyber-btn-outline):not(.fs-btn-outline):not(.btn-outline):not(.btn-outline-glow):not(.btn-outline-cyber):not(.outline-btn):not(.ghost):not(.btn-glass-secondary):not(.btn-secondary-glass):not(.btn-back-hub):not(.btn-back-weeks):not(.btn-back-weeks-alt):not(.back-btn):not(.back-result-btn):not(.btn-prev):not(.prev-btn):not(.previous):not(.btn-test-prev):not(.btn-test-clear):not(.btn-reset):not(.reset-btn):not(.reset-filter):not(.btn-hint):not(.btn-hint-toggle):not(.bookmark):not(.bookmark-btn):not(.bookmark-filter):not(.bookmark-question):not(.bookmark-view-btn):not(.btn-bookmark-qa):not(.copy-btn):not(.copy-code-btn):not(.btn-copy-code):not(.code-copy-btn):not(.copy-command-btn):not(.toggle-answer-btn):not(.expand-btn):not(.expand-catalog-btn):not(.signal-toggle-btn):not(.suggestion):not(.task-btn-delete):not(.delete-btn):not(.done):not(.completed):not(.is-done):not(.module-card):not(.iot-module-box):not(.module-tile):not(.emb-track-card):not(.iot-track-card):not(.module-filter):not(.dsa-problem-row):not(.lab-row-btn),
+  a.btn:not(.btn-outline):not(.btn-outline-glow):not(.btn-outline-cyber):not(.btn-secondary):not(.secondary-btn):not(.secondary):not(.ghost):not(.btn-glass-secondary):not(.btn-back-hub):not(.btn-domain-back):not(.nav-back-btn):not(.back-btn):not(.btn-nav-prev):not(.ds-btn-outline):not(.btn-theme-toggle),
+  .learn-btn,
+  .academy-banner button,
+  .ai-btn,
+  .keep-learning-btn,
+  .ds-btn-multi,
+  .action-btn-primary,
+  .btn-primary,
+  .btn-primary-glow,
+  .btn-primary-grad,
+  .btn-primary-pulse,
+  .primary-btn,
+  .primary-learn-btn,
+  .button-primary,
+  .btn-glow-primary,
+  .btn-neon-glow,
+  .btn-neon-primary,
+  .btn-neon-violet,
+  .btn-emerald-grad,
+  .btn-amber-grad,
+  .btn-gold-pulse,
+  .btn-green-pulse,
+  .btn-highlight-pulse,
+  .btn-glow-cyan,
+  .btn-glow-purple,
+  .btn-grad,
+  .btn-pill,
+  .btn-pill-violet,
+  .btn-start-learning,
+  .btn-start-project,
+  .btn-banner-action,
+  .btn-career-launch,
+  .btn-cta-launch,
+  .btn-cta-start,
+  .btn-view-all-pink,
+  .btn-view-roadmap,
+  .btn-try-pink,
+  .btn-learn-more,
+  .btn-full,
+  .btn-full-arena,
+  .btn-start-quiz,
+  .btn-start-white,
+  .btn-interview-link,
+  .btn-m-action,
+  .btn-modal-primary,
+  .hero-btn-lg,
+  .hero-search-btn,
+  .hub-action-btn,
+  .cta-smart-btn,
+  .start-btn,
+  .explore-btn,
+  .open-btn,
+  .open-module-glow-btn,
+  .module-learn-btn,
+  .module-action-btn,
+  .module-study-btn,
+  .open-lesson-btn,
+  .lesson-start,
+  .login-btn,
+  .register-btn,
+  .submit-btn,
+  .run-code-btn,
+  .execute-query-btn,
+  .database-submit-btn,
+  .submit-quiz-btn,
+  .submit-test-btn,
+  .btn-run,
+  .btn-submit,
+  .btn-submit-test,
+  .btn-test-submit,
+  .btn-solve,
+  .btn-build,
+  .build-btn,
+  .claim-btn,
+  .generate-btn,
+  .continue-btn,
+  .next-btn,
+  .btn-next,
+  .btn-test-next,
+  .btn-nav-next,
+  .retake-btn,
+  .btn-retake,
+  .quiz-retry,
+  .view-all-btn,
+  .btn-view-progress,
+  .btn-check-milestone,
+  .btn-connect-wallet,
+  .btn-card-demo,
+  .sem8-cta-primary,
+  .sem8-play-btn,
+  .aiml-btn-glow,
+  .cyber-btn-glow,
+  .fs-btn-glow,
+  .blink-glow-btn,
+  .blinking-btn,
+  .blinking-glow-btn,
+  .open-resource,
+  .open-resource-btn,
+  .resource-btn,
+  .resource-link-btn,
+  .resource-pill-btn,
+  .notes-button,
+  .syllabus-btn,
+  .promo-btn,
+  .mascot-btn,
+  .feature-pill-btn,
+  .aptitude-card-btn,
+  .start-test-btn,
+  .challenge-btn,
+  .lab-pill-btn,
+  input[type="submit"],
+  input[type="button"]
+) {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    120deg,
+    #00d9ff,
+    #00f5a0,
+    #8b5cf6,
+    #ec4899,
+    #f59e0b,
+    #00d9ff
+  ) !important;
+  background-size: 320% 320% !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  text-shadow: 0 1px 4px rgba(2, 6, 23, 0.72) !important;
+  animation:
+    globalMultiGradientShift 6s ease infinite,
+    globalMultiGlowPulse 4.2s ease-in-out infinite !important;
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+/* Override any hardcoded per-domain learn-btn colors on domain dashboards */
+.learn-btn.btn-fullstack,
+.learn-btn.btn-aiml,
+.learn-btn.btn-cyber,
+.learn-btn.btn-datascience,
+.learn-btn.btn-cloud,
+.learn-btn.btn-mobile,
+.learn-btn.btn-blockchain,
+.learn-btn.btn-gamedev,
+.learn-btn.btn-embedded,
+.learn-btn.btn-iot,
+.learn-btn.btn-vlsi,
+.learn-btn.btn-robotics,
+.learn-btn.btn-ev {
+  background-image: linear-gradient(
+    120deg,
+    #00d9ff,
+    #00f5a0,
+    #8b5cf6,
+    #ec4899,
+    #f59e0b,
+    #00d9ff
+  ) !important;
+  background-size: 320% 320% !important;
+  color: #ffffff !important;
+  animation:
+    globalMultiGradientShift 6s ease infinite,
+    globalMultiGlowPulse 4.2s ease-in-out infinite !important;
+}
+
+:is(
+  button:not(.modal-close):not(.modal-close-btn):not(.close-btn):not(.close-modal):not(.notes-close):not(.close):not(.card-dots-btn):not(.bell-btn):not(.notif-btn):not(.user-settings-btn):not(.menu-toggle):not(.mobile-menu):not(.mobile-menu-btn):not(.icon-btn):not(.icon-circle-btn):not(.icon-action-btn):not(.dot-btn):not(.theme-btn):not(.theme-button):not(.theme-dot):not(.theme-dot-btn):not(.theme-swatch):not(.theme-toggle):not(.theme-toggle-btn):not(.acad-theme-toggle):not(.btn-theme-toggle):not([class*="swatch-"]):not(.quiz-opt):not(.quiz-opt-btn):not(.quiz-btn-opt):not(.quiz-option):not(.quiz-option-btn):not(.mcq-opt):not(.mcq-opt-btn):not(.answer-option):not(.palette-btn):not(.q-nav-btn):not(.faq-question):not(.nav-item):not(.side-link):not(.side-tab):not(.top-link):not(.back-link):not(.text-btn):not(.link-btn):not(.mode-switch):not(.filter-btn):not(.aiml-filter-btn):not(.cyber-filter-btn):not(.ds-filter-btn):not(.fs-filter-pill):not(.fs-jump-pill):not(.topic-filter-btn):not(.filter-chip):not(.filter-pill):not(.filter):not(.tab):not(.tab-btn):not(.res-tab-btn):not(.lab-tab-btn):not(.day-tab-btn):not(.cat-tab-btn):not(.study-tab-btn):not(.resource-tab):not(.resource-tab-btn):not(.domain-tab-btn):not(.stage-tab):not(.sim-tab):not(.type-tab):not(.mode-nav-btn):not(.month-nav-btn):not(.phase-btn):not(.phase-pill):not(.diff-btn):not(.diff-chip):not(.topic-btn):not(.topic-chip):not(.topic-pill):not(.chip-btn):not(.btn-chip):not(.cat-pill):not(.category-pill):not(.res-pill):not(.qb-pill):not(.fc-btn):not(.btn-secondary):not(.secondary-btn):not(.secondary):not(.action-btn-secondary):not(.ds-btn-outline):not(.aiml-btn-outline):not(.cyber-btn-outline):not(.fs-btn-outline):not(.btn-outline):not(.btn-outline-glow):not(.btn-outline-cyber):not(.outline-btn):not(.ghost):not(.btn-glass-secondary):not(.btn-secondary-glass):not(.btn-back-hub):not(.btn-back-weeks):not(.btn-back-weeks-alt):not(.back-btn):not(.back-result-btn):not(.btn-prev):not(.prev-btn):not(.previous):not(.btn-test-prev):not(.btn-test-clear):not(.btn-reset):not(.reset-btn):not(.reset-filter):not(.btn-hint):not(.btn-hint-toggle):not(.bookmark):not(.bookmark-btn):not(.bookmark-filter):not(.bookmark-question):not(.bookmark-view-btn):not(.btn-bookmark-qa):not(.copy-btn):not(.copy-code-btn):not(.btn-copy-code):not(.code-copy-btn):not(.copy-command-btn):not(.toggle-answer-btn):not(.expand-btn):not(.expand-catalog-btn):not(.signal-toggle-btn):not(.suggestion):not(.task-btn-delete):not(.delete-btn):not(.done):not(.completed):not(.is-done):not(.module-card):not(.iot-module-box):not(.module-tile):not(.emb-track-card):not(.iot-track-card):not(.module-filter):not(.dsa-problem-row):not(.lab-row-btn),
+  a.btn:not(.btn-outline):not(.btn-outline-glow):not(.btn-outline-cyber):not(.btn-secondary):not(.secondary-btn):not(.secondary):not(.ghost):not(.btn-glass-secondary):not(.btn-back-hub):not(.btn-domain-back):not(.nav-back-btn):not(.back-btn):not(.btn-nav-prev):not(.ds-btn-outline):not(.btn-theme-toggle),
+  .learn-btn,
+  .academy-banner button,
+  .ai-btn,
+  .keep-learning-btn
+):hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.1);
+}
+
+/* Ensure SVGs/icons inside multicolor gradient buttons stay crisp white */
+:is(
+  .learn-btn,
+  .ds-btn-multi,
+  .action-btn-primary,
+  .btn-primary,
+  .btn-primary-glow,
+  .btn-glow-primary,
+  .btn-neon-glow,
+  .aiml-btn-glow,
+  .cyber-btn-glow,
+  .fs-btn-glow,
+  .start-btn,
+  .explore-btn,
+  .keep-learning-btn
+) svg {
+  color: #ffffff !important;
+  stroke: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   2. Secondary, Outline, Back, Copy, Utility & Filter/Tab Buttons
+      - Inactive: crisp dark glass with animated multicolor glowing border
+      - Hover / .active / .selected: blooms into full shifting multicolor!
+   -------------------------------------------------------------------------- */
+:is(
+  .btn-secondary,
+  .secondary-btn,
+  .action-btn-secondary,
+  .ds-btn-outline,
+  .aiml-btn-outline,
+  .cyber-btn-outline,
+  .fs-btn-outline,
+  .btn-outline,
+  .btn-outline-glow,
+  .btn-outline-cyber,
+  .outline-btn,
+  .ghost,
+  .btn-glass-secondary,
+  .btn-secondary-glass,
+  .btn-glass-cyan,
+  .btn-glass-green,
+  .btn-modal-secondary,
+  .sem8-cta-secondary,
+  .btn-back-hub,
+  .btn-back-weeks,
+  .btn-back-weeks-alt,
+  .btn-domain-back,
+  .nav-back-btn,
+  .back-btn,
+  .back-result-btn,
+  .btn-prev,
+  .prev-btn,
+  .btn-test-prev,
+  .btn-nav-prev,
+  .btn-test-clear,
+  .btn-reset,
+  .reset-btn,
+  .reset-filter,
+  .btn-hint,
+  .btn-hint-toggle,
+  .copy-btn,
+  .copy-code-btn,
+  .btn-copy-code,
+  .code-copy-btn,
+  .copy-command-btn,
+  .toggle-answer-btn,
+  .expand-btn,
+  .expand-catalog-btn,
+  .btn-card-github,
+  .btn-details,
+  .details-btn,
+  .filter-btn,
+  .aiml-filter-btn,
+  .cyber-filter-btn,
+  .ds-filter-btn,
+  .fs-filter-pill,
+  .fs-jump-pill,
+  .topic-filter-btn,
+  .filter-chip,
+  .filter-pill,
+  .tab-btn,
+  .res-tab-btn,
+  .lab-tab-btn,
+  .day-tab-btn,
+  .cat-tab-btn,
+  .study-tab-btn,
+  .resource-tab-btn,
+  .domain-tab-btn,
+  .stage-tab,
+  .sim-tab,
+  .type-tab,
+  .mode-nav-btn,
+  .month-nav-btn,
+  .phase-btn,
+  .phase-pill,
+  .diff-btn,
+  .diff-chip,
+  .topic-btn,
+  .topic-chip,
+  .topic-pill,
+  .chip-btn,
+  .btn-chip,
+  .cat-pill,
+  .category-pill,
+  .res-pill,
+  .qb-pill
+):not(.done):not(.completed) {
+  border: 1.5px solid transparent !important;
+  background-image:
+    linear-gradient(180deg, rgba(10, 17, 42, 0.9), rgba(14, 23, 54, 0.94)),
+    linear-gradient(120deg, #00d9ff, #00f5a0, #8b5cf6, #ec4899, #f59e0b, #00d9ff) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-size: 100% 100%, 320% 320% !important;
+  color: #e2e8f0 !important;
+  animation:
+    globalMultiGradientShift 6s ease infinite,
+    globalMultiGlowPulse 5s ease-in-out infinite !important;
+  transition: transform 0.22s ease, filter 0.22s ease, color 0.22s ease !important;
+}
+
+:is(
+  .btn-secondary,
+  .secondary-btn,
+  .action-btn-secondary,
+  .ds-btn-outline,
+  .aiml-btn-outline,
+  .cyber-btn-outline,
+  .fs-btn-outline,
+  .btn-outline,
+  .btn-outline-glow,
+  .btn-outline-cyber,
+  .outline-btn,
+  .ghost,
+  .btn-glass-secondary,
+  .btn-secondary-glass,
+  .btn-glass-cyan,
+  .btn-glass-green,
+  .btn-modal-secondary,
+  .sem8-cta-secondary,
+  .btn-back-hub,
+  .btn-back-weeks,
+  .btn-back-weeks-alt,
+  .btn-domain-back,
+  .nav-back-btn,
+  .back-btn,
+  .back-result-btn,
+  .btn-prev,
+  .prev-btn,
+  .btn-test-prev,
+  .btn-nav-prev,
+  .btn-test-clear,
+  .btn-reset,
+  .reset-btn,
+  .reset-filter,
+  .btn-hint,
+  .btn-hint-toggle,
+  .copy-btn,
+  .copy-code-btn,
+  .btn-copy-code,
+  .code-copy-btn,
+  .copy-command-btn,
+  .toggle-answer-btn,
+  .expand-btn,
+  .expand-catalog-btn,
+  .btn-card-github,
+  .btn-details,
+  .details-btn,
+  .filter-btn,
+  .aiml-filter-btn,
+  .cyber-filter-btn,
+  .ds-filter-btn,
+  .fs-filter-pill,
+  .fs-jump-pill,
+  .topic-filter-btn,
+  .filter-chip,
+  .filter-pill,
+  .tab-btn,
+  .res-tab-btn,
+  .lab-tab-btn,
+  .day-tab-btn,
+  .cat-tab-btn,
+  .study-tab-btn,
+  .resource-tab-btn,
+  .domain-tab-btn,
+  .stage-tab,
+  .sim-tab,
+  .type-tab,
+  .mode-nav-btn,
+  .month-nav-btn,
+  .phase-btn,
+  .phase-pill,
+  .diff-btn,
+  .diff-chip,
+  .topic-btn,
+  .topic-chip,
+  .topic-pill,
+  .chip-btn,
+  .btn-chip,
+  .cat-pill,
+  .category-pill,
+  .res-pill,
+  .qb-pill
+):is(:hover, .active, .selected) {
+  background-image: linear-gradient(
+    120deg,
+    #00d9ff,
+    #00f5a0,
+    #8b5cf6,
+    #ec4899,
+    #f59e0b,
+    #00d9ff
+  ) !important;
+  background-origin: border-box !important;
+  background-clip: border-box !important;
+  background-size: 320% 320% !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  text-shadow: 0 1px 4px rgba(2, 6, 23, 0.72) !important;
+  transform: translateY(-2px);
+}
+
+/* Completed buttons keep vibrant emerald-cyan multicolor completion glow */
+:is(
+  .complete-btn.done,
+  .complete-btn.completed,
+  .btn-complete-mod.completed,
+  .module-done-button.done,
+  .assignment-complete-btn.done
+) {
+  background-image: linear-gradient(
+    120deg,
+    #10b981,
+    #00f5a0,
+    #00d9ff,
+    #10b981
+  ) !important;
+  background-size: 260% 260% !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(2, 6, 23, 0.7) !important;
+  animation: globalMultiGradientShift 5s ease infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .learn-btn,
+  .ds-btn-multi,
+  .action-btn-primary {
+    animation-duration: 0.01ms !important;
+  }
+}

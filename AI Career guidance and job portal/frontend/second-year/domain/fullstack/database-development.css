@@ -1,0 +1,1913 @@
+/* =========================================================
+   DATABASE DEVELOPMENT
+   2ND YEAR FULL STACK LEARNING MODULE
+   ========================================================= */
+
+.database-learning-page {
+
+    --db-green: #22c55e;
+    --db-emerald: #10b981;
+    --db-cyan: #22d3ee;
+    --db-blue: #3b82f6;
+    --db-violet: #8b5cf6;
+    --db-yellow: #facc15;
+
+    --db-bg: #020617;
+
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   PARTICLE CANVAS
+   ========================================================= */
+
+#databaseParticles {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: -5;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOWS
+   ========================================================= */
+
+.db-bg-glow {
+
+    position: fixed;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    filter: blur(110px);
+
+    opacity: .12;
+
+    pointer-events: none;
+
+    z-index: -4;
+
+    animation: dbGlowMove 10s ease-in-out infinite alternate;
+}
+
+.db-glow-one {
+
+    top: 5%;
+    left: -150px;
+
+    background: var(--db-green);
+}
+
+.db-glow-two {
+
+    top: 35%;
+    right: -180px;
+
+    background: var(--db-cyan);
+
+    animation-delay: 2s;
+}
+
+.db-glow-three {
+
+    top: 65%;
+    left: 10%;
+
+    background: var(--db-violet);
+
+    animation-delay: 4s;
+}
+
+.db-glow-four {
+
+    bottom: -150px;
+    right: 15%;
+
+    background: var(--db-blue);
+
+    animation-delay: 6s;
+}
+
+@keyframes dbGlowMove {
+
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(80px, -40px) scale(1.15);
+    }
+
+    100% {
+        transform: translate(-40px, 70px) scale(.9);
+    }
+}
+
+
+/* =========================================================
+   FLOATING ICONS
+   ========================================================= */
+
+.floating-db-icons {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+    overflow: hidden;
+}
+
+.db-float {
+
+    position: absolute;
+
+    font-size: 28px;
+
+    opacity: .06;
+
+    animation: floatDatabaseIcon 12s ease-in-out infinite;
+}
+
+.db-float-1 {
+    top: 15%;
+    left: 7%;
+}
+
+.db-float-2 {
+    top: 30%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.db-float-3 {
+    top: 60%;
+    left: 5%;
+    animation-delay: 4s;
+}
+
+.db-float-4 {
+    top: 72%;
+    right: 12%;
+    animation-delay: 6s;
+}
+
+.db-float-5 {
+    top: 45%;
+    left: 48%;
+    animation-delay: 8s;
+}
+
+.db-float-6 {
+    top: 85%;
+    left: 35%;
+    animation-delay: 10s;
+}
+
+@keyframes floatDatabaseIcon {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-35px) rotate(12deg);
+    }
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.database-nav {
+
+    border-bottom-color: rgba(34, 197, 94, .15);
+
+    backdrop-filter: blur(20px);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.database-hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(34, 197, 94, .09),
+            transparent 38%
+        );
+}
+
+.database-hero h1 {
+
+    background:
+        linear-gradient(
+            110deg,
+            #ffffff,
+            var(--db-green),
+            var(--db-cyan),
+            #ffffff
+        );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: databaseTextGradient 6s linear infinite;
+}
+
+@keyframes databaseTextGradient {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 300% center;
+    }
+}
+
+
+/* =========================================================
+   HERO DATABASE CYLINDER
+   ========================================================= */
+
+.hero-database-animation {
+
+    position: absolute;
+
+    top: 30px;
+    right: 8%;
+
+    width: 170px;
+    height: 190px;
+
+    opacity: .75;
+
+    pointer-events: none;
+}
+
+.database-cylinder {
+
+    position: absolute;
+
+    top: 35px;
+    left: 40px;
+
+    width: 90px;
+    height: 120px;
+
+    animation: dbCylinderFloat 4s ease-in-out infinite;
+}
+
+.db-cylinder-top {
+
+    position: absolute;
+
+    top: 0;
+
+    width: 90px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(34, 197, 94, .6);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(34, 197, 94, .35),
+            rgba(15, 23, 42, .9)
+        );
+
+    box-shadow:
+        0 0 30px rgba(34, 197, 94, .25);
+}
+
+.db-cylinder-body {
+
+    position: absolute;
+
+    top: 15px;
+
+    width: 90px;
+    height: 90px;
+
+    border-left: 2px solid rgba(34, 197, 94, .45);
+    border-right: 2px solid rgba(34, 197, 94, .45);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(34, 197, 94, .08),
+            rgba(34, 211, 238, .08)
+        );
+
+    overflow: hidden;
+}
+
+.db-cylinder-body span {
+
+    display: block;
+
+    height: 1px;
+
+    margin-top: 25px;
+
+    background: rgba(34, 197, 94, .35);
+
+    animation: databaseScan 2s linear infinite;
+}
+
+@keyframes databaseScan {
+
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.db-cylinder-bottom {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 90px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(34, 197, 94, .5);
+
+    background: rgba(15, 23, 42, .8);
+}
+
+@keyframes dbCylinderFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+/* =========================================================
+   ORBITS
+   ========================================================= */
+
+.db-orbit {
+
+    position: absolute;
+
+    border: 1px solid rgba(34, 211, 238, .22);
+
+    border-radius: 50%;
+
+    animation: dbOrbitRotate 7s linear infinite;
+}
+
+.orbit-one {
+
+    width: 160px;
+    height: 70px;
+
+    top: 55px;
+    left: 5px;
+
+    transform: rotate(30deg);
+}
+
+.orbit-two {
+
+    width: 130px;
+    height: 190px;
+
+    top: -10px;
+    left: 20px;
+
+    transform: rotate(-30deg);
+
+    animation-duration: 10s;
+}
+
+@keyframes dbOrbitRotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.database-sidebar {
+
+    border-color: rgba(34, 197, 94, .18);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .85),
+            rgba(6, 78, 59, .14)
+        );
+
+    box-shadow:
+        0 20px 70px rgba(16, 185, 129, .08);
+}
+
+.database-sidebar .path-heading h3 i {
+
+    color: var(--db-green);
+
+    margin-right: 7px;
+}
+
+.database-learning-page .lesson-item.active {
+
+    border-color: rgba(34, 197, 94, .42);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(34, 197, 94, .16),
+            rgba(34, 211, 238, .08)
+        );
+
+    box-shadow:
+        0 12px 35px rgba(16, 185, 129, .12);
+}
+
+.database-learning-page .lesson-item.active span {
+
+    border-color: var(--db-green);
+
+    background:
+        linear-gradient(
+            135deg,
+            #16a34a,
+            #0891b2
+        );
+}
+
+.database-learning-page .lesson-item:hover {
+
+    border-color: rgba(34, 197, 94, .28);
+
+    background: rgba(34, 197, 94, .07);
+
+    box-shadow:
+        0 10px 30px rgba(34, 197, 94, .1);
+}
+
+
+/* =========================================================
+   SIDEBAR PROGRESS
+   ========================================================= */
+
+.sidebar-progress-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border: 1px solid rgba(34, 197, 94, .16);
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34, 197, 94, .08),
+            rgba(34, 211, 238, .04)
+        );
+
+    animation: sidebarCardPulse 4s ease-in-out infinite;
+}
+
+.sidebar-progress-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34, 197, 94, .22),
+            rgba(34, 211, 238, .15)
+        );
+
+    color: var(--db-green);
+}
+
+.sidebar-progress-card strong {
+
+    display: block;
+
+    font-size: 12px;
+}
+
+.sidebar-progress-card span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+@keyframes sidebarCardPulse {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+
+/* =========================================================
+   OVERVIEW
+   ========================================================= */
+
+.database-overview-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-color: rgba(34, 197, 94, .16);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .86),
+            rgba(6, 78, 59, .14)
+        );
+}
+
+.database-overview-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    right: -100px;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(34, 197, 94, .18);
+
+    animation: overviewCircle 8s linear infinite;
+}
+
+@keyframes overviewCircle {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   DATABASE FLOW
+   ========================================================= */
+
+.database-flow {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr
+        auto
+        1fr
+        auto
+        1fr;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 25px;
+
+    border: 1px solid rgba(34, 197, 94, .12);
+
+    border-radius: 22px;
+
+    background:
+        rgba(2, 6, 23, .55);
+
+    overflow: hidden;
+}
+
+.flow-node {
+
+    position: relative;
+
+    min-height: 135px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 15px;
+
+    border: 1px solid rgba(148, 163, 184, .12);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .8),
+            rgba(30, 41, 59, .35)
+        );
+
+    transition: .35s ease;
+}
+
+.flow-node:hover {
+
+    transform: translateY(-10px) scale(1.03);
+
+    border-color: rgba(34, 197, 94, .4);
+
+    box-shadow:
+        0 15px 40px rgba(34, 197, 94, .1);
+}
+
+.flow-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 10px;
+
+    border-radius: 14px;
+
+    color: var(--db-green);
+
+    background: rgba(34, 197, 94, .1);
+
+    box-shadow:
+        0 0 25px rgba(34, 197, 94, .08);
+}
+
+.flow-node strong {
+
+    color: #f8fafc;
+
+    font-size: 13px;
+}
+
+.flow-node span {
+
+    margin-top: 5px;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+.flow-arrow {
+
+    color: var(--db-cyan);
+
+    animation: flowArrow 1.5s ease-in-out infinite;
+}
+
+@keyframes flowArrow {
+
+    0%,
+    100% {
+        transform: translateX(0);
+        opacity: .45;
+    }
+
+    50% {
+        transform: translateX(7px);
+        opacity: 1;
+    }
+}
+
+.database-flow-node {
+
+    border-color: rgba(34, 197, 94, .28);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(34, 197, 94, .12),
+            rgba(6, 78, 59, .15)
+        );
+}
+
+
+/* =========================================================
+   CONCEPT CARDS
+   ========================================================= */
+
+.database-concept-grid {
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.database-learning-page .concept-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(34, 197, 94, .12);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .82),
+            rgba(6, 78, 59, .08)
+        );
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.database-learning-page .concept-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    top: -45px;
+    right: -45px;
+
+    border-radius: 50%;
+
+    background: rgba(34, 197, 94, .08);
+
+    transition: .4s ease;
+}
+
+.database-learning-page .concept-card:hover {
+
+    transform:
+        translateY(-10px)
+        rotateX(2deg);
+
+    border-color: rgba(34, 197, 94, .38);
+
+    box-shadow:
+        0 20px 45px rgba(34, 197, 94, .1);
+}
+
+.database-learning-page .concept-card:hover::after {
+
+    width: 180px;
+    height: 180px;
+
+    top: -90px;
+    right: -90px;
+}
+
+.database-learning-page .concept-card > i {
+
+    color: var(--db-green);
+
+    transition: .35s ease;
+}
+
+.database-learning-page .concept-card:hover > i {
+
+    transform:
+        scale(1.18)
+        rotate(8deg);
+
+    color: var(--db-cyan);
+}
+
+
+/* =========================================================
+   SQL VS MONGODB
+   ========================================================= */
+
+.comparison-container {
+
+    display: grid;
+
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.comparison-card {
+
+    min-height: 280px;
+
+    padding: 28px;
+
+    border: 1px solid rgba(148, 163, 184, .14);
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .86),
+            rgba(30, 41, 59, .35)
+        );
+
+    transition: .4s ease;
+}
+
+.comparison-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, .25);
+}
+
+.sql-card:hover {
+
+    border-color: rgba(59, 130, 246, .5);
+
+    box-shadow:
+        0 20px 50px rgba(59, 130, 246, .12);
+}
+
+.mongo-card:hover {
+
+    border-color: rgba(34, 197, 94, .5);
+
+    box-shadow:
+        0 20px 50px rgba(34, 197, 94, .12);
+}
+
+.comparison-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 18px;
+
+    border-radius: 16px;
+
+    background: rgba(34, 197, 94, .1);
+
+    color: var(--db-green);
+
+    font-size: 22px;
+}
+
+.sql-card .comparison-icon {
+
+    background: rgba(59, 130, 246, .1);
+
+    color: var(--db-blue);
+}
+
+.comparison-card h3 {
+
+    margin-bottom: 10px;
+}
+
+.comparison-card p {
+
+    color: #94a3b8;
+
+    line-height: 1.7;
+
+    font-size: 13px;
+}
+
+.comparison-card ul {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+
+    padding: 0;
+
+    margin-top: 20px;
+
+    list-style: none;
+}
+
+.comparison-card li {
+
+    padding: 8px 10px;
+
+    border-radius: 8px;
+
+    background: rgba(148, 163, 184, .06);
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+}
+
+.comparison-vs {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid rgba(139, 92, 246, .35);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(139, 92, 246, .2),
+            rgba(15, 23, 42, .8)
+        );
+
+    color: #c4b5fd;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    animation: vsPulse 2s ease-in-out infinite;
+}
+
+@keyframes vsPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 rgba(139, 92, 246, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(139, 92, 246, .18);
+    }
+}
+
+
+/* =========================================================
+   CODE WINDOW
+   ========================================================= */
+
+.database-code-window {
+
+    border-color: rgba(34, 197, 94, .2);
+
+    box-shadow:
+        0 25px 70px rgba(34, 197, 94, .05);
+}
+
+.database-code-window .code-header {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(34, 197, 94, .07),
+            transparent
+        );
+}
+
+.database-code-window pre {
+
+    max-height: 500px;
+
+    overflow: auto;
+
+    line-height: 1.8;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   QUERY PLAYGROUND
+   ========================================================= */
+
+.query-playground {
+
+    position: relative;
+
+    padding: 0;
+
+    border: 1px solid rgba(34, 197, 94, .2);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background:
+        #020617;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, .25);
+}
+
+.query-toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border-bottom: 1px solid rgba(148, 163, 184, .1);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(34, 197, 94, .09),
+            rgba(34, 211, 238, .04)
+        );
+
+    color: #e2e8f0;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.query-toolbar span:first-child i {
+
+    margin-right: 7px;
+
+    color: var(--db-green);
+}
+
+.query-status {
+
+    color: #4ade80;
+
+    font-size: 10px;
+}
+
+.query-status i {
+
+    margin-right: 5px;
+
+    animation: statusBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+
+    0%,
+    100% {
+        opacity: .4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+#queryInput {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 150px;
+
+    padding: 20px;
+
+    border: none;
+
+    outline: none;
+
+    resize: vertical;
+
+    background: #020617;
+
+    color: #86efac;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.execute-query-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0 20px 20px;
+
+    padding: 11px 18px;
+
+    border: 1px solid rgba(34, 197, 94, .4);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(34, 197, 94, .2),
+            rgba(16, 185, 129, .1)
+        );
+
+    color: #bbf7d0;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    transition: .3s ease;
+}
+
+.execute-query-btn:hover {
+
+    transform: translateY(-3px);
+
+    border-color: var(--db-green);
+
+    box-shadow:
+        0 10px 30px rgba(34, 197, 94, .15);
+}
+
+.query-output {
+
+    min-height: 140px;
+
+    padding: 20px;
+
+    border-top: 1px solid rgba(148, 163, 184, .08);
+
+    background:
+        rgba(15, 23, 42, .5);
+
+    color: #cbd5e1;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 12px;
+
+    white-space: pre-wrap;
+}
+
+.output-placeholder {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 100px;
+
+    color: #475569;
+}
+
+.output-placeholder i {
+
+    color: var(--db-green);
+
+    animation: outputDatabasePulse 2s infinite;
+}
+
+@keyframes outputDatabasePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+/* =========================================================
+   CRUD
+   ========================================================= */
+
+.crud-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.crud-card {
+
+    position: relative;
+
+    min-height: 190px;
+
+    padding: 22px;
+
+    border: 1px solid rgba(148, 163, 184, .12);
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .85),
+            rgba(30, 41, 59, .25)
+        );
+
+    overflow: hidden;
+
+    transition: .4s ease;
+}
+
+.crud-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -40px;
+    bottom: -40px;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background: rgba(34, 197, 94, .06);
+
+    transition: .4s ease;
+}
+
+.crud-card:hover {
+
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    border-color: rgba(34, 197, 94, .35);
+
+    box-shadow:
+        0 20px 45px rgba(34, 197, 94, .08);
+}
+
+.crud-card:hover::after {
+
+    width: 180px;
+    height: 180px;
+}
+
+.crud-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 15px;
+
+    border-radius: 14px;
+
+    background: rgba(34, 197, 94, .1);
+
+    color: var(--db-green);
+
+    transition: .4s ease;
+}
+
+.crud-card:hover .crud-icon {
+
+    transform: rotate(10deg) scale(1.1);
+}
+
+.crud-card strong {
+
+    display: block;
+
+    color: #f8fafc;
+
+    font-size: 15px;
+}
+
+.crud-card span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+.crud-card code {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    background: rgba(34, 197, 94, .08);
+
+    color: #86efac;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   RESOURCES
+   ========================================================= */
+
+.database-learning-page .resource-card {
+
+    border-color: rgba(34, 197, 94, .15);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .86),
+            rgba(6, 78, 59, .1)
+        );
+
+    transition: .4s ease;
+}
+
+.database-learning-page .resource-card:hover {
+
+    transform:
+        translateY(-9px);
+
+    border-color: rgba(34, 197, 94, .4);
+
+    box-shadow:
+        0 20px 50px rgba(34, 197, 94, .08);
+}
+
+.database-learning-page .resource-card > i {
+
+    color: var(--db-green);
+
+    transition: .4s ease;
+}
+
+.database-learning-page .resource-card:hover > i {
+
+    transform: scale(1.15) rotate(-5deg);
+
+    color: var(--db-cyan);
+}
+
+.database-learning-page .resource-btn {
+
+    border-color: rgba(34, 197, 94, .4);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(34, 197, 94, .17),
+            rgba(16, 185, 129, .08)
+        );
+
+    color: #dcfce7;
+}
+
+.database-learning-page .resource-btn:hover {
+
+    border-color: var(--db-green);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(34, 197, 94, .3),
+            rgba(16, 185, 129, .18)
+        );
+
+    box-shadow:
+        0 0 25px rgba(34, 197, 94, .15);
+}
+
+
+/* =========================================================
+   QUIZ
+   ========================================================= */
+
+.quiz-progress-container {
+
+    margin-bottom: 20px;
+
+    padding: 14px 16px;
+
+    border: 1px solid rgba(34, 197, 94, .12);
+
+    border-radius: 14px;
+
+    background: rgba(34, 197, 94, .04);
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.quiz-mini-bar {
+
+    height: 5px;
+
+    margin-top: 10px;
+
+    border-radius: 20px;
+
+    background: rgba(148, 163, 184, .08);
+
+    overflow: hidden;
+}
+
+#quizProgressBar {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--db-green),
+            var(--db-cyan)
+        );
+
+    transition: width .4s ease;
+}
+
+.database-quiz .quiz-question {
+
+    position: relative;
+
+    border-color: rgba(34, 197, 94, .12);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 23, 42, .84),
+            rgba(6, 78, 59, .06)
+        );
+
+    transition: .3s ease;
+}
+
+.database-quiz .quiz-question:hover {
+
+    transform: translateX(5px);
+
+    border-color: rgba(34, 197, 94, .28);
+}
+
+.database-quiz .option {
+
+    transition: .25s ease;
+}
+
+.database-quiz .option:hover {
+
+    transform: translateX(5px);
+
+    border-color: rgba(34, 197, 94, .3);
+
+    background: rgba(34, 197, 94, .06);
+}
+
+.database-submit-btn {
+
+    background:
+        linear-gradient(
+            110deg,
+            #16a34a,
+            #0891b2
+        ) !important;
+
+    box-shadow:
+        0 12px 30px rgba(34, 197, 94, .14);
+}
+
+
+/* =========================================================
+   ASSIGNMENT
+   ========================================================= */
+
+.database-assignment {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-color: rgba(34, 197, 94, .2);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(34, 197, 94, .08),
+            rgba(15, 23, 42, .85)
+        );
+}
+
+.database-assignment::before {
+
+    content: "DATABASE";
+
+    position: absolute;
+
+    top: 25px;
+    right: -25px;
+
+    font-size: 55px;
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    color: rgba(34, 197, 94, .025);
+
+    transform: rotate(-12deg);
+}
+
+.database-assignment h3 {
+
+    color: #dcfce7;
+}
+
+.database-assignment li::marker {
+
+    color: var(--db-green);
+}
+
+
+/* =========================================================
+   COMPLETION
+   ========================================================= */
+
+.database-completion {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-color: rgba(34, 197, 94, .2);
+
+    background:
+        radial-gradient(
+            circle at 15% 50%,
+            rgba(34, 197, 94, .12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 50%,
+            rgba(34, 211, 238, .08),
+            transparent 30%
+        ),
+        rgba(15, 23, 42, .7);
+}
+
+.completion-animation {
+
+    position: relative;
+
+    width: 90px;
+    height: 90px;
+}
+
+.completion-db {
+
+    position: absolute;
+
+    inset: 18px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34, 197, 94, .25),
+            rgba(34, 211, 238, .15)
+        );
+
+    color: var(--db-green);
+
+    font-size: 25px;
+
+    z-index: 2;
+
+    animation: completionDatabaseFloat 3s ease-in-out infinite;
+}
+
+.completion-ring {
+
+    position: absolute;
+
+    inset: 0;
+
+    border: 1px solid rgba(34, 197, 94, .35);
+
+    border-radius: 50%;
+
+    animation:
+        completionRing 3s linear infinite;
+}
+
+@keyframes completionDatabaseFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes completionRing {
+
+    from {
+        transform: rotate(0deg) scale(.9);
+        opacity: .4;
+    }
+
+    to {
+        transform: rotate(360deg) scale(1.15);
+        opacity: .9;
+    }
+}
+
+.database-completion button {
+
+    background:
+        linear-gradient(
+            110deg,
+            #16a34a,
+            #0891b2
+        );
+
+    box-shadow:
+        0 12px 35px rgba(34, 197, 94, .15);
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.database-navigation button {
+
+    transition: .3s ease;
+}
+
+.database-navigation button:hover {
+
+    transform: translateY(-4px);
+
+    border-color: rgba(34, 197, 94, .35);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .database-concept-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .crud-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-database-animation {
+
+        right: 3%;
+
+        transform: scale(.8);
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .database-flow {
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .flow-arrow {
+
+        transform: rotate(90deg);
+    }
+
+    .flow-arrow:hover {
+
+        transform:
+            rotate(90deg)
+            translateX(5px);
+    }
+
+    .comparison-container {
+
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-vs {
+
+        margin: auto;
+    }
+
+    .hero-database-animation {
+
+        opacity: .25;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .database-concept-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .crud-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-card {
+
+        min-height: auto;
+    }
+
+    .comparison-card ul {
+
+        grid-template-columns: 1fr;
+    }
+
+    .database-completion {
+
+        text-align: center;
+
+        grid-template-columns: 1fr !important;
+    }
+
+    .completion-animation {
+
+        margin: auto;
+    }
+
+    .database-completion button {
+
+        margin: auto;
+    }
+
+    .hero-database-animation {
+
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+    }
+}

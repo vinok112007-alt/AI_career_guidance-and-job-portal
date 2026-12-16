@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Containers & Microservices Engineering | Cloud &amp; DevOps Engineering</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn" style="border-color:rgba(0,217,255,0.4); color:var(--cyan); background:rgba(0,217,255,0.08);">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Coding Practice Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero Section -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-brands fa-docker"></i>
+                <span>MODULE 03 • 2ND YEAR INDUSTRY TRACK</span>
+            </div>
+            <h1>Docker Containers & Microservices Engineering</h1>
+            <p>Master containerization internals (Linux cgroups, namespaces, union filesystems), writing production-grade multi-stage Dockerfiles, image layer caching, security hardening (non-root users), and multi-service orchestration with Docker Compose.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Deep Dive Curriculum</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>15+ Commands</strong>
+                        <span>Production Tooling</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>1 Hands-on Lab</strong>
+                        <span>Portfolio Mission</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>100% Free</strong>
+                        <span>Verified Resources</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: What is it & Why Learn It? -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. What is Docker & Containers &amp; Why is it Critical?</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                'It works on my machine' is dead. Docker enables software to run identically across developers' laptops, CI/CD pipelines, and cloud clusters. Packaging lightweight microservices with optimized Alpine/Distroless bases is a required skill for every 2nd-year student entering the tech industry.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Demand:</strong> Over 85% of Cloud, DevOps, and SRE campus placement technical interview rounds directly evaluate this domain skill.
+            </div>
+        </section>
+
+        <!-- Section 2: How to Study (4-Phase Roadmap) -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. How to Master this Module: 4-Phase Study Plan</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">PHASE 1: CONCEPTS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Fundamentals &amp; Architecture</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Understand core theory, underlying kernel/platform architecture, and terminology.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">PHASE 2: HANDS-ON</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">CLI &amp; Local Labs</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Execute terminal commands, write configs/manifests, and debug error codes locally.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">PHASE 3: CODING LAB</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Solve 100 Coding Problems</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Solve practical scripting and automation challenges in the 100 Coding Practice Lab.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">PHASE 4: PLACEMENT</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Weekly Tests &amp; Interviews</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Test your knowledge in weekly sprint assessments and practice technical interview questions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons & Commands -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Deep Dive Lessons &amp; Production Tooling</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Click any lesson below to inspect in-depth explanations and copy production-ready command syntax:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 1: Container Architecture vs. Virtual Machines</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Learn how containers share the host Linux kernel while isolating processes via namespaces (PID, NET, MNT, IPC, UTS) and enforcing resource limits (CPU/Memory) via cgroups. Compare container startup times (milliseconds) with VMs (minutes).</p>
+                <div class="code-box"><pre><code>docker run -d --name web -p 8080:80 nginx:alpine
+docker ps
+docker exec -it web /bin/sh
+docker stats web</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 2: Production Multi-Stage Dockerfile Optimization</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Eliminate build dependencies (compilers, dev tools) from final production runtime images. Build artifacts in stage 1 ('builder') and copy only compiled binaries into a minimal scratch or Alpine image in stage 2, reducing image sizes from 900MB to under 40MB.</p>
+                <div class="code-box"><pre><code>FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY go.* ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o main .
+
+FROM alpine:3.19
+RUN adduser -D appuser
+USER appuser
+COPY --from=builder /app/main /main
+CMD ["/main"]</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 3: Docker Layer Caching & Security Best Practices</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Order Dockerfile instructions from least-frequently changing to most-frequently changing to leverage Docker's build cache. Enforce security: always declare a non-root USER, scan images for vulnerabilities using Trivy, and use explicit image version tags instead of ':latest'.</p>
+                <div class="code-box"><pre><code># Optimal ordering for node.js
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 4: Multi-Service Orchestration with Docker Compose</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Define multi-tier applications (Frontend, Backend API, Redis Cache, PostgreSQL Database) in a single declarative docker-compose.yaml file. Configure bridge networks, persistent volumes, environment variable injection, and restart policies.</p>
+                <div class="code-box"><pre><code>version: '3.8'
+services:
+  api:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      - DB_HOST=db
+    depends_on: ["db"]
+  db:
+    image: postgres:16-alpine
+    volumes: [db_data:/var/lib/postgresql/data]
+volumes:
+  db_data:</code></pre></div>
+            </div>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 4: Hands-on Lab Challenge -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Hands-on Portfolio Lab Mission</span>
+            </div>
+            <div class="lab-card">
+                <span class="lab-badge">PORTFOLIO LAB CHALLENGE</span>
+                <h3 style="font-size: 18px; color: #fff; margin-bottom: 10px;">Production Engineering Challenge</h3>
+                <p style="font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 16px;">
+                    Containerize a microservice application using a multi-stage Dockerfile. Ensure the final image runs as a non-root user, passes vulnerability scanning with zero critical CVEs, and uses a docker-compose.yaml file to connect with a Redis cache and PostgreSQL database with persistent volume storage.
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="cloud-devops-terminal.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18;">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Open Interactive Terminal Lab</span>
+                    </a>
+                    <a href="cloud-devops-coding-practice.html" class="resource-link-btn">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Solve in 100 Coding Lab</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Documentation & Free Guides -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Documentation &amp; Free Guides</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>Docker Official Documentation</h4>
+                <p>Comprehensive guides on Dockerfile commands and CLI</p>
+            </div>
+            <a href="https://docs.docker.com/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Docker Best Practices for Node/Python/Go</h4>
+                <p>Production guidelines for multi-stage builds and security</p>
+            </div>
+            <a href="https://docs.docker.com/develop/develop-images/dockerfile_best-practices/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>OWASP Docker Security Cheat Sheet</h4>
+                <p>Essential security controls for containerized environments</p>
+            </div>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Docker Compose Specification</h4>
+                <p>Full specification for multi-container orchestration</p>
+            </div>
+            <a href="https://docs.docker.com/compose/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Actions -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Ready to Test Your Knowledge?</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Jump directly into the 100 Coding Practice Lab to write and run code, or take the 52-Week sprint assessment to record your verified XP.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                <a href="cloud-devops-coding-practice.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18; padding: 10px 22px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Practice in 100 Coding Lab</span>
+                </a>
+                <a href="cloud-devops-weekly-test.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Take Weekly Test</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

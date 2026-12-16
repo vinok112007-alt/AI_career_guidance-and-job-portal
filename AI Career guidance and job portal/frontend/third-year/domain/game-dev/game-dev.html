@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Game Dev &amp; AR/VR Hub | Third Year – Advanced Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../../second-year/domain/game-dev/game-dev.css">
+    <link rel="stylesheet" href="../../../css/gamedev-advanced.css?v=20261214">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Floating Cyber Particles -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-indigo"></div>
+        <div class="ambient-orb orb-cyan"></div>
+        <div class="ambient-orb orb-violet"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <div class="top-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-top">
+                    <a href="../../domain-dashboard.html" class="sidebar-brand">
+                        <div class="brand-icon-box">
+                            <img src="../../../second-year/domain/game-dev/assets/sidebar_brand_logo.png" alt="Game Dev Logo" class="sidebar-logo-img">
+                        </div>
+                        <div class="brand-info">
+                            <h2>Game Dev &amp;<br>AR/VR</h2>
+                            <span>3rd Year • Advanced Dev</span>
+                        </div>
+                    </a>
+
+                    <nav class="sidebar-nav">
+                        <a href="game-dev.html" class="nav-link active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                        <a href="#modulesSection" class="nav-link"><i class="fa-solid fa-cubes"></i><span>3rd Yr 12 Modules</span></a>
+                        <a href="#testsSection" class="nav-link"><i class="fa-solid fa-code"></i><span>Coding Practice (105+ Qs)</span></a>
+                        <a href="#testsSection" class="nav-link"><i class="fa-solid fa-calendar-check"></i><span>Weekly &amp; Monthly Tests</span></a>
+                        <a href="#gdAdvProjectsSection" class="nav-link"><i class="fa-solid fa-rocket"></i><span>Hands-on Project Lab</span></a>
+                        <a href="#gdInternshipsSection" class="nav-link"><i class="fa-solid fa-briefcase"></i><span>Internships (6)</span></a>
+                        <a href="#careerSection" class="nav-link"><i class="fa-solid fa-user-tie"></i><span>Career Preparation</span></a>
+                        <a href="#industryResourcesSection" class="nav-link"><i class="fa-solid fa-book-bookmark"></i><span>Industry Resources</span></a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-card dream-big-card">
+                    <div class="dream-big-header">
+                        <i class="fa-solid fa-trophy trophy-gold"></i>
+                        <div><h4>Dream Big...<br>Build Bigger!</h4></div>
+                    </div>
+                    <div class="dream-controller-wrap">
+                        <img src="../../../second-year/domain/game-dev/assets/sidebar_dream_controller.png" alt="Dream Big 3D Gamepad" class="dream-ctrl-img">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <section class="hero-banner">
+                    <div class="hero-topbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Search Unity, Unreal, Blender, Shaders, AR/VR...">
+                        </div>
+
+                        <div class="topbar-actions">
+                            <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark / Light Cyber Theme" onclick="toggleTheme()">
+                                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                                <span class="theme-text">Cyber Dark</span>
+                            </button>
+
+                            <div class="user-account-capsule" onclick="window.location.href='../../../second-year/profile.html?from=game-dev'" style="cursor:pointer;" title="Open & Edit Student Profile">
+                                <div class="user-avatar-badge">V</div>
+                                <div class="user-details-mini">
+                                    <span class="user-name">Student Track</span>
+                                    <span class="user-role">3rd Year • Game Dev</span>
+                                </div>
+                                <a href="../../domain-dashboard.html" class="user-switch-btn" title="Switch Domain" onclick="event.stopPropagation()">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-content-body">
+                        <div class="hero-controller-visual">
+                            <img src="../../../second-year/domain/game-dev/assets/hero_controller_clean.png" alt="3D Neon Game Controller" class="hero-ctrl-img">
+                        </div>
+
+                        <div class="hero-text-center">
+                            <h1 class="hero-main-title">Game Dev &amp; AR/VR</h1>
+                            <p class="hero-sub-title">Third Year – <span class="text-gradient-pink">Advanced Engine &amp; XR Development</span></p>
+                            <div class="hero-tags-row">
+                                <div class="hero-pill-tag tag-learn"><i class="fa-solid fa-gamepad"></i> 12 Adv Modules</div>
+                                <div class="hero-pill-tag tag-code"><i class="fa-solid fa-code"></i> 105+ C#/Math Qs</div>
+                                <div class="hero-pill-tag tag-build"><i class="fa-solid fa-rocket"></i> 10 Projects</div>
+                                <div class="hero-pill-tag tag-hire"><i class="fa-solid fa-briefcase"></i> 6 Internships</div>
+                            </div>
+                        </div>
+
+                        <div class="hero-vr-girl-visual">
+                            <img src="../../../second-year/domain/game-dev/assets/hero_vr_globe_clean.png" alt="VR Girl Touching 3D Holographic Globe" class="hero-vr-img">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: THIRD YEAR - ADVANCED DEVELOPMENT (12 UPLOADED MODULE VISUALS) -->
+                <section id="modulesSection" class="gd-board-wrapper">
+                    <div class="gd-board-header">
+                        <div class="gd-board-title">
+                            <i class="fa-solid fa-chart-simple" style="color:#00d2ff;"></i>
+                            <span>Third Year – Advanced Development</span>
+                        </div>
+                        <span class="gd-board-count-pill">12 Learning Modules</span>
+                    </div>
+                    <p style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Click any module box below to open its full interactive study webpage (Architecture Concepts, Unity/Unreal/HLSL Code, Quiz, Cheatsheet &amp; Online Resources).</p>
+
+                    <div class="gd-6col-grid" id="gdAdvModulesGrid"></div>
+                </section>
+
+                <!-- SECTION: MIDDLE FEATURE ROW (1. Coding Practice, 2. Weekly/Monthly Tests, 4. Career Prep, Roadmap) -->
+                <section class="feature-row-grid" id="testsSection">
+                    <!-- 1. Coding Practice -->
+                    <div class="feature-box coding-card">
+                        <div class="card-top-content">
+                            <div class="feature-box-header">
+                                <div class="feature-badge-title">
+                                    <i class="fa-solid fa-code icon-cyan" style="color: #00d2ff;"></i>
+                                    <h3>1. Coding Practice</h3>
+                                </div>
+                                <a href="../../../second-year/domain/game-dev/game-dev-coding-dashboard.html?year=3" class="badge-pill-purple" style="text-decoration:none;">105+ Questions &rarr;</a>
+                            </div>
+                            <p>Master gameplay scripting, vector math &amp; engine logic!</p>
+                            <ul class="feature-checklist" style="margin-top:8px;">
+                                <li><i class="fa-solid fa-circle-check icon-green"></i> C# Programming Challenges</li>
+                                <li><i class="fa-solid fa-circle-check icon-green"></i> Unity Scripting Problems</li>
+                                <li><i class="fa-solid fa-circle-check icon-green"></i> Game Logic Implementation</li>
+                                <li><i class="fa-solid fa-circle-check icon-green"></i> 3D Mathematics Problems</li>
+                                <li><i class="fa-solid fa-circle-check icon-green"></i> 100+ Coding Questions Lab</li>
+                            </ul>
+                        </div>
+                        <a href="../../../second-year/domain/game-dev/game-dev-coding-dashboard.html?year=3" class="feature-pill-btn">
+                            <span>Open 105+ Coding Dashboard &rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- 2. Weekly & Monthly Tests -->
+                    <div class="feature-box tests-card">
+                        <div class="card-top-content">
+                            <div class="feature-badge-title">
+                                <i class="fa-solid fa-calendar-check" style="color: #d946ef;"></i>
+                                <h3>2. Weekly &amp; Monthly Tests</h3>
+                            </div>
+                            <p>Timed MCQs, technical exams &amp; XR assessments!</p>
+                            <div class="tests-pills-col" style="margin-top:10px;gap:8px;">
+                                <a href="../../../second-year/domain/game-dev/game-dev-weekly-test.html" class="test-type-pill">
+                                    <i class="fa-solid fa-calendar-week" style="color:#00d2ff;"></i>
+                                    <div><div class="test-pill-title">Weekly Test</div><div class="test-pill-sub">10 MCQ Questions (52 Weeks)</div></div>
+                                </a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-monthly-test.html" class="test-type-pill">
+                                    <i class="fa-solid fa-calendar-days" style="color:#ec4899;"></i>
+                                    <div><div class="test-pill-title">Monthly Test</div><div class="test-pill-sub">25+ Technical Questions (12 Months)</div></div>
+                                </a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-coding-practice.html?year=3&id=101" class="test-type-pill">
+                                    <i class="fa-solid fa-gamepad" style="color:#10b981;"></i>
+                                    <div><div class="test-pill-title">Practical Game Dev Challenges</div><div class="test-pill-sub">Live C#, SmoothDamp &amp; AI Tasks</div></div>
+                                </a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-advanced-module.html?year=3&mod=6" class="test-type-pill">
+                                    <i class="fa-solid fa-vr-cardboard" style="color:#f59e0b;"></i>
+                                    <div><div class="test-pill-title">AR/VR Concept Assessments</div><div class="test-pill-sub">OpenXR, Stereo &amp; 90 FPS Quizzes</div></div>
+                                </a>
+                            </div>
+                        </div>
+                        <a href="../../../second-year/domain/game-dev/game-dev-weekly-test.html" class="feature-pill-btn">
+                            <span>Start Assessments &rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- 4. Career Preparation -->
+                    <div class="feature-box career-card" id="careerSection">
+                        <div class="card-top-content">
+                            <div class="feature-badge-title">
+                                <i class="fa-solid fa-briefcase" style="color: #f59e0b;"></i>
+                                <h3>4. Career Preparation</h3>
+                            </div>
+                            <p>Targeted studio interview prep &amp; resume portfolio tools!</p>
+                            <div class="career-links-grid" style="margin-top:8px;">
+                                <a href="../../../roadmaps/resume-builder.html" class="career-link-item"><i class="fa-regular fa-file-lines"></i> Game Developer Resume Builder</a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-advanced-module.html?year=3&mod=1" class="career-link-item"><i class="fa-brands fa-unity"></i> Unity Developer Tech Interview</a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-advanced-module.html?year=3&mod=2" class="career-link-item"><i class="fa-solid fa-u"></i> Unreal Engine Interview</a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-arvr-interview.html" class="career-link-item"><i class="fa-solid fa-vr-cardboard"></i> AR/VR Developer Interview</a>
+                                <a href="../../../second-year/domain/fullstack/hr-interview.html" class="career-link-item"><i class="fa-regular fa-user"></i> Game Design HR Interview</a>
+                                <a href="../../../roadmaps/resume-builder.html" class="career-link-item"><i class="fa-regular fa-folder"></i> Portfolio Builder</a>
+                                <a href="../../../second-year/domain/game-dev/game-dev-arvr-interview.html" class="career-link-item"><i class="fa-regular fa-comments"></i> Mock Interview Practice</a>
+                            </div>
+                        </div>
+                        <a href="../../../second-year/domain/game-dev/game-dev-arvr-interview.html" class="feature-pill-btn">
+                            <span>Launch Career Prep &rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Learning Roadmap Card -->
+                    <div class="feature-box roadmap-card" id="learningRoadmap">
+                        <div class="card-top-content">
+                            <div class="feature-badge-title">
+                                <i class="fa-solid fa-route icon-purple" style="color: #ec4899;"></i>
+                                <h3>3rd Year Roadmap</h3>
+                            </div>
+                            <p>Step-by-step path from C#/Unity to Shaders, AR/VR &amp; Netcode!</p>
+                            <div class="roadmap-visual-wrap">
+                                <img src="../../../second-year/domain/game-dev/assets/visual_roadmap_path.png" alt="Learning Roadmap Path" class="img-fit-contain">
+                            </div>
+                        </div>
+                        <a href="../../../second-year/domain/game-dev/game-dev-roadmap.html" class="feature-pill-btn">
+                            <span>View Roadmap &rarr;</span>
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- LIVE 3D MATH & GAME LOGIC SANDBOX -->
+        <section class="gd-adv-section" id="gdRunnerSection">
+            <div class="gd-sec-head">
+                <div class="gd-sec-left">
+                    <div class="gd-sec-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <div>
+                        <h2>3D Mathematics, Physics &amp; Netcode Sandbox Runner</h2>
+                        <p class="gd-sec-sub">Test FOV Dot Products, Vector3 Magnitude, Circular Bullet Pools &amp; Lag Rewind against FastAPI backend, or open the full 105+ C#/Unity Coding Practice Studio.</p>
+                    </div>
+                </div>
+                <a href="../../../second-year/domain/game-dev/game-dev-coding-dashboard.html?year=3" class="feature-pill-btn" style="padding:10px 18px;">
+                    <span>Open 105+ Coding Dashboard &rarr;</span>
+                </a>
+            </div>
+            <div class="gd-runner-wrap">
+                <div id="gdRunnerProbList"></div>
+                <div>
+                    <h3 id="gdRunnerTitle" style="margin:0 0 6px;color:#fff;font-size:17.5px;font-weight:800;">Loading...</h3>
+                    <p id="gdRunnerStmt" style="margin:0 0 10px;color:#cbd5e1;font-size:13.5px;"></p>
+                    <textarea id="gdRunnerEditor" class="gd-editor-area" spellcheck="false"></textarea>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;">
+                        <button type="button" id="gdRunnerRunBtn" class="feature-pill-btn" style="padding:9px 16px;cursor:pointer;"><i class="fa-solid fa-play"></i> Run Simulation</button>
+                        <button type="button" id="gdRunnerSubmitBtn" class="btn-glow-purple" style="padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:700;"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify</button>
+                    </div>
+                    <div id="gdRunnerOutput" class="gd-output-box">Click Run Simulation or Submit...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HANDS-ON PROJECT LAB (Beginner & Intermediate Tiers - 10 Builds) -->
+        <section class="gd-adv-section" id="gdAdvProjectsSection">
+            <div class="gd-sec-head">
+                <div class="gd-sec-left">
+                    <div class="gd-sec-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div>
+                        <h2>3. Hands-on Project Lab (Beginner &amp; Intermediate Third Year)</h2>
+                        <p class="gd-sec-sub">Build Beginner (2nd Year Ref) &amp; Intermediate (3rd Year) projects covering Unity, Unreal GAS, Quest VR, AR Depth &amp; Multiplayer Netcode.</p>
+                    </div>
+                </div>
+                <span class="gd-count-pill" id="gdProjCountBadge">10 Tiered Builds</span>
+            </div>
+            <div class="gd-filter-row" id="gdProjFilters">
+                <button type="button" class="gd-filter-btn active" data-cat="all">All Projects (10)</button>
+                <button type="button" class="gd-filter-btn" data-cat="beginner">Beginner Projects (2nd Year)</button>
+                <button type="button" class="gd-filter-btn" data-cat="intermediate">Intermediate Projects (3rd Year)</button>
+            </div>
+            <div class="gd-grid" id="gdAdvProjectsGrid"></div>
+        </section>
+
+        <!-- 3RD YEAR INTERNSHIPS -->
+        <section class="gd-adv-section" id="gdInternshipsSection">
+            <div class="gd-sec-head">
+                <div class="gd-sec-left">
+                    <div class="gd-sec-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div>
+                        <h2>3rd Year Game Dev &amp; AR/VR Internships</h2>
+                        <p class="gd-sec-sub">Apply directly to Unity, Unreal Engine 5, Quest XR, Technical Art, Multiplayer &amp; QA Game Studio internships.</p>
+                    </div>
+                </div>
+                <span class="gd-count-pill" id="gdInternCountBadge">6 Internships &amp; Studio Roles</span>
+            </div>
+            <div class="gd-filter-row" id="gdInternFilters">
+                <button type="button" class="gd-filter-btn active" data-cat="all">All Roles</button>
+                <button type="button" class="gd-filter-btn" data-cat="unity">Unity C#</button>
+                <button type="button" class="gd-filter-btn" data-cat="unreal">Unreal C++</button>
+                <button type="button" class="gd-filter-btn" data-cat="arvr">AR / VR</button>
+                <button type="button" class="gd-filter-btn" data-cat="art">3D &amp; Shaders</button>
+                <button type="button" class="gd-filter-btn" data-cat="multi">Multiplayer</button>
+            </div>
+            <div class="gd-grid" id="gdInternshipsGrid"></div>
+        </section>
+
+        <!-- 5. INDUSTRY RESOURCES -->
+        <section class="gd-adv-section" id="industryResourcesSection">
+            <div class="gd-sec-head">
+                <div class="gd-sec-left">
+                    <div class="gd-sec-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                    <div>
+                        <h2>5. Industry Resources &amp; Official Documentation</h2>
+                        <p class="gd-sec-sub">Direct official portals for Unity Learn, Unreal Engine, Blender, Meta XR, Open-Source GitHub Games &amp; Engine Docs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gd-grid">
+                <a href="https://learn.unity.com/" target="_blank" rel="noopener noreferrer" class="gd-glass-card" style="text-decoration:none;color:inherit;">
+                    <h4><i class="fa-brands fa-unity" style="color:#00d2ff;"></i> Unity Learn</h4>
+                    <p>Official Unity C# Scripting, Junior Programmer, VR &amp; URP Shaders pathways.</p>
+                    <span class="gd-chip">Official Platform &rarr;</span>
+                </a>
+                <a href="https://dev.epicgames.com/community/learning" target="_blank" rel="noopener noreferrer" class="gd-glass-card" style="text-decoration:none;color:inherit;">
+                    <h4><i class="fa-solid fa-u" style="color:#a855f7;"></i> Unreal Engine Learning</h4>
+                    <p>Epic Games C++, Blueprints, Lumen, Nanite &amp; GAS courses.</p>
+                    <span class="gd-chip purple">Official Portal &rarr;</span>
+                </a>
+                <a href="https://www.blender.org/support/tutorials/" target="_blank" rel="noopener noreferrer" class="gd-glass-card" style="text-decoration:none;color:inherit;">
+                    <h4><i class="fa-solid fa-cube" style="color:#f59e0b;"></i> Blender Tutorials</h4>
+                    <p>Modeling, Sculpting, Retopology, Weight Painting &amp; Rigging workflows.</p>
+                    <span class="gd-chip amber">3D Pipeline &rarr;</span>
+                </a>
+                <a href="https://developer.oculus.com/documentation/" target="_blank" rel="noopener noreferrer" class="gd-glass-card" style="text-decoration:none;color:inherit;">
+                    <h4><i class="fa-solid fa-vr-cardboard" style="color:#38bdf8;"></i> Meta XR Developer Resources</h4>
+                    <p>Quest OpenXR SDK, Passthrough Mixed Reality, Anchors &amp; Hand Tracking docs.</p>
+                    <span class="gd-chip">Meta Horizon XR &rarr;</span>
+                </a>
+                <a href="https://github.com/Unity-Technologies" target="_blank" rel="noopener noreferrer" class="gd-glass-card" style="text-decoration:none;color:inherit;">
+                    <h4><i class="fa-brands fa-github" style="color:#10b981;"></i> GitHub Game Projects</h4>
+                    <p>Explore open-source Unity DOTS, BossRoom Netcode &amp; ML-Agents repositories.</p>
+                    <span class="gd-chip emerald">Open Source Repos &rarr;</span>
+                </a>
+                <a href="https://gameprogrammingpatterns.com/" target="_blank" rel="noopener noreferrer" class="gd-glass-card" style="text-decoration:none;color:inherit;">
+                    <h4><i class="fa-solid fa-book-open" style="color:#ec4899;"></i> Game Development Documentation</h4>
+                    <p>Canonical Game Programming Patterns, Red Blob A* Math &amp; GDC Talks archive.</p>
+                    <span class="gd-chip pink">Engine Reference &rarr;</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script src="../../../second-year/domain/game-dev/game-dev-data.js"></script>
+    <script src="../../../second-year/domain/game-dev/game-dev.js"></script>
+    <script src="../../../js/gamedev-advanced-data.js?v=20261214"></script>
+    <script src="../../../js/gamedev-advanced.js?v=20261214"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.initAdvancedGameDevHub) {
+          window.initAdvancedGameDevHub({ yearMode: "3rd" });
+        }
+      });
+    </script>
+</body>
+</html>

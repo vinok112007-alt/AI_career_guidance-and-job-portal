@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Backend Development | AI Career Guidance</title>
+
+<link rel="stylesheet" href="backend-development.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- ================= PARTICLES ================= -->
+
+<canvas id="particleCanvas"></canvas>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="glow glow-3"></div>
+
+
+<!-- ================= PAGE ================= -->
+
+<div class="page">
+
+
+<!-- ================= TOP NAV ================= -->
+
+<nav class="top-nav">
+
+<a href="fullstack.html" class="back-btn">
+
+<i class="fas fa-arrow-left"></i>
+
+Back to Backend Roadmap
+
+</a>
+
+
+<div class="module-tag">
+
+BACKEND DEVELOPMENT • 2ND YEAR
+
+</div>
+
+
+<div class="progress-area">
+
+<span>MODULE PROGRESS</span>
+
+<strong id="progressText">0%</strong>
+
+<div class="progress-bar">
+
+<div id="progressFill"></div>
+
+</div>
+
+</div>
+
+</nav>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+
+<div class="hero-left">
+
+<div class="level-badge">
+
+<span></span>
+
+BEGINNER → INTERMEDIATE
+
+</div>
+
+
+<h1>
+
+Build the
+
+<span>server side</span>
+
+of modern web apps.
+
+</h1>
+
+
+<p>
+
+Learn how websites actually work behind the scenes.
+Build a strong backend foundation using
+<strong>Node.js</strong>, <strong>Express.js</strong>
+and core <strong>Server</strong> concepts.
+
+</p>
+
+
+<div class="hero-buttons">
+
+<button class="start-btn" onclick="startLearning()">
+
+<i class="fas fa-play"></i>
+
+Start Learning
+
+</button>
+
+
+<button class="explore-btn" onclick="scrollToModules()">
+
+Explore Modules
+
+<i class="fas fa-arrow-down"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= SERVER VISUAL ================= -->
+
+<div class="server-visual">
+
+
+<div class="server-orbit orbit-1"></div>
+<div class="server-orbit orbit-2"></div>
+
+
+<div class="server-core">
+
+<i class="fas fa-server"></i>
+
+<div class="server-light"></div>
+
+</div>
+
+
+<div class="floating-tech node">
+
+<i class="fab fa-node-js"></i>
+
+<span>Node.js</span>
+
+</div>
+
+
+<div class="floating-tech express">
+
+<i class="fas fa-bolt"></i>
+
+<span>Express</span>
+
+</div>
+
+
+<div class="floating-tech server">
+
+<i class="fas fa-server"></i>
+
+<span>Server</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= MODULE SECTION ================= -->
+
+<section class="modules" id="modules">
+
+
+<div class="section-heading">
+
+<div>
+
+<span class="section-label">
+
+BACKEND LEARNING PATH
+
+</span>
+
+<h2>
+
+Three skills.
+
+<span>One backend foundation.</span>
+
+</h2>
+
+<p>
+
+Master these three concepts before moving into
+databases, authentication and advanced APIs.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= MODULE CARDS ================= -->
+
+<div class="module-grid">
+
+
+<!-- NODE -->
+
+<div class="module-card node-card" onclick="openModule('node')">
+
+<div class="card-number">01</div>
+
+<div class="icon-box">
+
+<i class="fab fa-node-js"></i>
+
+</div>
+
+<span class="difficulty">FOUNDATION</span>
+
+<h3>Node.js</h3>
+
+<p>
+
+Understand how JavaScript runs outside
+the browser and how Node.js powers backend applications.
+
+</p>
+
+
+<div class="topics">
+
+<span>Runtime</span>
+<span>Modules</span>
+<span>npm</span>
+<span>File System</span>
+
+</div>
+
+
+<div class="card-bottom">
+
+<span>
+
+<i class="fas fa-clock"></i>
+
+6 Lessons
+
+</span>
+
+<!--<span class="learn-link">
+
+Learn →
+
+</span>-->
+<!--<button class="learn-link"
+        onclick="event.stopPropagation(); openLearningPage('node')">
+
+Learn →
+
+</button>-->
+<button class="learn-link"
+        onclick="event.stopPropagation(); openLearningPage('node')">
+    Learn →
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- EXPRESS -->
+
+<div class="module-card express-card" onclick="openModule('express')">
+
+<div class="card-number">02</div>
+
+<div class="icon-box">
+
+<i class="fas fa-bolt"></i>
+
+</div>
+
+<span class="difficulty">CORE SKILL</span>
+
+<h3>Express.js</h3>
+
+<p>
+
+Build clean backend applications using
+routes, middleware and request-response handling.
+
+</p>
+
+
+<div class="topics">
+
+<span>Routes</span>
+<span>Middleware</span>
+<span>Requests</span>
+<span>Responses</span>
+
+</div>
+
+
+<div class="card-bottom">
+
+<span>
+
+<i class="fas fa-clock"></i>
+
+7 Lessons
+
+</span>
+
+<!--<span class="learn-link">
+
+Learn →
+
+</span>-->
+<!--<button class="learn-link"
+        onclick="event.stopPropagation(); openLearningPage('express')">
+
+Learn →
+
+</button>-->
+<button class="learn-link"
+        onclick="event.stopPropagation(); openLearningPage('express')">
+    Learn →
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- SERVER -->
+
+<div class="module-card server-card" onclick="openModule('server')">
+
+<div class="card-number">03</div>
+
+<div class="icon-box">
+
+<i class="fas fa-server"></i>
+
+</div>
+
+<span class="difficulty">PRACTICAL</span>
+
+<h3>Server Basics</h3>
+
+<p>
+
+Learn what a server does, how requests travel
+and how your backend communicates with clients.
+
+</p>
+
+
+<div class="topics">
+
+<span>HTTP</span>
+<span>Ports</span>
+<span>localhost</span>
+<span>Request Flow</span>
+
+</div>
+
+
+<div class="card-bottom">
+
+<span>
+
+<i class="fas fa-clock"></i>
+
+6 Lessons
+
+</span>
+
+<!--<span class="learn-link">
+
+Learn →
+
+</span>-->
+<!--<button class="learn-link"
+        onclick="event.stopPropagation(); openLearningPage('server')">
+
+Learn →
+
+</button>-->
+<button class="learn-link"
+        onclick="event.stopPropagation(); openLearningPage('server')">
+    Learn →
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FLOW ================= -->
+
+<section class="backend-flow">
+
+
+<div class="flow-title">
+
+<span>HOW BACKEND WORKS</span>
+
+<h2>
+
+From browser
+
+<i class="fas fa-arrow-right"></i>
+
+to server.
+
+</h2>
+
+</div>
+
+
+<div class="flow-container">
+
+
+<div class="flow-box client">
+
+<i class="fas fa-laptop"></i>
+
+<h3>Client</h3>
+
+<p>Browser</p>
+
+</div>
+
+
+<div class="flow-line">
+
+<span></span>
+
+</div>
+
+
+<div class="flow-box node-flow">
+
+<i class="fab fa-node-js"></i>
+
+<h3>Node.js</h3>
+
+<p>Runtime</p>
+
+</div>
+
+
+<div class="flow-line">
+
+<span></span>
+
+</div>
+
+
+<div class="flow-box express-flow">
+
+<i class="fas fa-bolt"></i>
+
+<h3>Express</h3>
+
+<p>Framework</p>
+
+</div>
+
+
+<div class="flow-line">
+
+<span></span>
+
+</div>
+
+
+<div class="flow-box server-flow">
+
+<i class="fas fa-server"></i>
+
+<h3>Server</h3>
+
+<p>Response</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= WHAT YOU WILL BUILD ================= -->
+
+<section class="build-section">
+
+
+<div class="build-content">
+
+<span class="section-label">
+
+PRACTICAL LEARNING
+
+</span>
+
+<h2>
+
+By the end, you will understand
+
+<span>what happens behind the UI.</span>
+
+</h2>
+
+<p>
+
+You won't just memorize backend terms.
+You will understand the complete flow of a
+basic Node.js + Express server.
+
+</p>
+
+
+<div class="check-list">
+
+<div>
+
+<i class="fas fa-circle-check"></i>
+
+Create a Node.js server
+
+</div>
+
+<div>
+
+<i class="fas fa-circle-check"></i>
+
+Create Express routes
+
+</div>
+
+<div>
+
+<i class="fas fa-circle-check"></i>
+
+Handle HTTP requests
+
+</div>
+
+<div>
+
+<i class="fas fa-circle-check"></i>
+
+Send server responses
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="terminal">
+
+<div class="terminal-header">
+
+<span></span>
+<span></span>
+<span></span>
+
+<small>server.js</small>
+
+</div>
+
+
+<pre>
+<span class="purple">const</span> express =
+<span class="yellow">require</span>(<span class="green">'express'</span>);
+
+<span class="purple">const</span> app = express();
+
+app.<span class="blue">get</span>(<span class="green">'/'</span>,
+(req, res) => {
+
+    res.<span class="blue">send</span>(
+        <span class="green">'Backend is running!'</span>
+    );
+
+});
+
+app.<span class="blue">listen</span>(<span class="orange">3000</span>);
+
+<span class="comment">// Your first backend server 🚀</span>
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div>
+
+<i class="fas fa-robot"></i>
+
+AI Career Guidance
+
+</div>
+
+<span>
+
+Backend Fundamentals • 2nd Year
+
+</span>
+
+</footer>
+
+</div>
+
+
+
+<!-- ================= MODULE MODAL ================= -->
+
+<div id="moduleModal" class="modal">
+
+<div class="modal-box">
+
+<button class="close-modal" onclick="closeModule()">
+
+<i class="fas fa-xmark"></i>
+
+</button>
+
+<div id="modalIcon"></div>
+
+<h2 id="modalTitle"></h2>
+
+<p id="modalDescription"></p>
+
+<div id="modalTopics"></div>
+
+<button class="modal-start" onclick="completeModule()">
+
+Start Module →
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<script src="backend-development.js"></script>
+
+</body>
+
+</html>

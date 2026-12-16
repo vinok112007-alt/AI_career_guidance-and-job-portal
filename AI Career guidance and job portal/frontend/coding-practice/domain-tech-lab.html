@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Domain Technical Practice Lab | AI Career Guidance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/coding-dashboard.css">
+  <link rel="stylesheet" href="../css/coding-app.css">
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+  <style>
+    body {
+      background: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+                  radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.16), transparent 40%),
+                  #050a1b;
+      color: #f8fafc;
+      font-family: "Poppins", sans-serif;
+    }
+    .layout { position: relative; z-index: 2; }
+    .topic-pills-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .topic-pill {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(15, 23, 42, 0.78); color: #cbd5e1; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .topic-pill.active, .topic-pill:hover {
+      background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: #fff; border-color: transparent;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.3);
+    }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .lab-controls input, .lab-controls select {
+      padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(10, 17, 40, 0.92); color: #f8fafc; font-size: 13.5px; outline: none;
+    }
+    .lab-controls input { flex: 1; min-width: 240px; }
+    .lab-table-wrap {
+      border-radius: 18px; background: rgba(10, 17, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28); overflow: hidden;
+      box-shadow: 0 18px 46px rgba(2, 6, 23, 0.55);
+    }
+    .lab-row {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 2.4fr) 1.4fr 80px 95px 110px 115px;
+      gap: 12px; align-items: center; padding: 14px 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      cursor: pointer; transition: background 0.18s ease;
+    }
+    .lab-row.header {
+      background: rgba(30, 41, 59, 0.78); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; cursor: default;
+    }
+    .lab-row:not(.header):hover { background: rgba(34, 211, 238, 0.08); }
+    .lab-row.is-solved { background: rgba(16, 185, 129, 0.06); }
+    .row-num { font-weight: 700; color: #38bdf8; font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    .row-title-col strong { display: block; font-size: 14px; color: #f8fafc; }
+    .row-title-col small { display: block; font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .row-track { font-size: 12px; color: #cbd5e1; }
+    .row-lang { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: rgba(139, 92, 246, 0.2); color: #ddd6fe; text-align: center; }
+    .row-diff { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-align: center; }
+    .row-diff.easy { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .row-diff.medium { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .row-diff.hard { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .row-status { font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .row-status.solved { color: #34d399; }
+    .row-solve-btn { padding: 7px 14px; border-radius: 10px; border: none; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    @media (max-width: 1024px) {
+      .lab-row { grid-template-columns: 56px 1fr 90px 100px; }
+      .lab-row .row-track, .lab-row .row-lang, .lab-row .row-status { display: none; }
+    }
+    .solver-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-top: 16px; }
+    @media (max-width: 980px) { .solver-grid { grid-template-columns: 1fr; } }
+    .solver-card {
+      background: rgba(10, 17, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .solve-editor {
+      width: 100%; min-height: 290px; font-family: "JetBrains Mono", monospace; font-size: 13.5px;
+      line-height: 1.55; background: #030712; color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 14px; resize: vertical;
+    }
+    .solve-console {
+      background: #020617; color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px; padding: 14px; font-family: "JetBrains Mono", monospace; font-size: 13px;
+      min-height: 82px; white-space: pre-wrap;
+    }
+    .solve-console.pass { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+    .solve-console.err { color: #fb7185; border-color: rgba(251, 113, 133, 0.5); }
+  </style>
+</head>
+<body>
+  <div class="background-glow glow1"></div>
+  <div class="background-glow glow2"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-microchip"></i>
+        <h2>Tech Practice</h2>
+      </div>
+      <div style="padding:0 12px 12px;">
+        <a class="btn-outline" data-back-hub href="#" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:13px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Domain Hub
+        </a>
+      </div>
+      <ul id="sideTrackNav"></ul>
+    </aside>
+
+    <main class="main" style="flex:1;padding:24px 28px;">
+      <header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <span class="row-lang" id="labDomainBadge" style="display:inline-block;margin-bottom:6px;">TECHNICAL LAB</span>
+          <h1 id="labMainTitle" style="margin:0;font-size:1.7rem;">Technical Practice Lab</h1>
+          <p id="labMainSub" style="margin:4px 0 0;color:#94a3b8;font-size:0.9rem;"></p>
+        </div>
+        <a class="btn-outline" data-back-hub href="#" style="padding:10px 16px;border-radius:10px;text-decoration:none;">
+          <i class="fa-solid fa-house"></i> Return to Domain
+        </a>
+      </header>
+
+      <!-- DASHBOARD LIST VIEW -->
+      <div id="dashboardView">
+        <section class="stats" style="margin-bottom:18px;">
+          <div class="card"><h3>Total Challenges</h3><h1 id="statTotal">0</h1></div>
+          <div class="card"><h3>Solved</h3><h1 id="statSolved">0</h1></div>
+          <div class="card"><h3>Completion</h3><h1 id="statPct">0%</h1></div>
+          <div class="card"><h3>XP Earned</h3><h1 id="statXp">0</h1></div>
+        </section>
+
+        <section class="continue-card" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;border-radius:16px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.3);">
+          <div>
+            <span style="font-size:11.5px;color:#38bdf8;font-weight:700;letter-spacing:.05em;">CONTINUE PRACTICE</span>
+            <h3 id="continueTitle" style="margin:3px 0;">Loading next challenge...</h3>
+            <small id="continueMeta" style="color:#94a3b8;"></small>
+          </div>
+          <button type="button" class="btn-primary" id="continueSolveBtn" style="padding:11px 20px;border-radius:12px;border:none;font-weight:600;cursor:pointer;">Solve Next &rarr;</button>
+        </section>
+
+        <div class="topic-pills-bar" id="trackPillsBar"></div>
+
+        <div class="lab-controls">
+          <input type="search" id="labSearchInput" placeholder="Search problems by #ID, title, sensor, protocol, keyword...">
+          <select id="labDiffSelect">
+            <option value="all">All Difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <select id="labStatusSelect">
+            <option value="all">All Status</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Unsolved</option>
+          </select>
+        </div>
+
+        <div style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;" id="filteredCountLabel"></div>
+
+        <div class="lab-table-wrap">
+          <div class="lab-row header">
+            <span>#</span>
+            <span>Problem Title</span>
+            <span>Practice Module</span>
+            <span>Lang</span>
+            <span>Level</span>
+            <span>Status</span>
+            <span>Action</span>
+          </div>
+          <div id="problemRowsContainer"></div>
+        </div>
+      </div>
+
+      <!-- PROBLEM SOLVER VIEW -->
+      <div id="solverView" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn-outline" id="backToListBtn" style="padding:9px 16px;border-radius:10px;cursor:pointer;">
+            <i class="fa-solid fa-arrow-left"></i> All Problems Dashboard
+          </button>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn-outline" id="prevSolveBtn" style="padding:9px 14px;border-radius:10px;cursor:pointer;">&larr; Previous</button>
+            <button type="button" class="btn-primary" id="nextSolveBtn" style="padding:9px 14px;border-radius:10px;border:none;cursor:pointer;">Next Problem &rarr;</button>
+          </div>
+        </div>
+
+        <div class="solver-grid">
+          <section class="solver-card">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <span class="row-num" id="solveBadgeNum">#1</span>
+              <span class="row-lang" id="solveTrackChip">Track</span>
+              <span class="row-lang" id="solveLangChip">C</span>
+              <span class="row-diff easy" id="solveDiffChip">Easy</span>
+              <span class="row-status" id="solveStatusBadge" style="margin-left:auto;">Unsolved</span>
+            </div>
+            <h2 id="solveTitle" style="margin:4px 0 0;font-size:1.35rem;"></h2>
+            <p id="solvePrompt" style="font-size:0.95rem;color:#e2e8f0;line-height:1.6;margin:0;"></p>
+            <div style="padding:12px 14px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);">
+              <span style="font-size:11.5px;color:#6ee7b7;font-weight:700;">EXPECTED OUTPUT (STDOUT)</span>
+              <div id="solveExpected" style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#34d399;margin-top:4px;font-weight:600;"></div>
+            </div>
+            <p id="solveHintBox" hidden style="padding:11px 13px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;font-size:13px;margin:0;"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;">
+              <button type="button" class="btn-outline" id="solveHintBtn" style="padding:9px 14px;border-radius:10px;cursor:pointer;"><i class="fa-solid fa-lightbulb"></i> Toggle Hint</button>
+              <button type="button" class="btn-outline" id="solveResetBtn" style="padding:9px 14px;border-radius:10px;cursor:pointer;"><i class="fa-solid fa-rotate-left"></i> Reset Code</button>
+              <button type="button" class="btn-primary" id="solveSolutionBtn" style="padding:9px 14px;border-radius:10px;border:none;cursor:pointer;"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Solution</button>
+            </div>
+          </section>
+
+          <section class="solver-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Code Editor</strong>
+              <button type="button" class="btn-primary" id="solveRunBtn" style="padding:10px 18px;border-radius:10px;border:none;font-weight:600;cursor:pointer;">
+                <i class="fa-solid fa-play"></i> Run &amp; Verify Code
+              </button>
+            </div>
+            <textarea class="solve-editor" id="solveEditor" spellcheck="false"></textarea>
+            <pre class="solve-console" id="solveConsole">Click "Run &amp; Verify Code" to execute on the backend.</pre>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/embedded-200-lab.js?v=20261214"></script>
+  <script src="../js/iot-300-lab.js?v=20261214"></script>
+  <script src="../js/vlsi-120-lab.js?v=20261214"></script>
+  <script src="../js/domain-tech-lab.js?v=20261214"></script>
+</body>
+</html>

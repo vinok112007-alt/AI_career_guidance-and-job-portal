@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aptitude Practice | AI Career Guidance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="aptitude-practice.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="background">
+        <div class="gradient-orb orb-one"></div>
+        <div class="gradient-orb orb-two"></div>
+        <div class="gradient-orb orb-three"></div>
+
+        <div id="particles"></div>
+    </div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i>
+            <span>AI Career Guidance</span>
+        </div>
+
+        <nav>
+
+            <a href="../../../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="../../domain-dashboard.html">
+                <i class="fa-solid fa-compass"></i>
+                Domains
+            </a>
+
+            <a href="weekly-planner.html">
+                <i class="fa-solid fa-calendar-week"></i>
+                Planner
+            </a>
+
+            <a href="fullstack-project.html">
+                <i class="fa-solid fa-code"></i>
+                Projects
+            </a>
+
+            <a href="study-materials.html">
+                <i class="fa-solid fa-book"></i>
+                Resources
+            </a>
+
+        </nav>
+
+        <button id="themeBtn" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            2nd Year Placement Preparation
+        </div>
+
+        <h1>
+            Aptitude
+            <span>Practice Arena</span>
+        </h1>
+
+        <p>
+            Build your Quantitative, Verbal and Logical Reasoning
+            skills through interactive placement-style practice.
+        </p>
+
+        <div class="hero-actions">
+
+            <button class="primary-btn" onclick="startRandomPractice()">
+                <i class="fa-solid fa-shuffle"></i>
+                Random Practice
+            </button>
+
+            <button class="secondary-btn" onclick="startTimedTest()">
+                <i class="fa-solid fa-stopwatch"></i>
+                Timed Test
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="stats-section">
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <div>
+                <span>Total Questions</span>
+                <strong id="totalQuestions">3060</strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <span>Correct</span>
+                <strong id="correctCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+                <span>XP Earned</span>
+                <strong id="xpCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-fire"></i>
+            </div>
+
+            <div>
+                <span>Streak</span>
+                <strong id="streakCount">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY CARDS -->
+
+    <section class="category-section">
+
+        <div class="section-heading">
+            <span>Choose your practice area</span>
+            <h2>Master Every Aptitude Skill</h2>
+        </div>
+
+
+        <div class="category-grid">
+
+            <button
+                class="category-card active"
+                data-category="all"
+            >
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <h3>All Practice</h3>
+
+                <p>
+                    Mixed aptitude questions
+                </p>
+
+                <strong>3060 Questions</strong>
+
+            </button>
+
+
+            <button
+                class="category-card"
+                data-category="quantitative"
+            >
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+
+                <h3>Quantitative</h3>
+
+                <p>
+                    Numbers, arithmetic & mathematics
+                </p>
+
+                <strong>990 Questions</strong>
+
+            </button>
+
+
+            <button
+                class="category-card"
+                data-category="verbal"
+            >
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <h3>Verbal Ability</h3>
+
+                <p>
+                    English & language skills
+                </p>
+
+                <strong>1080 Questions</strong>
+
+            </button>
+
+
+            <button
+                class="category-card"
+                data-category="logical"
+            >
+
+                <div class="category-icon">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                </div>
+
+                <h3>Logical Reasoning</h3>
+
+                <p>
+                    Logic, patterns & reasoning
+                </p>
+
+                <strong>990 Questions</strong>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOPIC CARDS -->
+
+    <section class="topic-section">
+
+        <div class="section-heading">
+            <span>Learn the topic, review PDF notes, then test yourself</span>
+            <h2>90 Questions for Every Topic</h2>
+        </div>
+
+        <div class="category-grid topic-grid" id="topicCards"></div>
+
+    </section>
+
+
+    <!-- FILTER AREA -->
+
+    <section class="practice-section" id="practiceSection">
+
+        <div class="practice-header">
+
+            <div>
+
+                <span class="section-label">
+                    Practice Questions
+                </span>
+
+                <h2 id="practiceTitle">
+                    All Aptitude Questions
+                </h2>
+
+            </div>
+
+
+            <div class="question-counter">
+
+                <span id="currentQuestionNumber">
+                    1
+                </span>
+
+                /
+                
+                <span id="filteredQuestionCount">
+                    90
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search questions..."
+                >
+
+                <button id="clearSearch">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <select id="difficultyFilter">
+
+                <option value="all">
+                    All Difficulty
+                </option>
+
+                <option value="Easy">
+                    Easy
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="Hard">
+                    Hard
+                </option>
+
+            </select>
+
+
+            <select id="topicFilter">
+
+                <option value="all">
+                    All Topics
+                </option>
+
+            </select>
+
+
+            <button
+                class="filter-action"
+                onclick="randomizeQuestion()"
+            >
+                <i class="fa-solid fa-shuffle"></i>
+                Random
+            </button>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-wrapper">
+
+            <div class="progress-info">
+
+                <span>
+                    Practice Progress
+                </span>
+
+                <strong id="progressPercent">
+                    0%
+                </strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-bar"
+                    id="progressBar"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION CARD -->
+
+        <div class="question-card" id="questionCard">
+
+            <div class="question-top">
+
+                <div class="question-meta">
+
+                    <span
+                        class="category-badge"
+                        id="questionCategory"
+                    >
+                        Quantitative
+                    </span>
+
+                    <span
+                        class="topic-badge"
+                        id="questionTopic"
+                    >
+                        Numbers
+                    </span>
+
+                    <span
+                        class="difficulty-badge"
+                        id="questionDifficulty"
+                    >
+                        Easy
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="bookmark-question"
+                    id="bookmarkQuestion"
+                    onclick="toggleQuestionBookmark()"
+                >
+                    <i class="fa-regular fa-bookmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="question-number">
+                Question <span id="questionNumber">01</span>
+            </div>
+
+
+            <h3 id="questionText">
+                Loading question...
+            </h3>
+
+
+            <div
+                class="options"
+                id="optionsContainer"
+            ></div>
+
+
+            <div
+                class="explanation"
+                id="explanation"
+            >
+
+                <div class="explanation-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Explanation
+                    </strong>
+
+                    <p id="explanationText"></p>
+
+                </div>
+
+            </div>
+
+
+            <div class="question-actions">
+
+                <button
+                    class="prev-btn"
+                    id="prevBtn"
+                    onclick="previousQuestion()"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Previous
+                </button>
+
+
+                <button
+                    class="submit-btn"
+                    id="submitBtn"
+                    onclick="submitAnswer()"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Submit Answer
+                </button>
+
+
+                <button
+                    class="next-btn"
+                    id="nextBtn"
+                    onclick="nextQuestion()"
+                >
+                    Next
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIMER -->
+
+    <div
+        class="timer-panel"
+        id="timerPanel"
+    >
+
+        <div class="timer-icon">
+            <i class="fa-solid fa-stopwatch"></i>
+        </div>
+
+        <div>
+
+            <span>
+                Timed Test
+            </span>
+
+            <strong id="timer">
+                15:00
+            </strong>
+
+        </div>
+
+        <button onclick="stopTimer()">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+
+    </div>
+
+
+    <!-- BOOKMARK SECTION -->
+
+    <section class="bookmark-section">
+
+        <div class="section-heading">
+
+            <span>
+                Saved Questions
+            </span>
+
+            <h2>
+                Your Bookmarks
+            </h2>
+
+        </div>
+
+
+        <button
+            class="bookmark-view-btn"
+            onclick="showBookmarks()"
+        >
+            <i class="fa-solid fa-bookmark"></i>
+            View Bookmarked Questions
+        </button>
+
+    </section>
+
+
+    <!-- RESULT MODAL -->
+
+    <div
+        class="modal"
+        id="resultModal"
+    >
+
+        <div class="result-card">
+
+            <button
+                class="close-modal"
+                onclick="closeResultModal()"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="result-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <span>
+                Test Completed
+            </span>
+
+            <h2>
+                Great Practice!
+            </h2>
+
+            <div class="result-score">
+
+                <strong id="finalScore">
+                    0%
+                </strong>
+
+                <span>
+                    Score
+                </span>
+
+            </div>
+
+
+            <div class="result-stats">
+
+                <div>
+                    <i class="fa-solid fa-circle-check"></i>
+                    <strong id="finalCorrect">0</strong>
+                    <span>Correct</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <strong id="finalWrong">0</strong>
+                    <span>Wrong</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-star"></i>
+                    <strong id="finalXP">0</strong>
+                    <span>XP</span>
+                </div>
+
+            </div>
+
+
+            <div class="result-actions">
+
+                <button
+                    class="primary-btn"
+                    onclick="retryTest()"
+                >
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Retry
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    onclick="closeResultModal()"
+                >
+                    Continue Practice
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Saved!
+        </span>
+    </div>
+
+
+    <script src="aptitude-practice.js"></script>
+    <script>
+      (function () {
+        const p = new URLSearchParams(window.location.search);
+        const from = p.get("from");
+        const yr = p.get("year") === "4th" ? "4th" : (p.get("year") === "3rd" ? "3rd" : "");
+        if (!from || !yr) return;
+        const yrDir = yr === "4th" ? "fourth-year" : "third-year";
+        const domMap = {
+          embedded: { label: "Embedded Systems", file: `../../../${yrDir}/domain/embedded/embedded.html` },
+          iot: { label: "IoT & Smart Systems", file: `../../../${yrDir}/domain/iot/iot.html` },
+          vlsi: { label: "VLSI & Chip Design", file: `../../../${yrDir}/domain/vlsi/vlsi.html` }
+        };
+        const info = domMap[from];
+        if (!info) return;
+        const navLinks = document.querySelectorAll("header.navbar nav a");
+        if (navLinks[0]) {
+          navLinks[0].href = info.file;
+          navLinks[0].innerHTML = `<i class="fa-solid fa-arrow-left"></i> Back to ${info.label}`;
+        }
+        if (navLinks[1]) {
+          navLinks[1].href = `../../../${yrDir}/domain-dashboard.html`;
+        }
+        const badge = document.querySelector(".hero-badge");
+        if (badge) {
+          badge.innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${yr === "4th" ? "4th Year (Final Year)" : "3rd Year"} · ${info.label} Placement Prep`;
+        }
+      })();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1st Year Learning Portal | VP Career Guidance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/academic-portal.css?v=20261223">
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="acad-portal-body">
+
+  <!-- Animated Purple-Blue Background + Floating Canvas Symbols & Bokeh -->
+  <div class="acad-backdrop" aria-hidden="true">
+    <img src="../assets/academic/acad-bg-wash.png" class="acad-bg-wash" alt="">
+    <svg class="acad-waves-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="acadWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+          <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.85"/>
+          <stop offset="70%" stop-color="#c084fc" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-40,260 C280,140 560,360 910,210 C1180,95 1330,270 1490,175" fill="none" stroke="url(#acadWave1)" stroke-width="3.5"/>
+      <path d="M-40,620 C240,730 610,490 960,635 C1210,730 1350,560 1490,645" fill="none" stroke="url(#acadWave1)" stroke-width="3" opacity="0.65"/>
+    </svg>
+    <div class="acad-orb acad-orb-1"></div>
+    <div class="acad-orb acad-orb-2"></div>
+    <div class="acad-orb acad-orb-3"></div>
+    <canvas id="acadParticlesCanvas"></canvas>
+  </div>
+
+  <div class="acad-shell">
+    <!-- TOP NAVBAR -->
+    <header class="acad-navbar">
+      <a href="../index.html" class="acad-brand">
+        <div class="acad-brand-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="acad-brand-text">VP <span>Career Guidance</span></div>
+      </a>
+
+      <nav class="acad-nav-links">
+        <a href="subjects.html" class="acad-nav-pill active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="first-year.html" class="acad-nav-pill"><i class="fa-solid fa-book-open"></i> 1st Year Hub</a>
+        <a href="../second-year/academic.html" class="acad-nav-pill"><i class="fa-solid fa-layer-group"></i> 2nd Year Portal</a>
+        <a href="weekly-planner.html" class="acad-nav-pill"><i class="fa-solid fa-calendar-week"></i> Planner</a>
+        <a href="weekly-test.html" class="acad-nav-pill"><i class="fa-solid fa-code"></i> Practice</a>
+      </nav>
+
+      <div class="acad-nav-right">
+        <button type="button" class="acad-theme-toggle" id="acadThemeBtn" title="Toggle Dark / Light Theme">
+          <i class="fa-solid fa-sun" id="acadThemeIcon"></i>
+        </button>
+        <a href="../second-year/profile.html" class="acad-student-chip">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Student</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO STAGE WITH 4 STUDENTS ON CAMPUS -->
+    <section class="acad-hero">
+      <div class="hero-left-col">
+        <div class="welcome-cursive"><i class="fa-solid fa-sparkles"></i> Welcome to</div>
+        <h1>1st Year <span>Learning Portal</span></h1>
+        <p class="hero-tagline">Learn • Practice • Grow <i class="fa-solid fa-rocket" style="color:#f43f5e;"></i> Build Your Engineering Foundation!</p>
+        <div class="mission-pill">
+          <i class="fa-solid fa-bullseye" style="color:#ef4444;"></i>
+          <span>Your Success, Our Mission... ❤️</span>
+        </div>
+
+        <form class="hero-search-wrap" onsubmit="event.preventDefault(); document.getElementById('subjectsContainer').scrollIntoView({behavior:'smooth'});">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search" placeholder="Search 1st year subjects, calculus, C, python...">
+          <button type="submit" class="hero-search-btn">Search <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+
+      <div class="hero-students-stage">
+        <div class="hero-students-glow"></div>
+        <div class="floating-sparkle spark-1"><i class="fa-solid fa-book-open-reader"></i></div>
+        <div class="floating-sparkle spark-2"><i class="fa-solid fa-lightbulb"></i></div>
+        <img src="../assets/academic/hero-4students.png" alt="Engineering students studying together on campus" class="hero-students-img">
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE GRID -->
+    <div class="acad-main-grid">
+      <div class="acad-left-col">
+        <!-- DEPARTMENT & SEMESTER SELECTOR BAR -->
+        <div class="selector-row">
+          <div class="selector-glass-box">
+            <div class="selector-icon-badge"><i class="fa-solid fa-landmark"></i></div>
+            <div class="selector-content">
+              <label for="department">Department (R2025)</label>
+              <select id="department">
+                <option value="IT">Information Technology (IT)</option>
+                <option value="CSE">Computer Science &amp; Engg (CSE)</option>
+                <option value="AIDS">AI &amp; Data Science (AI&amp;DS)</option>
+                <option value="DS">CSE (Data Science)</option>
+                <option value="ECE">Electronics &amp; Comm. (ECE)</option>
+                <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                <option value="MECH">Mechanical Engineering (MECH)</option>
+                <option value="AUTO">Automobile Engineering (AUTO)</option>
+                <option value="CIVIL">Civil Engineering (CIVIL)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="selector-glass-box">
+            <div class="selector-icon-badge" style="color:#c084fc;"><i class="fa-regular fa-calendar-check"></i></div>
+            <div class="selector-content">
+              <label>Semester</label>
+              <div class="semester-pills">
+                <button type="button" id="sem1Btn" class="active">Semester 1</button>
+                <button type="button" id="sem2Btn">Semester 2</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIBRANT 3D GRADIENT SUBJECT CARDS GRID -->
+        <section class="subjects-showcase-panel">
+          <div id="subjectsContainer"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR: PROGRESS DONUT + QUICK ACCESS -->
+      <aside class="acad-right-col">
+        <section class="widget-glass-card">
+          <div class="widget-head">
+            <i class="fa-solid fa-chart-simple" style="color:#38bdf8;"></i>
+            <h2>Your Learning Progress</h2>
+          </div>
+          <div class="progress-split">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 96 96">
+                <defs>
+                  <linearGradient id="donutGrad1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#4ade80"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="10"/>
+                <circle id="acadDonutRing" cx="48" cy="48" r="38" fill="none" stroke="url(#donutGrad1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" style="transition:stroke-dashoffset 0.5s ease;"/>
+              </svg>
+              <div class="donut-center" id="acadDonutPct">0%</div>
+            </div>
+            <div class="progress-checklist" id="acadChecklist"></div>
+          </div>
+          <button type="button" class="btn-view-progress" onclick="openFirstYearSummaryModal()">
+            View Progress <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </section>
+
+        <section class="widget-glass-card">
+          <div class="widget-head">
+            <i class="fa-solid fa-bolt" style="color:#facc15;"></i>
+            <h2>Quick Access</h2>
+          </div>
+          <div class="quick-access-list">
+            <a href="first-year.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#06b6d4,#2563eb);"><i class="fa-solid fa-map"></i></span>
+                1st Year Roadmap
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a href="../second-year/academic.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);"><i class="fa-solid fa-graduation-cap"></i></span>
+                2nd Year Subjects
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a href="weekly-planner.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#a855f7,#6366f1);"><i class="fa-solid fa-calendar-days"></i></span>
+                Weekly Planner
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a href="weekly-test.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#ec4899,#f43f5e);"><i class="fa-solid fa-circle-play"></i></span>
+                Practice Tests
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a href="../second-year/domain-dashboard.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#f59e0b,#ea580c);"><i class="fa-solid fa-compass"></i></span>
+                Career Guidance Hub
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- BOTTOM STATS STRIP -->
+    <footer class="acad-footer-strip">
+      <div class="footer-stat-item">
+        <div class="footer-stat-icon" style="background:rgba(250,204,21,0.16);color:#facc15;"><i class="fa-solid fa-trophy"></i></div>
+        <div><strong>10+</strong><span>Core 1st Year Subjects</span></div>
+      </div>
+      <div class="footer-stat-item">
+        <div class="footer-stat-icon" style="background:rgba(56,189,248,0.16);color:#38bdf8;"><i class="fa-regular fa-clock"></i></div>
+        <div><strong>350+</strong><span>Learning Hours</span></div>
+      </div>
+      <div class="footer-stat-item">
+        <div class="footer-stat-icon" style="background:rgba(244,63,94,0.16);color:#fb7185;"><i class="fa-solid fa-rocket"></i></div>
+        <div><strong>Strong Base</strong><span>Engineering Fundamentals</span></div>
+      </div>
+      <div class="footer-lead-quote">
+        <span>Learn Today... Lead Tomorrow...</span>
+        <i class="fa-solid fa-paper-plane" style="color:#67e8f9;-webkit-text-fill-color:#67e8f9;"></i>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SUBJECT DETAILS / PROGRESS MODAL -->
+  <div id="firstYearModal" class="modal-overlay" onclick="if(event.target===this) closeFirstYearModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="fyModalTag" class="source-badge">1st Year Academic Portal</span>
+          <h2 id="fyModalTitle">Subject Overview</h2>
+          <p id="fyModalDesc" style="font-size:13px;color:#cbd5e1;"></p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeFirstYearModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="fyModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="syllabus-btn" onclick="closeFirstYearModal()">Close</button>
+        <button type="button" class="primary-learn-btn" id="fyModalLaunch"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Official Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/academic-portal.js?v=20261218"></script>
+  <script src="../js/subjects.js?v=20261218"></script>
+</body>
+</html>

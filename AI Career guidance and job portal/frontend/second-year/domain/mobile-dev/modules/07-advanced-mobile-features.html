@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>07. Advanced Mobile Features (FCM, Maps, Camera, QR, Deep Links) | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_07_advanced_features">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">Firebase FCM Push</span>
+        <span style="top:30%; right:14%;">Google Maps & GPS</span>
+        <span style="top:48%; left:18%;">WorkManager Bg Sync</span>
+        <span style="top:66%; right:22%;">App Links / Deep Links</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 07 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Advanced Mobile Features (FCM, Maps, Camera, QR, Deep Links)</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-sky">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Push Notifications, Maps/GPS, Camera/QR, WorkManager & Deep Linking</h1>
+                    <p>Build feature-rich production mobile apps integrating Firebase Cloud Messaging (FCM), real-time GPS location & Google Maps markers, camera/QR scanning, WorkManager background jobs, and verified Universal/App Links.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Push Notifications (FCM)</strong>
+                    <span>Handle foreground messages, background data payloads & notification deep links.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>GPS & Google Maps</strong>
+                    <span>Runtime permission flows, live Geolocator streams & polyline route rendering.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Camera & QR Scanning</strong>
+                    <span>Low-latency CameraX / mobile_scanner QR & barcode capture.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Background & Deep Links</strong>
+                    <span>Battery-friendly WorkManager jobs and HTTPS App Links routing directly to screens.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Firebase Cloud Messaging (FCM) Token & Foreground Listener</h3>
+                    <p>Register device tokens cleanly with your backend and route notification taps directly to target screens.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • push_service.dart</div>
+                        <pre><code>Future<void> initPushNotifications() async {
+  await FirebaseMessaging.instance.requestPermission();
+  final fcmToken = await FirebaseMessaging.instance.getToken();
+  FirebaseMessaging.onMessage.listen((msg) {
+    debugPrint('Notification: ${msg.notification?.title}');
+  });
+}</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Battery-Safe Background Sync via Android WorkManager</h3>
+                    <p>Schedule deferrable guaranteed background tasks that only execute when the device has network and healthy battery.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • SyncWorker.kt</div>
+                        <pre><code>val constraints = Constraints.Builder()
+    .setRequiredNetworkType(NetworkType.CONNECTED)
+    .build()
+val syncWork = PeriodicWorkRequestBuilder<LocationSyncWorker>(15, TimeUnit.MINUTES)
+    .setConstraints(constraints)
+    .build()
+WorkManager.getInstance(context).enqueueUniquePeriodicWork("geo_sync", ExistingPeriodicWorkPolicy.KEEP, syncWork)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Live Location Tracking & Deep-Linked Order App</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Implement live GPS coordinates plotted on Google Maps, scan QR package codes, trigger an FCM push alert, and open the specific tracking screen via deep link.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Handle Runtime Location & Camera Permissions</h4>
+                            <p>Gracefully manage granted, denied, and permanentlyDenied states.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Plot Live Coordinates on Google Maps</h4>
+                            <p>Update polyline markers smoothly as GPS updates arrive.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Verify Deep Link URI Routing</h4>
+                            <p>Test adb shell am start -a android.intent.action.VIEW -d https://app.dev/track/42.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Which Android Jetpack API is recommended for guaranteed deferrable background sync surviving app restarts and Doze mode?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Raw Thread.sleep loop</div><div class="quiz-opt" data-correct="true" data-reason="WorkManager respects OS battery optimizations while guaranteeing execution once constraints are met.">WorkManager</div><div class="quiz-opt" data-correct="false">AsyncTask</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. What is required to make Android App Links open your app directly without showing the browser chooser dialog?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="autoVerify checks /.well-known/assetlinks.json to prove domain ownership securely.">Host a verified digital assetlinks.json file at /.well-known/ on your HTTPS domain</div><div class="quiz-opt" data-correct="false">Turn off ProGuard</div><div class="quiz-opt" data-correct="false">Enable USB Debugging</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (Advanced Features)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: Difference between FCM Notification Messages and Data Messages?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Notification messages are rendered automatically by the OS tray when backgrounded; Data messages always wake your handler code so you can run custom logic or localized rendering.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: How do you avoid draining user battery during GPS tracking?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Choose balanced location accuracy unless turn-by-turn navigation requires high accuracy, apply distance filters (e.g. update every 25m), and stop streams in dispose()/onStop().</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: Explain Universal Links (iOS) vs App Links (Android).</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Both link standard HTTPS URLs (https://shop.com/item/5) directly to screens inside your installed mobile app, falling back cleanly to the web browser if the app isn't installed.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://firebase.google.com/docs/cloud-messaging" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-bell"></i></div>
+                    <div class="res-info">
+                        <h4>Firebase Cloud Messaging (FCM) Docs</h4>
+                        <span>Device tokens, topic messaging & notification payloads</span>
+                    </div>
+                </a>
+                <a href="https://developers.google.com/maps/documentation/android-sdk/overview" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="res-info">
+                        <h4>Google Maps Platform Android SDK</h4>
+                        <span>Markers, polylines, geocoding & Places integration</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/topic/libraries/architecture/workmanager" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-gears"></i></div>
+                    <div class="res-info">
+                        <h4>Android WorkManager Guide</h4>
+                        <span>Reliable background tasks & network constraints</span>
+                    </div>
+                </a>
+                <a href="https://docs.flutter.dev/ui/navigation/deep-linking" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-link"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Deep Linking Docs</h4>
+                        <span>App Links & Universal Links setup step by step</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="06-mobile-app-security.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Mobile Security</span>
+            </a>
+            <a href="08-testing-debugging-mobile.html" class="btn-nav-next">
+                <span>Next: Testing & Debugging</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

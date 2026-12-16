@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Guidance | Domain Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../css/domain-dashboard.css?v=20261232">
+
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND EFFECTS
+===================================================== -->
+
+<div class="background">
+
+    <!-- Photorealistic Purple–Blue Cosmic Nebula Wash sampled directly from uploaded mockup -->
+    <img src="../assets/domains/bg-aurora-base.png" class="bg-aurora-photo" alt="" aria-hidden="true">
+
+    <!-- Photorealistic Foliage & Robotic Arm Outer Framing from Uploaded Mockup -->
+    <img src="../assets/domains/bg-left-plants.png" class="bg-left-plants" alt="" aria-hidden="true">
+    <img src="../assets/domains/bg-right-plants.png" class="bg-right-plants" alt="" aria-hidden="true">
+    <img src="../assets/domains/bg-right-arm.png" class="bg-right-arm" alt="" aria-hidden="true">
+
+    <!-- Luminous Plasma Light Waves -->
+    <svg class="cosmic-waves-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+          <stop offset="30%" stop-color="#c084fc" stop-opacity="0.72"/>
+          <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="waveMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
+          <stop offset="40%" stop-color="#ec4899" stop-opacity="0.6"/>
+          <stop offset="75%" stop-color="#8b5cf6" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-40,220 C280,120 520,340 860,210 C1140,105 1300,260 1490,170" fill="none" stroke="url(#waveCyan)" stroke-width="3" opacity="0.58"/>
+      <path d="M-40,560 C260,680 580,440 920,575 C1180,675 1340,510 1490,590" fill="none" stroke="url(#waveMagenta)" stroke-width="3.5" opacity="0.52"/>
+    </svg>
+
+    <canvas id="dashParticlesCanvas" class="dash-particles-canvas" aria-hidden="true"></canvas>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+
+</div>
+
+
+<!-- =====================================================
+     TOP NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-compass"></i>
+        </div>
+
+        <div>
+            <h2>Career<span>Guide AI</span></h2>
+            <small>2nd Year • Domain Learning</small>
+        </div>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <div class="streak">
+            <i class="fa-solid fa-fire"></i>
+            <span>12 Day Streak</span>
+        </div>
+
+        <div class="xp">
+            <i class="fa-solid fa-bolt"></i>
+            <span id="xpValue">1,240 XP</span>
+        </div>
+
+        <button class="profile-btn" onclick="window.location.href='profile.html'" title="Open & Edit Student Profile">
+
+            <div class="profile-avatar">
+                V
+            </div>
+
+            <span>Profile</span>
+
+            <i class="fa-solid fa-user-pen"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+
+<main class="container">
+
+
+    <!-- =================================================
+         BREADCRUMB
+    ================================================= -->
+
+    <div class="breadcrumb">
+
+        <span>
+            <i class="fa-solid fa-house"></i>
+            2nd Year
+        </span>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span class="active">
+            Choose Your Domain
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         HERO SECTION
+    ================================================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+
+                <span class="pulse"></span>
+
+                2ND YEAR CAREER TRACK
+
+            </div>
+
+
+            <h1>
+
+                Choose Your
+                <span>Career Domain</span>
+
+            </h1>
+
+
+            <p>
+
+                Pick a domain and follow a structured learning
+                path with weekly topics, coding practice,
+                tests, mini-projects, resume building and
+                AI-powered career guidance.
+
+            </p>
+
+
+            <div class="hero-stats">
+
+                <div class="hero-stat">
+
+                    <strong id="domainCount">
+                        13
+                    </strong>
+
+                    <span>
+                        Domains
+                    </span>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <strong>
+                        250+
+                    </strong>
+
+                    <span>
+                        Learning Topics
+                    </span>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <strong>
+                        80+
+                    </strong>
+
+                    <span>
+                        Projects
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="career-core">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <span>
+                    AI
+                </span>
+
+            </div>
+
+
+            <div class="floating-tech tech-one">
+                <i class="fa-brands fa-js"></i>
+            </div>
+
+            <div class="floating-tech tech-two">
+                <i class="fa-brands fa-python"></i>
+            </div>
+
+            <div class="floating-tech tech-three">
+                <i class="fa-brands fa-react"></i>
+            </div>
+
+            <div class="floating-tech tech-four">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ACADEMIC SUBJECTS / ACADEMY SECTION
+    ================================================= -->
+
+    <section class="academy-banner" style="margin-bottom: 30px; background: linear-gradient(135deg, rgba(16, 38, 61, 0.95) 0%, rgba(0, 114, 255, 0.25) 100%); border: 1px solid rgba(0, 217, 255, 0.35); border-radius: 20px; padding: 24px 30px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+
+            <div style="width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #00c6ff, #0072ff); display: flex; align-items: center; justify-content: center; font-size: 26px; color: #fff; box-shadow: 0 0 20px rgba(0, 198, 255, 0.5); flex-shrink: 0;">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                    <span style="font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(0, 217, 255, 0.2); color: #00d9ff; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Academy</span>
+                    <span style="font-size: 12px; color: rgba(255, 255, 255, 0.6);">Semester 3 & Semester 4</span>
+                </div>
+
+                <h2 style="font-size: 22px; color: #fff; font-weight: 700; margin-bottom: 4px;">2nd Year Academic Subjects</h2>
+
+                <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.8); max-width: 650px;">
+                    Study official engineering subjects, curriculum syllabus, and authentic online lecture notes for IT, CSE, AIDS, ECE, EEE, MECH, AUTO, and CIVIL.
+                </p>
+
+            </div>
+
+        </div>
+
+        <button onclick="location.href='academic.html'" style="padding: 14px 28px; background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; border: none; border-radius: 40px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 20px rgba(0, 114, 255, 0.4); transition: transform 0.2s, box-shadow 0.2s;">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Study Academic Subjects</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SEARCH / FILTER
+    ================================================= -->
+
+    <section class="domain-controls">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="domainSearch"
+                placeholder="Search domains...">
+
+        </div>
+
+
+        <div class="filter-buttons">
+
+            <button
+                class="filter-btn active"
+                data-filter="all">
+
+                All
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="software">
+
+                <i class="fa-solid fa-code"></i>
+
+                Software
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="nextgen">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Next-Gen
+
+            </button>
+
+            <button
+                class="filter-btn"
+                data-filter="hardware">
+
+                <i class="fa-solid fa-microchip"></i>
+
+                Hardware
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SOFTWARE DOMAINS (6 CARDS)
+    ================================================= -->
+
+    <section class="domain-section" data-section-group="software">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    &lt;/&gt; SOFTWARE TRACK
+                </span>
+
+                <h2>
+                    Software <span>Domains</span>
+                </h2>
+
+                <p>
+                    Build strong programming and software development skills.
+                </p>
+
+            </div>
+
+            <div class="section-icon software-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+        </div>
+
+
+        <div class="domain-grid">
+
+            <!-- 1. FULL STACK -->
+            <article
+                class="domain-card accent-cyan"
+                data-category="software"
+                data-search="full stack web development frontend backend javascript react node mongodb html css">
+
+                <div class="domain-banner-box">
+                    <img src="../assets/domains/fullstack.png" alt="Full Stack Development" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon fullstack">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3>Full Stack Development</h3>
+                </div>
+
+                <p>
+                    Learn frontend, backend, databases, APIs, authentication and deployment to build real web applications.
+                </p>
+
+                <div class="technology-row">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JS</span>
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>MongoDB</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-fullstack" data-domain="fullstack">
+                    Start Full Stack <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 2. AI & ML -->
+            <article
+                class="domain-card accent-blue"
+                data-category="software"
+                data-search="ai machine learning python numpy pandas artificial intelligence data">
+
+                <div class="domain-banner-box">
+                    <img src="../assets/domains/aiml.png" alt="AI and Machine Learning" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon ai">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI &amp; Machine Learning</h3>
+                </div>
+
+                <p>
+                    Learn Python, data preprocessing, machine learning algorithms, model evaluation and AI applications.
+                </p>
+
+                <div class="technology-row">
+                    <span>Python</span>
+                    <span>NumPy</span>
+                    <span>Pandas</span>
+                    <span>ML</span>
+                    <span>AI</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-aiml" data-domain="ai-ml">
+                    Start AI &amp; ML <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 3. CYBER SECURITY -->
+            <article
+                class="domain-card accent-emerald"
+                data-category="software"
+                data-search="cyber security ethical hacking network security linux defense">
+
+                <div class="domain-banner-box">
+                    <img src="../assets/domains/cybersecurity.png" alt="Cyber Security" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon cyber">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Cyber Security</h3>
+                </div>
+
+                <p>
+                    Understand networks, security principles, authentication, vulnerability and defense techniques.
+                </p>
+
+                <div class="technology-row">
+                    <span>Linux</span>
+                    <span>Network</span>
+                    <span>Security</span>
+                    <span>Python</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-cyber" data-domain="cybersecurity">
+                    Start Cyber Security <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 4. DATA SCIENCE -->
+            <article
+                class="domain-card accent-violet"
+                data-category="software"
+                data-search="data science analytics python sql pandas power bi statistics visualization">
+
+                <div class="domain-banner-box">
+                    <img src="../assets/domains/datascience.png" alt="Data Science and Analytics" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon data">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <h3>Data Science &amp; Analytics</h3>
+                </div>
+
+                <p>
+                    Learn statistics, Python, data analysis, visualization and practical data-driven insights.
+                </p>
+
+                <div class="technology-row">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Pandas</span>
+                    <span>Power BI</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-datascience" data-domain="data-science">
+                    Start Data Science <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 5. CLOUD & DEVOPS -->
+            <article
+                class="domain-card accent-sky"
+                data-category="software"
+                data-search="cloud devops aws docker kubernetes terraform linux automation ci cd">
+
+                <div class="domain-banner-box">
+                    <img src="../assets/domains/clouddevops.png" alt="Cloud and DevOps Engineering" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon cloud">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <h3>Cloud &amp; DevOps Engineering</h3>
+                </div>
+
+                <p>
+                    Master Linux, Bash &amp; Python automation, Docker, Kubernetes, AWS Cloud, Terraform and CI/CD.
+                </p>
+
+                <div class="technology-row">
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                    <span>AWS</span>
+                    <span>Terraform</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-cloud" data-domain="cloud-devops">
+                    Start Cloud &amp; DevOps <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 6. MOBILE APP -->
+            <article
+                class="domain-card accent-teal"
+                data-category="software"
+                data-search="mobile app development flutter react native android ios kotlin swift">
+
+                <div class="domain-banner-box">
+                    <img src="../assets/domains/mobiledev.png" alt="Mobile App Development" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon mobile">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3>Mobile App Development</h3>
+                </div>
+
+                <p>
+                    Build cross-platform iOS and Android applications using Flutter, React Native and modern tools.
+                </p>
+
+                <div class="technology-row">
+                    <span>Flutter</span>
+                    <span>React Native</span>
+                    <span>Kotlin</span>
+                    <span>Swift</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-mobile" data-domain="mobile-dev">
+                    Start Mobile App <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         NEXT-GEN TECHNOLOGIES (2 WIDE FEATURED CARDS)
+    ================================================= -->
+
+    <section class="domain-section nextgen-section" data-section-group="nextgen">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label nextgen-label">
+                    NEXT-GEN TECHNOLOGIES
+                </span>
+
+                <h2>
+                    Next-Gen <span>Technologies</span>
+                </h2>
+
+                <p>
+                    Explore. Learn. Build the Future.
+                </p>
+
+            </div>
+
+            <div class="section-icon nextgen-icon">
+                <i class="fa-solid fa-vr-cardboard"></i>
+            </div>
+
+        </div>
+
+
+        <div class="domain-grid nextgen-grid">
+
+            <!-- 7. BLOCKCHAIN & WEB3 -->
+            <article
+                class="domain-card domain-card-wide accent-purple"
+                data-category="nextgen"
+                data-search="blockchain web3 crypto solidity ethereum smart contracts defi dapps">
+
+                <div class="domain-banner-box domain-banner-wide">
+                    <img src="../assets/domains/blockchain.png" alt="Blockchain and Web3" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon blockchain">
+                        <i class="fa-brands fa-ethereum"></i>
+                    </div>
+                    <h3>Blockchain &amp; Web3</h3>
+                </div>
+
+                <p>
+                    Learn blockchain fundamentals, smart contracts and Web3 applications.
+                </p>
+
+                <div class="technology-row">
+                    <span>Solidity</span>
+                    <span>Ethereum</span>
+                    <span>Web3.js</span>
+                    <span>DeFi</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-blockchain" data-domain="blockchain">
+                    Start Web3 Journey <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 8. GAME DEV & AR/VR -->
+            <article
+                class="domain-card domain-card-wide accent-magenta"
+                data-category="nextgen"
+                data-search="game development ar vr unity unreal engine arcore xr 3d graphics">
+
+                <div class="domain-banner-box domain-banner-wide">
+                    <img src="../assets/domains/gamedev.png" alt="Game Dev and AR VR" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon gamedev">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3>Game Dev &amp; AR/VR</h3>
+                </div>
+
+                <p>
+                    Create immersive games and augmented &amp; virtual reality experiences.
+                </p>
+
+                <div class="technology-row">
+                    <span>Unity</span>
+                    <span>Unreal Engine</span>
+                    <span>ARCore</span>
+                    <span>XR</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-gamedev" data-domain="game-dev">
+                    Start Game Development <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         HARDWARE & INNOVATION (5 CARDS)
+    ================================================= -->
+
+    <section class="domain-section hardware-section" data-section-group="hardware">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label hardware-label">
+                    HARDWARE TRACK
+                </span>
+
+                <h2>
+                    Hardware &amp; <span>Innovation</span>
+                </h2>
+
+                <p>
+                    Build • Connect • Innovate
+                </p>
+
+            </div>
+
+            <div class="section-icon hardware-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+        </div>
+
+
+        <div class="domain-grid hardware-grid">
+
+            <!-- 9. EMBEDDED SYSTEMS -->
+            <article
+                class="domain-card domain-card-hw accent-blue"
+                data-category="hardware"
+                data-search="embedded systems microcontroller arduino stm32 rtos c electronics">
+
+                <div class="domain-banner-box domain-banner-hw">
+                    <img src="../assets/domains/embedded.png" alt="Embedded Systems" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon embedded">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3>Embedded Systems</h3>
+                </div>
+
+                <p>
+                    Learn microcontrollers, sensors and real-time systems.
+                </p>
+
+                <div class="technology-row">
+                    <span>Arduino</span>
+                    <span>STM32</span>
+                    <span>RTOS</span>
+                    <span>C</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-embedded" data-domain="embedded">
+                    Start Embedded <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 10. IOT SMART SYSTEMS -->
+            <article
+                class="domain-card domain-card-hw accent-emerald"
+                data-category="hardware"
+                data-search="iot smart systems esp32 mqtt sensors cloud devices">
+
+                <div class="domain-banner-box domain-banner-hw">
+                    <img src="../assets/domains/iot.png" alt="IoT Smart Systems" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon iot">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3>IoT Smart Systems</h3>
+                </div>
+
+                <p>
+                    Build smart solutions using IoT devices and cloud platforms.
+                </p>
+
+                <div class="technology-row">
+                    <span>ESP32</span>
+                    <span>MQTT</span>
+                    <span>Sensors</span>
+                    <span>Cloud</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-iot" data-domain="iot">
+                    Start IoT Learning <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 11. VLSI & CHIP DESIGN -->
+            <article
+                class="domain-card domain-card-hw accent-purple"
+                data-category="hardware"
+                data-search="vlsi chip design semiconductor verilog systemverilog fpga asic">
+
+                <div class="domain-banner-box domain-banner-hw">
+                    <img src="../assets/domains/vlsi.png" alt="VLSI and Chip Design" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon vlsi">
+                        <i class="fa-solid fa-memory"></i>
+                    </div>
+                    <h3>VLSI &amp; Chip Design</h3>
+                </div>
+
+                <p>
+                    Design integrated circuits and explore digital VLSI.
+                </p>
+
+                <div class="technology-row">
+                    <span>Verilog</span>
+                    <span>SystemVerilog</span>
+                    <span>FPGA</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-vlsi" data-domain="vlsi">
+                    Start VLSI Design <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 12. ROBOTICS & AUTOMATION -->
+            <article
+                class="domain-card domain-card-hw accent-cyan"
+                data-category="hardware"
+                data-search="robotics automation ros python control ai kinematics rover">
+
+                <div class="domain-banner-box domain-banner-hw">
+                    <img src="../assets/domains/robotics.png" alt="Robotics and Automation" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon robotics">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3>Robotics &amp; Automation</h3>
+                </div>
+
+                <p>
+                    Learn robotics, control systems and automation technologies.
+                </p>
+
+                <div class="technology-row">
+                    <span>ROS</span>
+                    <span>Python</span>
+                    <span>Control</span>
+                    <span>AI</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-robotics" data-domain="robotics">
+                    Start Robotics <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+            <!-- 13. EV & POWER ELECTRONICS -->
+            <article
+                class="domain-card domain-card-hw accent-amber"
+                data-category="hardware"
+                data-search="ev electric vehicles power electronics bms inverters converters motor ctrl">
+
+                <div class="domain-banner-box domain-banner-hw">
+                    <img src="../assets/domains/ev.png" alt="EV and Power Electronics" loading="lazy">
+                    <div class="banner-sheen"></div>
+                </div>
+
+                <div class="card-title-row">
+                    <div class="domain-icon ev">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>EV &amp; Power Electronics</h3>
+                </div>
+
+                <p>
+                    Explore electric vehicles and power electronics systems.
+                </p>
+
+                <div class="technology-row">
+                    <span>BMS</span>
+                    <span>Inverters</span>
+                    <span>Converters</span>
+                    <span>Motor Ctrl</span>
+                </div>
+
+                <div class="card-progress">
+                    <div class="progress-info">
+                        <span>Learning Path</span>
+                        <strong>0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <span style="width:0%"></span>
+                    </div>
+                </div>
+
+                <button class="learn-btn btn-ev" data-domain="ev">
+                    Start EV Tech <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PLACEMENT & CAREER ACCELERATION HUB
+    ================================================= -->
+
+    <section class="placement-hub">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label" style="background: rgba(236,72,153,0.15); color: #f472b6; border-color: rgba(236,72,153,0.3);">
+                    PLACEMENT &amp; CRACK TECH
+                </span>
+
+                <h2>
+                    Placement &amp; Career Acceleration Hub
+                </h2>
+
+                <p>
+                    Real aptitude test arena with 3,060 questions, company-wise technical rounds,
+                    100 industry coding challenges and milestone assessments.
+                </p>
+
+            </div>
+
+            <div class="section-icon" style="color: #c084fc; background: rgba(139,92,246,0.13);">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+        </div>
+
+
+        <div class="hub-grid">
+
+            <!-- Card 1: Aptitude Practice Arena -->
+            <div class="hub-card">
+                <div>
+                    <span class="hub-badge purple">
+                        <i class="fa-solid fa-calculator"></i> 34 Topics · 3,060 Questions
+                    </span>
+                    <div class="hub-card-header">
+                        <div class="hub-icon purple">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3>Aptitude Practice Arena</h3>
+                        </div>
+                    </div>
+                    <p>
+                        Comprehensive Quantitative, Logical Reasoning &amp; Verbal Ability.
+                        Every topic includes 90 questions, video tutorials, PDF notes, formula sheets,
+                        and timed practice modes.
+                    </p>
+                    <div class="hub-highlights">
+                        <span>90 Qns / Topic</span>
+                        <span>YouTube Lessons</span>
+                        <span>PDF Notes</span>
+                        <span>Negative Marking Test</span>
+                    </div>
+                </div>
+                <a href="domain/fullstack/aptitude-practice.html" class="hub-action-btn">
+                    Launch Aptitude Arena (3,060 Qs)
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Card 2: Technical Interview Lab -->
+            <div class="hub-card">
+                <div>
+                    <span class="hub-badge blue">
+                        <i class="fa-solid fa-building"></i> 18 Top Companies
+                    </span>
+                    <div class="hub-card-header">
+                        <div class="hub-icon blue">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h3>Technical Interview Lab</h3>
+                        </div>
+                    </div>
+                    <p>
+                        Company-wise round breakdowns and authentic technical questions asked by
+                        TCS, Infosys, Zoho, Wipro, Accenture, Amazon, Google &amp; Microsoft.
+                        Live coding challenges and mock interview rooms.
+                    </p>
+                    <div class="hub-highlights">
+                        <span>18 Companies</span>
+                        <span>Selection Rounds</span>
+                        <span>Live Coding</span>
+                        <span>Interview Simulator</span>
+                    </div>
+                </div>
+                <a href="domain/fullstack/technical-interview.html" class="hub-action-btn">
+                    Enter Technical Lab (18 Companies)
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Card 3: AIML 100 Coding Problems Lab -->
+            <div class="hub-card">
+                <div>
+                    <span class="hub-badge green">
+                        <i class="fa-solid fa-code"></i> 100 Industry Challenges
+                    </span>
+                    <div class="hub-card-header">
+                        <div class="hub-icon green">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <div>
+                            <h3>100 Coding Problems Lab</h3>
+                        </div>
+                    </div>
+                    <p>
+                        Interactive coding environment with 100 curriculum-aligned problems spanning
+                        Python basics, NumPy, Pandas, Machine Learning, Deep Learning, NLP, and GenAI.
+                        Filter by category, test against test cases, and study optimal code.
+                    </p>
+                    <div class="hub-highlights">
+                        <span>100 Problems</span>
+                        <span>Automated Tests</span>
+                        <span>Hints &amp; Complexity</span>
+                        <span>Full Solutions</span>
+                    </div>
+                </div>
+                <a href="domain/aiml/aiml-coding-practice.html" class="hub-action-btn">
+                    Launch 100 Coding Lab
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Card 4: 52-Week & 12-Month Assessments -->
+            <div class="hub-card">
+                <div>
+                    <span class="hub-badge pink">
+                        <i class="fa-solid fa-calendar-check"></i> 52-Week &amp; 12-Month Tests
+                    </span>
+                    <div class="hub-card-header">
+                        <div class="hub-icon pink">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3>Assessments &amp; Testing</h3>
+                        </div>
+                    </div>
+                    <p>
+                        Structured evaluation pipeline featuring weekly milestone quizzes (20 questions each)
+                        and comprehensive monthly review exams (30 questions each) with timer, review mode,
+                        and instant score feedback.
+                    </p>
+                    <div class="hub-highlights">
+                        <span>52 Weekly Tests</span>
+                        <span>12 Monthly Exams</span>
+                        <span>Real-time Timer</span>
+                        <span>Instant Scorecard</span>
+                    </div>
+                </div>
+                <a href="domain/aiml/aiml-weekly-test.html" class="hub-action-btn">
+                    Take Weekly/Monthly Test
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         HOW THE DOMAIN WORKS
+    ================================================= -->
+
+    <section class="learning-flow">
+
+        <div class="section-heading center-heading">
+
+            <span class="section-label">
+                YOUR LEARNING JOURNEY
+            </span>
+
+            <h2>
+                One Domain. Complete Career Path.
+            </h2>
+
+            <p>
+                Every domain follows the same structured
+                learning system.
+            </p>
+
+        </div>
+
+
+        <div class="flow-grid">
+
+
+            <div class="flow-card">
+
+                <div class="flow-number">
+                    01
+                </div>
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <h3>
+                    Learn
+                </h3>
+
+                <p>
+                    Weekly topics and structured
+                    learning materials.
+                </p>
+
+            </div>
+
+
+            <div class="flow-card">
+
+                <div class="flow-number">
+                    02
+                </div>
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>
+                    Practice
+                </h3>
+
+                <p>
+                    Coding challenges and
+                    practical exercises.
+                </p>
+
+            </div>
+
+
+            <div class="flow-card">
+
+                <div class="flow-number">
+                    03
+                </div>
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+                <h3>
+                    Test
+                </h3>
+
+                <p>
+                    Weekly and monthly assessments
+                    track your progress.
+                </p>
+
+            </div>
+
+
+            <div class="flow-card">
+
+                <div class="flow-number">
+                    04
+                </div>
+
+                <i class="fa-solid fa-laptop-code"></i>
+
+                <h3>
+                    Build
+                </h3>
+
+                <p>
+                    Create mini-projects and
+                    portfolio-ready applications.
+                </p>
+
+            </div>
+
+
+            <div class="flow-card">
+
+                <div class="flow-number">
+                    05
+                </div>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <h3>
+                    Prepare
+                </h3>
+
+                <p>
+                    Resume, interview and
+                    career preparation.
+                </p>
+
+            </div>
+
+
+            <div class="flow-card">
+
+                <div class="flow-number">
+                    06
+                </div>
+
+                <i class="fa-solid fa-award"></i>
+
+                <h3>
+                    Earn
+                </h3>
+
+                <p>
+                    Unlock achievements and
+                    domain certificates.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         BOTTOM CTA
+    ================================================= -->
+
+    <section class="career-cta">
+
+        <div>
+
+            <span>
+                NOT SURE WHICH DOMAIN?
+            </span>
+
+            <h2>
+                Let AI find the right path for you.
+            </h2>
+
+            <p>
+                Take a short skill and interest assessment
+                and get a personalized domain recommendation.
+            </p>
+
+        </div>
+
+
+        <button
+            class="ai-btn"
+            id="aiRecommendBtn">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            Ask AI Mentor
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast"
+    class="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Opening learning path...
+    </span>
+
+</div>
+
+
+<!-- JS -->
+
+<script src="../js/domain-dashboard.js?v=20261232"></script>
+
+</body>
+
+</html>

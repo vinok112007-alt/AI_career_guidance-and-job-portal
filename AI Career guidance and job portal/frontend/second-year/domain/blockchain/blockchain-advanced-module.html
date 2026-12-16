@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Blockchain &amp; Web3 Module | BlockLearn</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+    <style>
+      .adv-topic-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .adv-topic-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.34);
+        color: #7dd3fc;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .adv-mod-switcher {
+        max-width: 1200px;
+        margin: 18px auto 0;
+        padding: 0 24px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .adv-mod-tab {
+        padding: 7px 14px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(11, 20, 50, 0.72);
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: all 0.2s ease;
+      }
+      .adv-mod-tab.active, .adv-mod-tab:hover {
+        border-color: #38bdf8;
+        color: #fff;
+        background: rgba(56, 189, 248, 0.22);
+      }
+    </style>
+</head>
+<body data-module-id="blockchain_adv_default">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 12%; left: 10%;">pragma solidity ^0.8.24;</span>
+        <span style="top: 28%; right: 14%;">forge test --gas-report</span>
+        <span style="top: 55%; left: 18%;">zk-SNARK Verifier • ERC-4337</span>
+        <span style="top: 74%; right: 22%;">Hyperledger Fabric Chaincode</span>
+        <span style="top: 86%; left: 32%;">Chainlink CCIP &amp; Slither Audit</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../../../third-year/domain/blockchain/blockchain.html" id="backToHubTop" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span id="backToHubLabel">Back to 3rd Year Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow" id="modEyebrow">ADVANCED BLOCKCHAIN TRACK</span>
+                <h1 class="module-page-title" id="modTopTitle">Loading Module...</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Module Quick Switcher -->
+    <nav class="adv-mod-switcher" id="advModSwitcher" aria-label="Module Navigation"></nav>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-cyan" id="modHeroIcon">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="hero-text">
+                    <h1 id="modHeroTitle">Loading...</h1>
+                    <p id="modHeroSubtitle">Preparing technical modules and code walkthroughs...</p>
+                </div>
+            </div>
+
+            <div class="adv-topic-pills" id="modTopicPills"></div>
+
+            <div class="hero-key-takeaways" id="modTakeaways"></div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Code Architecture -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h2 class="section-title">Deep-Dive Concepts &amp; Code Reference</h2>
+            </div>
+
+            <div class="concept-cards-grid" id="modConceptCards"></div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items" id="modChecklist"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card" id="modQuizzes"></div>
+        </section>
+
+        <!-- Section 4: Official Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid" id="modResources"></div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="../../../third-year/domain/blockchain/blockchain.html" id="backToHubBottom" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span id="bottomBackText">Back to Hub</span>
+            </a>
+            <a href="#" id="nextModuleBtn" class="btn-nav-next">
+                <span id="nextModuleText">Next Module</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- Populate Dynamic Module Data BEFORE blockchain-module.js runs -->
+    <script src="../../../js/blockchain-advanced-data.js?v=20261214"></script>
+    <script>
+      (function () {
+        function escHtml(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        const params = new URLSearchParams(window.location.search);
+        const year = params.get("year") === "4" ? "4" : "3";
+        const modNum = Math.max(1, Math.min(6, parseInt(params.get("mod") || "1", 10) || 1));
+
+        const trackList = (window.BLOCKCHAIN_ADVANCED_MODULES && window.BLOCKCHAIN_ADVANCED_MODULES[year]) || [];
+        const modData = trackList.find((m) => m.mod === modNum) || trackList[0];
+        if (!modData) return;
+
+        document.body.dataset.moduleId = `blockchain_y${year}_m${modData.mod}`;
+        document.title = `${modData.title} | BlockLearn ${year === "4" ? "Final Year" : "3rd Year"}`;
+
+        const hubUrl = year === "4"
+          ? "../../../fourth-year/domain/blockchain/blockchain.html"
+          : "../../../third-year/domain/blockchain/blockchain.html";
+        const hubLabel = year === "4" ? "Back to Final Year Hub" : "Back to 3rd Year Hub";
+
+        document.getElementById("backToHubTop").href = hubUrl;
+        document.getElementById("backToHubLabel").textContent = hubLabel;
+        document.getElementById("backToHubBottom").href = hubUrl;
+        document.getElementById("bottomBackText").textContent = hubLabel;
+
+        document.getElementById("modEyebrow").textContent = modData.badge;
+        document.getElementById("modTopTitle").textContent = modData.title;
+        document.getElementById("modHeroTitle").textContent = modData.title;
+        document.getElementById("modHeroSubtitle").textContent = modData.subtitle;
+        document.getElementById("modHeroIcon").innerHTML = `<i class="${modData.icon}"></i>`;
+        document.getElementById("modHeroIcon").className = `hero-module-icon icon-${modData.color || "cyan"}`;
+
+        // Quick Module Switcher
+        document.getElementById("advModSwitcher").innerHTML = trackList.map((m) => `
+          <a href="blockchain-advanced-module.html?year=${year}&mod=${m.mod}" class="adv-mod-tab ${m.mod === modData.mod ? "active" : ""}">
+            M0${m.mod}: ${escHtml(m.title.replace(/^Module \d+ – /, ""))}
+          </a>
+        `).join("");
+
+        // Topics covered pills
+        document.getElementById("modTopicPills").innerHTML = modData.topics.map((t) => `
+          <span class="adv-topic-pill"><i class="fa-solid fa-check"></i> ${escHtml(t)}</span>
+        `).join("");
+
+        // Key Takeaways
+        document.getElementById("modTakeaways").innerHTML = modData.takeaways.map((tk) => `
+          <div class="takeaway-item">
+            <strong>${escHtml(tk.title)}</strong>
+            <span>${escHtml(tk.body)}</span>
+          </div>
+        `).join("");
+
+        // Concept & Code Cards
+        document.getElementById("modConceptCards").innerHTML = modData.sections.map((sec) => `
+          <div class="topic-card">
+            <h3>${escHtml(sec.title)}</h3>
+            <p>${escHtml(sec.desc)}</p>
+            <div class="code-box">
+              <div class="code-box-header">${escHtml(sec.codeTitle)}</div>
+              <pre><code>${escHtml(sec.code)}</code></pre>
+            </div>
+          </div>
+        `).join("");
+
+        // Interactive Checklist
+        document.getElementById("modChecklist").innerHTML = modData.checklist.map((item) => `
+          <div class="check-item">
+            <div class="check-box"><i class="fa-solid fa-check"></i></div>
+            <div class="check-content">
+              <h4>${escHtml(item)}</h4>
+              <p>Click to mark verified once you have practiced this skill locally.</p>
+            </div>
+          </div>
+        `).join("");
+
+        // Self-Check Quizzes
+        document.getElementById("modQuizzes").innerHTML = modData.quizzes.map((qz, qi) => `
+          <div class="quiz-question-wrap">
+            <div class="quiz-q-title">${qi + 1}. ${escHtml(qz.q)}</div>
+            <div class="quiz-options">
+              ${qz.opts.map((o) => `
+                <div class="quiz-opt" data-correct="${o.correct ? "true" : "false"}" ${o.reason ? `data-reason="${escHtml(o.reason)}"` : ""}>
+                  ${escHtml(o.text)}
+                </div>
+              `).join("")}
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        `).join("");
+
+        // Official Resources
+        document.getElementById("modResources").innerHTML = modData.resources.map((res) => `
+          <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+            <div class="res-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+            <div class="res-info">
+              <h4>${escHtml(res.title)}</h4>
+              <span>${escHtml(res.desc)}</span>
+            </div>
+          </a>
+        `).join("") + `
+          <a href="blockchain-practice.html?year=${year}" class="resource-link-box">
+            <div class="res-icon"><i class="fa-solid fa-code"></i></div>
+            <div class="res-info">
+              <h4>100 Web3 &amp; Solidity Coding Practice Lab</h4>
+              <span>Solve &amp; verify 100 interactive Smart Contract problems</span>
+            </div>
+          </a>
+        `;
+
+        // Next Module button
+        const nextBtn = document.getElementById("nextModuleBtn");
+        const nextText = document.getElementById("nextModuleText");
+        if (modData.mod < trackList.length) {
+          const nxt = trackList[modData.mod];
+          nextBtn.href = `blockchain-advanced-module.html?year=${year}&mod=${nxt.mod}`;
+          nextText.textContent = `Next: ${nxt.title.replace(/^Module \d+ – /, "")}`;
+        } else {
+          nextBtn.href = `blockchain-practice.html?year=${year}`;
+          nextText.textContent = "Launch 100 Solidity Coding Lab";
+        }
+      })();
+    </script>
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

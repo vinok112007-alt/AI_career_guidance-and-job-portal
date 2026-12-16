@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Learning Portal | 2nd Year B.Tech IT</title>
+
+    <!-- Google Fonts: Outfit & Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Cyber Security Stylesheet -->
+    <link rel="stylesheet" href="cybersecurity.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- ======================================================================
+         LEFT SIDEBAR NAVIGATION (Matches screenshot perfectly)
+         ====================================================================== -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Brand Section -->
+        <div class="brand-section" onclick="window.location.href='../../domain-dashboard.html'">
+            <div class="brand-icon-shield">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="brand-text">
+                <h2>Cyber Security</h2>
+                <p>Learning Portal</p>
+                <div class="brand-tagline">Learn • Practice • Secure • Grow</div>
+            </div>
+        </div>
+
+        <!-- Sidebar Navigation List -->
+        <nav class="sidebar-nav">
+            <a class="nav-link active" href="cybersecurity.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a class="nav-link" href="#learningPathSection">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Learning Path</span>
+            </a>
+            <a class="nav-link" href="#modulesSection">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Modules</span>
+            </a>
+            <a class="nav-link" href="#practiceSection" onclick="openLabsModal()">
+                <i class="fa-solid fa-flask-vial"></i>
+                <span>Practice & Labs</span>
+            </a>
+            <a class="nav-link" href="#practiceSection" onclick="openChallengesModal()">
+                <i class="fa-solid fa-code"></i>
+                <span>Challenges</span>
+            </a>
+            <a class="nav-link" href="#resourcesSection">
+                <i class="fa-solid fa-folder-closed"></i>
+                <span>Resources</span>
+            </a>
+            <a class="nav-link" href="#projectsSection" onclick="openProjectsModal()">
+                <i class="fa-solid fa-diagram-project"></i>
+                <span>Projects</span>
+            </a>
+            <a class="nav-link" href="#careerSection" onclick="openCareerModal()">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Career Guidance</span>
+            </a>
+            <a class="nav-link" href="#aptitudeSection" onclick="openAptitudeModal()">
+                <i class="fa-solid fa-brain"></i>
+                <span>Aptitude Practice</span>
+            </a>
+            <a class="nav-link" href="#community" onclick="alert('Join the Student Cyber Defense Community on Discord/Telegram with 4,500+ peers!')">
+                <i class="fa-solid fa-user-group"></i>
+                <span>Community</span>
+            </a>
+            <a class="nav-link" href="#achievements" onclick="alert('Current Achievements: Level 2 Cyber Explorer | 4 Modules Completed | 11 CTF Flags Captured')">
+                <i class="fa-solid fa-award"></i>
+                <span>Achievements</span>
+            </a>
+            <a class="nav-link" href="../../domain-dashboard.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar Widgets (Bottom Cards) -->
+        <div class="sidebar-widgets">
+            <!-- Widget 1: Stay Curious Card -->
+            <div class="sidebar-card-stay">
+                <div class="stay-header">
+                    <div class="stay-icon">
+                        <i class="fa-solid fa-shield-cat"></i>
+                    </div>
+                    <h4>Stay Curious<br>Stay Secure<br>Build Your Future</h4>
+                </div>
+                <button class="keep-learning-btn" onclick="openModuleModal(5)">
+                    <span>Keep Learning</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Widget 2: Level Card -->
+            <div class="sidebar-card-level">
+                <div class="level-top">
+                    <div class="level-icon">
+                        <i class="fa-solid fa-shield-virus"></i>
+                    </div>
+                    <div class="level-info">
+                        <h5>Level 2</h5>
+                        <p>Cyber Explorer</p>
+                    </div>
+                </div>
+                <div class="level-progress-bar">
+                    <div class="level-progress-fill"></div>
+                </div>
+                <div class="level-subtext">
+                    <span>Next Level: 5 more modules</span>
+                    <span>35%</span>
+                </div>
+            </div>
+
+            <!-- Widget 3: Growth Quote -->
+            <div class="sidebar-growth-quote">
+                <span class="growth-icon">🌱</span>
+                <span>Small steps every day lead to big security skills!</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN WRAPPER & CONTENT
+         ====================================================================== -->
+    <main class="main-wrapper">
+
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="globalSearchInput" placeholder="Search modules, topics, labs, resources..." autocomplete="off">
+            </div>
+
+            <div class="navbar-right">
+                <button class="nav-action-btn" id="notificationBtn" title="Security Alerts & Updates">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+
+                <!-- Notifications Dropdown -->
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="notifications-header">
+                        <h4>Security Notifications</h4>
+                        <span style="font-size: 11px; color: var(--primary-cyan);">3 New</span>
+                    </div>
+                    <div class="notif-item" onclick="openModuleModal(5)">
+                        <i class="fa-solid fa-circle-exclamation notif-icon"></i>
+                        <div class="notif-content">
+                            <h5>Week 5-7 Module Active</h5>
+                            <p>Web Security: OWASP Top 10 labs are now unlocked.</p>
+                        </div>
+                    </div>
+                    <div class="notif-item" onclick="openProjectsModal('p1')">
+                        <i class="fa-solid fa-shield-virus notif-icon"></i>
+                        <div class="notif-content">
+                            <h5>Vulnerability Scanner Project</h5>
+                            <p>Python Requests & SQLi crawler reference guide ready.</p>
+                        </div>
+                    </div>
+                    <div class="notif-item" onclick="openCareerModal()">
+                        <i class="fa-solid fa-building notif-icon"></i>
+                        <div class="notif-content">
+                            <h5>TCS Cyber Defense Practice</h5>
+                            <p>Review interview requirements for Tier 1 SOC Analyst.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile Badge -->
+                <div class="user-profile-badge" onclick="window.location.href='../../profile.html?from=cybersecurity'" style="cursor:pointer;" title="Open & Edit Student Profile">
+                    <div class="user-avatar-wrapper">
+                        <div class="user-avatar">VK</div>
+                        <span class="status-dot-online"></span>
+                    </div>
+                    <div class="user-details">
+                        <h4>Vinothini K</h4>
+                        <p>2nd Year • B.Tech IT</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Body Container -->
+        <div class="page-body">
+
+            <!-- ==================================================================
+                 HERO BANNER
+                 ================================================================== -->
+            <section class="hero-banner">
+                <div class="hero-left-content">
+                    <div class="hero-title-row">
+                        <div class="hero-icon-box">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h1>Cyber Security <span class="gradient-text">Learning Portal</span></h1>
+                    </div>
+                    <p class="hero-subtitle">
+                        Learn the fundamentals, practice in real scenarios, and build a secure digital future.
+                    </p>
+                    <div class="student-tag-pill">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>For 2nd Year Students</span>
+                    </div>
+                </div>
+
+                <div class="hero-right-visual">
+                    <div class="hologram-shield-wrapper">
+                        <i class="fa-solid fa-shield-halved cyber-shield-graphic"></i>
+                        <div class="hero-slogan-text">
+                            “..Hack The Future Not Your Security”
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 METRIC KPI CARDS ROW (5 CARDS)
+                 ================================================================== -->
+            <section class="metrics-row">
+                <!-- KPI 1: Modules -->
+                <div class="metric-card purple" onclick="document.getElementById('modulesSection').scrollIntoView({behavior: 'smooth'})">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="metric-content">
+                        <span class="metric-title">Modules</span>
+                        <div class="metric-value-row">
+                            <span class="metric-number">12</span>
+                        </div>
+                        <span class="metric-sub">Total Learning Modules</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Practice Challenges -->
+                <div class="metric-card cyan" onclick="openChallengesModal()">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div class="metric-content">
+                        <span class="metric-title">Practice Challenges</span>
+                        <div class="metric-value-row">
+                            <span class="metric-number">50+</span>
+                        </div>
+                        <span class="metric-sub">Coding & Security Challenges</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Hands-on Labs -->
+                <div class="metric-card indigo" onclick="openLabsModal()">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <div class="metric-content">
+                        <span class="metric-title">Hands-on Labs</span>
+                        <div class="metric-value-row">
+                            <span class="metric-number">10</span>
+                        </div>
+                        <span class="metric-sub">Real World Labs & Simulations</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Projects -->
+                <div class="metric-card purple" onclick="openProjectsModal()">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-folder-closed"></i>
+                    </div>
+                    <div class="metric-content">
+                        <span class="metric-title">Projects</span>
+                        <div class="metric-value-row">
+                            <span class="metric-number">5</span>
+                        </div>
+                        <span class="metric-sub">Build & Showcase Your Skills</span>
+                    </div>
+                </div>
+
+                <!-- KPI 5: Learning Hours -->
+                <div class="metric-card green">
+                    <div class="metric-icon-box">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="metric-content">
+                        <span class="metric-title">Learning Hours</span>
+                        <div class="metric-value-row">
+                            <span class="metric-number">120+</span>
+                        </div>
+                        <span class="metric-sub">Estimated Hours</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 MAIN SPLIT: LEARNING MODULES & YOUR LEARNING PATH
+                 ================================================================== -->
+            <section class="modules-path-grid">
+
+                <!-- Left: Learning Modules Panel -->
+                <div class="section-panel" id="modulesSection">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h3>Learning Modules</h3>
+                                <p class="header-subtitle">Follow the structured path to master Cyber Security</p>
+                            </div>
+                        </div>
+                        <span class="section-tag-badge">12 Modules</span>
+                    </div>
+
+                    <!-- Dynamic 12 Modules Grid (rendered via cybersecurity.js) -->
+                    <div class="modules-grid" id="modulesGrid">
+                        <!-- Module cards injected here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right: Your Learning Path Timeline -->
+                <div class="section-panel" id="learningPathSection">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <div>
+                                <h3>Your Learning Path</h3>
+                            </div>
+                        </div>
+                        <span class="section-tag-badge">2<sup>nd</sup> Year</span>
+                    </div>
+
+                    <!-- Vertical Timeline -->
+                    <div class="path-timeline" id="pathTimeline">
+                        <!-- Injected dynamically -->
+                    </div>
+
+                    <!-- Learning Path Bottom Progress -->
+                    <div class="path-progress-box">
+                        <div class="path-progress-text">
+                            <span>Keep going! You're doing great!</span>
+                            <strong id="pathProgressText">37% Overall Progress</strong>
+                        </div>
+                        <div class="path-progress-track">
+                            <div class="path-progress-fill" id="pathProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 BOTTOM ROW 1: PRACTICE & CHALLENGES, RESOURCES, PROJECTS LAB
+                 ================================================================== -->
+            <section class="bottom-three-grid">
+
+                <!-- Practice & Challenges Panel -->
+                <div class="section-panel" id="practiceSection">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h3>Practice & Challenges</h3>
+                                <p class="header-subtitle">Sharpen your skills with hands-on practice</p>
+                            </div>
+                        </div>
+                        <span class="section-tag-badge">50+ Challenges</span>
+                    </div>
+
+                    <div class="practice-cards-grid">
+                        <!-- Action 1: Coding Challenges -->
+                        <div class="practice-action-card" onclick="openChallengesModal()">
+                            <div class="practice-icon cyan">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h4 class="practice-title">Coding Challenges</h4>
+                            <span class="practice-sub">50+ Problems</span>
+                            <span class="practice-btn">Start Practice →</span>
+                        </div>
+
+                        <!-- Action 2: CTF -->
+                        <div class="practice-action-card" onclick="openChallengesModal()">
+                            <div class="practice-icon purple">
+                                <i class="fa-solid fa-flag"></i>
+                            </div>
+                            <h4 class="practice-title">Capture The Flag (CTF)</h4>
+                            <span class="practice-sub">10+ Labs</span>
+                            <span class="practice-btn">Start CTF →</span>
+                        </div>
+
+                        <!-- Action 3: Security Labs -->
+                        <div class="practice-action-card" onclick="openLabsModal()">
+                            <div class="practice-icon green">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <h4 class="practice-title">Security Labs</h4>
+                            <span class="practice-sub">10 Labs</span>
+                            <span class="practice-btn">Start Lab →</span>
+                        </div>
+
+                        <!-- Action 4: Real World Scenarios -->
+                        <div class="practice-action-card" onclick="openModuleModal(10)">
+                            <div class="practice-icon amber">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </div>
+                            <h4 class="practice-title">Real World Scenarios</h4>
+                            <span class="practice-sub">20+ Scenarios</span>
+                            <span class="practice-btn">Explore →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Resources Panel -->
+                <div class="section-panel" id="resourcesSection">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </div>
+                            <div>
+                                <h3>Learning Resources</h3>
+                                <p class="header-subtitle">Curated notes, videos, articles and tools</p>
+                            </div>
+                        </div>
+                        <span class="section-tag-badge">8+ Resources</span>
+                    </div>
+
+                    <div class="resources-grid">
+                        <!-- Resource 1: YouTube -->
+                        <div class="resource-item-card" onclick="window.open('https://www.youtube.com/@NetworkChuck', '_blank')">
+                            <div class="resource-icon-box red">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <div class="resource-text">
+                                <h5>Video Tutorials</h5>
+                                <p>(YouTube)</p>
+                            </div>
+                        </div>
+
+                        <!-- Resource 2: Documentation -->
+                        <div class="resource-item-card" onclick="window.open('https://owasp.org/www-project-top-ten/', '_blank')">
+                            <div class="resource-icon-box blue">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+                            <div class="resource-text">
+                                <h5>Documentation</h5>
+                                <p>(OWASP, NIST)</p>
+                            </div>
+                        </div>
+
+                        <!-- Resource 3: E-books -->
+                        <div class="resource-item-card" onclick="window.open('https://cryptobook.nakov.com/', '_blank')">
+                            <div class="resource-icon-box purple">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+                            <div class="resource-text">
+                                <h5>E-books</h5>
+                                <p>(PDF & Guides)</p>
+                            </div>
+                        </div>
+
+                        <!-- Resource 4: Blogs -->
+                        <div class="resource-item-card" onclick="window.open('https://thehackernews.com/', '_blank')">
+                            <div class="resource-icon-box green">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                            <div class="resource-text">
+                                <h5>Blogs & Articles</h5>
+                                <p>(Security Blogs)</p>
+                            </div>
+                        </div>
+
+                        <!-- Resource 5: Tools & Utilities -->
+                        <div class="resource-item-card" onclick="openQuickToolModal('kali')">
+                            <div class="resource-icon-box orange">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div class="resource-text">
+                                <h5>Tools & Utilities</h5>
+                                <p>(Kali, Wireshark, Burp)</p>
+                            </div>
+                        </div>
+
+                        <!-- Resource 6: Datasets -->
+                        <div class="resource-item-card" onclick="window.open('https://www.malware-traffic-analysis.net/', '_blank')">
+                            <div class="resource-icon-box cyan">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <div class="resource-text">
+                                <h5>Datasets</h5>
+                                <p>(PCAP Files)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Lab Panel -->
+                <div class="section-panel" id="projectsSection">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-folder-tree"></i>
+                            </div>
+                            <div>
+                                <h3>Projects Lab</h3>
+                                <p class="header-subtitle">Build real-world security projects</p>
+                            </div>
+                        </div>
+                        <span class="section-tag-badge">5 Projects</span>
+                    </div>
+
+                    <div class="projects-list">
+                        <div class="project-row-item" onclick="openProjectsModal('p1')">
+                            <div class="project-item-left">
+                                <span class="project-number">1</span>
+                                <span class="project-title">Vulnerability Scanner (Web App)</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="project-row-item" onclick="openProjectsModal('p2')">
+                            <div class="project-item-left">
+                                <span class="project-number">2</span>
+                                <span class="project-title">Network Packet Analyzer</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="project-row-item" onclick="openProjectsModal('p3')">
+                            <div class="project-item-left">
+                                <span class="project-number">3</span>
+                                <span class="project-title">Secure Web Application</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="project-row-item" onclick="openProjectsModal('p4')">
+                            <div class="project-item-left">
+                                <span class="project-number">4</span>
+                                <span class="project-title">Log Analysis Dashboard</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="project-row-item" onclick="openProjectsModal('p5')">
+                            <div class="project-item-left">
+                                <span class="project-number">5</span>
+                                <span class="project-title">CTF Write-ups</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 BOTTOM ROW 2: CAREER PREP, YOUR PROGRESS, QUICK TOOLS
+                 ================================================================== -->
+            <section class="bottom-tools-grid">
+
+                <!-- Career & Placement Preparation -->
+                <div class="section-panel" id="careerSection">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <h3>Career & Placement Preparation</h3>
+                                <p class="header-subtitle">Get ready for your dream job</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="career-items-grid">
+                        <div class="career-card" onclick="openCareerModal()">
+                            <i class="fa-solid fa-file-lines career-card-icon blue"></i>
+                            <h5>Resume Building</h5>
+                            <p>ATS Friendly Templates</p>
+                        </div>
+
+                        <div class="career-card" onclick="openCareerModal()">
+                            <i class="fa-solid fa-user-tie career-card-icon pink"></i>
+                            <h5>Interview Prep</h5>
+                            <p>Technical + HR</p>
+                        </div>
+
+                        <div class="career-card" onclick="openCareerModal()">
+                            <i class="fa-solid fa-building career-card-icon green"></i>
+                            <h5>Top Companies</h5>
+                            <p>TCS | Infosys | Zoho</p>
+                        </div>
+
+                        <div class="career-card" onclick="openCareerModal()">
+                            <i class="fa-solid fa-compass career-card-icon amber"></i>
+                            <h5>Career Guidance</h5>
+                            <p>Roadmap & Resources</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Progress Panel -->
+                <div class="section-panel">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+                            <div>
+                                <h3>Your Progress</h3>
+                                <p class="header-subtitle">Track your learning journey</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-panel-body">
+                        <!-- SVG Progress Ring -->
+                        <div class="circular-progress-wrap">
+                            <svg width="90" height="90">
+                                <defs>
+                                    <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00e5ff"/>
+                                        <stop offset="100%" stop-color="#3b82f6"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="bg-circle" cx="45" cy="45" r="40"></circle>
+                                <circle class="progress-circle" id="progressCircle" cx="45" cy="45" r="40"></circle>
+                            </svg>
+                            <div class="progress-center-text">
+                                <h4 id="progressPercent">37%</h4>
+                                <span>Overall Progress</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Stats Pills -->
+                        <div class="progress-stats-column">
+                            <div class="stat-pill-row">
+                                <span><i class="fa-solid fa-book"></i> Modules Completed</span>
+                                <strong id="completedModulesCount">4</strong>
+                            </div>
+                            <div class="stat-pill-row">
+                                <span><i class="fa-solid fa-circle-check"></i> Challenges Solved</span>
+                                <strong id="challengesSolvedCount">11</strong>
+                            </div>
+                            <div class="stat-pill-row">
+                                <span><i class="fa-solid fa-award"></i> Project Completed</span>
+                                <strong>1</strong>
+                            </div>
+                            <div class="streak-badges-row">
+                                <span class="streak-badge"><i class="fa-solid fa-fire"></i> 3 days Streak</span>
+                                <span class="streak-badge"><i class="fa-solid fa-fire"></i> 5 days Max</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tools Panel -->
+                <div class="section-panel">
+                    <div class="section-panel-header">
+                        <div class="header-left-title">
+                            <div class="header-icon-badge">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <div>
+                                <h3>Quick Tools</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-tools-list">
+                        <div class="tool-row-item" onclick="openQuickToolModal('kali')">
+                            <div class="tool-item-left">
+                                <i class="fa-brands fa-linux"></i>
+                                <span>Kali Linux Guide</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="tool-row-item" onclick="openQuickToolModal('wireshark')">
+                            <div class="tool-item-left">
+                                <i class="fa-solid fa-network-wired"></i>
+                                <span>Wireshark</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="tool-row-item" onclick="openQuickToolModal('burp')">
+                            <div class="tool-item-left">
+                                <i class="fa-solid fa-bug"></i>
+                                <span>Burp Suite</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="tool-row-item" onclick="openQuickToolModal('hasher')">
+                            <div class="tool-item-left">
+                                <i class="fa-solid fa-hashtag"></i>
+                                <span>Hashcat / Hasher</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+
+                        <div class="tool-row-item" onclick="openQuickToolModal('compiler')">
+                            <div class="tool-item-left">
+                                <i class="fa-solid fa-terminal"></i>
+                                <span>Online Compiler</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================================
+                 APTITUDE PRACTICE & PLACEMENT ARENA
+                 ================================================================== -->
+            <section class="aptitude-section-panel" id="aptitudeSection">
+                <div class="section-panel-header" style="margin-bottom: 8px;">
+                    <div class="header-left-title">
+                        <div class="header-icon-badge" style="background: rgba(168, 85, 247, 0.2); border-color: rgba(168, 85, 247, 0.4); color: #c084fc;">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 19px;">Aptitude Practice & Placement Arena</h3>
+                            <p class="header-subtitle">Master Quantitative, Logical Reasoning, Verbal, and Company-Specific Aptitude Rounds for 2nd Year</p>
+                        </div>
+                    </div>
+                    <div class="aptitude-header-actions">
+                        <span class="section-tag-badge" style="color: #c084fc; border-color: rgba(168, 85, 247, 0.3);">3,000+ Questions</span>
+                        <a href="../fullstack/aptitude-practice.html" target="_blank" class="btn-full-arena">
+                            <span>Launch Complete Arena</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="aptitude-tracks-grid">
+                    <!-- Track 1: Quantitative -->
+                    <div class="aptitude-card cyan" onclick="openAptitudeModal('quant')">
+                        <div class="aptitude-card-top">
+                            <div class="aptitude-icon-box cyan">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <span class="aptitude-badge">1,200+ Questions</span>
+                        </div>
+                        <h4>Quantitative Aptitude</h4>
+                        <p class="aptitude-desc">Modular arithmetic for RSA, prime factors, probability, percentages, speed-distance-time, and subnet math.</p>
+                        <div class="aptitude-topics-chips">
+                            <span class="aptitude-chip">Modular Math</span>
+                            <span class="aptitude-chip">Probability</span>
+                            <span class="aptitude-chip">Permutations</span>
+                            <span class="aptitude-chip">Time & Work</span>
+                            <span class="aptitude-chip">Subnet /28</span>
+                        </div>
+                        <button class="aptitude-card-btn">
+                            <span>Practice Quantitative</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Track 2: Logical Reasoning -->
+                    <div class="aptitude-card purple" onclick="openAptitudeModal('logical')">
+                        <div class="aptitude-card-top">
+                            <div class="aptitude-icon-box purple">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span class="aptitude-badge">950+ Questions</span>
+                        </div>
+                        <h4>Logical Reasoning</h4>
+                        <p class="aptitude-desc">Boolean logic gates, cipher coding-decoding, syllogisms, number/letter series, and analytical deductions.</p>
+                        <div class="aptitude-topics-chips">
+                            <span class="aptitude-chip">Logic Gates</span>
+                            <span class="aptitude-chip">Cipher Decoding</span>
+                            <span class="aptitude-chip">Number Series</span>
+                            <span class="aptitude-chip">Syllogisms</span>
+                            <span class="aptitude-chip">Seating</span>
+                        </div>
+                        <button class="aptitude-card-btn">
+                            <span>Practice Logical</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Track 3: Verbal Ability -->
+                    <div class="aptitude-card green" onclick="openAptitudeModal('verbal')">
+                        <div class="aptitude-card-top">
+                            <div class="aptitude-icon-box green">
+                                <i class="fa-solid fa-spell-check"></i>
+                            </div>
+                            <span class="aptitude-badge">650+ Questions</span>
+                        </div>
+                        <h4>Verbal Ability</h4>
+                        <p class="aptitude-desc">Sentence correction, technical reading comprehension for security policies, error spotting, and vocabulary.</p>
+                        <div class="aptitude-topics-chips">
+                            <span class="aptitude-chip">Sentence Correction</span>
+                            <span class="aptitude-chip">Comprehension</span>
+                            <span class="aptitude-chip">Spotting Errors</span>
+                            <span class="aptitude-chip">Vocabulary</span>
+                        </div>
+                        <button class="aptitude-card-btn">
+                            <span>Practice Verbal</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Track 4: Company Placement Packs -->
+                    <div class="aptitude-card amber" onclick="openAptitudeModal('company')">
+                        <div class="aptitude-card-top">
+                            <div class="aptitude-icon-box amber">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <span class="aptitude-badge">Top 4 Recruiter Packs</span>
+                        </div>
+                        <h4>Company Placement Packs</h4>
+                        <p class="aptitude-desc">Targeted previous year aptitude patterns for TCS NQT, Infosys DSE/SE, Zoho General Aptitude & Cognizant.</p>
+                        <div class="aptitude-topics-chips">
+                            <span class="aptitude-chip">TCS NQT</span>
+                            <span class="aptitude-chip">Infosys DSE</span>
+                            <span class="aptitude-chip">Zoho Aptitude</span>
+                            <span class="aptitude-chip">Cognizant GenC</span>
+                        </div>
+                        <button class="aptitude-card-btn">
+                            <span>Start Company Pack</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================================================================
+             FOOTER
+             ================================================================== -->
+        <footer class="portal-footer">
+            <div class="footer-left">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Cyber Security • Learn Today • Secure Tomorrow</span>
+            </div>
+            <div class="footer-right">
+                <span><i class="fa-solid fa-brain"></i> Think Secure</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-lock"></i> Act Safe</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-rocket"></i> Build Better</span>
+            </div>
+        </footer>
+    </main>
+</div>
+
+<!-- ==========================================================================
+     UNIVERSAL INTERACTIVE MODAL DIALOG
+     ========================================================================== -->
+<div class="modal-overlay" id="universalModal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <div class="modal-header-title">
+                <div class="modal-header-icon cyan" id="modalIcon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h3 id="modalTitle">Module Details</h3>
+                    <p id="modalSub">2nd Year Academic Curriculum</p>
+                </div>
+            </div>
+            <button class="modal-close-btn" id="modalCloseBtn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-body" id="modalBody">
+            <!-- Dynamic Modal Content Injected Here -->
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-secondary" id="modalCancelBtn">Close</button>
+            <button class="btn-primary" id="modalActionBtn">Mark Complete</button>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="cybersecurity-data.js"></script>
+<script src="cybersecurity.js"></script>
+</body>
+</html>

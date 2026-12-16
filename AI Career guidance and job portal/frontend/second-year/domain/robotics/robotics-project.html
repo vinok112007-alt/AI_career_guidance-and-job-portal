@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics &amp; Automation Projects Library (12 Real Builds)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="robotics.css?v=20261209" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <div class="cyber-robotics-grid" aria-hidden="true"></div>
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;position:relative;z-index:2;">
+    <header class="topbar" style="border-radius:16px;border:1px solid rgba(99,102,241,0.35);margin-bottom:18px;">
+      <div class="topbar-left">
+        <a href="robotics.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to Robotics Hub</a>
+        <span class="pill-dark" id="projCountPill">0 / 12 Built</span>
+      </div>
+      <div class="topbar-right">
+        <a href="robotics-coding-practice.html" class="btn-outline-cyber"><i class="fa-solid fa-code"></i> 100 Practice Lab</a>
+        <a href="robotics.html#sim3dSection" class="btn-outline-cyber"><i class="fa-solid fa-cube"></i> 3D Robot Lab</a>
+      </div>
+    </header>
+
+    <!-- Active Project Viewer -->
+    <section class="panel-card" id="projViewerCard" style="display:none;"></section>
+
+    <!-- All 12 Project Library -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div>
+          <span class="pill-dark" style="color:#6ee7b7;">Hands-On Portfolio + Real GitHub Repositories</span>
+          <h1 style="margin-top:6px;">All 12 2nd-Year Robotics Projects</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="lab-tab-btn active" data-diff="All">All Projects (12)</button>
+          <button class="lab-tab-btn" data-diff="Beginner">Beginner</button>
+          <button class="lab-tab-btn" data-diff="Intermediate">Intermediate</button>
+          <button class="lab-tab-btn" data-diff="Advanced">Advanced</button>
+        </div>
+      </div>
+      <div class="modules-grid-bot" id="projCardsMount"></div>
+    </section>
+  </div>
+
+  <div class="toast-box" id="botToastBox"></div>
+  <script src="robotics-data.js?v=20261209"></script>
+  <script>
+    (function () {
+      const DATA = window.ROBOTICS_DOMAIN_DATA;
+      const API_BASE = "http://127.0.0.1:8000/api/robotics";
+      const PROJ_KEY = "roboticsDomain.projects.v1";
+
+      function getDone() { try { return new Set(JSON.parse(localStorage.getItem(PROJ_KEY) || "[]")); } catch { return new Set(); } }
+      function saveDone(s) { localStorage.setItem(PROJ_KEY, JSON.stringify([...s])); }
+      function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      function showToast(msg) {
+        const box = document.getElementById("botToastBox");
+        const el = document.createElement("div");
+        el.className = "toast-item";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+
+      function diagramSvg(type) {
+        const diagrams = {
+          pid_loop: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">CLOSED-LOOP PID SENSOR -&gt; MOTOR ARCHITECTURE</text><circle cx="88" cy="84" r="15" fill="#172554" stroke="#22d3ee"/><text x="88" y="88" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12">Σ</text><line x1="103" y1="84" x2="170" y2="84" stroke="#3b82f6" stroke-width="2.5"/><rect x="170" y="54" width="150" height="60" rx="10" fill="#1e1b4b" stroke="#a855f7"/><text x="245" y="88" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="11" font-weight="700">PID (Kp, Ki, Kd)</text><line x1="320" y1="84" x2="385" y2="84" stroke="#10b981" stroke-width="2.5"/><rect x="385" y="54" width="145" height="60" rx="10" fill="#064e3b" stroke="#10b981"/><text x="457" y="88" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="11" font-weight="700">MOTOR / ROBOT</text><path d="M530 84 H565 V138 H88 V99" stroke="#f59e0b" stroke-width="2" fill="none"/></svg>`,
+          lidar_scan: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">180° SERVO + ULTRASONIC RADAR SWEEP</text><circle cx="150" cy="108" r="22" fill="#172554" stroke="#22d3ee" stroke-width="2"/><path d="M168 96 L420 45 L420 132 Z" fill="#22d3ee" fill-opacity="0.16"/><rect x="425" y="60" width="75" height="60" rx="8" fill="#1e293b" stroke="#f43f5e"/><text x="462" y="94" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="10">OBJECT</text></svg>`,
+          hbridge: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">MOSFET H-BRIDGE &amp; ESP32 TELEMETRY DRIVE</text><rect x="65" y="52" width="130" height="62" rx="10" fill="#172554" stroke="#22d3ee"/><text x="130" y="87" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="11">ESP32 PWM</text><line x1="195" y1="83" x2="255" y2="83" stroke="#3b82f6" stroke-width="2.5"/><rect x="255" y="52" width="130" height="62" rx="10" fill="#1e1b4b" stroke="#a855f7"/><text x="320" y="87" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="11">H-BRIDGE / RELAY</text><line x1="385" y1="83" x2="445" y2="83" stroke="#10b981" stroke-width="2.5"/><circle cx="490" cy="83" r="26" fill="#064e3b" stroke="#10b981" stroke-width="2"/><text x="490" y="87" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11">M1/M2</text></svg>`,
+          arm_kin: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">ANALYTICAL 4-DOF ROBOTIC ARM IK GEOMETRY</text><line x1="170" y1="134" x2="275" y2="66" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"/><line x1="275" y1="66" x2="415" y2="86" stroke="#a855f7" stroke-width="8" stroke-linecap="round"/><circle cx="170" cy="134" r="8" fill="#09122e" stroke="#3b82f6" stroke-width="3"/><circle cx="275" cy="66" r="7" fill="#09122e" stroke="#22d3ee" stroke-width="3"/><circle cx="415" cy="86" r="6" fill="#10b981"/><text x="430" y="90" fill="#6ee7b7" font-family="monospace" font-size="11">Target (X, Y, Z)</text></svg>`,
+          plc_ladder: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">CONVEYOR SEAL-IN &amp; REJECT GATE PLC LADDER</text><line x1="50" y1="45" x2="50" y2="140" stroke="#22d3ee" stroke-width="3"/><line x1="550" y1="45" x2="550" y2="140" stroke="#22d3ee" stroke-width="3"/><path d="M50 80 H550 M50 120 H180 V80" stroke="#10b981" stroke-width="2.5" fill="none"/><rect x="85" y="68" width="75" height="22" rx="4" fill="#09122e" stroke="#10b981"/><text x="122" y="83" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">START I0.0</text><rect x="235" y="68" width="90" height="22" rx="4" fill="#09122e" stroke="#f59e0b"/><text x="280" y="83" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">STOP NC</text><circle cx="485" cy="80" r="16" fill="#064e3b" stroke="#10b981" stroke-width="2"/><text x="485" y="84" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">Q0.0</text></svg>`,
+          slam_rover: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">ROS 2 HUMBLE + OPENCV PERCEPTION -&gt; NAV2 -&gt; /cmd_vel</text><rect x="55" y="56" width="130" height="56" rx="10" fill="#172554" stroke="#22d3ee"/><text x="120" y="88" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="10">Camera / LiDAR</text><line x1="185" y1="84" x2="235" y2="84" stroke="#22d3ee" stroke-width="2.5"/><rect x="235" y="56" width="130" height="56" rx="10" fill="#1e1b4b" stroke="#a855f7"/><text x="300" y="88" text-anchor="middle" fill="#e9d5ff" font-family="monospace" font-size="10">Vision + Nav2</text><line x1="365" y1="84" x2="415" y2="84" stroke="#10b981" stroke-width="2.5"/><rect x="415" y="56" width="130" height="56" rx="10" fill="#064e3b" stroke="#10b981"/><text x="480" y="88" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10">DiffDrive (/odom)</text></svg>`,
+          encoder: `<svg viewBox="0 0 600 160" width="100%" style="max-width:600px;"><rect x="2" y="2" width="596" height="156" rx="12" fill="#030714" stroke="#1e3a8a"/><text x="18" y="24" fill="#67e8f9" font-family="monospace" font-size="11" font-weight="700">QUADRATURE ENCODER ODOMETRY DEAD RECKONING</text><path d="M80 72 H140 V45 H220 V72 H300 V45 H380 V72 H510" stroke="#22d3ee" stroke-width="2.5" fill="none"/><path d="M80 116 H180 V90 H260 V116 H340 V90 H420 V116 H510" stroke="#a855f7" stroke-width="2.5" fill="none"/></svg>`
+        };
+        return `<div style="background:#030714;border:1px solid rgba(34,211,238,0.28);border-radius:14px;padding:12px;margin:14px 0;text-align:center;">${diagrams[type] || diagrams.pid_loop}</div>`;
+      }
+
+      let activeDiff = "All";
+
+      async function syncBackendProjects() {
+        try {
+          const res = await fetch(`${API_BASE}/dashboard`);
+          const d = await res.json();
+          if (d.completedProjects) {
+            const s = getDone();
+            d.completedProjects.forEach((slug) => s.add(slug));
+            saveDone(s);
+            renderCards();
+          }
+        } catch {}
+      }
+
+      function renderCards() {
+        const done = getDone();
+        document.getElementById("projCountPill").textContent = `${done.size} / ${DATA.projects.length} Built`;
+        const list = DATA.projects.filter((p) => activeDiff === "All" || p.difficulty === activeDiff);
+        document.getElementById("projCardsMount").innerHTML = list.map((p) => `
+          <article class="module-tile ${p.difficulty === "Beginner" ? "mod-c4" : p.difficulty === "Intermediate" ? "mod-c6" : "mod-c2"}" style="cursor:pointer;" data-open-card="${esc(p.slug)}">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                <span class="pill-dark">${esc(p.difficulty)}</span>
+                ${done.has(p.slug) ? `<span class="pill-dark" style="color:#6ee7b7;">✓ Built</span>` : `<span class="pill-dark">${esc(p.category)}</span>`}
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+                <img src="${esc(p.image)}" alt="${esc(p.title)}" style="width:66px;height:46px;border-radius:8px;object-fit:cover;">
+                <h3 style="font-size:1rem;">${esc(p.title)}</h3>
+              </div>
+              <p style="font-size:0.78rem;color:rgba(241,245,249,0.9);margin-bottom:10px;">${esc(p.desc)}</p>
+            </div>
+            <button class="open-module-glow-btn" data-pslug="${esc(p.slug)}">Open Build, GitHub &amp; Docs →</button>
+          </article>
+        `).join("");
+
+        document.querySelectorAll("[data-pslug]").forEach((b) => {
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const p = DATA.projects.find((x) => x.slug === b.dataset.pslug);
+            if (p) showProject(p);
+          });
+        });
+        document.querySelectorAll("[data-open-card]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const p = DATA.projects.find((x) => x.slug === card.dataset.openCard);
+            if (p) showProject(p);
+          });
+        });
+      }
+
+      function showProject(p) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("slug", p.slug);
+        window.history.replaceState({}, "", url.toString());
+
+        const card = document.getElementById("projViewerCard");
+        card.style.display = "block";
+        const isDone = getDone().has(p.slug);
+        card.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;">
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+              <img src="${esc(p.image)}" alt="${esc(p.title)}" style="width:110px;height:78px;border-radius:14px;object-fit:cover;border:1px solid rgba(34,211,238,0.45);">
+              <div>
+                <span class="pill-dark" style="color:#22d3ee;">${esc(p.difficulty)} • ${esc(p.category)}</span>
+                <h1 style="margin-top:6px;font-size:1.75rem;">${esc(p.title)}</h1>
+                <p style="color:#94a3b8;font-size:0.94rem;margin-top:4px;"><strong>Objective:</strong> ${esc(p.objective)}</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline-cyber"><i class="fa-brands fa-github"></i> GitHub Repo</a>
+              <a href="${esc(p.docsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline-cyber"><i class="fa-solid fa-book"></i> Official Docs</a>
+              <button id="toggleProjDoneBtn" class="btn-glow-primary">${isDone ? "✓ Marked Built (Undo)" : "Mark Project Built"}</button>
+            </div>
+          </div>
+
+          ${diagramSvg(p.diagram)}
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div style="background:rgba(8,14,38,0.88);border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:12px;">
+              <h4 style="color:#22d3ee;margin-bottom:6px;">Bill of Materials (Components)</h4>
+              <ul style="padding-left:18px;font-size:0.84rem;color:#cbd5e1;">
+                ${(p.components || []).map((c) => `<li>${esc(c)}</li>`).join("")}
+              </ul>
+            </div>
+            <div style="background:rgba(8,14,38,0.88);border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:12px;">
+              <h4 style="color:#c4b5fd;margin-bottom:6px;">Step-by-Step Build Instructions</h4>
+              <ol style="padding-left:18px;font-size:0.84rem;color:#cbd5e1;">
+                ${(p.steps || []).map((st) => `<li>${esc(st)}</li>`).join("")}
+              </ol>
+            </div>
+          </div>
+
+          <h4 style="color:#22d3ee;margin-bottom:6px;">Starter Firmware / Control Code</h4>
+          <pre style="background:#030714;border:1px solid rgba(34,211,238,0.28);border-radius:12px;padding:14px;font-family:'Fira Code',monospace;font-size:0.82rem;color:#a5f3fc;overflow:auto;margin-bottom:12px;">${esc(p.code)}</pre>
+
+          <div style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);margin-bottom:12px;">
+            <strong style="color:#6ee7b7;">Expected Verification Outcome:</strong>
+            <span style="font-size:0.88rem;color:#ecfdf5;">${esc(p.expected)}</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <strong style="color:#fbbf24;font-size:0.84rem;">Verified Online References:</strong>
+            ${(p.refs || []).map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="btn-outline-cyber">${esc(r.label)} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`).join("")}
+          </div>
+        `;
+
+        document.getElementById("toggleProjDoneBtn").addEventListener("click", async () => {
+          const s = getDone();
+          const completedNow = !s.has(p.slug);
+          if (completedNow) s.add(p.slug); else s.delete(p.slug);
+          saveDone(s);
+
+          try {
+            const token = localStorage.getItem("token") || localStorage.getItem("access_token") || "";
+            await fetch(`${API_BASE}/project/submit`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+              body: JSON.stringify({ slug: p.slug, github_url: p.githubUrl || "", completed: completedNow })
+            });
+          } catch {}
+
+          showToast(completedNow ? `Saved "${p.title}" to MySQL!` : "Project unmarked.");
+          showProject(p);
+          renderCards();
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-diff]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-diff]").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeDiff = b.dataset.diff;
+          renderCards();
+        });
+      });
+
+      renderCards();
+      syncBackendProjects();
+      const slug = new URLSearchParams(window.location.search).get("slug");
+      const target = slug ? DATA.projects.find((p) => p.slug === slug) : DATA.projects[0];
+      if (target) showProject(target);
+    })();
+  </script>
+</body>
+</html>

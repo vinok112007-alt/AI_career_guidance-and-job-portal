@@ -1,0 +1,3723 @@
+/* =========================================================
+   GIT & GITHUB
+   PAGE CSS
+========================================================= */
+
+:root {
+
+    --git-primary: #f97316;
+    --git-secondary: #fb923c;
+    --git-purple: #8b5cf6;
+    --git-blue: #38bdf8;
+
+    --git-bg: #070b16;
+
+    --git-card:
+        rgba(12, 18, 40, 0.78);
+
+    --git-border:
+        rgba(249, 115, 22, 0.18);
+
+    --git-text: #f8fafc;
+
+    --git-muted: #94a3b8;
+
+    --git-success: #22c55e;
+
+    --git-danger: #ef4444;
+
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+body {
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(249, 115, 22, 0.08),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(139, 92, 246, 0.09),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(56, 189, 248, 0.06),
+            transparent 30%
+        ),
+
+        var(--git-bg);
+
+    color:
+        var(--git-text);
+
+    overflow-x:
+        hidden;
+
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+#gitParticles {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    z-index:
+        -5;
+
+    pointer-events:
+        none;
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.git-grid {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        -6;
+
+    pointer-events:
+        none;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        55px 55px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 90%
+        );
+
+    animation:
+        gridMove 20s linear infinite;
+
+}
+
+
+@keyframes gridMove {
+
+    from {
+        transform:
+            translateY(0);
+    }
+
+    to {
+        transform:
+            translateY(55px);
+    }
+
+}
+
+
+/* =========================================================
+   FLOATING ICONS
+========================================================= */
+
+.floating-git-elements {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        -2;
+
+    pointer-events:
+        none;
+
+}
+
+
+.float-icon {
+
+    position:
+        absolute;
+
+    width:
+        58px;
+
+    height:
+        58px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        18px;
+
+    color:
+        rgba(255,255,255,0.5);
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    backdrop-filter:
+        blur(8px);
+
+    box-shadow:
+        0 0 25px
+        rgba(249,115,22,0.06);
+
+    animation:
+        floatingGit 8s ease-in-out infinite;
+
+}
+
+
+.icon-1 {
+    top: 18%;
+    left: 4%;
+}
+
+
+.icon-2 {
+    top: 36%;
+    right: 5%;
+    animation-delay: 1.5s;
+}
+
+
+.icon-3 {
+    top: 65%;
+    left: 7%;
+    animation-delay: 3s;
+}
+
+
+.icon-4 {
+    top: 78%;
+    right: 9%;
+    animation-delay: 4.5s;
+}
+
+
+.icon-5 {
+    top: 52%;
+    right: 17%;
+    animation-delay: 2s;
+}
+
+
+.icon-6 {
+    top: 14%;
+    right: 20%;
+    animation-delay: 5s;
+}
+
+
+@keyframes floatingGit {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-25px)
+            rotate(6deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   GLOW
+========================================================= */
+
+.git-glow {
+
+    position:
+        fixed;
+
+    width:
+        400px;
+
+    height:
+        400px;
+
+    border-radius:
+        50%;
+
+    filter:
+        blur(100px);
+
+    opacity:
+        0.12;
+
+    z-index:
+        -4;
+
+    pointer-events:
+        none;
+
+    animation:
+        glowFloat 10s ease-in-out infinite;
+
+}
+
+
+.glow-one {
+
+    top:
+        10%;
+
+    left:
+        -150px;
+
+    background:
+        var(--git-primary);
+
+}
+
+
+.glow-two {
+
+    right:
+        -150px;
+
+    top:
+        40%;
+
+    background:
+        var(--git-purple);
+
+    animation-delay:
+        2s;
+
+}
+
+
+.glow-three {
+
+    bottom:
+        -180px;
+
+    left:
+        35%;
+
+    background:
+        var(--git-blue);
+
+    animation-delay:
+        4s;
+
+}
+
+
+@keyframes glowFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translate(0,0);
+
+    }
+
+    50% {
+
+        transform:
+            translate(40px,-30px);
+
+    }
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.learning-nav {
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        1000;
+
+    width:
+        100%;
+
+    min-height:
+        76px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        30px;
+
+    padding:
+        12px 4%;
+
+    box-sizing:
+        border-box;
+
+    background:
+        rgba(7,11,22,0.88);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    backdrop-filter:
+        blur(20px);
+
+}
+
+
+/* =========================================================
+   NAV LEFT
+========================================================= */
+
+.learning-nav .nav-left {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        22px;
+
+    min-width:
+        0;
+
+    flex:
+        1;
+
+}
+
+
+.learning-nav .back-button {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        9px;
+
+    flex-shrink:
+        0;
+
+    padding:
+        10px 16px;
+
+    border-radius:
+        11px;
+
+    text-decoration:
+        none;
+
+    white-space:
+        nowrap;
+
+    color:
+        #cbd5e1;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    font-family:
+        "Poppins", sans-serif;
+
+    font-size:
+        12px;
+
+    font-weight:
+        500;
+
+    transition:
+        all 0.3s ease;
+
+}
+
+
+.learning-nav .back-button:hover {
+
+    color:
+        var(--git-primary);
+
+    border-color:
+        rgba(249,115,22,0.3);
+
+    background:
+        rgba(249,115,22,0.06);
+
+    transform:
+        translateX(-3px);
+
+}
+
+
+/* =========================================================
+   PAGE TITLE
+========================================================= */
+
+.learning-nav .page-title {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    min-width:
+        0;
+
+    flex:
+        1;
+
+}
+
+
+.learning-nav .page-title-icon {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+    color:
+        white;
+
+    box-shadow:
+        0 0 25px
+        rgba(249,115,22,0.25);
+
+}
+
+
+.learning-nav .page-title > div:last-child {
+
+    min-width:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+}
+
+
+.learning-nav .page-title span {
+
+    display:
+        block;
+
+    margin-bottom:
+        2px;
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        1.8px;
+
+}
+
+
+.learning-nav .page-title strong {
+
+    display:
+        block;
+
+    color:
+        #f8fafc;
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+
+    white-space:
+        nowrap;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.learning-nav .nav-progress {
+
+    width:
+        190px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        7px;
+
+}
+
+
+.learning-nav .nav-progress > span {
+
+    display:
+        block;
+
+    text-align:
+        right;
+
+    color:
+        #94a3b8;
+
+    font-size:
+        10px;
+
+}
+
+
+.progress-track {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        6px;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+}
+
+
+.progress-fill {
+
+    width:
+        0%;
+
+    height:
+        100%;
+
+    border-radius:
+        inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+    box-shadow:
+        0 0 15px
+        rgba(249,115,22,0.35);
+
+    transition:
+        width 0.6s ease;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.git-hero {
+
+    max-width:
+        1250px;
+
+    margin:
+        0 auto;
+
+    padding:
+        90px 30px 70px;
+
+    text-align:
+        center;
+
+}
+
+
+.hero-git-badge {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        10px 18px;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(249,115,22,0.08);
+
+    border:
+        1px solid
+        rgba(249,115,22,0.25);
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        1.5px;
+
+    margin-bottom:
+        25px;
+
+    animation:
+        gitBadgePulse 3s ease-in-out infinite;
+
+}
+
+
+@keyframes gitBadgePulse {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 0 0
+            rgba(249,115,22,0);
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 30px
+            rgba(249,115,22,0.12);
+
+    }
+
+}
+
+
+.hero-kicker {
+
+    display:
+        block;
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        13px;
+
+    letter-spacing:
+        3px;
+
+    margin-bottom:
+        15px;
+
+}
+
+
+.git-hero h1 {
+
+    margin:
+        0;
+
+    font-size:
+        clamp(42px,7vw,78px);
+
+    line-height:
+        1.05;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        -3px;
+
+}
+
+
+.git-hero h1 span {
+
+    color:
+        var(--git-primary);
+
+    text-shadow:
+        0 0 30px
+        rgba(249,115,22,0.35);
+
+}
+
+
+.git-hero p {
+
+    max-width:
+        800px;
+
+    margin:
+        28px auto 0;
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        16px;
+
+    line-height:
+        1.8;
+
+}
+
+
+/* =========================================================
+   HERO STATS
+========================================================= */
+
+.git-hero-stats {
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        18px;
+
+    margin-top:
+        45px;
+
+}
+
+
+.git-stat {
+
+    min-width:
+        155px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        14px;
+
+    padding:
+        18px 22px;
+
+    text-align:
+        left;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    border-radius:
+        18px;
+
+    backdrop-filter:
+        blur(15px);
+
+    transition:
+        0.35s ease;
+
+}
+
+
+.git-stat:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(249,115,22,0.3);
+
+}
+
+
+.git-stat > i {
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        22px;
+
+}
+
+
+.git-stat strong {
+
+    display:
+        block;
+
+    font-size:
+        22px;
+
+}
+
+
+.git-stat span {
+
+    display:
+        block;
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        12px;
+
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.git-learning-layout {
+
+    width:
+        min(1400px,94%);
+
+    margin:
+        0 auto;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        310px minmax(0,1fr);
+
+    gap:
+        35px;
+
+    align-items:
+        start;
+
+}
+
+
+.git-sidebar {
+
+    position:
+        sticky;
+
+    top:
+        100px;
+
+    padding:
+        25px;
+
+    background:
+        rgba(8,14,32,0.75);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    border-radius:
+        25px;
+
+    backdrop-filter:
+        blur(18px);
+
+}
+
+
+.sidebar-label {
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        2px;
+
+    font-weight:
+        700;
+
+}
+
+
+.sidebar-header h3 {
+
+    margin:
+        8px 0 25px;
+
+    font-size:
+        19px;
+
+}
+
+
+.lesson-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        10px;
+
+}
+
+
+.lesson-item {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        13px;
+
+    padding:
+        13px;
+
+    border-radius:
+        15px;
+
+    cursor:
+        pointer;
+
+    border:
+        1px solid transparent;
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.lesson-item:hover {
+
+    background:
+        rgba(249,115,22,0.05);
+
+    border-color:
+        rgba(249,115,22,0.12);
+
+    transform:
+        translateX(5px);
+
+}
+
+
+.lesson-item.active {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(249,115,22,0.1),
+            rgba(139,92,246,0.08)
+        );
+
+    border-color:
+        rgba(249,115,22,0.25);
+
+}
+
+
+.lesson-number {
+
+    flex-shrink:
+        0;
+
+    width:
+        36px;
+
+    height:
+        36px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        12px;
+
+    background:
+        rgba(255,255,255,0.05);
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+}
+
+
+.lesson-item.active .lesson-number {
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+    color:
+        white;
+
+}
+
+
+.lesson-info strong {
+
+    display:
+        block;
+
+    font-size:
+        13px;
+
+}
+
+
+.lesson-info span {
+
+    display:
+        block;
+
+    margin-top:
+        3px;
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        10px;
+
+}
+
+
+.lesson-check {
+
+    margin-left:
+        auto;
+
+    color:
+        var(--git-success);
+
+    opacity:
+        0;
+
+}
+
+
+.lesson-item.completed .lesson-check {
+
+    opacity:
+        1;
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.git-content {
+
+    min-width:
+        0;
+
+}
+
+
+.git-section {
+
+    margin-bottom:
+        70px;
+
+}
+
+
+.section-kicker {
+
+    display:
+        inline-block;
+
+    margin-bottom:
+        12px;
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+.git-section h2 {
+
+    margin:
+        0 0 15px;
+
+    font-size:
+        clamp(28px,4vw,42px);
+
+    letter-spacing:
+        -1px;
+
+}
+
+
+.section-description {
+
+    color:
+        var(--git-muted);
+
+    line-height:
+        1.8;
+
+    max-width:
+        800px;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+/* =========================================================
+   OVERVIEW
+========================================================= */
+
+.overview-card {
+
+    padding:
+        30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(249,115,22,0.07),
+            rgba(139,92,246,0.05)
+        );
+
+    border:
+        1px solid
+        var(--git-border);
+
+    border-radius:
+        25px;
+
+    line-height:
+        1.9;
+
+    color:
+        #cbd5e1;
+
+}
+
+
+.overview-card strong {
+
+    color:
+        var(--git-primary);
+
+}
+
+
+/* =========================================================
+   CONCEPT GRID
+========================================================= */
+
+.git-concept-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:
+        18px;
+
+}
+
+
+.git-concept-card {
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    padding:
+        25px;
+
+    min-height:
+        220px;
+
+    border-radius:
+        22px;
+
+    background:
+        rgba(10,17,38,0.78);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    backdrop-filter:
+        blur(15px);
+
+    transition:
+        0.4s ease;
+
+}
+
+
+.git-concept-card::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        150px;
+
+    height:
+        150px;
+
+    top:
+        -80px;
+
+    right:
+        -80px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(249,115,22,0.12);
+
+    filter:
+        blur(35px);
+
+}
+
+
+.git-concept-card:hover {
+
+    transform:
+        translateY(-10px);
+
+    border-color:
+        rgba(249,115,22,0.3);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,0.25);
+
+}
+
+
+.concept-icon {
+
+    width:
+        52px;
+
+    height:
+        52px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        15px;
+
+    background:
+        rgba(249,115,22,0.08);
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        21px;
+
+    margin-bottom:
+        18px;
+
+}
+
+
+.git-concept-card h3 {
+
+    margin:
+        0 0 10px;
+
+    font-size:
+        18px;
+
+}
+
+
+.git-concept-card p {
+
+    color:
+        var(--git-muted);
+
+    line-height:
+        1.7;
+
+    font-size:
+        13px;
+
+    margin-bottom:
+        20px;
+
+}
+
+
+/* =========================================================
+   NOTES BUTTON
+========================================================= */
+
+.open-notes-btn {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        9px;
+
+    border:
+        none;
+
+    padding:
+        10px 15px;
+
+    border-radius:
+        10px;
+
+    cursor:
+        pointer;
+
+    font-family:
+        inherit;
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    color:
+        white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.open-notes-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(249,115,22,0.2);
+
+}
+
+
+/* =========================================================
+   COMMAND GRID
+========================================================= */
+
+.git-command-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap:
+        15px;
+
+}
+
+
+.command-card {
+
+    padding:
+        20px;
+
+    border-radius:
+        18px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    transition:
+        0.35s ease;
+
+}
+
+
+.command-card:hover {
+
+    transform:
+        translateY(-6px);
+
+    border-color:
+        rgba(249,115,22,0.25);
+
+}
+
+
+.command-icon {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    margin-bottom:
+        14px;
+
+    border-radius:
+        12px;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.08);
+
+}
+
+
+.command-card code {
+
+    display:
+        block;
+
+    padding:
+        10px;
+
+    border-radius:
+        9px;
+
+    overflow-x:
+        auto;
+
+    background:
+        #050810;
+
+    color:
+        #fed7aa;
+
+    font-size:
+        12px;
+
+}
+
+
+.command-card p {
+
+    min-height:
+        42px;
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        12px;
+
+    line-height:
+        1.6;
+
+}
+
+
+.copy-command-btn {
+
+    width:
+        100%;
+
+    padding:
+        9px;
+
+    border-radius:
+        9px;
+
+    cursor:
+        pointer;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.06);
+
+    border:
+        1px solid
+        rgba(249,115,22,0.16);
+
+    font-family:
+        inherit;
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.copy-command-btn:hover {
+
+    background:
+        rgba(249,115,22,0.14);
+
+}
+
+
+/* =========================================================
+   CODE CARD
+========================================================= */
+
+.code-card {
+
+    overflow:
+        hidden;
+
+    border-radius:
+        22px;
+
+    border:
+        1px solid
+        rgba(249,115,22,0.12);
+
+    background:
+        #070b17;
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,0.25);
+
+}
+
+
+.code-header {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        14px 18px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.06);
+
+}
+
+
+.code-title {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+}
+
+
+.code-dot {
+
+    width:
+        9px;
+
+    height:
+        9px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(255,255,255,0.2);
+
+}
+
+
+.file-name {
+
+    margin-left:
+        8px;
+
+    color:
+        #94a3b8;
+
+    font-size:
+        12px;
+
+}
+
+
+.copy-code-btn {
+
+    border:
+        none;
+
+    background:
+        rgba(249,115,22,0.08);
+
+    color:
+        var(--git-primary);
+
+    border:
+        1px solid
+        rgba(249,115,22,0.15);
+
+    padding:
+        8px 12px;
+
+    border-radius:
+        9px;
+
+    cursor:
+        pointer;
+
+    font-family:
+        inherit;
+
+    font-size:
+        11px;
+
+}
+
+
+.code-card pre {
+
+    margin:
+        0;
+
+    padding:
+        25px;
+
+    overflow-x:
+        auto;
+
+    color:
+        #dbeafe;
+
+    font-family:
+        "Courier New",monospace;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.8;
+
+}
+
+
+/* =========================================================
+   CODE NOTE
+========================================================= */
+
+.code-note {
+
+    display:
+        flex;
+
+    gap:
+        15px;
+
+    margin-top:
+        18px;
+
+    padding:
+        20px;
+
+    border-radius:
+        17px;
+
+    background:
+        rgba(245,158,11,0.06);
+
+    border:
+        1px solid
+        rgba(245,158,11,0.15);
+
+    color:
+        #cbd5e1;
+
+    line-height:
+        1.7;
+
+    font-size:
+        13px;
+
+}
+
+
+.code-note > i {
+
+    color:
+        #f59e0b;
+
+}
+
+
+/* =========================================================
+   STEPS
+========================================================= */
+
+.git-steps {
+
+    display:
+        grid;
+
+    gap:
+        15px;
+
+}
+
+
+.git-step {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    gap:
+        18px;
+
+    padding:
+        23px;
+
+    border-radius:
+        20px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    transition:
+        0.35s ease;
+
+}
+
+
+.git-step:hover {
+
+    transform:
+        translateX(8px);
+
+    border-color:
+        rgba(249,115,22,0.25);
+
+}
+
+
+.step-number {
+
+    flex-shrink:
+        0;
+
+    width:
+        45px;
+
+    height:
+        45px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(249,115,22,0.18),
+            rgba(139,92,246,0.18)
+        );
+
+    color:
+        var(--git-primary);
+
+    font-weight:
+        800;
+
+}
+
+
+.git-step h3 {
+
+    margin:
+        0 0 7px;
+
+    font-size:
+        16px;
+
+}
+
+
+.git-step p {
+
+    margin:
+        0;
+
+    color:
+        var(--git-muted);
+
+    line-height:
+        1.7;
+
+    font-size:
+        13px;
+
+}
+
+
+/* =========================================================
+   RESOURCES
+========================================================= */
+
+.git-resources-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:
+        18px;
+
+}
+
+
+.resource-box {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    min-height:
+        235px;
+
+    padding:
+        25px;
+
+    border-radius:
+        22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(14,23,48,0.9),
+            rgba(8,13,30,0.9)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    overflow:
+        hidden;
+
+    transition:
+        0.4s ease;
+
+}
+
+
+.resource-box:hover {
+
+    transform:
+        translateY(-9px);
+
+    border-color:
+        rgba(249,115,22,0.25);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,0.25);
+
+}
+
+
+.resource-top {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        14px;
+
+    margin-bottom:
+        15px;
+
+}
+
+
+.resource-icon {
+
+    width:
+        50px;
+
+    height:
+        50px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        15px;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.08);
+
+    font-size:
+        21px;
+
+}
+
+
+.resource-box h3 {
+
+    margin:
+        0;
+
+    font-size:
+        17px;
+
+}
+
+
+.resource-type {
+
+    display:
+        block;
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        10px;
+
+    letter-spacing:
+        1px;
+
+    margin-top:
+        4px;
+
+}
+
+
+.resource-box p {
+
+    color:
+        var(--git-muted);
+
+    font-size:
+        13px;
+
+    line-height:
+        1.7;
+
+    flex:
+        1;
+
+}
+
+
+.open-resource-btn {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        8px;
+
+    width:
+        100%;
+
+    padding:
+        12px 16px;
+
+    border-radius:
+        11px;
+
+    text-decoration:
+        none;
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.07);
+
+    border:
+        1px solid
+        rgba(249,115,22,0.18);
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.open-resource-btn:hover {
+
+    color:
+        white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.git-quiz-container {
+
+    display:
+        grid;
+
+    gap:
+        18px;
+
+}
+
+
+.quiz-question {
+
+    padding:
+        24px;
+
+    border-radius:
+        20px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+}
+
+
+.quiz-question h3 {
+
+    margin:
+        0 0 18px;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.6;
+
+}
+
+
+.quiz-options {
+
+    display:
+        grid;
+
+    gap:
+        10px;
+
+}
+
+
+.quiz-option {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        13px 15px;
+
+    border-radius:
+        12px;
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.06);
+
+    cursor:
+        pointer;
+
+    color:
+        #cbd5e1;
+
+    font-size:
+        13px;
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.quiz-option:hover {
+
+    border-color:
+        rgba(249,115,22,0.25);
+
+    background:
+        rgba(249,115,22,0.04);
+
+}
+
+
+.quiz-option input {
+
+    accent-color:
+        var(--git-primary);
+
+}
+
+
+.submit-quiz-btn,
+.assignment-complete-btn,
+.complete-module-btn {
+
+    border:
+        none;
+
+    cursor:
+        pointer;
+
+    font-family:
+        inherit;
+
+    font-weight:
+        600;
+
+    transition:
+        0.35s ease;
+
+}
+
+
+.submit-quiz-btn {
+
+    margin-top:
+        22px;
+
+    padding:
+        13px 22px;
+
+    border-radius:
+        12px;
+
+    color:
+        white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+}
+
+
+.submit-quiz-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(249,115,22,0.18);
+
+}
+
+
+.quiz-result {
+
+    margin-top:
+        20px;
+
+}
+
+
+.quiz-result-card {
+
+    padding:
+        25px;
+
+    border-radius:
+        18px;
+
+    text-align:
+        center;
+
+    background:
+        rgba(34,197,94,0.06);
+
+    border:
+        1px solid
+        rgba(34,197,94,0.18);
+
+}
+
+
+.quiz-result-card strong {
+
+    display:
+        block;
+
+    font-size:
+        35px;
+
+    color:
+        var(--git-success);
+
+    margin-bottom:
+        7px;
+
+}
+
+
+/* =========================================================
+   ASSIGNMENT
+========================================================= */
+
+.assignment-card {
+
+    display:
+        flex;
+
+    gap:
+        25px;
+
+    padding:
+        30px;
+
+    border-radius:
+        25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,0.08),
+            rgba(249,115,22,0.05)
+        );
+
+    border:
+        1px solid
+        rgba(139,92,246,0.18);
+
+}
+
+
+.assignment-icon {
+
+    width:
+        65px;
+
+    height:
+        65px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        18px;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.08);
+
+    font-size:
+        27px;
+
+}
+
+
+.assignment-content h3 {
+
+    margin:
+        8px 0 8px;
+
+    font-size:
+        23px;
+
+}
+
+
+.assignment-level {
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+.assignment-content > p {
+
+    color:
+        var(--git-muted);
+
+    line-height:
+        1.7;
+
+}
+
+
+.assignment-tasks {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:
+        10px;
+
+    margin:
+        22px 0;
+
+}
+
+
+.assignment-tasks div {
+
+    color:
+        #cbd5e1;
+
+    font-size:
+        12px;
+
+}
+
+
+.assignment-tasks i {
+
+    color:
+        var(--git-success);
+
+    margin-right:
+        7px;
+
+}
+
+
+.assignment-complete-btn {
+
+    padding:
+        11px 17px;
+
+    border-radius:
+        10px;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.07);
+
+    border:
+        1px solid
+        rgba(249,115,22,0.18);
+
+}
+
+
+.assignment-complete-btn:hover {
+
+    background:
+        rgba(249,115,22,0.14);
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.assignment-done {
+
+    color:
+        #22c55e !important;
+
+    border-color:
+        rgba(34,197,94,0.25) !important;
+
+}
+
+
+/* =========================================================
+   COMPLETION
+========================================================= */
+
+.completion-section {
+
+    padding:
+        60px 30px;
+
+    text-align:
+        center;
+
+    border-radius:
+        30px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(249,115,22,0.1),
+            transparent 60%
+        );
+
+    border:
+        1px solid
+        rgba(249,115,22,0.12);
+
+}
+
+
+.completion-icon {
+
+    width:
+        85px;
+
+    height:
+        85px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    margin:
+        0 auto 20px;
+
+    border-radius:
+        25px;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.08);
+
+    font-size:
+        35px;
+
+    animation:
+        gitIconPulse 2.5s ease-in-out infinite;
+
+}
+
+
+@keyframes gitIconPulse {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.08);
+
+    }
+
+}
+
+
+.completion-section h2 {
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.completion-section p {
+
+    color:
+        var(--git-muted);
+
+    margin-bottom:
+        25px;
+
+}
+
+
+.complete-module-btn {
+
+    padding:
+        14px 23px;
+
+    border-radius:
+        12px;
+
+    color:
+        white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--git-primary),
+            var(--git-secondary)
+        );
+
+}
+
+
+.complete-module-btn:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(249,115,22,0.18);
+
+}
+
+
+/* =========================================================
+   NAVIGATION BUTTONS
+========================================================= */
+
+.module-navigation {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    gap:
+        15px;
+
+    margin:
+        40px 0 80px;
+
+}
+
+
+.module-nav-btn {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        13px 18px;
+
+    border-radius:
+        12px;
+
+    text-decoration:
+        none;
+
+    color:
+        #cbd5e1;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.module-nav-btn:hover {
+
+    color:
+        var(--git-primary);
+
+    border-color:
+        rgba(249,115,22,0.2);
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+/* =========================================================
+   NOTES MODAL
+========================================================= */
+
+.git-notes-modal {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        9999;
+
+    display:
+        none;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        25px;
+
+}
+
+
+.git-notes-modal.active {
+
+    display:
+        flex;
+
+    animation:
+        modalFadeIn 0.25s ease;
+
+}
+
+
+.notes-overlay {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    background:
+        rgba(0,0,0,0.72);
+
+    backdrop-filter:
+        blur(12px);
+
+}
+
+
+.notes-modal-content {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    width:
+        min(850px,100%);
+
+    max-height:
+        85vh;
+
+    overflow-y:
+        auto;
+
+    padding:
+        35px;
+
+    border-radius:
+        28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c142b,
+            #070b19
+        );
+
+    border:
+        1px solid
+        rgba(249,115,22,0.2);
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.5);
+
+    animation:
+        notesPop 0.4s
+        cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+.notes-close {
+
+    position:
+        absolute;
+
+    top:
+        18px;
+
+    right:
+        18px;
+
+    width:
+        38px;
+
+    height:
+        38px;
+
+    border:
+        none;
+
+    border-radius:
+        10px;
+
+    cursor:
+        pointer;
+
+    color:
+        #cbd5e1;
+
+    background:
+        rgba(255,255,255,0.05);
+
+}
+
+
+.notes-close:hover {
+
+    color:
+        white;
+
+    background:
+        rgba(239,68,68,0.15);
+
+    transform:
+        rotate(90deg);
+
+}
+
+
+.notes-modal-icon {
+
+    width:
+        58px;
+
+    height:
+        58px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        17px;
+
+    color:
+        var(--git-primary);
+
+    background:
+        rgba(249,115,22,0.08);
+
+    font-size:
+        24px;
+
+    margin-bottom:
+        18px;
+
+}
+
+
+.modal-label {
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        2px;
+
+}
+
+
+.notes-modal-content h2 {
+
+    margin:
+        8px 0 25px;
+
+    font-size:
+        30px;
+
+}
+
+
+.notes-content {
+
+    color:
+        #cbd5e1;
+
+    line-height:
+        1.85;
+
+    font-size:
+        14px;
+
+}
+
+
+.notes-content h3 {
+
+    margin:
+        25px 0 10px;
+
+    color:
+        var(--git-primary);
+
+    font-size:
+        18px;
+
+}
+
+
+.notes-content h4 {
+
+    margin:
+        20px 0 8px;
+
+    color:
+        #e2e8f0;
+
+}
+
+
+.notes-content ul {
+
+    padding-left:
+        20px;
+
+}
+
+
+.notes-content li {
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.notes-content .note-highlight {
+
+    padding:
+        15px;
+
+    margin:
+        18px 0;
+
+    border-radius:
+        13px;
+
+    background:
+        rgba(249,115,22,0.05);
+
+    border-left:
+        3px solid
+        var(--git-primary);
+
+}
+
+
+.notes-code {
+
+    padding:
+        15px;
+
+    overflow-x:
+        auto;
+
+    border-radius:
+        12px;
+
+    background:
+        #050810;
+
+    color:
+        #fed7aa;
+
+    border:
+        1px solid
+        rgba(249,115,22,0.12);
+
+    font-family:
+        "Courier New",
+        monospace;
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.git-toast {
+
+    position:
+        fixed;
+
+    right:
+        25px;
+
+    bottom:
+        25px;
+
+    z-index:
+        10000;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        14px 18px;
+
+    border-radius:
+        13px;
+
+    background:
+        rgba(8,15,30,0.95);
+
+    border:
+        1px solid
+        rgba(34,197,94,0.25);
+
+    color:
+        #e2e8f0;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,0.3);
+
+    transform:
+        translateY(100px);
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    transition:
+        0.4s ease;
+
+}
+
+
+.git-toast.show {
+
+    transform:
+        translateY(0);
+
+    opacity:
+        1;
+
+}
+
+
+.git-toast i {
+
+    color:
+        var(--git-success);
+
+}
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal {
+
+    opacity:
+        0;
+
+    transform:
+        translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+
+
+.reveal.visible {
+
+    opacity:
+        1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================================
+   MODAL ANIMATIONS
+========================================================= */
+
+@keyframes modalFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes notesPop {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(30px)
+            scale(0.94);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width:1050px) {
+
+    .git-learning-layout {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .git-sidebar {
+
+        position:
+            relative;
+
+        top:
+            auto;
+
+    }
+
+
+    .lesson-list {
+
+        display:
+            grid;
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    .git-command-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:700px) {
+
+    .git-hero {
+
+        padding:
+            60px 20px;
+
+    }
+
+
+    .git-hero h1 {
+
+        letter-spacing:
+            -2px;
+
+    }
+
+
+    .git-hero-stats {
+
+        display:
+            grid;
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    .git-stat {
+
+        min-width:
+            0;
+
+    }
+
+
+    .git-concept-grid,
+    .git-resources-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .git-command-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .lesson-list {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .assignment-card {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .assignment-tasks {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .module-navigation {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .notes-modal-content {
+
+        padding:
+            25px;
+
+        max-height:
+            90vh;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE NAV
+========================================================= */
+
+@media (max-width:650px) {
+
+    .learning-nav {
+
+        min-height:
+            auto;
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+
+        gap:
+            12px;
+
+        padding:
+            12px 16px;
+
+    }
+
+
+    .learning-nav .nav-left {
+
+        width:
+            100%;
+
+        gap:
+            12px;
+
+    }
+
+
+    .learning-nav .back-button {
+
+        padding:
+            8px 11px;
+
+        font-size:
+            10px;
+
+    }
+
+
+    .learning-nav .page-title {
+
+        gap:
+            9px;
+
+    }
+
+
+    .learning-nav .page-title-icon {
+
+        width:
+            36px;
+
+        height:
+            36px;
+
+        border-radius:
+            10px;
+
+        font-size:
+            13px;
+
+    }
+
+
+    .learning-nav .page-title strong {
+
+        max-width:
+            190px;
+
+        font-size:
+            11px;
+
+    }
+
+
+    .learning-nav .nav-progress {
+
+        width:
+            100%;
+
+    }
+
+
+    .learning-nav .nav-progress > span {
+
+        text-align:
+            left;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width:430px) {
+
+    .git-hero-stats {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .git-stat {
+
+        width:
+            100%;
+
+    }
+
+
+    .learning-nav .page-title strong {
+
+        max-width:
+            145px;
+
+    }
+
+}

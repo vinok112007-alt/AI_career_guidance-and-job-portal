@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>Interview Nexus | Quick Interview Questions (52 Weeks)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-deep: #040717;
+      --bg-sidebar: linear-gradient(180deg, rgba(10, 14, 42, 0.96) 0%, rgba(7, 10, 32, 0.98) 100%);
+      --bg-card: rgba(11, 16, 44, 0.82);
+      --border-soft: rgba(99, 102, 241, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body.light-mode {
+      --bg-deep: #eef2ff;
+      --bg-sidebar: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --border-soft: rgba(99, 102, 241, 0.25);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body[data-wk-theme="cyber"] {
+      --bg-deep: #020b1a;
+      --bg-sidebar: linear-gradient(180deg, rgba(4, 18, 42, 0.96) 0%, rgba(2, 10, 26, 0.98) 100%);
+      --bg-card: rgba(6, 22, 50, 0.84);
+      --border-soft: rgba(34, 211, 238, 0.35);
+      background:
+        radial-gradient(ellipse 70% 45% at 72% 14%, rgba(6, 182, 212, 0.28), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 20% 22%, rgba(59, 130, 246, 0.28), transparent 65%),
+        var(--bg-deep);
+    }
+
+    body[data-wk-theme="emerald"] {
+      --bg-deep: #021410;
+      --bg-sidebar: linear-gradient(180deg, rgba(4, 28, 22, 0.96) 0%, rgba(2, 16, 12, 0.98) 100%);
+      --bg-card: rgba(5, 32, 24, 0.84);
+      --border-soft: rgba(52, 211, 153, 0.35);
+      background:
+        radial-gradient(ellipse 70% 45% at 72% 14%, rgba(16, 185, 129, 0.28), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 20% 22%, rgba(6, 182, 212, 0.22), transparent 65%),
+        var(--bg-deep);
+    }
+
+    body[data-wk-theme="sunset"] {
+      --bg-deep: #15071b;
+      --bg-sidebar: linear-gradient(180deg, rgba(32, 10, 42, 0.96) 0%, rgba(20, 6, 26, 0.98) 100%);
+      --bg-card: rgba(34, 12, 44, 0.84);
+      --border-soft: rgba(244, 114, 182, 0.36);
+      background:
+        radial-gradient(ellipse 70% 45% at 72% 14%, rgba(245, 158, 11, 0.25), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 20% 22%, rgba(236, 72, 153, 0.28), transparent 65%),
+        var(--bg-deep);
+    }
+
+    /* Animated Theme Ripple & Glowing Buttons */
+    @keyframes nexusGlowPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.55), 0 0 26px rgba(139, 92, 246, 0.38); }
+      50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.88), 0 0 38px rgba(236, 72, 153, 0.55); }
+    }
+
+    @keyframes btnShimmerSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      55%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes themeWaveFlash {
+      0% { transform: scale(0); opacity: 0.55; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+
+    .theme-ripple-wave {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      margin: -300px 0 0 -300px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(168, 85, 247, 0.25), transparent 70%);
+      animation: themeWaveFlash 0.75s ease-out forwards;
+    }
+
+    .theme-swatch-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(12, 18, 46, 0.88);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.25);
+    }
+
+    .theme-dot-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .theme-dot-btn:hover, .theme-dot-btn.active {
+      transform: scale(1.22);
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(ellipse 68% 42% at 68% 12%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 24% 18%, rgba(124, 58, 237, 0.25), transparent 65%),
+        radial-gradient(ellipse 75% 45% at 55% 88%, rgba(37, 99, 235, 0.16), transparent 70%),
+        var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Cosmic horizon arcs */
+    .cosmic-bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1000px 260px at 56% 35%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(750px 160px at 56% 36%, rgba(168, 85, 247, 0.16), transparent 72%);
+    }
+
+    #wkParticlesCanvas, #wkConfettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #wkParticlesCanvas { z-index: 1; }
+    #wkConfettiCanvas { z-index: 99999; }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sidebar */
+    .nexus-sidebar {
+      width: 224px;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid rgba(99, 102, 241, 0.25);
+      box-shadow: 6px 0 32px rgba(2, 6, 23, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px 18px;
+      z-index: 30;
+    }
+
+    .nexus-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 8px 18px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 14px;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+    }
+
+    .nexus-brand span {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .nexus-brand small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #7dd3fc;
+    }
+
+    .side-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .side-nav li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .side-nav li i { width: 18px; text-align: center; font-size: 14px; }
+
+    .side-nav li:hover {
+      background: rgba(99, 102, 241, 0.16);
+      color: #fff;
+    }
+
+    .side-nav li.active {
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45);
+    }
+
+    .side-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .trophy-card {
+      padding: 16px 12px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.28), rgba(15, 23, 56, 0.9));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.45);
+    }
+
+    .trophy-orb {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.3), rgba(245, 158, 11, 0.08));
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.6));
+    }
+
+    .trophy-card h4 { color: #fff; font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+    .trophy-card p { color: #cbd5e1; font-size: 11.5px; line-height: 1.4; }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 52, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .mode-pill-track {
+      width: 40px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      position: relative;
+      padding: 2px;
+    }
+    .mode-pill-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s ease;
+    }
+    body.light-mode .mode-pill-dot { transform: translateX(20px); }
+
+    /* Main Workspace */
+    .main-area {
+      flex: 1;
+      margin-left: 224px;
+      padding: 18px 28px 30px;
+      max-width: calc(100% - 224px);
+    }
+
+    /* Top Bar */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-pill {
+      flex: 1;
+      max-width: 470px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(12, 18, 46, 0.78);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      box-shadow: inset 0 1px 12px rgba(56, 189, 248, 0.08);
+    }
+
+    body.light-mode .search-pill {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+    }
+
+    .search-pill i { color: #7dd3fc; font-size: 14px; }
+    .search-pill input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      width: 100%;
+      font-family: inherit;
+    }
+    .search-pill input::placeholder { color: #94a3b8; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-btn-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      background: rgba(12, 18, 46, 0.85);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .top-btn-pill:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: rgba(12, 18, 46, 0.85);
+      color: #e2e8f0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .bell-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: rgba(12, 18, 46, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    /* Cosmic Hero Banner matching uploaded image */
+    .nexus-hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 4px 20px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(99, 102, 241, 0.35));
+      border: 1px solid rgba(167, 139, 250, 0.48);
+      color: #e9d5ff;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.35);
+    }
+
+    .nexus-hero h1 {
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .nexus-hero h1 .grad {
+      display: block;
+      background: linear-gradient(90deg, #60a5fa, #38bdf8, #a855f7, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nexus-hero p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 600px;
+    }
+
+    /* Right Hero 3D Laptop + Floating Tech Cards */
+    .hero-visual {
+      position: relative;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .laptop-glow-aura {
+      position: absolute;
+      width: 260px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(139, 92, 246, 0.2), transparent 72%);
+      filter: blur(18px);
+    }
+
+    .float-tag-card {
+      position: absolute;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(15, 25, 65, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.32);
+      backdrop-filter: blur(8px);
+      animation: cardBob 4.2s ease-in-out infinite;
+    }
+
+    .ftc-1 { top: 18px; left: 22px; transform: rotate(-10deg); animation-delay: 0s; border-color: rgba(129, 140, 248, 0.65); }
+    .ftc-2 { top: 20px; right: 12px; transform: rotate(9deg); animation-delay: 0.9s; border-color: rgba(56, 189, 248, 0.65); }
+    .ftc-3 { bottom: 10px; left: 32px; transform: rotate(7deg); animation-delay: 1.7s; border-color: rgba(96, 165, 250, 0.65); }
+    .ftc-4 { bottom: 16px; right: 8px; transform: rotate(-8deg); animation-delay: 2.3s; border-color: rgba(192, 132, 252, 0.65); }
+
+    @keyframes cardBob {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -7px; }
+    }
+
+    /* Select Your Week Header Glass Strip */
+    .week-selector-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(12, 18, 46, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    body.light-mode .week-selector-banner {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(99, 102, 241, 0.25);
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cal-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      color: #38bdf8;
+      font-size: 18px;
+    }
+
+    .banner-left h2 { font-size: 17.5px; font-weight: 700; color: var(--text-main); }
+    .banner-left p { font-size: 12px; color: var(--text-muted); }
+
+    .topic-filter-btn {
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: rgba(15, 23, 56, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Category Filter Pills Row */
+    .cat-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(12, 18, 46, 0.82);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    body.light-mode .cat-pill {
+      background: #fff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .cat-pill:hover {
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    body.light-mode .cat-pill:hover { color: #312e81; }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff !important;
+      border-color: transparent;
+      animation: nexusGlowPulse 2.4s ease-in-out infinite;
+    }
+
+    /* 52 Weeks Cards Grid (4 per row like screenshot) */
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .week-card {
+      position: relative;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .week-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .week-card.accent-purple { border-color: rgba(139, 92, 246, 0.45); }
+    .week-card.accent-purple::before { background: radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.65), transparent 65%); }
+    .week-card.accent-emerald { border-color: rgba(16, 185, 129, 0.45); }
+    .week-card.accent-emerald::before { background: radial-gradient(circle at 20% 0%, rgba(16, 185, 129, 0.6), transparent 65%); }
+    .week-card.accent-amber { border-color: rgba(245, 158, 11, 0.45); }
+    .week-card.accent-amber::before { background: radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.58), transparent 65%); }
+    .week-card.accent-cyan { border-color: rgba(6, 182, 212, 0.45); }
+    .week-card.accent-cyan::before { background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.6), transparent 65%); }
+    .week-card.accent-pink { border-color: rgba(236, 72, 153, 0.45); }
+    .week-card.accent-pink::before { background: radial-gradient(circle at 20% 0%, rgba(236, 72, 153, 0.6), transparent 65%); }
+    .week-card.accent-indigo { border-color: rgba(99, 102, 241, 0.48); }
+    .week-card.accent-indigo::before { background: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.65), transparent 65%); }
+
+    .week-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(2, 6, 23, 0.65), 0 0 22px rgba(56, 189, 248, 0.22);
+    }
+
+    .wc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wc-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .accent-purple .wc-tag { background: linear-gradient(135deg, #7c3aed, #6366f1); }
+    .accent-emerald .wc-tag { background: linear-gradient(135deg, #10b981, #059669); }
+    .accent-amber .wc-tag { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .accent-cyan .wc-tag { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+    .accent-pink .wc-tag { background: linear-gradient(135deg, #ec4899, #9333ea); }
+    .accent-indigo .wc-tag { background: linear-gradient(135deg, #4f46e5, #38bdf8); }
+
+    .wc-glyph {
+      color: rgba(148, 163, 184, 0.72);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wc-done-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .wc-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-main);
+      position: relative;
+      z-index: 1;
+    }
+
+    .wc-btn {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 8px 10px 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      overflow: hidden;
+      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+    }
+    .wc-btn::after, .cta-smart-btn::after, #submitWeekBtn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: btnShimmerSweep 3.4s infinite;
+      pointer-events: none;
+    }
+    .wc-btn:hover { filter: brightness(1.16); transform: translateY(-2px) scale(1.02); }
+
+    .wc-btn .circle-arrow {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+    }
+
+    .accent-purple .wc-btn { background: linear-gradient(90deg, #7c3aed, #6366f1); box-shadow: 0 4px 18px rgba(124, 58, 237, 0.62), 0 0 24px rgba(99, 102, 241, 0.45); }
+    .accent-emerald .wc-btn { background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 4px 18px rgba(16, 185, 129, 0.62), 0 0 24px rgba(52, 211, 153, 0.45); }
+    .accent-amber .wc-btn { background: linear-gradient(90deg, #f59e0b, #fb923c); box-shadow: 0 4px 18px rgba(245, 158, 11, 0.62), 0 0 24px rgba(251, 146, 60, 0.45); }
+    .accent-cyan .wc-btn { background: linear-gradient(90deg, #0ea5e9, #38bdf8); box-shadow: 0 4px 18px rgba(14, 165, 233, 0.65), 0 0 24px rgba(56, 189, 248, 0.48); }
+    .accent-pink .wc-btn { background: linear-gradient(90deg, #ec4899, #f43f5e); box-shadow: 0 4px 18px rgba(236, 72, 153, 0.62), 0 0 24px rgba(244, 63, 94, 0.45); }
+    .accent-indigo .wc-btn { background: linear-gradient(90deg, #4f46e5, #06b6d4); box-shadow: 0 4px 18px rgba(79, 70, 229, 0.65), 0 0 24px rgba(6, 182, 212, 0.48); }
+
+    /* Bottom Footer Stats Strip */
+    .nexus-stats-strip {
+      margin-top: 20px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(10, 15, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    body.light-mode .nexus-stats-strip { background: rgba(255, 255, 255, 0.92); }
+
+    .stats-items {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pair i { font-size: 20px; color: #38bdf8; }
+    .stat-pair strong { display: block; font-size: 17px; color: var(--text-main); line-height: 1.1; }
+    .stat-pair span { font-size: 11px; color: var(--text-muted); }
+
+    .cta-smart-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 10px 18px 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #38bdf8);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: nexusGlowPulse 2.3s ease-in-out infinite;
+      font-family: inherit;
+      transition: transform 0.2s;
+    }
+    .cta-smart-btn:hover { transform: scale(1.03); }
+
+    .footer-motto {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Quiz Arena */
+    .quiz-arena {
+      display: none;
+      margin-top: 10px;
+      border-radius: 20px;
+      padding: 24px;
+      background: rgba(8, 13, 38, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    body.light-mode .quiz-arena { background: rgba(255, 255, 255, 0.98); color: #0f172a; }
+    .quiz-arena.active { display: block; }
+    #weekSelection.hidden { display: none; }
+
+    .q-dots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 18px;
+    }
+
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.light-mode .q-dot { background: #e2e8f0; color: #334155; }
+    .q-dot.current { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.55); background: #2563eb; color: #fff; }
+    .q-dot.answered { background: rgba(99, 102, 241, 0.55); color: #fff; }
+    .q-dot.correct { background: rgba(16, 185, 129, 0.65); border-color: #34d399; color: #fff; }
+    .q-dot.wrong { background: rgba(239, 68, 68, 0.6); border-color: #f87171; color: #fff; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 52, 0.82);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    body.light-mode .opt-btn { background: #f8fafc; color: #0f172a; }
+    .opt-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+    .opt-btn.correct { border-color: #34d399; background: rgba(16, 185, 129, 0.28); color: #fff; font-weight: 600; }
+    body.light-mode .opt-btn.correct { color: #065f46; }
+    .opt-btn.wrong { border-color: #f87171; background: rgba(239, 68, 68, 0.26); color: #fff; }
+    body.light-mode .opt-btn.wrong { color: #991b1b; }
+
+    /* Modal Popup */
+    .nexus-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .nexus-modal.active { display: flex; }
+    .nexus-modal-box {
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 20px;
+      background: #0b112c;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    @media (max-width: 1180px) {
+      .weeks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 920px) {
+      .nexus-sidebar { display: none; }
+      .main-area { margin-left: 0; max-width: 100%; padding: 16px; }
+      .nexus-hero { grid-template-columns: 1fr; }
+      .weeks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .weeks-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+  <div class="cosmic-bg-glow" aria-hidden="true"></div>
+  <canvas id="wkParticlesCanvas" aria-hidden="true"></canvas>
+  <canvas id="wkConfettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="nexus-sidebar">
+      <div>
+        <div class="nexus-brand" onclick="backToWeeks()">
+          <div class="brand-badge">&lt;/&gt;</div>
+          <span>Interview<small>Nexus</small></span>
+        </div>
+
+        <ul class="side-nav">
+          <li class="active" id="navHome" onclick="setSidebarView('home')">
+            <i class="fa-solid fa-house"></i> Home
+          </li>
+          <li id="navQuestions" onclick="setSidebarView('questions')">
+            <i class="fa-solid fa-list-check"></i> Questions
+          </li>
+          <li id="navRoadmap" onclick="location.href='dsa-practice-lab.html' + location.search">
+            <i class="fa-solid fa-route"></i> 200 DSA Lab
+          </li>
+          <li id="navProgress" onclick="openProgressModal()">
+            <i class="fa-solid fa-chart-line"></i> Progress
+          </li>
+          <li id="navBookmarks" onclick="setSidebarView('bookmarks')">
+            <i class="fa-solid fa-bookmark"></i> Bookmarks
+          </li>
+          <li onclick="goBackHub()">
+            <i class="fa-solid fa-arrow-left"></i> <span id="sidebarBackHubLabel">Full Stack Hub</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="side-bottom">
+        <div class="trophy-card">
+          <div class="trophy-orb">🏆</div>
+          <h4>Aim High!</h4>
+          <p>Crack Your Dream Job 🚀</p>
+        </div>
+
+        <button type="button" class="mode-switch" onclick="toggleThemeMode()">
+          <span><i class="fa-solid fa-sun" style="color:#fbbf24;"></i></span>
+          <div class="mode-pill-track"><div class="mode-pill-dot"></div></div>
+          <span>Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+      <!-- TOP BAR -->
+      <header class="top-header">
+        <div class="search-pill">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="weekFilterInput" placeholder="Search weeks, topics or keywords...">
+        </div>
+
+        <div class="top-actions">
+          <div class="theme-swatch-bar" title="Switch Animated Theme">
+            <span style="font-size:11px;color:#94a3b8;font-weight:600;margin-right:2px;">Theme</span>
+            <button type="button" class="theme-dot-btn active" data-t="cosmic" style="background:linear-gradient(135deg,#6366f1,#a855f7);" onclick="applyNexusTheme('cosmic', this)" title="Cosmic Violet"></button>
+            <button type="button" class="theme-dot-btn" data-t="cyber" style="background:linear-gradient(135deg,#0284c7,#22d3ee);" onclick="applyNexusTheme('cyber', this)" title="Cyber Ocean"></button>
+            <button type="button" class="theme-dot-btn" data-t="emerald" style="background:linear-gradient(135deg,#059669,#34d399);" onclick="applyNexusTheme('emerald', this)" title="Emerald Matrix"></button>
+            <button type="button" class="theme-dot-btn" data-t="sunset" style="background:linear-gradient(135deg,#ec4899,#f59e0b);" onclick="applyNexusTheme('sunset', this)" title="Solar Sunset"></button>
+            <button type="button" class="theme-dot-btn" data-t="light" style="background:linear-gradient(135deg,#f8fafc,#cbd5e1);" onclick="applyNexusTheme('light', this)" title="Light Mode"></button>
+          </div>
+          <a href="dsa-practice-lab.html" id="navLabLink" class="top-btn-pill"><i class="fa-solid fa-terminal" style="color:#38bdf8;"></i> 200 DSA Lab</a>
+          <button type="button" id="topBackHubBtn" class="top-btn-pill" onclick="goBackHub()"><i class="fa-solid fa-arrow-left" style="color:#a855f7;"></i> Full Stack Hub</button>
+          <button type="button" class="bell-btn" onclick="openProgressModal()" title="View Progress & Milestones">
+            <i class="fa-regular fa-bell"></i>
+            <span class="bell-count" id="bellCountBadge">2</span>
+          </button>
+          <div class="avatar-chip" onclick="openProgressModal()">
+            <div class="avatar-circle">👩‍💻</div>
+            <i class="fa-solid fa-chevron-down" style="font-size:10px;color:#94a3b8;"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO SECTION -->
+      <section class="nexus-hero">
+        <div>
+          <div class="hero-badge">Build Your Confidence 🚀</div>
+          <h1>
+            Quick Interview
+            <span class="grad">Questions (52 Weeks)</span>
+          </h1>
+          <p id="heroStatsDesc">52 Weeks &bull; 50 Unique Questions per Week &bull; 2,600 Non-Repeating DSA &amp; Technical Interview Questions</p>
+        </div>
+
+        <!-- Custom 3D Glowing Laptop + Floating Badges matching uploaded visual -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="laptop-glow-aura"></div>
+          <svg width="240" height="175" viewBox="0 0 240 175" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:2;filter:drop-shadow(0 16px 30px rgba(37,99,235,0.45));">
+            <defs>
+              <linearGradient id="lidGrad" x1="45" y1="18" x2="195" y2="120" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="0.55" stop-color="#4f46e5"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="baseGrad" x1="20" y1="125" x2="220" y2="155" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1e293b"/>
+                <stop offset="0.5" stop-color="#334155"/>
+                <stop offset="1" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <!-- Lid outer frame -->
+            <rect x="44" y="16" width="152" height="102" rx="11" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/>
+            <!-- Glowing screen -->
+            <rect x="52" y="24" width="136" height="86" rx="6" fill="url(#lidGrad)"/>
+            <!-- Center </> code emblem -->
+            <text x="120" y="76" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-weight="800" font-size="34" opacity="0.96">&lt;/&gt;</text>
+            <!-- Laptop keyboard base -->
+            <path d="M44 118 L196 118 L224 148 Q228 154 218 156 L22 156 Q12 154 16 148 Z" fill="url(#baseGrad)" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.5"/>
+            <!-- Keyboard grid accent -->
+            <path d="M56 126 H184 M48 134 H192 M40 142 H200" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+            <rect x="96" y="147" width="48" height="5" rx="2.5" fill="#38bdf8" fill-opacity="0.5"/>
+          </svg>
+          <div class="float-tag-card ftc-1">DSA</div>
+          <div class="float-tag-card ftc-2">System<br>Design</div>
+          <div class="float-tag-card ftc-3">Technical<br>Q&amp;A</div>
+          <div class="float-tag-card ftc-4">Aptitude<br>Q&amp;A</div>
+        </div>
+      </section>
+
+      <!-- 52 WEEKS SELECTION -->
+      <section id="weekSelection">
+        <div class="week-selector-banner">
+          <div class="banner-left">
+            <div class="cal-icon-box"><i class="fa-regular fa-calendar-check"></i></div>
+            <div>
+              <h2>Select Your Week (Week 1 &ndash; Week 52)</h2>
+              <p>Every week contains 50 strictly unique non-repeating questions covering a dedicated technical topic.</p>
+            </div>
+          </div>
+
+          <button type="button" class="topic-filter-btn" onclick="cycleQuickSort()">
+            <i class="fa-solid fa-filter" style="color:#38bdf8;"></i>
+            <span id="sortModeLabel">Filter by Topic</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i>
+          </button>
+        </div>
+
+        <div class="cat-pills-row" id="catPillsRow">
+          <button type="button" class="cat-pill active" onclick="setCategory('All Weeks', this)"><i class="fa-solid fa-border-all"></i> All Weeks</button>
+          <button type="button" class="cat-pill" onclick="setCategory('DSA', this)"><i class="fa-solid fa-code"></i> DSA</button>
+          <button type="button" class="cat-pill" onclick="setCategory('System Design', this)"><i class="fa-solid fa-cubes"></i> System Design</button>
+          <button type="button" class="cat-pill" onclick="setCategory('Aptitude', this)"><i class="fa-solid fa-brain"></i> Aptitude</button>
+          <button type="button" class="cat-pill" onclick="setCategory('Web Development', this)"><i class="fa-solid fa-globe"></i> Web Development</button>
+          <button type="button" class="cat-pill" onclick="setCategory('Core CS', this)"><i class="fa-solid fa-microchip"></i> Core CS</button>
+          <button type="button" class="cat-pill" onclick="setCategory('Bookmarks', this)"><i class="fa-solid fa-bookmark"></i> Bookmarked</button>
+        </div>
+
+        <div id="weeksGrid" class="weeks-grid"></div>
+
+        <!-- Bottom Summary Strip matching reference image -->
+        <div class="nexus-stats-strip">
+          <div class="stats-items">
+            <div class="stat-pair">
+              <i class="fa-solid fa-rocket" style="color:#a855f7;"></i>
+              <div><strong>52</strong><span>Weeks</span></div>
+            </div>
+            <div class="stat-pair">
+              <i class="fa-solid fa-star" style="color:#fbbf24;"></i>
+              <div><strong>2,600</strong><span>Questions</span></div>
+            </div>
+            <div class="stat-pair">
+              <i class="fa-solid fa-trophy" style="color:#38bdf8;"></i>
+              <div><strong id="completedPctLabel">100%</strong><span id="completedSubLabel">Practice Ready</span></div>
+            </div>
+          </div>
+
+          <button type="button" class="cta-smart-btn" onclick="launchNextPendingWeek()">
+            🎯 Practice Smart. Crack the Interview!
+            <span class="circle-arrow" style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.25);display:grid;place-items:center;"><i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></span>
+          </button>
+        </div>
+
+        <div class="footer-motto">
+          <span><strong>Interview Nexus</strong> &nbsp;|&nbsp; Learn &bull; Practice &bull; Excel ❤️</span>
+          <span style="font-style:italic;">"Your dream job is just one step away..."</span>
+        </div>
+      </section>
+
+      <!-- QUIZ ARENA -->
+      <section id="quizArena" class="quiz-arena">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <button type="button" class="top-btn-pill" onclick="backToWeeks()"><i class="fa-solid fa-arrow-left"></i> Back to 52 Weeks</button>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="top-btn-pill" id="bookmarkWeekBtn" onclick="toggleBookmarkWeek()"><i class="fa-regular fa-bookmark" style="color:#fbbf24;"></i> Bookmark Week</button>
+            <span id="arenaTimer" class="top-btn-pill"><i class="fa-regular fa-clock" style="color:#38bdf8;"></i> 00:00</span>
+            <span id="arenaScoreChip" class="top-btn-pill" style="border-color:rgba(52,211,153,0.45);color:#6ee7b7;">Answered: 0 / 50</span>
+          </div>
+        </div>
+
+        <h2 id="arenaWeekTitle" style="margin-top:16px;font-size:20px;color:#38bdf8;"></h2>
+        <div id="qDotsGrid" class="q-dots-grid"></div>
+
+        <div style="padding:20px;border-radius:16px;background:rgba(15,23,52,0.85);border:1px solid rgba(56,189,248,0.28);">
+          <p id="qProgressLabel" style="font-size:12px;color:#7dd3fc;font-weight:700;margin-bottom:8px;"></p>
+          <h3 id="qTextEl" style="font-size:16.5px;line-height:1.55;margin-bottom:16px;"></h3>
+          <div id="qOptionsHost"></div>
+          <div id="qExplanationBox" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);font-size:13px;"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="top-btn-pill" onclick="moveQ(-1)"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+            <button type="button" class="top-btn-pill" onclick="moveQ(1)">Next <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <button type="button" id="submitWeekBtn" onclick="gradeFullWeek()"
+                  style="padding:11px 22px;border-radius:999px;border:none;background:linear-gradient(135deg,#6366f1,#38bdf8);color:#fff;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(56,189,248,0.35);">
+            <i class="fa-solid fa-check-double"></i> Submit Week (50 Questions)
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROGRESS MODAL -->
+  <div id="progressModal" class="nexus-modal" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="nexus-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="color:#38bdf8;font-size:19px;"><i class="fa-solid fa-trophy" style="color:#fbbf24;margin-right:8px;"></i>52-Week Progress Tracker</h3>
+        <button type="button" onclick="document.getElementById('progressModal').classList.remove('active')" style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;">&times;</button>
+      </div>
+      <div id="progressModalBody"></div>
+    </div>
+  </div>
+
+  <script src="../js/dsa-weekly-52x50.js?v=20261230"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search || "");
+    const yr = params.get("year") === "4" ? "4" : "3";
+    const DOMAIN_HUBS = {
+      aiml: { label: "AI & ML Hub", path: "domain/aiml/aiml.html" },
+      "cloud-devops": { label: "Cloud & DevOps Hub", path: "domain/cloud-devops/cloud-devops.html" },
+      cybersecurity: { label: "Cyber Security Hub", path: "domain/cybersecurity/cybersecurity.html" },
+      datascience: { label: "Data Science Hub", path: "domain/datascience/datascience.html" },
+      fullstack: { label: "Full Stack Hub", path: "domain/fullstack/fullstack.html" },
+      "mobile-dev": { label: "Mobile App Hub", path: "domain/mobile-dev/mobile-dev.html" }
+    };
+    const rawDomain = params.get("domain") || "fullstack";
+    const domainParam = DOMAIN_HUBS[rawDomain] ? rawDomain : "fullstack";
+    const hubInfo = DOMAIN_HUBS[domainParam];
+    document.getElementById("navLabLink").href =
+      "dsa-practice-lab.html?year=" + yr + (domainParam !== "fullstack" ? `&domain=${domainParam}` : "");
+
+    if (domainParam !== "fullstack") {
+      const sideLabel = document.getElementById("sidebarBackHubLabel");
+      const topBtn = document.getElementById("topBackHubBtn");
+      if (sideLabel) sideLabel.textContent = hubInfo.label;
+      if (topBtn) topBtn.innerHTML = `<i class="fa-solid fa-arrow-left" style="color:#a855f7;"></i> ${hubInfo.label}`;
+    }
+
+    function goBackHub() {
+      const yearDir = yr === "4" ? "fourth-year" : "third-year";
+      window.location.href = `../${yearDir}/${hubInfo.path}`;
+    }
+
+    const WEEKS = window.DSA_WEEKLY_52X50 || [];
+    const SCORE_KEY = "dsaWeekly52.scores.v1";
+    const BOOKMARK_KEY = "dsaWeekly52.bookmarks.v1";
+    let scoreMap = JSON.parse(localStorage.getItem(SCORE_KEY) || "{}");
+    let bookmarkedWeeks = new Set(JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]"));
+
+    let activeCategory = "All Weeks";
+    let onlyPendingFirst = false;
+    let activeWeekObj = null;
+    let activeQIdx = 0;
+    let userPicks = [];
+    let isGraded = false;
+    let secElapsed = 0;
+    let timerId = null;
+
+    const TAG_GLYPHS = ["fa-chart-simple", "fa-code-branch", "fa-puzzle-piece", "fa-hashtag", "fa-layer-group", "fa-bolt"];
+
+    let wkParticlePalette = ["rgba(56,189,248,0.55)", "rgba(192,132,252,0.5)", "rgba(255,255,255,0.42)"];
+
+    window.applyNexusTheme = function(themeName, btnEl) {
+      document.body.classList.toggle("light-mode", themeName === "light");
+      if (themeName === "light" || themeName === "cosmic") document.body.removeAttribute("data-wk-theme");
+      else document.body.setAttribute("data-wk-theme", themeName);
+
+      document.querySelectorAll(".theme-dot-btn").forEach((b) => b.classList.toggle("active", b.dataset.t === themeName));
+      localStorage.setItem("nexusTheme.v1", themeName);
+
+      const palettes = {
+        cosmic: ["rgba(56,189,248,0.6)", "rgba(192,132,252,0.55)", "rgba(255,255,255,0.45)"],
+        cyber: ["rgba(34,211,238,0.7)", "rgba(59,130,246,0.6)", "rgba(125,211,252,0.5)"],
+        emerald: ["rgba(52,211,153,0.7)", "rgba(34,211,238,0.55)", "rgba(167,243,208,0.5)"],
+        sunset: ["rgba(244,114,182,0.7)", "rgba(251,191,36,0.65)", "rgba(253,186,116,0.5)"],
+        light: ["rgba(99,102,241,0.55)", "rgba(14,165,233,0.55)", "rgba(168,85,247,0.45)"]
+      };
+      wkParticlePalette = palettes[themeName] || palettes.cosmic;
+      if (window.__wkPts) {
+        window.__wkPts.forEach((p, i) => { p.c = wkParticlePalette[i % 3]; });
+      }
+
+      const wave = document.createElement("div");
+      wave.className = "theme-ripple-wave";
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 780);
+    };
+
+    window.toggleThemeMode = function() {
+      const next = document.body.classList.contains("light-mode") ? "cosmic" : "light";
+      applyNexusTheme(next);
+    };
+
+    window.setSidebarView = function(view) {
+      document.querySelectorAll(".side-nav li").forEach((li) => li.classList.remove("active"));
+      if (view === "home") {
+        document.getElementById("navHome").classList.add("active");
+        backToWeeks();
+        setCategory("All Weeks", document.querySelector(".cat-pills-row .cat-pill"));
+      } else if (view === "questions") {
+        document.getElementById("navQuestions").classList.add("active");
+        backToWeeks();
+        document.getElementById("weekSelection").scrollIntoView({ behavior: "smooth" });
+      } else if (view === "bookmarks") {
+        document.getElementById("navBookmarks").classList.add("active");
+        backToWeeks();
+        const bmBtn = Array.from(document.querySelectorAll(".cat-pill")).pop();
+        setCategory("Bookmarks", bmBtn);
+      }
+    };
+
+    window.setCategory = function(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderWeeksGrid();
+    };
+
+    window.cycleQuickSort = function() {
+      onlyPendingFirst = !onlyPendingFirst;
+      document.getElementById("sortModeLabel").textContent = onlyPendingFirst ? "Pending First" : "Filter by Topic";
+      renderWeeksGrid();
+    };
+
+    window.toggleBookmarkWeek = function(weekNum) {
+      const wId = weekNum || (activeWeekObj && activeWeekObj.week);
+      if (!wId) return;
+      if (bookmarkedWeeks.has(wId)) bookmarkedWeeks.delete(wId);
+      else bookmarkedWeeks.add(wId);
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify([...bookmarkedWeeks]));
+      if (activeWeekObj && activeWeekObj.week === wId) updateBookmarkBtn();
+      renderWeeksGrid();
+    };
+
+    function updateBookmarkBtn() {
+      const btn = document.getElementById("bookmarkWeekBtn");
+      if (!btn || !activeWeekObj) return;
+      const saved = bookmarkedWeeks.has(activeWeekObj.week);
+      btn.innerHTML = saved
+        ? '<i class="fa-solid fa-bookmark" style="color:#fbbf24;"></i> Bookmarked'
+        : '<i class="fa-regular fa-bookmark" style="color:#fbbf24;"></i> Bookmark Week';
+    }
+
+    function renderWeeksGrid() {
+      const q = (document.getElementById("weekFilterInput").value || "").toLowerCase().trim();
+      let list = WEEKS.filter((w) => {
+        if (activeCategory === "Bookmarks" && !bookmarkedWeeks.has(w.week)) return false;
+        if (activeCategory !== "All Weeks" && activeCategory !== "Bookmarks" && w.category !== activeCategory) return false;
+        if (q && !(w.title + " " + w.category + " " + (w.tag || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (onlyPendingFirst) {
+        list = [...list].sort((a, b) => (scoreMap[a.week] !== undefined ? 1 : 0) - (scoreMap[b.week] !== undefined ? 1 : 0) || a.week - b.week);
+      }
+
+      const doneCount = Object.keys(scoreMap).length;
+      document.getElementById("bellCountBadge").textContent = doneCount > 0 ? doneCount : 2;
+      document.getElementById("completedSubLabel").textContent = doneCount > 0 ? `${doneCount}/52 Weeks Done` : "Practice Ready";
+
+      document.getElementById("weeksGrid").innerHTML = list.map((w, idx) => {
+        const best = scoreMap[w.week];
+        const accent = w.accent || "purple";
+        const glyph = TAG_GLYPHS[idx % TAG_GLYPHS.length];
+        const isBm = bookmarkedWeeks.has(w.week);
+        return `
+          <article class="week-card accent-${accent}" onclick="openWeek(${w.week})">
+            <div>
+              <div class="wc-top">
+                <span class="wc-tag">${w.tag || w.category}</span>
+                <span class="wc-glyph">
+                  ${best !== undefined ? `<span class="wc-done-pill">${best}/50</span>` : ""}
+                  <i class="${isBm ? "fa-solid" : "fa-regular"} fa-bookmark" title="Bookmark Week" style="cursor:pointer;color:${isBm ? "#fbbf24" : ""};" onclick="event.stopPropagation();toggleBookmarkWeek(${w.week})"></i>
+                  <i class="fa-solid ${glyph}"></i>
+                </span>
+              </div>
+              <h3 class="wc-title" style="margin-top:11px;">${w.title}</h3>
+            </div>
+            <button type="button" class="wc-btn">
+              <span>Start Week ${w.week} &rarr;</span>
+              <span class="circle-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+            </button>
+          </article>
+        `;
+      }).join("") || '<div style="grid-column:1/-1;padding:34px;text-align:center;color:#94a3b8;">No matching weeks found for this filter.</div>';
+    }
+
+    window.launchNextPendingWeek = function() {
+      const next = WEEKS.find((w) => scoreMap[w.week] === undefined) || WEEKS[0];
+      if (next) openWeek(next.week);
+    };
+
+    window.openProgressModal = function() {
+      const done = Object.entries(scoreMap);
+      const totalCorrect = done.reduce((acc, [, s]) => acc + Number(s || 0), 0);
+      const html = `
+        <p style="font-size:13.5px;color:#cbd5e1;margin-bottom:14px;">
+          Completed <strong>${done.length} / 52 Weeks</strong> (${totalCorrect} total questions solved correctly across non-repeating sprints).
+        </p>
+        ${done.length
+          ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;">
+               ${done.map(([wk, sc]) => `<div style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);font-size:12.5px;"><strong>Week ${wk}</strong><br><span style="color:#6ee7b7;">Score: ${sc}/50</span></div>`).join("")}
+             </div>`
+          : `<p style="padding:16px;border-radius:12px;background:rgba(56,189,248,0.1);color:#7dd3fc;font-size:13px;">Start any Week 1–52 card to log your score here!</p>`}
+      `;
+      document.getElementById("progressModalBody").innerHTML = html;
+      document.getElementById("progressModal").classList.add("active");
+    };
+
+    window.openWeek = function(weekNum) {
+      activeWeekObj = WEEKS.find((w) => w.week === weekNum) || WEEKS[0];
+      activeQIdx = 0;
+      userPicks = new Array(activeWeekObj.questions.length).fill(null);
+      isGraded = false;
+      secElapsed = 0;
+
+      document.getElementById("weekSelection").classList.add("hidden");
+      document.getElementById("quizArena").classList.add("active");
+      document.getElementById("arenaWeekTitle").textContent = `${activeWeekObj.title} (50 Unique Questions)`;
+      updateBookmarkBtn();
+
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        secElapsed++;
+        const m = String(Math.floor(secElapsed / 60)).padStart(2, "0");
+        const s = String(secElapsed % 60).padStart(2, "0");
+        document.getElementById("arenaTimer").innerHTML = `<i class="fa-regular fa-clock" style="color:#38bdf8;"></i> ${m}:${s}`;
+      }, 1000);
+
+      renderQuestionView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.backToWeeks = function() {
+      if (timerId) clearInterval(timerId);
+      document.getElementById("quizArena").classList.remove("active");
+      document.getElementById("weekSelection").classList.remove("hidden");
+      renderWeeksGrid();
+    };
+
+    function renderQuestionView() {
+      const qs = activeWeekObj.questions;
+      const cur = qs[activeQIdx];
+
+      document.getElementById("qDotsGrid").innerHTML = qs.map((item, idx) => {
+        let cls = "q-dot";
+        if (idx === activeQIdx) cls += " current";
+        if (isGraded) cls += userPicks[idx] === item.ans ? " correct" : " wrong";
+        else if (userPicks[idx] !== null) cls += " answered";
+        return `<button type="button" class="${cls}" onclick="jumpQ(${idx})">${idx + 1}</button>`;
+      }).join("");
+
+      const answeredCount = userPicks.filter((x) => x !== null).length;
+      const liveCorrect = qs.reduce((acc, q, idx) => acc + (userPicks[idx] === q.ans ? 1 : 0), 0);
+      document.getElementById("arenaScoreChip").textContent = isGraded
+        ? `Final Score: ${liveCorrect} / ${qs.length}`
+        : `Answered: ${answeredCount} / ${qs.length}`;
+
+      document.getElementById("qProgressLabel").textContent = `Question ${activeQIdx + 1} of ${qs.length} • ${activeWeekObj.tag || activeWeekObj.category}`;
+      document.getElementById("qTextEl").textContent = cur.q;
+
+      document.getElementById("qOptionsHost").innerHTML = cur.opts.map((opt, oi) => {
+        let cls = "opt-btn";
+        if (isGraded || userPicks[activeQIdx] !== null) {
+          if (userPicks[activeQIdx] === oi) cls += (cur.ans === oi ? " correct" : " wrong");
+          if (cur.ans === oi) cls += " correct";
+        }
+        return `<button type="button" class="${cls}" onclick="pickOpt(${oi})">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+      }).join("");
+
+      const expEl = document.getElementById("qExplanationBox");
+      if (isGraded || userPicks[activeQIdx] !== null) {
+        expEl.style.display = "block";
+        expEl.innerHTML = `<strong>Explanation:</strong> ${cur.exp}`;
+      } else {
+        expEl.style.display = "none";
+      }
+    }
+
+    window.jumpQ = function(i) { activeQIdx = i; renderQuestionView(); };
+    window.moveQ = function(d) {
+      const n = activeWeekObj.questions.length;
+      activeQIdx = (activeQIdx + d + n) % n;
+      renderQuestionView();
+    };
+    window.pickOpt = function(oi) {
+      if (isGraded) return;
+      userPicks[activeQIdx] = oi;
+      renderQuestionView();
+    };
+
+    function fireWeeklySparkleBurst() {
+      const canvas = document.getElementById("wkConfettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+      const cols = ["#ff4d6d", "#ffd166", "#06d6a0", "#38bdf8", "#a855f7", "#f472b6", "#ffffff"];
+      const ps = [];
+      for (let i = 0; i < 150; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 4 + Math.random() * 11;
+        ps.push({
+          x: w * 0.5, y: h * 0.55,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 3.5,
+          w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
+          c: cols[(Math.random() * cols.length) | 0],
+          rot: Math.random() * 6, rs: (Math.random() - 0.5) * 0.25,
+          tilt: Math.random() * 6, ts: (Math.random() - 0.5) * 0.3, life: 1.0
+        });
+      }
+      if (window.__wkConfRaf) cancelAnimationFrame(window.__wkConfRaf);
+      (function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = ps.length - 1; i >= 0; i--) {
+          const p = ps[i];
+          p.vx *= 0.98; p.vy = p.vy * 0.98 + 0.22;
+          p.x += p.vx; p.y += p.vy; p.rot += p.rs; p.tilt += p.ts; p.life -= 0.01;
+          if (p.life <= 0 || p.y > h + 30) { ps.splice(i, 1); continue; }
+          ctx.save(); ctx.globalAlpha = p.life; ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.tilt)); ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        }
+        if (ps.length) window.__wkConfRaf = requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, w, h);
+      })();
+    }
+
+    window.gradeFullWeek = function() {
+      isGraded = true;
+      if (timerId) clearInterval(timerId);
+      const score = activeWeekObj.questions.reduce((acc, q, idx) => acc + (userPicks[idx] === q.ans ? 1 : 0), 0);
+      scoreMap[activeWeekObj.week] = Math.max(scoreMap[activeWeekObj.week] || 0, score);
+      localStorage.setItem(SCORE_KEY, JSON.stringify(scoreMap));
+      renderQuestionView();
+      fireWeeklySparkleBurst();
+    };
+
+    // Subtle cosmic starfield + floating particles
+    (function initWkParticles() {
+      const canvas = document.getElementById("wkParticlesCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+      window.__wkPts = Array.from({ length: 58 }, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: 0.9 + Math.random() * 1.8,
+        c: wkParticlePalette[i % 3]
+      }));
+      const pts = window.__wkPts;
+      window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+      (function loop() {
+        ctx.clearRect(0, 0, w, h);
+        pts.forEach((p) => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    document.getElementById("weekFilterInput").addEventListener("input", renderWeeksGrid);
+    const savedTheme = localStorage.getItem("nexusTheme.v1");
+    if (savedTheme && savedTheme !== "cosmic") applyNexusTheme(savedTheme);
+    renderWeeksGrid();
+  </script>
+</body>
+</html>

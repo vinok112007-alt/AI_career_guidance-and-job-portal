@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 55" fill="none">
+  <defs>
+    <linearGradient id="ltiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A3E0"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#C026D3"/>
+    </linearGradient>
+  </defs>
+  <!-- LTIMindtree Brand Mark & Text -->
+  <text x="6" y="38" font-family="'Segoe UI', 'Outfit', Arial, sans-serif" font-size="28" font-weight="900" fill="url(#ltiGrad)" letter-spacing="-0.5">LTI<tspan fill="#0F172A" font-weight="600">Mindtree</tspan></text>
+</svg>

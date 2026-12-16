@@ -1,0 +1,3582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career - Company Preparation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+:root{
+    --bg:#07101f;
+    --card:rgba(18,31,61,.78);
+    --card2:rgba(26,42,78,.72);
+    --text:#f5f7ff;
+    --muted:#94a2bd;
+    --blue:#6275ff;
+    --cyan:#56e7ff;
+    --green:#62e7b2;
+    --purple:#9b7cff;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 15%,rgba(85,103,255,.18),transparent 27%),
+        radial-gradient(circle at 85% 20%,rgba(0,217,255,.13),transparent 25%),
+        radial-gradient(circle at 50% 100%,rgba(119,72,255,.12),transparent 30%),
+        linear-gradient(135deg,#050b17,#09162d 50%,#060d1b);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* ==============================
+   FLOATING BACKGROUND
+================================ */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:.12;
+    animation:orbFloat 9s ease-in-out infinite;
+}
+
+.orb.one{
+    width:180px;
+    height:180px;
+    background:#6576ff;
+    left:5%;
+    top:18%;
+}
+
+.orb.two{
+    width:130px;
+    height:130px;
+    background:#00ddff;
+    right:8%;
+    top:35%;
+    animation-delay:2s;
+}
+
+.orb.three{
+    width:100px;
+    height:100px;
+    background:#a46bff;
+    left:45%;
+    bottom:5%;
+    animation-delay:4s;
+}
+
+@keyframes orbFloat{
+    0%,100%{
+        transform:translate(0,0) scale(1);
+    }
+    50%{
+        transform:translate(25px,-35px) scale(1.08);
+    }
+}
+
+.floating-tech{
+    position:absolute;
+    color:#8fa5ff;
+    opacity:.08;
+    font-size:45px;
+    font-weight:800;
+    animation:techFloat 11s ease-in-out infinite;
+}
+
+.tech1{
+    left:20%;
+    top:12%;
+}
+
+.tech2{
+    right:15%;
+    top:13%;
+    animation-delay:2s;
+}
+
+.tech3{
+    left:7%;
+    bottom:15%;
+    animation-delay:4s;
+}
+
+.tech4{
+    right:22%;
+    bottom:10%;
+    animation-delay:6s;
+}
+
+@keyframes techFloat{
+    0%,100%{
+        transform:translateY(0) rotate(0);
+    }
+    50%{
+        transform:translateY(-30px) rotate(8deg);
+    }
+}
+
+.grid-bg{
+    position:absolute;
+    inset:0;
+    opacity:.025;
+    background-image:
+        linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:50px 50px;
+}
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.navbar{
+    height:72px;
+    padding:0 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:10;
+    background:rgba(5,12,27,.72);
+    border-bottom:1px solid rgba(130,150,255,.12);
+    backdrop-filter:blur(18px);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:800;
+    font-size:21px;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#5d6fff,#00d9ff);
+    box-shadow:0 0 30px rgba(76,120,255,.35);
+}
+
+.logo span{
+    background:linear-gradient(90deg,#93a3ff,#5eeaff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.student{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:7px 14px;
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    color:#b6c1d6;
+    font-size:13px;
+}
+
+.avatar{
+    width:31px;
+    height:31px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#7d63ff,#00cfff);
+}
+
+/* ==============================
+   MAIN
+================================ */
+
+.main{
+    position:relative;
+    z-index:2;
+    max-width:1280px;
+    margin:auto;
+    padding:38px 24px 80px;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.badge{
+    display:inline-flex;
+    padding:8px 15px;
+    border-radius:25px;
+    background:rgba(91,111,255,.12);
+    border:1px solid rgba(111,137,255,.2);
+    color:#9eafff;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:clamp(32px,5vw,50px);
+    margin-bottom:10px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#899aff,#5deaff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* ==============================
+   COMPANY SELECTOR
+================================ */
+
+.company-selector{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.company-card{
+    cursor:pointer;
+    padding:22px;
+    border-radius:22px;
+    background:var(--card);
+    border:1px solid rgba(120,145,255,.12);
+    backdrop-filter:blur(18px);
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.company-card::after{
+    content:"";
+    position:absolute;
+    width:90px;
+    height:90px;
+    right:-30px;
+    top:-30px;
+    border-radius:50%;
+    background:rgba(95,125,255,.08);
+}
+
+.company-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(110,145,255,.4);
+    box-shadow:0 18px 45px rgba(0,0,0,.2);
+}
+
+.company-card.active{
+    border-color:#687cff;
+    background:
+        linear-gradient(135deg,
+        rgba(90,109,255,.2),
+        rgba(0,210,255,.06));
+    box-shadow:0 0 35px rgba(87,110,255,.12);
+}
+
+.company-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.company-logo{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    font-size:22px;
+    font-weight:900;
+    background:rgba(255,255,255,.07);
+}
+
+.company-card h2{
+    margin-top:16px;
+    font-size:21px;
+}
+
+.company-card p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.company-tag{
+    display:inline-block;
+    margin-top:14px;
+    padding:5px 9px;
+    border-radius:10px;
+    background:rgba(255,255,255,.05);
+    color:#9facbf;
+    font-size:10px;
+}
+
+/* ==============================
+   DASHBOARD HEADER
+================================ */
+
+.dashboard{
+    display:none;
+    animation:fadeUp .5s ease;
+}
+
+.dashboard.show{
+    display:block;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.company-header{
+    padding:28px;
+    border-radius:25px;
+    background:
+        linear-gradient(135deg,
+        rgba(29,48,91,.86),
+        rgba(12,25,50,.86));
+    border:1px solid rgba(110,140,255,.14);
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.company-header::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    right:-100px;
+    top:-140px;
+    border-radius:50%;
+    background:rgba(87,112,255,.12);
+}
+
+.header-content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.header-left h2{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.header-left p{
+    color:var(--muted);
+    font-size:13px;
+    max-width:700px;
+    line-height:1.6;
+}
+
+.live-badge{
+    display:inline-flex;
+    gap:7px;
+    align-items:center;
+    padding:6px 10px;
+    border-radius:15px;
+    background:rgba(81,224,171,.09);
+    color:#72e9ba;
+    font-size:10px;
+    margin-bottom:10px;
+}
+
+.live-dot{
+    width:6px;
+    height:6px;
+    background:#62e7b2;
+    border-radius:50%;
+    box-shadow:0 0 10px #62e7b2;
+}
+
+.company-score{
+    min-width:150px;
+    text-align:center;
+    padding:15px;
+    border-radius:18px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.07);
+}
+
+.company-score strong{
+    display:block;
+    font-size:28px;
+    background:linear-gradient(90deg,#8496ff,#5ceaff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.company-score span{
+    color:#7f8ca5;
+    font-size:11px;
+}
+
+/* ==============================
+   TABS
+================================ */
+
+.tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:8px;
+    margin-bottom:20px;
+}
+
+.tab{
+    flex:none;
+    border:none;
+    color:#98a5bd;
+    background:rgba(255,255,255,.04);
+    padding:10px 16px;
+    border-radius:12px;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,.06);
+    transition:.25s;
+}
+
+.tab:hover{
+    color:white;
+}
+
+.tab.active{
+    color:white;
+    background:linear-gradient(90deg,rgba(91,109,255,.25),rgba(0,210,255,.1));
+    border-color:rgba(103,131,255,.35);
+}
+
+/* ==============================
+   CONTENT GRID
+================================ */
+
+.content-grid{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:20px;
+}
+
+.panel{
+    padding:25px;
+    border-radius:23px;
+    background:var(--card);
+    border:1px solid rgba(120,145,255,.12);
+    backdrop-filter:blur(18px);
+}
+
+.panel h3{
+    font-size:18px;
+    margin-bottom:17px;
+}
+
+.panel-description{
+    color:#8e9bb3;
+    font-size:12px;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+/* ==============================
+   SELECTION JOURNEY
+================================ */
+
+.timeline{
+    position:relative;
+    padding-left:35px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:10px;
+    top:5px;
+    bottom:5px;
+    width:2px;
+    background:linear-gradient(#6476ff,#00d8ff,transparent);
+}
+
+.step{
+    position:relative;
+    margin-bottom:20px;
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.05);
+    transition:.3s;
+}
+
+.step:hover{
+    transform:translateX(5px);
+    background:rgba(92,112,255,.07);
+}
+
+.step::before{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#687cff;
+    left:-31px;
+    top:20px;
+    box-shadow:0 0 15px rgba(103,124,255,.7);
+}
+
+.step h4{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.step p{
+    color:#8e9bb3;
+    font-size:11px;
+    line-height:1.6;
+}
+
+/* ==============================
+   TOPICS
+================================ */
+
+.topic-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.topic{
+    padding:16px;
+    border-radius:15px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.06);
+    transition:.3s;
+}
+
+.topic:hover{
+    transform:translateY(-4px);
+    border-color:rgba(100,130,255,.3);
+}
+
+.topic-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.topic strong{
+    font-size:13px;
+}
+
+.topic p{
+    margin-top:7px;
+    color:#8997af;
+    font-size:11px;
+    line-height:1.5;
+}
+
+.level{
+    font-size:9px;
+    padding:4px 7px;
+    border-radius:8px;
+    white-space:nowrap;
+}
+
+.easy{
+    background:rgba(80,220,165,.1);
+    color:#65e3b3;
+}
+
+.medium{
+    background:rgba(255,190,70,.1);
+    color:#ffc65d;
+}
+
+.hard{
+    background:rgba(255,82,120,.1);
+    color:#ff708e;
+}
+
+/* ==============================
+   QUESTIONS
+================================ */
+
+.question{
+    padding:18px;
+    border-radius:16px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.06);
+    margin-bottom:12px;
+    cursor:pointer;
+}
+
+.question:hover{
+    background:rgba(91,111,255,.08);
+}
+
+.question-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.question-number{
+    color:#7f91ff;
+    font-size:11px;
+}
+
+.question-text{
+    font-size:13px;
+    margin-top:8px;
+}
+
+.answer{
+    display:none;
+    margin-top:12px;
+    color:#8998b2;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.question.open .answer{
+    display:block;
+    animation:fadeUp .3s ease;
+}
+
+/* ==============================
+   PREPARATION CHECKLIST
+================================ */
+
+.check-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    padding:12px;
+    border-radius:13px;
+    margin-bottom:8px;
+    background:rgba(255,255,255,.035);
+    cursor:pointer;
+}
+
+.check-item input{
+    accent-color:#667aff;
+    margin-top:3px;
+}
+
+.check-item span{
+    color:#a0adc2;
+    font-size:12px;
+    line-height:1.5;
+}
+
+.check-item.done span{
+    text-decoration:line-through;
+    opacity:.5;
+}
+
+/* ==============================
+   PROGRESS
+================================ */
+
+.progress-box{
+    margin-bottom:18px;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:#8996ad;
+    margin-bottom:7px;
+}
+
+.progress-track{
+    height:7px;
+    background:rgba(255,255,255,.06);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#6376ff,#5deaff);
+    transition:.5s;
+}
+
+/* ==============================
+   SEARCH
+================================ */
+
+.search{
+    width:100%;
+    padding:13px 15px;
+    border-radius:13px;
+    outline:none;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(0,0,0,.18);
+    color:white;
+    margin-bottom:15px;
+}
+
+.search::placeholder{
+    color:#66738c;
+}
+
+/* ==============================
+   QUIZ
+================================ */
+
+.quiz{
+    display:none;
+}
+
+.quiz.show{
+    display:block;
+}
+
+.quiz-question{
+    font-size:18px;
+    line-height:1.5;
+    margin-bottom:18px;
+}
+
+.quiz-option{
+    width:100%;
+    text-align:left;
+    padding:13px;
+    margin-bottom:9px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.07);
+    color:#c0c9da;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.quiz-option:hover{
+    border-color:#6276ff;
+    background:rgba(98,118,255,.08);
+}
+
+.quiz-option.correct{
+    border-color:#58dfad;
+    background:rgba(70,220,165,.1);
+}
+
+.quiz-option.wrong{
+    border-color:#ff607e;
+    background:rgba(255,70,110,.1);
+}
+
+.quiz-result{
+    margin-top:15px;
+    padding:14px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+    color:#aab5c9;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.next-question{
+    margin-top:15px;
+    padding:11px 17px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#6174ff,#00d4ff);
+    color:white;
+    cursor:pointer;
+}
+
+/* ==============================
+   RIGHT SIDE
+================================ */
+
+.side-title{
+    font-size:14px;
+    margin-bottom:14px;
+}
+
+.mini-stat{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+    font-size:12px;
+}
+
+.mini-stat span{
+    color:#8996ad;
+}
+
+.roadmap{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.roadmap-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px;
+    border-radius:10px;
+    background:rgba(255,255,255,.035);
+}
+
+.roadmap-number{
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:rgba(99,119,255,.15);
+    color:#93a3ff;
+    font-size:10px;
+}
+
+.roadmap-item span{
+    font-size:11px;
+    color:#a1aec3;
+}
+
+/* ==============================
+   30 DAY PLAN
+================================ */
+
+.day-plan{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.day{
+    padding:16px;
+    border-radius:15px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.day b{
+    color:#8c9dff;
+    font-size:12px;
+}
+
+.day h4{
+    margin-top:6px;
+    font-size:13px;
+}
+
+.day p{
+    margin-top:5px;
+    color:#8795ad;
+    font-size:11px;
+    line-height:1.5;
+}
+
+/* ==============================
+   HIDDEN SECTIONS
+================================ */
+
+.tab-section{
+    display:none;
+}
+
+.tab-section.active-section{
+    display:block;
+    animation:fadeUp .35s ease;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media(max-width:900px){
+
+    .company-selector{
+        grid-template-columns:1fr;
+    }
+
+    .content-grid{
+        grid-template-columns:1fr;
+    }
+
+    .header-content{
+        flex-direction:column;
+    }
+
+    .company-score{
+        width:100%;
+    }
+}
+
+@media(max-width:600px){
+
+    .navbar{
+        padding:0 15px;
+    }
+
+    .student span{
+        display:none;
+    }
+
+    .main{
+        padding:25px 14px 60px;
+    }
+
+    .topic-list,
+    .day-plan{
+        grid-template-columns:1fr;
+    }
+
+    .panel,
+    .company-header{
+        padding:18px;
+    }
+
+    .header-left h2{
+        font-size:25px;
+    }
+}
+
+</style>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =========================================
+     BACKGROUND
+========================================== -->
+
+<div class="background">
+
+    <div class="grid-bg"></div>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+
+    <div class="floating-tech tech1">&lt;/&gt;</div>
+    <div class="floating-tech tech2">{ }</div>
+    <div class="floating-tech tech3">AI</div>
+    <div class="floating-tech tech4">⌘</div>
+
+</div>
+
+
+<!-- =========================================
+     NAVBAR
+========================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🤖
+        </div>
+
+        <span>AI Career</span>
+
+    </div>
+
+    <div class="student">
+
+        <div class="avatar">
+            👩‍💻
+        </div>
+
+        <span>1st Year Student</span>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     MAIN
+========================================== -->
+
+<main class="main">
+
+    <section class="hero">
+
+        <div class="badge">
+            🏢 Placement Preparation Hub
+        </div>
+
+        <h1>
+            Company <span class="gradient">Preparation</span>
+        </h1>
+
+        <p>
+            Prepare smartly for top IT companies with company-specific roadmaps.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================
+         COMPANY SELECTOR
+    ====================================== -->
+
+    <section class="company-selector">
+
+        <div
+            class="company-card active"
+            data-company="TCS"
+            onclick="selectCompany('TCS')"
+        >
+
+            <div class="company-top">
+
+                <div class="company-logo">
+                    T
+                </div>
+
+                <span>🔵</span>
+
+            </div>
+
+            <h2>TCS</h2>
+
+            <p>
+                Tata Consultancy Services
+            </p>
+
+            <span class="company-tag">
+                NQT • Coding • Aptitude
+            </span>
+
+        </div>
+
+
+        <div
+            class="company-card"
+            data-company="Infosys"
+            onclick="selectCompany('Infosys')"
+        >
+
+            <div class="company-top">
+
+                <div class="company-logo">
+                    I
+                </div>
+
+                <span>🟣</span>
+
+            </div>
+
+            <h2>Infosys</h2>
+
+            <p>
+                Technology & Digital Services
+            </p>
+
+            <span class="company-tag">
+                Assessment • Technical • Interview
+            </span>
+
+        </div>
+
+
+        <div
+            class="company-card"
+            data-company="Accenture"
+            onclick="selectCompany('Accenture')"
+        >
+
+            <div class="company-top">
+
+                <div class="company-logo">
+                    A
+                </div>
+
+                <span>🟪</span>
+
+            </div>
+
+            <h2>Accenture</h2>
+
+            <p>
+                Technology • Consulting • AI
+            </p>
+
+            <span class="company-tag">
+                Assessment • Problem Solving • Interview
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         DASHBOARD
+    ====================================== -->
+
+    <section class="dashboard show" id="dashboard">
+
+
+        <!-- COMPANY HEADER -->
+
+        <div class="company-header">
+
+            <div class="header-content">
+
+                <div class="header-left">
+
+                    <div class="live-badge">
+
+                        <span class="live-dot"></span>
+
+                        CURRENT PREPARATION GUIDE
+
+                    </div>
+
+                    <h2 id="companyName">
+                        TCS Preparation
+                    </h2>
+
+                    <p id="companyDescription">
+                        Build your preparation around aptitude,
+                        verbal ability, reasoning and coding fundamentals.
+                        Always verify the exact pattern in the official
+                        job or campus-drive communication.
+                    </p>
+
+                </div>
+
+
+                <div class="company-score">
+
+                    <strong id="readinessScore">
+                        12%
+                    </strong>
+
+                    <span>
+                        Your Readiness
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <button
+                class="tab active"
+                onclick="openTab('overview',this)"
+            >
+                🏠 Overview
+            </button>
+
+            <button
+                class="tab"
+                onclick="openTab('process',this)"
+            >
+                🛣️ Selection
+            </button>
+
+            <button
+                class="tab"
+                onclick="openTab('topics',this)"
+            >
+                📚 What to Prepare
+            </button>
+
+            <button
+                class="tab"
+                onclick="openTab('questions',this)"
+            >
+                ❓ Interview Q&A
+            </button>
+
+            <button
+                class="tab"
+                onclick="openTab('plan',this)"
+            >
+                📅 30-Day Plan
+            </button>
+
+            <button
+                class="tab"
+                onclick="openTab('quiz',this)"
+            >
+                🧠 Mini Test
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             OVERVIEW
+        ================================== -->
+
+        <section
+            class="tab-section active-section"
+            id="overview"
+        >
+
+            <div class="content-grid">
+
+
+                <div class="panel">
+
+                    <h3>
+                        🎯 Your Company Preparation Mission
+                    </h3>
+
+                    <p
+                        class="panel-description"
+                        id="mission"
+                    >
+                        Start with fundamentals. Build aptitude,
+                        reasoning, communication and coding skills
+                        step by step.
+                    </p>
+
+
+                    <div class="progress-box">
+
+                        <div class="progress-info">
+
+                            <span>
+                                Overall preparation
+                            </span>
+
+                            <span id="progressText">
+                                12%
+                            </span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div
+                                class="progress-fill"
+                                id="mainProgress"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3>
+                        ⭐ Priority Areas
+                    </h3>
+
+
+                    <div
+                        class="topic-list"
+                        id="priorityTopics"
+                    ></div>
+
+                </div>
+
+
+                <aside>
+
+                    <div class="panel">
+
+                        <h3 class="side-title">
+                            📊 Preparation Stats
+                        </h3>
+
+                        <div class="mini-stat">
+                            <span>Company</span>
+                            <b id="statCompany">TCS</b>
+                        </div>
+
+                        <div class="mini-stat">
+                            <span>Level</span>
+                            <b>Beginner</b>
+                        </div>
+
+                        <div class="mini-stat">
+                            <span>Focus</span>
+                            <b>Placement</b>
+                        </div>
+
+                        <div class="mini-stat">
+                            <span>Plan</span>
+                            <b>30 Days</b>
+                        </div>
+
+                    </div>
+
+
+                    <br>
+
+
+                    <div class="panel">
+
+                        <h3 class="side-title">
+                            🚀 Recommended Order
+                        </h3>
+
+                        <div class="roadmap">
+
+                            <div class="roadmap-item">
+                                <div class="roadmap-number">1</div>
+                                <span>Aptitude Fundamentals</span>
+                            </div>
+
+                            <div class="roadmap-item">
+                                <div class="roadmap-number">2</div>
+                                <span>Programming Basics</span>
+                            </div>
+
+                            <div class="roadmap-item">
+                                <div class="roadmap-number">3</div>
+                                <span>Problem Solving</span>
+                            </div>
+
+                            <div class="roadmap-item">
+                                <div class="roadmap-number">4</div>
+                                <span>Technical Interview</span>
+                            </div>
+
+                            <div class="roadmap-item">
+                                <div class="roadmap-number">5</div>
+                                <span>HR / Communication</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             PROCESS
+        ================================== -->
+
+        <section
+            class="tab-section"
+            id="process"
+        >
+
+            <div class="content-grid">
+
+                <div class="panel">
+
+                    <h3>
+                        🛣️ Selection Journey
+                    </h3>
+
+                    <p class="panel-description">
+                        This is a preparation-oriented view.
+                        Actual stages can change according to
+                        role, campus drive and hiring program.
+                    </p>
+
+                    <div
+                        class="timeline"
+                        id="timeline"
+                    ></div>
+
+                </div>
+
+
+                <aside>
+
+                    <div class="panel">
+
+                        <h3>
+                            ⚠️ Important
+                        </h3>
+
+                        <p class="panel-description">
+                            Never prepare only from an old
+                            placement pattern. Check the official
+                            job description, campus notice or
+                            assessment invitation for your specific
+                            hiring drive.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             TOPICS
+        ================================== -->
+
+        <section
+            class="tab-section"
+            id="topics"
+        >
+
+            <div class="panel">
+
+                <h3>
+                    📚 Topics You Should Prepare
+                </h3>
+
+                <p class="panel-description">
+                    Search any topic below and use the difficulty
+                    label to plan your preparation.
+                </p>
+
+                <input
+                    class="search"
+                    id="topicSearch"
+                    placeholder="🔍 Search topics..."
+                    oninput="filterTopics()"
+                >
+
+
+                <div
+                    class="topic-list"
+                    id="allTopics"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             QUESTIONS
+        ================================== -->
+
+        <section
+            class="tab-section"
+            id="questions"
+        >
+
+            <div class="panel">
+
+                <h3>
+                    ❓ Frequently Practiced Interview Questions
+                </h3>
+
+                <p class="panel-description">
+                    Tap a question to reveal a preparation answer.
+                    These are practice questions, not guaranteed
+                    questions for a specific hiring drive.
+                </p>
+
+                <div id="questionList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             30 DAY PLAN
+        ================================== -->
+
+        <section
+            class="tab-section"
+            id="plan"
+        >
+
+            <div class="panel">
+
+                <h3>
+                    📅 30-Day Company Preparation Plan
+                </h3>
+
+                <p class="panel-description">
+                    A beginner-friendly plan for a first-year
+                    student. You can repeat and deepen it later.
+                </p>
+
+                <div
+                    class="day-plan"
+                    id="dayPlan"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             QUIZ
+        ================================== -->
+
+        <section
+            class="tab-section"
+            id="quiz"
+        >
+
+            <div class="panel quiz show">
+
+                <h3>
+                    🧠 Company Preparation Mini Test
+                </h3>
+
+                <p class="panel-description">
+                    Test your basic placement readiness.
+                </p>
+
+                <div
+                    class="quiz-question"
+                    id="quizQuestion"
+                ></div>
+
+                <div id="quizOptions"></div>
+
+                <div
+                    class="quiz-result"
+                    id="quizResult"
+                    style="display:none;"
+                ></div>
+
+                <button
+                    class="next-question"
+                    onclick="nextQuiz()"
+                >
+                    Next Question →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CHECKLIST
+        ================================== -->
+
+        <br>
+
+        <div class="panel">
+
+            <h3>
+                ✅ My Preparation Checklist
+            </h3>
+
+            <p class="panel-description">
+                Tick the skills you have completed.
+                Your readiness score will update automatically.
+            </p>
+
+            <div id="checklist"></div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   COMPANY DATA
+========================================================= */
+
+const companyData = {
+
+    TCS: {
+
+        description:
+        "TCS entry-level preparation should cover quantitative ability, verbal ability, reasoning and programming. For the 2026 TCS NQT hiring page, TCS lists Foundation and Advanced sections, with Advanced Coding and Advanced Quantitative & Reasoning for candidates targeting Digital or Prime opportunities. Exact hiring criteria and schedules should always be checked for the specific drive.",
+
+        mission:
+        "For TCS, build strong aptitude fundamentals first, then move into programming, problem solving and interview preparation. The current TCS NQT 2026 information lists Foundation and Advanced sections, so your long-term preparation should include both.",
+
+        process: [
+
+            [
+                "1",
+                "Registration / Application",
+                "Create or maintain the required candidate profile and apply for the specific hiring drive. TCS says candidates should complete the required application and apply for the drive."
+            ],
+
+            [
+                "2",
+                "Assessment",
+                "For the 2026 TCS NQT hiring page, the integrated test has Foundation and Advanced sections. Foundation includes Numerical, Verbal and Reasoning; Advanced includes Advanced Quantitative & Reasoning and Advanced Coding."
+            ],
+
+            [
+                "3",
+                "Shortlisting",
+                "Candidates are considered based on test performance and the eligibility requirements of the particular hiring program."
+            ],
+
+            [
+                "4",
+                "Interview",
+                "Prepare for technical fundamentals, programming, projects, communication and HR-style questions."
+            ],
+
+            [
+                "5",
+                "Selection / Offer",
+                "Final outcome depends on the specific hiring program, eligibility verification and selection process."
+            ]
+
+        ],
+
+        topics: [
+
+            ["Numerical Ability",
+             "Percentages, ratios, averages, profit & loss, time & work, time-speed-distance.",
+             "easy"],
+
+            ["Reasoning",
+             "Series, coding-decoding, logical arrangements, syllogisms and analytical reasoning.",
+             "medium"],
+
+            ["Verbal Ability",
+             "Grammar, vocabulary, reading comprehension and sentence-based questions.",
+             "easy"],
+
+            ["Programming Basics",
+             "Variables, data types, loops, conditions, functions, arrays and strings.",
+             "easy"],
+
+            ["Coding",
+             "Problem solving using C, C++, Java, Python or another supported language.",
+             "medium"],
+
+            ["Advanced Coding",
+             "Practice algorithms, data structures, edge cases and efficient solutions.",
+             "hard"],
+
+            ["DBMS",
+             "Keys, normalization, SQL, joins, transactions and basic database concepts.",
+             "medium"],
+
+            ["OOP",
+             "Classes, objects, inheritance, polymorphism, abstraction and encapsulation.",
+             "medium"],
+
+            ["Computer Networks",
+             "OSI model, TCP/IP, HTTP, DNS, IP addressing and networking basics.",
+             "medium"],
+
+            ["Communication",
+             "Self introduction, explaining projects and answering HR questions clearly.",
+             "easy"]
+
+        ],
+
+        questions: [
+
+            ["Tell me about yourself.",
+             "Prepare a 60–90 second introduction covering your degree, interests, technical skills, projects and career direction."],
+
+            ["Why do you want to join TCS?",
+             "Research the current role and explain how the company's technology work and learning opportunities align with your goals. Avoid memorized generic answers."],
+
+            ["What is OOP?",
+             "Explain object-oriented programming and the concepts of encapsulation, inheritance, polymorphism and abstraction with a simple example."],
+
+            ["What is a primary key?",
+             "A primary key uniquely identifies each row in a relational table and should contain unique, non-null values."],
+
+            ["Write a program to reverse a string.",
+             "Practice solving it first with a loop and then understand language-specific string handling. Be ready to explain time and space complexity."],
+
+            ["Explain your project.",
+             "Use Problem → Technology → Your Contribution → Challenge → Solution → Result as your structure."],
+
+            ["Where do you see yourself in five years?",
+             "Give a realistic answer focused on learning, technical growth, responsibility and contribution."]
+        ]
+
+    },
+
+
+    Infosys: {
+
+        description:
+        "Infosys preparation should combine aptitude, logical reasoning, verbal communication, programming fundamentals, technical concepts and interview readiness. Infosys officially provides graduate opportunities and emphasizes continuous learning and digital skill development.",
+
+        mission:
+        "Build a strong foundation in programming, problem solving, communication and core CS concepts. Infosys' official career material highlights graduate opportunities, learning and development, digital skills and structured technical growth.",
+
+        process: [
+
+            [
+                "1",
+                "Application / Campus Opportunity",
+                "Apply through the relevant Infosys career opening or campus hiring process. Requirements vary by role and hiring program."
+            ],
+
+            [
+                "2",
+                "Assessment",
+                "Prepare for aptitude, logical reasoning, verbal ability and programming/problem-solving assessments where applicable to the specific drive."
+            ],
+
+            [
+                "3",
+                "Technical Evaluation",
+                "Be prepared to discuss programming fundamentals, CS subjects, projects and the skills listed in the role."
+            ],
+
+            [
+                "4",
+                "Interview",
+                "Practice technical and behavioral questions, project explanation and communication."
+            ],
+
+            [
+                "5",
+                "Training / Onboarding",
+                "Infosys describes structured learning and foundation development for entry-level talent. The exact post-selection path depends on the role and program."
+            ]
+
+        ],
+
+        topics: [
+
+            ["Quantitative Aptitude",
+             "Percentages, ratios, averages, probability basics, permutations, time-work and speed-distance.",
+             "easy"],
+
+            ["Logical Reasoning",
+             "Sequences, arrangements, statements, puzzles, analytical reasoning and patterns.",
+             "medium"],
+
+            ["Verbal Ability",
+             "Grammar, vocabulary, reading comprehension, sentence correction and communication.",
+             "easy"],
+
+            ["Python / Java / C",
+             "Choose one primary language and become comfortable with syntax, control flow, functions and data structures.",
+             "easy"],
+
+            ["Data Structures",
+             "Arrays, strings, linked lists, stacks, queues, trees and searching/sorting basics.",
+             "medium"],
+
+            ["DBMS",
+             "SQL, joins, keys, normalization, transactions and relational database fundamentals.",
+             "medium"],
+
+            ["Operating Systems",
+             "Processes, threads, scheduling, memory management, deadlocks and basic OS concepts.",
+             "medium"],
+
+            ["Computer Networks",
+             "TCP/IP, OSI, HTTP, DNS, IP addressing and basic network concepts.",
+             "medium"],
+
+            ["OOP",
+             "Classes, objects, inheritance, polymorphism, abstraction and encapsulation.",
+             "medium"],
+
+            ["Communication",
+             "Explain ideas clearly, structure answers and practice professional English.",
+             "easy"]
+
+        ],
+
+        questions: [
+
+            ["Why Infosys?",
+             "Connect your answer to the role, technology interests, learning opportunities and the skills you want to develop."],
+
+            ["Explain your favourite programming language.",
+             "Explain why you chose it, its strengths, basic syntax and where you have used it."],
+
+            ["What is the difference between a process and a thread?",
+             "A process is an independent program execution unit, while a thread is a smaller execution unit within a process that can share resources."],
+
+            ["What is normalization?",
+             "Normalization organizes relational data to reduce unnecessary redundancy and improve data integrity."],
+
+            ["What is an array?",
+             "An array stores elements of the same data type in indexed positions, depending on the programming language."],
+
+            ["Explain your project.",
+             "Clearly explain the problem, users, technologies, your contribution, challenges and outcome."],
+
+            ["What are your strengths?",
+             "Choose two or three genuine strengths and support them with examples from academics, projects or teamwork."]
+        ]
+
+    },
+
+
+    Accenture: {
+
+        description:
+        "Accenture's official recruiting guidance says the process varies by role. It may include application review, interviews and online activities/technical assessments. Their technical-assessment guidance focuses on problem solving, logical reasoning and applied technical knowledge.",
+
+        mission:
+        "Build problem-solving ability, programming fundamentals, communication and role-relevant technical skills. Accenture explicitly says technical assessments are designed around the skills needed for the role, so preparation should follow the job description.",
+
+        process: [
+
+            [
+                "1",
+                "Apply",
+                "Find a relevant role and submit the application with the requested information."
+            ],
+
+            [
+                "2",
+                "Application Review",
+                "Accenture says recruiters review applications for fit with the role and may identify other relevant opportunities."
+            ],
+
+            [
+                "3",
+                "Online Assessment",
+                "For some roles, Accenture may ask candidates to complete an online activity to assess technical skills, natural strengths or decision-making."
+            ],
+
+            [
+                "4",
+                "Interview",
+                "Interview format and number of interviews depend on the role. Prepare for technical, behavioral and role-specific discussions."
+            ],
+
+            [
+                "5",
+                "Offer",
+                "Candidates selected for the role are contacted regarding the offer and next steps."
+            ]
+
+        ],
+
+        topics: [
+
+            ["Problem Solving",
+             "Break problems into smaller steps, identify patterns and test edge cases.",
+             "medium"],
+
+            ["Logical Reasoning",
+             "Sequences, analytical reasoning, arrangements and decision-making.",
+             "medium"],
+
+            ["Programming",
+             "Choose a language and master variables, loops, conditions, functions, arrays and strings.",
+             "easy"],
+
+            ["Coding",
+             "Practice implementation, debugging, algorithms and explaining your approach.",
+             "hard"],
+
+            ["OOP",
+             "Classes, objects, inheritance, abstraction, encapsulation and polymorphism.",
+             "medium"],
+
+            ["SQL",
+             "SELECT, WHERE, GROUP BY, ORDER BY, JOIN, aggregate functions and subqueries.",
+             "medium"],
+
+            ["Web Fundamentals",
+             "HTML, CSS, JavaScript, HTTP, browser basics and frontend concepts.",
+             "easy"],
+
+            ["Cloud & AI Awareness",
+             "Understand basic cloud concepts, AI terminology and responsible technology use.",
+             "medium"],
+
+            ["Communication",
+             "Practice concise, structured and professional answers.",
+             "easy"],
+
+            ["Behavioral Questions",
+             "Prepare examples involving teamwork, conflict, learning and problem solving.",
+             "medium"]
+
+        ],
+
+        questions: [
+
+            ["Why Accenture?",
+             "Connect your answer to the specific role, technology interests, consulting/technology work and your desire to learn."],
+
+            ["Tell me about a difficult problem you solved.",
+             "Use Situation → Task → Action → Result. Explain what YOU did rather than only describing the team."],
+
+            ["What is the difference between == and === in JavaScript?",
+             "In JavaScript, == performs type coercion before comparison in many cases, while === checks strict equality without type coercion."],
+
+            ["What is an SQL JOIN?",
+             "A JOIN combines related rows from two or more tables using a relationship between columns."],
+
+            ["How do you approach a coding problem?",
+             "Clarify the problem, identify inputs and outputs, create an approach, consider edge cases, implement, test and optimize."],
+
+            ["What is cloud computing?",
+             "Cloud computing provides computing resources such as servers, storage, databases and services over a network on demand."],
+
+            ["How do you handle working in a team?",
+             "Give a real example showing communication, responsibility, collaboration and how you handled disagreement or difficulty."]
+        ]
+
+    }
+
+};
+
+
+/* =========================================================
+   CURRENT STATE
+========================================================= */
+
+let currentCompany = "TCS";
+
+let quizIndex = 0;
+
+let quizScore = 0;
+
+let completedTasks = 0;
+
+
+/* =========================================================
+   SELECT COMPANY
+========================================================= */
+
+function selectCompany(company){
+
+    currentCompany = company;
+
+    document.querySelectorAll(".company-card")
+        .forEach(card => {
+
+            card.classList.remove("active");
+
+            if(card.dataset.company === company){
+                card.classList.add("active");
+            }
+
+        });
+
+    renderCompany();
+
+}
+
+
+/* =========================================================
+   RENDER COMPANY
+========================================================= */
+
+function renderCompany(){
+
+    const data = companyData[currentCompany];
+
+    document.getElementById("companyName")
+        .textContent =
+        currentCompany + " Preparation";
+
+    document.getElementById("companyDescription")
+        .textContent =
+        data.description;
+
+    document.getElementById("mission")
+        .textContent =
+        data.mission;
+
+    document.getElementById("statCompany")
+        .textContent =
+        currentCompany;
+
+    renderPriorityTopics(data.topics);
+
+    renderTimeline(data.process);
+
+    renderTopics(data.topics);
+
+    renderQuestions(data.questions);
+
+    renderPlan();
+
+    renderChecklist();
+
+    updateReadiness();
+
+}
+
+
+/* =========================================================
+   PRIORITY TOPICS
+========================================================= */
+
+function renderPriorityTopics(topics){
+
+    const container =
+        document.getElementById("priorityTopics");
+
+    container.innerHTML = "";
+
+    topics.slice(0,6).forEach(topic => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "topic";
+
+        div.innerHTML = `
+
+            <div class="topic-head">
+
+                <strong>${topic[0]}</strong>
+
+                <span class="level ${topic[2]}">
+                    ${topic[2]}
+                </span>
+
+            </div>
+
+            <p>${topic[1]}</p>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+function renderTimeline(process){
+
+    const container =
+        document.getElementById("timeline");
+
+    container.innerHTML = "";
+
+    process.forEach(step => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "step";
+
+        div.innerHTML = `
+
+            <h4>${step[0]}. ${step[1]}</h4>
+
+            <p>${step[2]}</p>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   TOPICS
+========================================================= */
+
+function renderTopics(topics){
+
+    const container =
+        document.getElementById("allTopics");
+
+    container.innerHTML = "";
+
+    topics.forEach(topic => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "topic searchable-topic";
+
+        div.innerHTML = `
+
+            <div class="topic-head">
+
+                <strong>${topic[0]}</strong>
+
+                <span class="level ${topic[2]}">
+                    ${topic[2]}
+                </span>
+
+            </div>
+
+            <p>${topic[1]}</p>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function filterTopics(){
+
+    const search =
+        document.getElementById("topicSearch")
+        .value
+        .toLowerCase();
+
+    document.querySelectorAll(".searchable-topic")
+        .forEach(topic => {
+
+            const text =
+                topic.textContent.toLowerCase();
+
+            topic.style.display =
+                text.includes(search)
+                ? "block"
+                : "none";
+
+        });
+
+}
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+function renderQuestions(questions){
+
+    const container =
+        document.getElementById("questionList");
+
+    container.innerHTML = "";
+
+    questions.forEach((q,index) => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "question";
+
+        div.onclick = () => {
+
+            div.classList.toggle("open");
+
+        };
+
+        div.innerHTML = `
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    QUESTION ${String(index+1).padStart(2,"0")}
+                </span>
+
+                <span>
+                    +
+                </span>
+
+            </div>
+
+            <div class="question-text">
+                ${q[0]}
+            </div>
+
+            <div class="answer">
+                💡 ${q[1]}
+            </div>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   30 DAY PLAN
+========================================================= */
+
+function renderPlan(){
+
+    const container =
+        document.getElementById("dayPlan");
+
+    container.innerHTML = "";
+
+    const plans = [
+
+        ["Days 1–3",
+         "Programming Fundamentals",
+         "Variables, data types, operators, conditions and loops."],
+
+        ["Days 4–6",
+         "Functions + Arrays",
+         "Functions, arrays, strings and basic problem solving."],
+
+        ["Days 7–9",
+         "Aptitude",
+         "Percentages, ratios, averages and basic arithmetic."],
+
+        ["Days 10–12",
+         "Reasoning",
+         "Series, patterns, arrangements and logical reasoning."],
+
+        ["Days 13–15",
+         "Verbal",
+         "Grammar, vocabulary and reading comprehension."],
+
+        ["Days 16–18",
+         "Core CS",
+         "OOP, DBMS, OS and Computer Networks basics."],
+
+        ["Days 19–21",
+         "Coding",
+         "Solve easy programming problems and explain your approach."],
+
+        ["Days 22–24",
+         "Projects",
+         "Prepare a clear explanation of your academic/project work."],
+
+        ["Days 25–27",
+         "Interview",
+         "HR questions, technical questions and self introduction."],
+
+        ["Days 28–30",
+         "Mock Tests",
+         "Take timed tests and review mistakes instead of only counting scores."]
+    ];
+
+    plans.forEach(plan => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "day";
+
+        div.innerHTML = `
+
+            <b>${plan[0]}</b>
+
+            <h4>${plan[1]}</h4>
+
+            <p>${plan[2]}</p>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   CHECKLIST
+========================================================= */
+
+function renderChecklist(){
+
+    const container =
+        document.getElementById("checklist");
+
+    container.innerHTML = "";
+
+    const tasks = [
+
+        "I can introduce myself confidently.",
+        "I know one programming language basics.",
+        "I can solve percentage and ratio problems.",
+        "I can solve basic reasoning questions.",
+        "I know OOP fundamentals.",
+        "I know basic SQL.",
+        "I know DBMS fundamentals.",
+        "I know OS and Computer Networks basics.",
+        "I can explain my project.",
+        "I have practiced at least 20 coding problems.",
+        "I have completed one company mock test.",
+        "I can answer common HR questions."
+    ];
+
+    tasks.forEach((task,index) => {
+
+        const div =
+            document.createElement("label");
+
+        div.className = "check-item";
+
+        div.innerHTML = `
+
+            <input
+                type="checkbox"
+                onchange="checkTask(this)"
+                data-index="${index}"
+            >
+
+            <span>${task}</span>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================================================
+   CHECK TASK
+========================================================= */
+
+function checkTask(input){
+
+    const parent =
+        input.parentElement;
+
+    if(input.checked){
+
+        parent.classList.add("done");
+
+    }else{
+
+        parent.classList.remove("done");
+
+    }
+
+    updateReadiness();
+
+}
+
+
+/* =========================================================
+   READINESS
+========================================================= */
+
+function updateReadiness(){
+
+    const total =
+        document.querySelectorAll(
+            '#checklist input[type="checkbox"]'
+        ).length;
+
+    const completed =
+        document.querySelectorAll(
+            '#checklist input[type="checkbox"]:checked'
+        ).length;
+
+    const percentage =
+        Math.round((completed / total) * 100);
+
+    document.getElementById("readinessScore")
+        .textContent =
+        percentage + "%";
+
+    document.getElementById("progressText")
+        .textContent =
+        percentage + "%";
+
+    document.getElementById("mainProgress")
+        .style.width =
+        percentage + "%";
+
+}
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+function openTab(id,button){
+
+    document.querySelectorAll(".tab-section")
+        .forEach(section => {
+
+            section.classList.remove("active-section");
+
+        });
+
+    document.querySelectorAll(".tab")
+        .forEach(tab => {
+
+            tab.classList.remove("active");
+
+        });
+
+    document.getElementById(id)
+        .classList.add("active-section");
+
+    button.classList.add("active");
+
+}
+
+
+/* =========================================================
+   QUIZ QUESTIONS
+========================================================= */
+
+const quizData = {
+
+    TCS: [
+
+        {
+            q:"Which TCS NQT 2026 Foundation areas are listed on the official hiring page?",
+            options:[
+                "Numerical, Verbal and Reasoning",
+                "Only Coding",
+                "Only HR",
+                "Only English"
+            ],
+            answer:0
+        },
+
+        {
+            q:"Which concept helps organize data in a relational database?",
+            options:[
+                "Normalization",
+                "Compilation",
+                "Rendering",
+                "Recursion"
+            ],
+            answer:0
+        },
+
+        {
+            q:"Which skill should a beginner practice for coding rounds?",
+            options:[
+                "Variables and loops",
+                "Only UI design",
+                "Only typing",
+                "Only presentations"
+            ],
+            answer:0
+        },
+        
+
+    
+
+        {
+            q: "Which of the following is a basic programming concept?",
+            options: [
+                "Variables and loops",
+                "Only networking",
+                "Only documentation",
+                "Only designing"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the output of: 5 + 3 * 2?",
+            options: [
+                "16",
+                "11",
+                "13",
+                "10"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Which data structure follows FIFO?",
+            options: [
+                "Stack",
+                "Queue",
+                "Tree",
+                "Graph"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Which data structure follows LIFO?",
+            options: [
+                "Queue",
+                "Array",
+                "Stack",
+                "Linked List"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "What does SQL stand for?",
+            options: [
+                "Structured Query Language",
+                "Simple Query Language",
+                "System Query Logic",
+                "Structured Question Language"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which SQL command is used to retrieve data?",
+            options: [
+                "INSERT",
+                "UPDATE",
+                "SELECT",
+                "DELETE"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "Which OOP concept allows one class to acquire properties of another?",
+            options: [
+                "Encapsulation",
+                "Inheritance",
+                "Abstraction",
+                "Compilation"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Which OOP concept hides internal implementation details?",
+            options: [
+                "Abstraction",
+                "Inheritance",
+                "Looping",
+                "Iteration"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the main purpose of a primary key?",
+            options: [
+                "To delete rows",
+                "To uniquely identify a record",
+                "To create a database",
+                "To sort a table"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Which protocol is commonly used to access web pages?",
+            options: [
+                "HTTP",
+                "FTP",
+                "SMTP",
+                "SSH"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What does CPU stand for?",
+            options: [
+                "Central Processing Unit",
+                "Computer Processing Utility",
+                "Central Program Unit",
+                "Control Processing Unit"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which one is an operating system?",
+            options: [
+                "Python",
+                "Linux",
+                "HTML",
+                "MySQL"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What is the average of 10, 20 and 30?",
+            options: [
+                "15",
+                "20",
+                "25",
+                "30"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "If a product costs ₹500 and has a 10% discount, what is the selling price?",
+            options: [
+                "₹450",
+                "₹480",
+                "₹490",
+                "₹400"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What comes next: 2, 4, 8, 16, ?",
+            options: [
+                "20",
+                "24",
+                "32",
+                "36"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "Which sorting algorithm repeatedly selects the minimum element?",
+            options: [
+                "Bubble Sort",
+                "Selection Sort",
+                "Merge Sort",
+                "Quick Sort"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What is an array?",
+            options: [
+                "Collection of similar elements",
+                "A database",
+                "A network protocol",
+                "An operating system"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which keyword is commonly used to create a function in Python?",
+            options: [
+                "function",
+                "define",
+                "def",
+                "fun"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "Which symbol is used for a single-line comment in Python?",
+            options: [
+                "//",
+                "#",
+                "/*",
+                "<!--"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What should you do first when solving a coding problem?",
+            options: [
+                "Start typing random code",
+                "Understand the problem",
+                "Skip test cases",
+                "Copy an existing solution"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Which is an example of a relational database?",
+            options: [
+                "MySQL",
+                "HTML",
+                "CSS",
+                "Linux"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which layer of the OSI model is responsible for routing?",
+            options: [
+                "Physical",
+                "Data Link",
+                "Network",
+                "Application"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "What is debugging?",
+            options: [
+                "Writing documentation",
+                "Finding and fixing errors",
+                "Creating a database",
+                "Installing software"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What is the purpose of an interview self-introduction?",
+            options: [
+                "To explain your background briefly",
+                "To discuss unrelated topics",
+                "To memorize company history",
+                "To avoid technical questions"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which skill is especially important for coding assessments?",
+            options: [
+                "Problem solving",
+                "Typing only",
+                "Graphic design only",
+                "Memorizing definitions only"
+            ],
+            answer: 0
+        }
+
+    ],
+
+
+    /* =====================================================
+       INFOSYS QUIZ
+    ===================================================== */
+
+    Infosys: [
+
+        {
+            q: "Which of these is a programming language?",
+            options: [
+                "Python",
+                "HTML",
+                "CSS",
+                "HTTP"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which data type stores True or False?",
+            options: [
+                "Integer",
+                "String",
+                "Boolean",
+                "Float"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "Which loop is commonly used when the number of iterations is known?",
+            options: [
+                "for loop",
+                "if statement",
+                "switch",
+                "class"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the purpose of a function?",
+            options: [
+                "To reuse a block of code",
+                "To create hardware",
+                "To connect a network",
+                "To store a database"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which of the following is NOT an OOP principle?",
+            options: [
+                "Inheritance",
+                "Polymorphism",
+                "Encapsulation",
+                "Compilation"
+            ],
+            answer: 3
+        },
+
+        {
+            q: "What is polymorphism?",
+            options: [
+                "One interface with multiple forms",
+                "Deleting objects",
+                "Creating a database",
+                "Sorting an array"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which SQL command adds a new row?",
+            options: [
+                "INSERT",
+                "SELECT",
+                "DELETE",
+                "DROP"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which SQL clause is used to filter rows?",
+            options: [
+                "ORDER BY",
+                "WHERE",
+                "GROUP BY",
+                "JOIN"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What is normalization in DBMS?",
+            options: [
+                "Reducing unnecessary data redundancy",
+                "Deleting all tables",
+                "Increasing duplicate data",
+                "Encrypting the database"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which data structure is best associated with recursion?",
+            options: [
+                "Stack",
+                "Queue",
+                "Graph only",
+                "Hash table only"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is recursion?",
+            options: [
+                "A function calling itself",
+                "A database query",
+                "A network protocol",
+                "A sorting algorithm only"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the binary representation of decimal 2?",
+            options: [
+                "01",
+                "10",
+                "11",
+                "100"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Which number is a prime number?",
+            options: [
+                "9",
+                "15",
+                "17",
+                "21"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "What is 25% of 200?",
+            options: [
+                "25",
+                "40",
+                "50",
+                "75"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "A train travels 60 km in 2 hours. What is its average speed?",
+            options: [
+                "20 km/h",
+                "30 km/h",
+                "40 km/h",
+                "120 km/h"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "Find the next number: 3, 6, 12, 24, ?",
+            options: [
+                "30",
+                "36",
+                "48",
+                "50"
+            ],
+            answer: 2
+        },
+
+        {
+            q: "Which OS concept manages running programs?",
+            options: [
+                "Process management",
+                "Web design",
+                "Database normalization",
+                "HTML parsing"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is a deadlock?",
+            options: [
+                "Processes waiting indefinitely for resources",
+                "A program compiling successfully",
+                "A database backup",
+                "A network connection"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which protocol converts domain names into IP addresses?",
+            options: [
+                "HTTP",
+                "DNS",
+                "FTP",
+                "SMTP"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What does HTML primarily define?",
+            options: [
+                "Web page structure",
+                "Database tables",
+                "Operating system processes",
+                "Network routing"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What does CSS primarily control?",
+            options: [
+                "Web page presentation and styling",
+                "Database queries",
+                "CPU scheduling",
+                "Network routing"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is Git mainly used for?",
+            options: [
+                "Version control",
+                "Video editing",
+                "Database hosting only",
+                "Operating system management"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What should you include when explaining your project?",
+            options: [
+                "Problem, technology and your contribution",
+                "Only the project title",
+                "Only screenshots",
+                "Only source code"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which is a good interview practice?",
+            options: [
+                "Answer honestly and clearly",
+                "Memorize every answer",
+                "Avoid eye contact",
+                "Give extremely long unrelated answers"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is time complexity used to describe?",
+            options: [
+                "How algorithm running time grows",
+                "Screen size",
+                "Database size only",
+                "Internet speed"
+            ],
+            answer: 0
+        },
+        {
+            q:"Which skill is important for entry-level technical preparation?",
+            options:[
+                "Programming fundamentals",
+                "Only graphic design",
+                "Only typing",
+                "Only social media"
+            ],
+            answer:0
+        },
+
+        {
+            q:"Which is a relational database language?",
+            options:[
+                "SQL",
+                "HTML",
+                "CSS",
+                "JSON"
+            ],
+            answer:0
+        },
+
+        {
+            q:"What should you do when explaining a project?",
+            options:[
+                "Explain problem, technology and your contribution",
+                "Only show screenshots",
+                "Say you did everything",
+                "Skip the project"
+            ],
+            answer:0
+        }
+
+
+    ],
+
+
+    /* =====================================================
+       ACCENTURE QUIZ
+    ===================================================== */
+
+    Accenture: [
+
+        {
+            q: "What should you do before solving a coding problem?",
+            options: [
+                "Understand inputs, outputs and constraints",
+                "Immediately write code",
+                "Ignore edge cases",
+                "Skip the problem statement"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which is an important problem-solving skill?",
+            options: [
+                "Breaking a problem into smaller parts",
+                "Guessing randomly",
+                "Avoiding testing",
+                "Memorizing every program"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which of the following is a valid JavaScript data type?",
+            options: [
+                "Boolean",
+                "Website",
+                "HTML",
+                "CSS"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the difference between == and === in JavaScript?",
+            options: [
+                "=== performs strict equality comparison",
+                "They are always identical",
+                "== is used only for strings",
+                "=== is used only for numbers"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which method adds an element to the end of a JavaScript array?",
+            options: [
+                "push()",
+                "pop()",
+                "shift()",
+                "slice()"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What does API stand for?",
+            options: [
+                "Application Programming Interface",
+                "Application Program Internet",
+                "Advanced Programming Input",
+                "Automated Program Interface"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which HTTP method is commonly used to retrieve data?",
+            options: [
+                "GET",
+                "POST",
+                "DELETE",
+                "PATCH"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which HTTP method is commonly used to create/send new data?",
+            options: [
+                "GET",
+                "POST",
+                "READ",
+                "FETCH"
+            ],
+            answer: 1
+        },
+
+        {
+            q: "What is cloud computing?",
+            options: [
+                "Using computing resources over a network",
+                "Only storing files on a laptop",
+                "Writing HTML",
+                "Creating animations"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which is an example of a cloud service category?",
+            options: [
+                "IaaS",
+                "HTML",
+                "CSS",
+                "CPU"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is AI?",
+            options: [
+                "Artificial Intelligence",
+                "Automated Internet",
+                "Application Interface",
+                "Advanced Input"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is machine learning?",
+            options: [
+                "A method where systems learn patterns from data",
+                "Only manually writing rules",
+                "A database language",
+                "A network protocol"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which SQL command retrieves records?",
+            options: [
+                "SELECT",
+                "INSERT",
+                "UPDATE",
+                "DROP"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which SQL clause sorts query results?",
+            options: [
+                "ORDER BY",
+                "WHERE",
+                "HAVING",
+                "JOIN"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which data structure uses key-value pairs?",
+            options: [
+                "Hash Map",
+                "Stack",
+                "Queue",
+                "Array only"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is binary search used for?",
+            options: [
+                "Searching efficiently in sorted data",
+                "Sorting an unsorted array automatically",
+                "Creating databases",
+                "Encrypting passwords"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the time complexity of binary search in a sorted array?",
+            options: [
+                "O(log n)",
+                "O(n)",
+                "O(n²)",
+                "O(1) always"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What does OOP stand for?",
+            options: [
+                "Object-Oriented Programming",
+                "Object Operating Process",
+                "Online Object Program",
+                "Operating Object Protocol"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which concept bundles data and methods together?",
+            options: [
+                "Encapsulation",
+                "Inheritance",
+                "Recursion",
+                "Iteration"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which is an example of a behavioral interview question?",
+            options: [
+                "Tell me about a time you solved a difficult problem.",
+                "What is an array?",
+                "What is SQL?",
+                "What is a loop?"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What is the STAR method commonly used for?",
+            options: [
+                "Answering behavioral interview questions",
+                "Writing SQL",
+                "Sorting arrays",
+                "Creating websites"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What does STAR stand for?",
+            options: [
+                "Situation, Task, Action, Result",
+                "System, Technology, Algorithm, Runtime",
+                "Start, Test, Apply, Run",
+                "Search, Task, Array, Result"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "What should you do if you don't know an interview answer?",
+            options: [
+                "Be honest and explain what you do know",
+                "Invent a technical answer",
+                "Stay completely silent",
+                "Change the topic"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Which skill helps during technical interviews?",
+            options: [
+                "Explaining your thought process",
+                "Only memorizing syntax",
+                "Avoiding questions",
+                "Giving one-word answers"
+            ],
+            answer: 0
+        },
+
+        {
+            q: "Why should you read a job description carefully?",
+            options: [
+                "To understand required skills and responsibilities",
+                "Only to know the company logo",
+                "To avoid preparing",
+                "To memorize the website"
+            ],
+            answer: 0
+        },
+        {
+            q:"According to Accenture's official recruiting guidance, technical assessments may evaluate:",
+            options:[
+                "Problem solving and applied technical knowledge",
+                "Only handwriting",
+                "Only attendance",
+                "Only typing speed"
+            ],
+            answer:0
+        },
+
+        {
+            q:"What should you do before starting an online assessment?",
+            options:[
+                "Read instructions and check the time limit",
+                "Open random websites",
+                "Use external AI automatically",
+                "Ignore the instructions"
+            ],
+            answer:0
+        },
+
+        {
+            q:"What should you focus on when preparing for a role-specific assessment?",
+            options:[
+                "Skills required by the role",
+                "Only memorized answers",
+                "Only company logo",
+                "Only HR questions"
+            ],
+            answer:0
+        }
+
+
+
+    ]
+
+};
+
+    
+
+
+
+        
+    
+
+
+
+        
+
+
+
+
+/* =========================================================
+   LOAD QUIZ
+========================================================= */
+
+function loadQuiz(){
+
+    const quiz =
+        quizData[currentCompany][quizIndex];
+
+    document.getElementById("quizQuestion")
+        .textContent =
+        quiz.q;
+
+    const options =
+        document.getElementById("quizOptions");
+
+    options.innerHTML = "";
+
+    document.getElementById("quizResult")
+        .style.display =
+        "none";
+
+    quiz.options.forEach((option,index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.className =
+            "quiz-option";
+
+        button.textContent =
+            option;
+
+        button.onclick = () =>
+            answerQuiz(index);
+
+        options.appendChild(button);
+
+    });
+
+}
+
+
+/* =========================================================
+   ANSWER QUIZ
+========================================================= */
+
+function answerQuiz(selected){
+
+    const quiz =
+        quizData[currentCompany][quizIndex];
+
+    const buttons =
+        document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(button => {
+
+        button.disabled = true;
+
+    });
+
+    if(selected === quiz.answer){
+
+        buttons[selected]
+            .classList.add("correct");
+
+        quizScore++;
+
+        document.getElementById("quizResult")
+            .style.display =
+            "block";
+
+        document.getElementById("quizResult")
+            .textContent =
+            "✅ Correct! Good preparation.";
+
+    }else{
+
+        buttons[selected]
+            .classList.add("wrong");
+
+        buttons[quiz.answer]
+            .classList.add("correct");
+
+        document.getElementById("quizResult")
+            .style.display =
+            "block";
+
+        document.getElementById("quizResult")
+            .textContent =
+            "❌ Not quite. Review this topic and try again.";
+
+    }
+
+}
+
+
+/* =========================================================
+   NEXT QUIZ
+========================================================= */
+
+function nextQuiz(){
+
+    const total =
+        quizData[currentCompany].length;
+
+    quizIndex++;
+
+    if(quizIndex >= total){
+
+        document.getElementById("quizQuestion")
+            .textContent =
+            `🎉 Test completed! Your score: ${quizScore}/${total}`;
+
+        document.getElementById("quizOptions")
+            .innerHTML = "";
+
+        document.getElementById("quizResult")
+            .style.display =
+            "block";
+
+        document.getElementById("quizResult")
+            .textContent =
+            "Keep practicing. Your goal is not only a high score — understand why each answer is correct.";
+
+        quizIndex = 0;
+
+        quizScore = 0;
+
+        return;
+
+    }
+
+    loadQuiz();
+
+}
+
+
+/* =========================================================
+   INITIAL LOAD
+========================================================= */
+
+renderCompany();
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>

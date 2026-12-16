@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Studio Fundamentals | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="mobile-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="android_studio_fundamentals">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">build.gradle.kts</span>
+        <span style="top: 28%; right: 12%;">Log.d("Lifecycle", "onResume called")</span>
+        <span style="top: 50%; left: 16%;">@Composable fun HomeScreen()</span>
+        <span style="top: 70%; right: 20%;">adb shell dumpsys meminfo</span>
+        <span style="top: 88%; left: 30%;">AndroidManifest.xml</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 04 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Android Studio Fundamentals</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-emerald">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Android Studio IDE, Tooling & Lifecycles</h1>
+                    <p>Master the official Android IDE. Understand Gradle build systems, Android Manifest configuration, Activity/Fragment lifecycles, and profiling tools.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Gradle Build System</strong>
+                    <span>Manage dependencies, SDK versions, build flavors (dev/staging/prod), and Proguard rules.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Activity Lifecycle</strong>
+                    <span>Handle configuration changes (screen rotations) and save transient UI state without losing data.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Modern Jetpack Compose</strong>
+                    <span>Build declarative, reactive Android UI with Kotlin functions instead of cumbersome XML layouts.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Logcat & Profiler</strong>
+                    <span>Inspect real-time CPU spikes, memory allocations, network traffic, and battery consumption.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <h2 class="section-title">Core Tooling & Lifecycle Architecture</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Activity Lifecycle -->
+                <div class="topic-card">
+                    <h3>1. Android Activity Lifecycle</h3>
+                    <p>An Activity is a single, focused window where the user interacts. Understanding the transition between foreground, visible, and background states is essential.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • MainActivity.kt</div>
+                        <pre><code>class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // 1. Initialize views, ViewModels, and inject dependencies
+        enableEdgeToEdge()
+        setContent { AppTheme { HomeScreen() } }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 2. Activity is in the foreground and has focus (interactive)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // 3. User is navigating away: pause video or location listeners
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // 4. Activity is closing or destroyed due to config change
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Gradle Build Scripts (build.gradle.kts) -->
+                <div class="topic-card">
+                    <h3>2. Gradle Dependencies & Build Variants</h3>
+                    <p>Modern Android Studio projects use Kotlin DSL (<code>.kts</code>) for Gradle scripts to configure target SDKs, compiler flags, and external libraries.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">build.gradle.kts (Module :app)</div>
+                        <pre><code>android {
+    namespace = "com.aicareer.mobileapp"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.aicareer.mobileapp"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.navigation:navigation-compose:2.8.5")
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Declarative UI with Jetpack Compose -->
+                <div class="topic-card">
+                    <h3>3. Declarative UI with Jetpack Compose</h3>
+                    <p>Compose simplifies Android UI by using Kotlin functions with the <code>@Composable</code> annotation instead of XML layout files and <code>findViewById</code>.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • HomeScreen.kt</div>
+                        <pre><code>@Composable
+fun TaskCard(title: String, isDone: Boolean, onToggle: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(8.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = title, modifier = Modifier.weight(1f))
+            Checkbox(checked = isDone, onCheckedChange = { onToggle() })
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Android Studio Profiling & Logcat -->
+                <div class="topic-card">
+                    <h3>4. Logcat, Profiler & Memory Leak Detection</h3>
+                    <p>Track app health using Logcat tags, filter crash stack traces, and run the Memory Profiler to inspect memory leaks caused by static Activity references.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • Logging & Debugging</div>
+                        <pre><code>import android.util.Log
+
+class OrderManager {
+    companion object {
+        private const val TAG = "OrderManager"
+    }
+
+    fun submitOrder(orderId: String) {
+        Log.d(TAG, "Submitting order $orderId to payment gateway...")
+        try {
+            // Process order
+            Log.i(TAG, "Order $orderId placed successfully!")
+        } catch (e: Exception) {
+            Log.e(TAG, "Order placement failed for $orderId", e)
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Memorize the Android Activity Lifecycle Order</h4>
+                            <p>Understand how <code>onSaveInstanceState(Bundle)</code> preserves UI values across device rotation.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Configure Permissions in AndroidManifest.xml</h4>
+                            <p>Declare runtime permissions (Camera, Location, Notifications) correctly for Android 13+ (API 33+).</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Build Reactive UIs with Jetpack Compose</h4>
+                            <p>Use <code>remember</code> and <code>mutableStateOf</code> to manage localized composable state.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Debug Network Traffic & Logcat Filters in Android Studio</h4>
+                            <p>Filter logs by package name and log level (Verbose, Debug, Info, Warn, Error).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. By default, what happens to an Android Activity when the user rotates the device screen?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Nothing, only the UI views rescale automatically</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Screen rotation triggers a configuration change that destroys the existing Activity (calling onPause, onStop, onDestroy) and recreates it (onCreate, onStart, onResume).">The Activity is destroyed and recreated to reload configuration resources</div>
+                        <div class="quiz-opt" data-correct="false">The application crashes unless android:rotatable is set to true</div>
+                        <div class="quiz-opt" data-correct="false">Only the ViewModel is recreated</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Why does an Android ViewModel survive screen rotation when an Activity is destroyed?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">It is stored on the device flash storage (SSD)</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="ViewModels are retained by the ViewModelStoreOwner across configuration changes and are only cleared when the Activity permanently finishes (e.g. user presses back).">The Android framework retains the ViewModelStore in memory until the Activity finishes permanently</div>
+                        <div class="quiz-opt" data-correct="false">It runs in a separate Linux process</div>
+                        <div class="quiz-opt" data-correct="false">It is marked with static keyword in Java</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Android Studio Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What causes Memory Leaks in Android and how can you detect them?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        A memory leak occurs when an object is no longer needed but cannot be garbage-collected because it is held by a strong reference with a longer lifespan (e.g. holding an Activity Context inside a static singleton or uncancelled coroutine/thread). You can detect leaks using the Android Studio Memory Profiler or the LeakCanary library.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is the difference between `compileSdk`, `minSdk`, and `targetSdk`?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <code>compileSdk</code> is the version of the Android SDK used to compile the application at build time. <code>minSdk</code> is the lowest Android operating system version on which the app can run. <code>targetSdk</code> tells Android OS which platform behavior and security guarantees your app has been tested against.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: What are the advantages of Jetpack Compose over traditional XML views?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Jetpack Compose eliminates the impedance mismatch between XML and Kotlin code. It requires significantly less boilerplate, provides declarative state-driven rendering, simplifies dynamic themes and animations, and makes custom UI components much faster to write and test.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://developer.android.com/studio/intro" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Android Studio Official User Guide</h4>
+                        <span>Google Android Studio setup, shortcuts & emulator</span>
+                    </div>
+                </a>
+
+                <a href="https://developer.android.com/develop/ui/compose" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-paintbrush"></i></div>
+                    <div class="res-info">
+                        <h4>Jetpack Compose Pathway</h4>
+                        <span>Modern declarative UI guide for Android</span>
+                    </div>
+                </a>
+
+                <a href="mobile-coding-practice.html?category=android-room" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>25 Android Architecture Questions</h4>
+                        <span>Practice in 100 Coding Practice Lab</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="mobile-oop-fundamentals.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Mobile OOP</span>
+            </a>
+            <a href="mobile-database-fundamentals.html" class="btn-nav-next">
+                <span>Next Module: Mobile Database</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="mobile-module.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

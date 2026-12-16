@@ -1,0 +1,997 @@
+/* ==========================================
+   AI Career Guidance Portal
+   Premium Login Page CSS
+   Part 1
+========================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:#081421;
+
+    color:#fff;
+
+    position:relative;
+
+}
+
+/* ==========================
+Animated Background
+========================== */
+
+.background-animation{
+
+    position:fixed;
+
+    inset:0;
+
+    background:linear-gradient(
+    135deg,
+    #07111d,
+    #0d1d31,
+    #051d2d,
+    #07111d
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientMove 15s ease infinite;
+
+    z-index:-3;
+
+}
+
+@keyframes gradientMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+/* Floating Circles */
+
+.background-animation::before{
+
+content:"";
+
+position:absolute;
+
+width:500px;
+
+height:500px;
+
+background:#00e5ff22;
+
+border-radius:50%;
+
+left:-180px;
+
+top:-180px;
+
+filter:blur(100px);
+
+animation:floatOne 8s infinite alternate;
+
+}
+
+.background-animation::after{
+
+content:"";
+
+position:absolute;
+
+width:450px;
+
+height:450px;
+
+background:#6c63ff22;
+
+border-radius:50%;
+
+right:-150px;
+
+bottom:-150px;
+
+filter:blur(100px);
+
+animation:floatTwo 8s infinite alternate;
+
+}
+
+@keyframes floatOne{
+
+from{
+
+transform:translateY(0px);
+
+}
+
+to{
+
+transform:translateY(70px);
+
+}
+
+}
+
+@keyframes floatTwo{
+
+from{
+
+transform:translateY(0px);
+
+}
+
+to{
+
+transform:translateY(-70px);
+
+}
+
+}
+
+/* ==========================
+Login Container
+========================== */
+
+.login-container{
+
+width:1200px;
+
+max-width:95%;
+
+height:720px;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(30px);
+
+border:1px solid rgba(255,255,255,.12);
+
+border-radius:30px;
+
+overflow:hidden;
+
+box-shadow:
+
+0 20px 60px rgba(0,0,0,.45),
+
+0 0 30px rgba(0,229,255,.18);
+
+animation:fadeUp 1s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================
+Left Side
+========================== */
+
+.login-left{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+padding:60px;
+
+text-align:center;
+
+background:linear-gradient(
+
+135deg,
+
+rgba(0,229,255,.12),
+
+rgba(108,99,255,.08)
+
+);
+
+}
+
+.login-left img{
+
+width:330px;
+
+animation:floatingRobot 4s ease-in-out infinite;
+
+filter:drop-shadow(0 15px 35px rgba(0,229,255,.35));
+
+}
+
+@keyframes floatingRobot{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+.login-left h1{
+
+font-size:42px;
+
+margin-top:25px;
+
+font-weight:700;
+
+}
+
+.login-left p{
+
+margin-top:18px;
+
+font-size:17px;
+
+line-height:1.8;
+
+color:#d7d7d7;
+
+max-width:420px;
+
+}
+/* ==========================================
+RIGHT SIDE LOGIN FORM
+========================================== */
+
+.login-right{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:60px;
+
+}
+
+.login-right form{
+
+width:100%;
+
+max-width:420px;
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.login-right h2{
+
+font-size:38px;
+
+margin-bottom:10px;
+
+font-weight:700;
+
+}
+
+.login-right p{
+
+color:#bfbfbf;
+
+margin-bottom:30px;
+
+line-height:1.6;
+
+}
+
+/* ==========================
+Input Box
+========================== */
+
+.input-box{
+
+position:relative;
+
+margin-bottom:22px;
+
+}
+
+.input-box input{
+
+width:100%;
+
+padding:18px 55px;
+
+background:rgba(255,255,255,.08);
+
+border:2px solid transparent;
+
+outline:none;
+
+border-radius:15px;
+
+font-size:16px;
+
+color:#fff;
+
+transition:.4s;
+
+}
+
+.input-box input::placeholder{
+
+color:#bdbdbd;
+
+}
+
+.input-box input:focus{
+
+border-color:#00E5FF;
+
+box-shadow:0 0 20px rgba(0,229,255,.25);
+
+}
+
+/* Left Icon */
+
+.input-box i:first-child{
+
+position:absolute;
+
+left:20px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+color:#00E5FF;
+
+font-size:18px;
+
+}
+
+/* Eye Icon */
+
+#togglePassword{
+
+position:absolute;
+
+right:20px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+cursor:pointer;
+
+color:#bfbfbf;
+
+transition:.3s;
+
+}
+
+#togglePassword:hover{
+
+color:#00E5FF;
+
+}
+
+/* ==========================
+Role Selection
+========================== */
+
+.role-selection{
+
+display:flex;
+
+justify-content:space-between;
+
+margin:25px 0;
+
+flex-wrap:wrap;
+
+gap:12px;
+
+}
+
+.role-selection label{
+
+background:rgba(255,255,255,.08);
+
+padding:12px 18px;
+
+border-radius:12px;
+
+cursor:pointer;
+
+transition:.3s;
+
+font-size:15px;
+
+}
+
+.role-selection label:hover{
+
+background:#00E5FF22;
+
+transform:translateY(-3px);
+
+}
+
+.role-selection input{
+
+margin-right:8px;
+
+accent-color:#00E5FF;
+
+}
+
+/* ==========================
+Login Button
+========================== */
+
+.login-btn{
+
+margin-top:10px;
+
+padding:18px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+background:linear-gradient(
+135deg,
+#00E5FF,
+#4F46E5
+);
+
+color:white;
+
+transition:.4s;
+
+box-shadow:0 15px 30px rgba(0,229,255,.3);
+
+}
+
+.login-btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 20px 45px rgba(0,229,255,.45);
+
+}
+
+/* ==========================
+Links
+========================== */
+
+.login-right a{
+
+text-decoration:none;
+
+color:#00E5FF;
+
+margin-top:18px;
+
+transition:.3s;
+
+font-size:15px;
+
+}
+
+.login-right a:hover{
+
+color:white;
+
+}
+
+.login-right p:last-child{
+
+margin-top:25px;
+
+text-align:center;
+
+}
+/* ==========================================
+ANIMATIONS
+========================================== */
+
+@keyframes pulseGlow{
+
+0%{
+
+box-shadow:0 0 10px rgba(0,229,255,.20);
+
+}
+
+50%{
+
+box-shadow:
+
+0 0 25px rgba(0,229,255,.45),
+
+0 0 50px rgba(0,229,255,.25);
+
+}
+
+100%{
+
+box-shadow:0 0 10px rgba(0,229,255,.20);
+
+}
+
+}
+
+.login-container{
+
+animation:pulseGlow 5s infinite;
+
+}
+
+/* ==========================================
+HOVER EFFECTS
+========================================== */
+
+.login-left img:hover{
+
+transform:scale(1.05);
+
+transition:.5s;
+
+}
+
+.input-box:hover input{
+
+border-color:#00E5FF;
+
+}
+
+.login-btn:active{
+
+transform:scale(.98);
+
+}
+
+.role-selection label:has(input:checked){
+
+background:#00E5FF;
+
+color:#000;
+
+font-weight:600;
+
+}
+
+/* ==========================================
+CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#071421;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#00E5FF;
+
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#00bcd4;
+
+}
+
+/* ==========================================
+RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
+
+.login-container{
+
+grid-template-columns:1fr;
+
+height:auto;
+
+margin:30px;
+
+}
+
+.login-left{
+
+padding:50px;
+
+}
+
+.login-left img{
+
+width:220px;
+
+}
+
+.login-right{
+
+padding:50px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+body{
+
+padding:20px;
+
+}
+
+.login-container{
+
+margin:0;
+
+border-radius:20px;
+
+}
+
+.login-left{
+
+padding:35px;
+
+}
+
+.login-left h1{
+
+font-size:30px;
+
+}
+
+.login-left p{
+
+font-size:15px;
+
+}
+
+.login-left img{
+
+width:170px;
+
+}
+
+.login-right{
+
+padding:35px;
+
+}
+
+.login-right h2{
+
+font-size:28px;
+
+}
+
+.input-box input{
+
+padding:16px 50px;
+
+font-size:15px;
+
+}
+
+.login-btn{
+
+padding:16px;
+
+font-size:16px;
+
+}
+
+.role-selection{
+
+flex-direction:column;
+
+}
+
+.role-selection label{
+
+text-align:center;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.login-left{
+
+display:none;
+
+}
+
+.login-container{
+
+width:100%;
+
+}
+
+.login-right{
+
+padding:30px;
+
+}
+
+.login-right h2{
+
+font-size:24px;
+
+}
+
+}
+
+/* ==========================================
+GLASS SHINE EFFECT
+========================================== */
+
+.login-container::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:70%;
+
+height:100%;
+
+background:linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.15),
+
+transparent
+
+);
+
+transform:skewX(-20deg);
+
+animation:shine 8s infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-120%;
+
+}
+
+100%{
+
+left:150%;
+
+}
+}
+.login-left{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+.login-left img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    display:block;
+
+}
+.overlay{
+
+    position:absolute;
+
+    bottom:40px;
+
+    left:40px;
+
+    right:40px;
+
+    color:white;
+
+    z-index:10;
+
+}
+
+.overlay h1{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.overlay p{
+
+    font-size:20px;
+
+    line-height:1.7;
+
+}
+.login-left{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+
+    background-image:url("../assets/images/login-ai.png");
+    background-size:cover;      /* Full box cover */
+    background-position:center;
+    background-repeat:no-repeat;
+
+    min-height:100%;
+}
+.login-container{
+
+    width:1400px;
+    height:85vh;
+
+    display:grid;
+    grid-template-columns:55% 45%;
+
+    overflow:hidden;
+    border-radius: 25px;
+
+}
+.login-left{
+
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    height:100%;
+    padding:0;
+    display:block;
+}
+
+.login-left img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    display:block;
+}
+.login-left{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.login-left img{
+    width: 100%;
+    height: 100%;
+    display: block;      /* Important */
+    object-fit: cover;   /* Fill entire box */
+    object-position: center;
+}
+.login-btn{
+
+animation:pulse 2s infinite;
+
+}
+

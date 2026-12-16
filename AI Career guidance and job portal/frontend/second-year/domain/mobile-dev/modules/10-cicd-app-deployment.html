@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>10. CI/CD & App Deployment (Play Console, AAB, Signing) | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_10_cicd_deploy">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">GitHub Actions CI</span>
+        <span style="top:30%; right:14%;">flutter build appbundle</span>
+        <span style="top:48%; left:18%;">Play App Signing</span>
+        <span style="top:66%; right:22%;">Internal Testing Track</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 10 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">CI/CD & App Deployment (Play Console, AAB, Signing)</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-cyan">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Mobile CI/CD Pipelines, App Signing, APK/AAB Builds & Google Play Publishing</h1>
+                    <p>Automate mobile testing, signed APK/AAB release builds via GitHub Actions & Codemagic, manage keystores securely, and ship staged rollouts cleanly to Google Play Console.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Automated CI Gates</strong>
+                    <span>Run lint, analyze, and unit/widget tests automatically on every PR.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>APK vs AAB Bundles</strong>
+                    <span>Generate Android App Bundles (.aab) so Play Store serves slim device-specific APKs.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>App Signing & Keystores</strong>
+                    <span>Sign builds cleanly with upload keys stored in encrypted CI secrets.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Staged Play Rollouts</strong>
+                    <span>Test via Internal -> Closed Track -> 10% -> 100% Production rollout.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. GitHub Actions CI/CD Workflow (Test + Signed Release AAB)</h3>
+                    <p>Automatically verify tests and produce a signed release .aab artifact whenever code merges to main.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">YAML • .github/workflows/mobile-ci.yml</div>
+                        <pre><code>name: Flutter Mobile CI
+on: [push, pull_request]
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: 'stable' }
+      - run: flutter pub get && flutter analyze && flutter test
+      - run: flutter build appbundle --release</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Generate Android Upload Keystore & Inspect Build Size</h3>
+                    <p>Use keytool to generate your upload certificate and analyze bundle size before publishing.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Bash • sign_and_build.sh</div>
+                        <pre><code>keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+flutter build apk --split-per-abi --analyze-size
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Publish a Test App on Internal Testing Track</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Configure a GitHub Actions workflow running flutter analyze + flutter test, generate a signed release .aab with versionCode bump, and prepare Google Play Store screenshots & privacy manifest.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Configure GitHub Actions Test Pipeline</h4>
+                            <p>Trigger automated unit/widget tests cleanly on every pull request.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Generate Release .aab Bundle with Obfuscation</h4>
+                            <p>Verify app compiles cleanly with versionName & versionCode incremented.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Document Play Store Listing & Internal Track</h4>
+                            <p>Prepare feature graphic, screenshots, Data Safety form, and tester email list.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Why does Google Play require Android App Bundles (.aab) instead of universal .apk files for new apps?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Play generates optimized split APKs per device density and CPU architecture (arm64-v8a), reducing downloads by ~15-35%.">AAB enables Dynamic Delivery so users only download assets/ABIs matching their specific device</div><div class="quiz-opt" data-correct="false">APK files cannot hold icons</div><div class="quiz-opt" data-correct="false">AAB files don't require signing</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Why use Staged Rollouts (e.g., 10% first) on Google Play Console?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Staged rollouts protect users by allowing teams to halt buggy releases immediately if Crashlytics spikes.">To catch unexpected crashes in production early before 100% of users update</div><div class="quiz-opt" data-correct="false">To skip app review</div><div class="quiz-opt" data-correct="false">To reduce app versionCode</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (CI/CD & Deployment)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: Upload Key vs App Signing Key in Google Play App Signing?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Google manages your permanent App Signing Key in cloud security; you sign releases with a replaceable Upload Key so even if an upload key is lost, you don't lose your app forever.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is versionCode vs versionName on Android?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">versionCode is an integer strictly incremented every Play release (1, 2, 3); versionName is the human-readable string displayed to users ('1.2.0').</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: Why upload debug symbols (--split-debug-info) alongside obfuscated builds?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Without symbol mappings, production crash reports show illegible mangled class names; symbols automatically de-obfuscate Crashlytics stack traces.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-github"></i></div>
+                    <div class="res-info">
+                        <h4>GitHub Actions Official Docs</h4>
+                        <span>Workflows, secrets, artifact uploads & Android runners</span>
+                    </div>
+                </a>
+                <a href="https://docs.flutter.dev/deployment/android" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Android Build & Release</h4>
+                        <span>App signing, build appbundle, shrinking & Play upload</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-key"></i></div>
+                    <div class="res-info">
+                        <h4>Android App Signing Guide</h4>
+                        <span>Keystores, Play App Signing & release optimization</span>
+                    </div>
+                </a>
+                <a href="https://support.google.com/googleplay/android-developer/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-google-play"></i></div>
+                    <div class="res-info">
+                        <h4>Google Play Console Help</h4>
+                        <span>Testing tracks, staged rollouts & policy checklists</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="09-version-control-team-dev.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Git & Collaboration</span>
+            </a>
+            <a href="11-realtime-app-integrations.html" class="btn-nav-next">
+                <span>Next: App Integrations</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

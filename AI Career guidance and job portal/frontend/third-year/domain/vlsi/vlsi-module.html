@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLSI Module Study | 3rd Year</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="../../../second-year/domain/vlsi/vlsi.css?v=20261207" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-theme="cyber">
+  <div class="silicon-grid-bg" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a class="brand-box" href="vlsi.html"><div class="brand-icon"><i class="fa-solid fa-microchip"></i></div><div><div class="brand-title">VLSI 3rd Year</div><span class="brand-sub">MODULE STUDY</span></div></a>
+        <ul class="sidebar-menu" id="moduleSideList"></ul>
+      </div>
+      <div><a class="back-domains-link" href="vlsi.html"><i class="fa-solid fa-arrow-left"></i> Back to 3rd Yr VLSI</a></div>
+    </aside>
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="nav-pill" href="vlsi.html"><i class="fa-solid fa-arrow-left"></i> 3rd Yr VLSI Hub</a>
+          <a class="nav-pill" href="#conceptsSec">Concepts</a>
+          <a class="nav-pill" href="#labSec">Hands-On Lab</a>
+          <a class="nav-pill" href="#quizSec">Quick Check</a>
+          <a class="nav-pill active" href="#resourcesSec">Online Resources</a>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-glow-primary" id="vlsiModDoneBtn" style="padding:8px 16px;"><i class="fa-solid fa-check"></i> Mark Module Complete</button>
+        </div>
+      </header>
+      <main class="content-wrapper">
+        <section class="panel-card">
+          <span class="vlsi-chip" id="vlsiModBadge">MODULE</span>
+          <h1 id="vlsiModTitle" style="margin:10px 0 6px;font-size:1.8rem;">Loading...</h1>
+          <p id="vlsiModTopics" style="color:#38bdf8;font-weight:600;margin:0 0 8px;"></p>
+          <p id="vlsiModDesc" style="opacity:.88;margin:0;"></p>
+        </section>
+        <section class="panel-card" id="conceptsSec">
+          <div class="panel-header"><div class="panel-title-wrap"><div class="panel-icon"><i class="fa-solid fa-book-open"></i></div><div><h3>Core Engineering Concepts</h3></div></div></div>
+          <div class="vlsi-adv-grid" id="vlsiModConcepts"></div>
+        </section>
+        <section class="panel-card" id="labSec">
+          <div class="panel-header"><div class="panel-title-wrap"><div class="panel-icon"><i class="fa-solid fa-flask"></i></div><div><h3>Practical Design Brief</h3></div></div></div>
+          <p id="vlsiModLab" style="font-size:0.95rem;line-height:1.6;margin:0;"></p>
+        </section>
+        <section class="panel-card" id="quizSec">
+          <div class="panel-header"><div class="panel-title-wrap"><div class="panel-icon"><i class="fa-solid fa-circle-question"></i></div><div><h3>Knowledge Check</h3></div></div></div>
+          <h4 id="vlsiQuizPrompt" style="margin:0 0 12px;"></h4>
+          <div id="vlsiQuizOpts" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <p id="vlsiQuizExp" style="margin:12px 0 0;font-weight:600;"></p>
+        </section>
+        <section class="panel-card" id="resourcesSec">
+          <div class="panel-header"><div class="panel-title-wrap"><div class="panel-icon"><i class="fa-solid fa-globe"></i></div><div><h3>Verified Online Resources</h3></div></div></div>
+          <div class="vlsi-adv-grid" id="vlsiModResources"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../../../js/vlsi-advanced-data.js?v=20261214"></script>
+  <script src="../../../js/vlsi-advanced.js?v=20261214"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initVlsiAdvModulePage) window.initVlsiAdvModulePage({ yearMode: "3rd" });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Web3 & Solidity Coding Practice Lab | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="blockchain-practice.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient backdrop -->
+    <canvas id="practiceParticles" class="practice-particles-bg"></canvas>
+
+    <!-- TOP NAV -->
+    <header class="lab-navbar">
+        <div class="nav-left">
+            <a href="blockchain.html" class="nav-back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>BlockLearn Hub</span>
+            </a>
+            <div class="lab-brand">
+                <i class="fa-brands fa-ethereum brand-icon"></i>
+                <div>
+                    <h1>Web3 & Solidity Coding Lab</h1>
+                    <span class="sub-brand">100 Curated Problems • Smart Contracts, DeFi, Security & Cryptography</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="progress-capsule">
+                <span class="capsule-label">Progress:</span>
+                <div class="capsule-bar">
+                    <div class="capsule-fill" id="labProgressFill" style="width: 0%;"></div>
+                </div>
+                <strong id="labProgressText">0 / 100 Solved (0%)</strong>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="btn-tool" id="resetProgressBtn" title="Reset local solved questions">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Reset</span>
+            </button>
+            <a href="blockchain-technical-interview.html" class="btn-interview-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Tech Interview Lab</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN LAB WORKSPACE -->
+    <div class="lab-container">
+
+        <!-- LEFT PANEL: QUESTION LIST & FILTER -->
+        <aside class="sidebar-questions" id="questionSidebar">
+            <div class="sidebar-header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="questionSearchInput" placeholder="Search 100 questions (e.g. ERC20, reentrancy, Merkle)...">
+                </div>
+
+                <div class="category-filters">
+                    <button class="filter-chip active" data-filter="all">All (100)</button>
+                    <button class="filter-chip" data-filter="Solidity Fundamentals">Solidity Basics (25)</button>
+                    <button class="filter-chip" data-filter="ERC Standards & Tokens">ERC Tokens & NFTs (25)</button>
+                    <button class="filter-chip" data-filter="DeFi & Cryptography">DeFi & Math (25)</button>
+                    <button class="filter-chip" data-filter="Security & Gas Optimization">Security & Gas (25)</button>
+                </div>
+
+                <div class="difficulty-filters">
+                    <button class="diff-btn active" data-diff="all">All</button>
+                    <button class="diff-btn diff-easy" data-diff="Easy">Easy</button>
+                    <button class="diff-btn diff-medium" data-diff="Medium">Med</button>
+                    <button class="diff-btn diff-hard" data-diff="Hard">Hard</button>
+                </div>
+            </div>
+
+            <!-- Scrollable list of 100 questions -->
+            <div class="question-list-scroll" id="questionListContainer"></div>
+        </aside>
+
+        <!-- RIGHT PANEL: PROBLEM WORKSPACE -->
+        <main class="problem-workspace">
+            <!-- Problem Description Column -->
+            <div class="problem-desc-col">
+                <div class="desc-card" id="problemDescCard">
+                    <!-- Dynamic Problem Details loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Code Editor & Verification Column -->
+            <div class="code-editor-col">
+                <div class="editor-header">
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" id="tabCodeBtn">
+                            <i class="fa-solid fa-code"></i> Solidity Editor
+                        </button>
+                        <button class="tab-btn" id="tabSolutionBtn">
+                            <i class="fa-solid fa-key"></i> Reference Solution
+                        </button>
+                    </div>
+                    <div class="editor-actions">
+                        <button class="btn-editor-action" id="copyCodeBtn" title="Copy code to clipboard">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                        <button class="btn-editor-action" id="resetCodeBtn" title="Reset to starter template">
+                            <i class="fa-solid fa-arrow-rotate-left"></i> Starter
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-body">
+                    <textarea id="solidityCodeEditor" class="code-textarea" spellcheck="false" placeholder="// Write or verify your Solidity smart contract code here..."></textarea>
+                </div>
+
+                <div class="editor-footer">
+                    <div class="footer-status" id="testResultStatus">
+                        <i class="fa-regular fa-circle-check"></i>
+                        <span>Click 'Compile & Verify' to test smart contract logic</span>
+                    </div>
+                    <div class="footer-buttons">
+                        <button class="btn-run blinking-btn" id="runTestBtn">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Compile & Verify</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="blockchain-practice.js"></script>
+</body>
+</html>

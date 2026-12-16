@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>AI Career Guidance | Coding Practice</title>
+
+<link rel="stylesheet" href="../css/coding-dashboard.css">
+<link rel="stylesheet" href="../css/coding-app.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- ===============================
+     PARTICLES BACKGROUND
+================================ -->
+
+<div id="tsparticles"></div>
+
+<div class="background-glow glow1"></div>
+<div class="background-glow glow2"></div>
+
+<!-- ===============================
+     MAIN LAYOUT
+================================ -->
+
+<div class="layout">
+
+<!-- ===============================
+     SIDEBAR
+================================ -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<i class="fas fa-brain"></i>
+
+<h2>AI Career</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+
+<i class="fas fa-code"></i>
+
+<span>Coding Practice</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-road"></i>
+
+<span>Roadmaps</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-book-open"></i>
+
+<span>Subjects</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-calendar-week"></i>
+
+<span>Weekly Planner</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-calendar-alt"></i>
+
+<span>Monthly Planner</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-chart-line"></i>
+
+<span>Progress</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-trophy"></i>
+
+<span>Leaderboard</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-award"></i>
+
+<span>Achievements</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-certificate"></i>
+
+<span>Certificates</span>
+
+</li>
+
+<li>
+
+<i class="fas fa-user-circle"></i>
+
+<span>Profile</span>
+
+</li>
+
+</ul>
+
+</aside>
+
+<!-- ===============================
+     MAIN CONTENT
+================================ -->
+
+<main class="main">
+
+<!-- ===============================
+     TOP BAR
+================================ -->
+
+<header class="topbar">
+
+<div>
+
+<h1 id="dashboardTitle">
+
+🐍 Python Coding Dashboard
+
+</h1>
+
+<p id="dashboardSubtitle">
+
+Practice 100 Python Coding Problems Like LeetCode
+
+</p>
+
+</div>
+
+<div class="profile">
+
+<div class="xp">
+
+⭐
+
+<span class="xp">
+
+0 XP
+
+</span>
+
+</div>
+
+<div class="streak">
+
+🔥
+
+<span class="streak">
+
+1 Day
+
+</span>
+
+</div>
+
+<img src="https://i.pravatar.cc/150?img=12">
+
+</div>
+
+</header>
+
+<!-- ===============================
+     AI ANALYTICS
+================================ -->
+
+<section class="analytics-section">
+
+<div class="analytics-card">
+
+<h2>
+
+🤖 AI Career Analytics
+
+</h2>
+
+<div id="careerAnalytics">
+
+Loading...
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===============================
+     SEARCH
+================================ -->
+
+<section class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="Search Python Problems...">
+
+<button>
+
+<i class="fas fa-search"></i>
+
+</button>
+
+</section>
+
+<!-- ===============================
+     STATS
+================================ -->
+
+<section class="stats">
+
+<div class="card">
+
+<h3>Total Problems</h3>
+
+<h1 id="totalCount">100</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Solved</h3>
+
+<h1 id="solvedCount">0</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Accuracy</h3>
+
+<h1 id="accuracyPercent">0%</h1>
+
+</div>
+
+<div class="card">
+
+<h3>XP Earned</h3>
+
+<h1 id="userXP">
+
+0
+
+</h1>
+
+</div>
+
+</section>
+<!-- ===============================
+     FILTERS
+================================ -->
+
+<section class="filter-section">
+
+<div class="filters">
+
+<select id="languageFilter" aria-label="Choose coding language">
+<option value="python">First Year · Python</option>
+<option value="java">Second Year · Java</option>
+<option value="sql">Second Year · SQL</option>
+<option value="c">Second Year · Embedded C</option>
+</select>
+
+<select id="difficultyFilter">
+
+<option value="all">All Difficulty</option>
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+
+</select>
+
+<select id="categoryFilter">
+
+<option value="all">All Categories</option>
+<option value="Array">Array</option>
+<option value="String">String</option>
+<option value="Math">Math</option>
+<option value="Loop">Loop</option>
+<option value="Function">Function</option>
+<option value="Recursion">Recursion</option>
+<option value="Sorting">Sorting</option>
+<option value="Searching">Searching</option>
+
+</select>
+
+<select id="statusFilter">
+
+<option value="all">All Status</option>
+<option value="solved">Solved</option>
+<option value="unsolved">Unsolved</option>
+
+</select>
+
+</div>
+
+</section>
+
+<!-- ===============================
+     CONTINUE LEARNING
+================================ -->
+
+<section class="continue-learning">
+
+<h2>
+
+📖 Continue Learning
+
+</h2>
+
+<div class="continue-card">
+
+<div>
+
+<h3 id="continueProblem">
+
+Problem 1
+
+</h3>
+
+<p id="continueTitle">
+
+Two Sum
+
+</p>
+
+</div>
+
+<a
+id="continueBtn"
+href="problem.html?id=1">
+
+Continue →
+
+</a>
+
+</div>
+
+</section>
+
+<!-- ===============================
+     DAILY CHALLENGE
+================================ -->
+
+<section class="daily-section">
+
+<h2>
+
+🔥 Daily Challenge
+
+</h2>
+
+<div class="daily-card">
+
+<div>
+
+<h3>
+
+Reverse Integer
+
+</h3>
+
+<p>
+
+Difficulty :
+Easy
+
+</p>
+
+<p>
+
+⭐ Reward :
+50 XP
+
+</p>
+
+</div>
+
+<a
+href="problem.html?id=1"
+class="start-btn">
+
+Start Challenge →
+
+</a>
+
+</div>
+
+</section>
+
+<!-- ===============================
+     PROGRESS
+================================ -->
+
+<section class="progress-section">
+
+<h2>
+
+📊 Coding Progress
+
+</h2>
+
+<div class="progress-card">
+
+<div class="progress-bar">
+
+<div
+id="progressFill"
+class="progress-fill">
+
+</div>
+
+</div>
+
+<p>
+
+<span id="progressPercent">
+
+0%
+
+</span>
+
+Completed
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ===============================
+     AI RECOMMENDATION
+================================ -->
+
+<section class="recommendation">
+
+<h2>
+
+🤖 AI Recommendation
+
+</h2>
+
+<div class="recommend-card">
+
+<i class="fas fa-lightbulb"></i>
+
+<div>
+
+<h3>
+
+Today's Recommendation
+
+</h3>
+
+<p>
+
+Practice Easy Array Problems
+before moving to Medium.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===============================
+     PYTHON PROBLEMS
+================================ -->
+
+<section class="problem-section">
+
+<div class="problem-header">
+
+<h2 id="problemSectionTitle">
+
+🐍 Python Problems
+
+</h2>
+
+<div>
+
+<span id="problemCount">
+
+100 Problems
+
+</span>
+
+</div>
+
+</div>
+
+<div
+id="problemGrid"
+class="problem-grid">
+
+<!-- JavaScript Generates Problems -->
+
+</div>
+
+</section>
+<!-- =====================================
+     ACHIEVEMENTS
+====================================== -->
+
+<section class="achievement-section">
+
+<h2>🏆 Achievements</h2>
+
+<div class="achievement-grid">
+
+<div class="achievement-card">
+
+<i class="fas fa-star"></i>
+
+<h3>First Problem</h3>
+
+<p>Solve your first Python challenge.</p>
+
+</div>
+
+<div class="achievement-card">
+
+<i class="fas fa-fire"></i>
+
+<h3>7 Day Streak</h3>
+
+<p>Practice continuously for 7 days.</p>
+
+</div>
+
+<div class="achievement-card">
+
+<i class="fas fa-code"></i>
+
+<h3>Python Beginner</h3>
+
+<p>Complete 20 Python Problems.</p>
+
+</div>
+
+<div class="achievement-card">
+
+<i class="fas fa-crown"></i>
+
+<h3>Champion</h3>
+
+<p>Earn more than 1000 XP.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     WEEKLY PROGRESS
+====================================== -->
+
+<section class="weekly-progress">
+
+<h2>📈 Weekly Progress</h2>
+
+<div class="weekly-card">
+
+<div class="week-item">
+
+<span>Monday</span>
+
+<div class="week-bar">
+
+<div style="width:90%"></div>
+
+</div>
+
+</div>
+
+<div class="week-item">
+
+<span>Tuesday</span>
+
+<div class="week-bar">
+
+<div style="width:70%"></div>
+
+</div>
+
+</div>
+
+<div class="week-item">
+
+<span>Wednesday</span>
+
+<div class="week-bar">
+
+<div style="width:100%"></div>
+
+</div>
+
+</div>
+
+<div class="week-item">
+
+<span>Thursday</span>
+
+<div class="week-bar">
+
+<div style="width:60%"></div>
+
+</div>
+
+</div>
+
+<div class="week-item">
+
+<span>Friday</span>
+
+<div class="week-bar">
+
+<div style="width:40%"></div>
+
+</div>
+
+</div>
+
+<div class="week-item">
+
+<span>Saturday</span>
+
+<div class="week-bar">
+
+<div style="width:80%"></div>
+
+</div>
+
+</div>
+
+<div class="week-item">
+
+<span>Sunday</span>
+
+<div class="week-bar">
+
+<div style="width:100%"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     LEADERBOARD
+====================================== -->
+
+<section class="leaderboard">
+
+<h2>🥇 Leaderboard</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Rank</th>
+
+<th>Name</th>
+
+<th>XP</th>
+
+<th>Solved</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>🥇</td>
+
+<td>Rahul</td>
+
+<td>5400</td>
+
+<td>98</td>
+
+</tr>
+
+<tr>
+
+<td>🥈</td>
+
+<td>Priya</td>
+
+<td>5200</td>
+
+<td>95</td>
+
+</tr>
+
+<tr>
+
+<td>🥉</td>
+
+<td>Vinothini</td>
+
+<td id="leaderXP">0</td>
+
+<td id="leaderSolved">0</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- =====================================
+     RECENT ACTIVITY
+====================================== -->
+
+<section class="recent-section">
+
+<h2>📚 Recently Solved</h2>
+
+<div class="recent-grid">
+
+<div class="recent-card">
+
+✅ Two Sum
+
+</div>
+
+<div class="recent-card">
+
+✅ Reverse Number
+
+</div>
+
+<div class="recent-card">
+
+✅ Prime Number
+
+</div>
+
+<div class="recent-card">
+
+✅ Fibonacci
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     CODING TIPS
+====================================== -->
+
+<section class="tips-section">
+
+<h2>💡 AI Coding Tips</h2>
+
+<div class="tips-grid">
+
+<div class="tip-card">
+
+<h3>Arrays</h3>
+
+<p>Master Arrays before learning HashMaps.</p>
+
+</div>
+
+<div class="tip-card">
+
+<h3>Strings</h3>
+
+<p>Practice Pattern Matching regularly.</p>
+
+</div>
+
+<div class="tip-card">
+
+<h3>Recursion</h3>
+
+<p>Draw recursion trees to understand flow.</p>
+
+</div>
+
+<div class="tip-card">
+
+<h3>Dynamic Programming</h3>
+
+<p>Start with Memoization first.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     FLOATING BUTTONS
+====================================== -->
+
+<div class="floating-buttons">
+
+<button id="scrollTop">
+
+<i class="fas fa-arrow-up"></i>
+
+</button>
+
+<button id="themeBtn">
+
+<i class="fas fa-moon"></i>
+
+</button>
+
+</div>
+<!-- =====================================
+     STUDENT PROFILE
+====================================== -->
+
+<section class="profile-section">
+
+<h2>👨‍💻 Student Profile</h2>
+
+<div class="profile-card">
+
+<div class="profile-left">
+
+<img
+src="https://i.pravatar.cc/200?img=12"
+alt="Student">
+
+</div>
+
+<div class="profile-right">
+
+<h2>Vinothini K</h2>
+
+<p>B.Tech IT Student</p>
+
+<p>Python Developer</p>
+
+<p>MERN Stack Learner</p>
+
+<div class="profile-progress">
+
+<div class="progress-bar">
+
+<div
+class="progress-fill"
+id="profileProgress"
+style="width:0%">
+
+</div>
+
+</div>
+
+<p id="profileProgressText">
+
+0% Completed
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     AI CAREER REPORT
+====================================== -->
+
+<section class="career-report">
+
+<h2>🤖 AI Career Report</h2>
+
+<div id="careerAnalytics">
+
+Loading AI Report...
+
+</div>
+
+</section>
+
+<!-- =====================================
+     MOTIVATIONAL QUOTE
+====================================== -->
+
+<section class="quote-section">
+
+<div class="quote-card">
+
+<i class="fas fa-quote-left"></i>
+
+<h2>
+
+"Success doesn't come from what you do occasionally.
+It comes from what you do consistently."
+
+</h2>
+
+<p>
+
+Practice Python every day 🚀
+
+</p>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     FOOTER
+====================================== -->
+
+<footer>
+
+<p>
+
+© 2026 AI Career Guidance & Job Portal
+
+</p>
+
+<p>
+
+Built with ❤️ using HTML • CSS • JavaScript
+
+</p>
+
+</footer>
+
+</main>
+
+</div>
+
+<!-- =====================================
+     JAVASCRIPT FILES
+====================================== -->
+
+<script src="../js/problems.js?v=100"></script>
+
+<script src="../js/c-problems.js?v=1"></script>
+
+<script src="../js/coding-dashboard.js?v=100"></script>
+
+<script src="../js/coding-languages.js"></script>
+
+<script src="../js/coding-app.js"></script>
+
+<!-- =====================================
+     PARTICLES BACKGROUND
+====================================== -->
+
+<script>
+
+tsParticles.load("tsparticles",{
+
+background:{
+color:"#050816"
+},
+
+fpsLimit:60,
+
+particles:{
+
+number:{
+value:90
+},
+
+color:{
+value:[
+"#38bdf8",
+"#8b5cf6",
+"#00ff99"
+]
+},
+
+shape:{
+type:"circle"
+},
+
+opacity:{
+value:0.6
+},
+
+size:{
+value:{
+min:2,
+max:5
+}
+},
+
+move:{
+enable:true,
+speed:2,
+direction:"none",
+outModes:{
+default:"bounce"
+}
+},
+
+links:{
+enable:true,
+distance:140,
+color:"#38bdf8",
+opacity:0.35
+}
+
+},
+
+interactivity:{
+
+events:{
+
+onHover:{
+enable:true,
+mode:"grab"
+},
+
+onClick:{
+enable:true,
+mode:"push"
+}
+
+},
+
+modes:{
+
+grab:{
+distance:180
+},
+
+push:{
+quantity:4
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

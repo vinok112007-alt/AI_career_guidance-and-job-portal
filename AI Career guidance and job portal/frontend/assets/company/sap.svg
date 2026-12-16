@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 75" fill="none">
+  <defs>
+    <linearGradient id="sapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#008FD3"/>
+      <stop offset="100%" stop-color="#003666"/>
+    </linearGradient>
+  </defs>
+  <!-- SAP Trapezoid Banner -->
+  <path d="M6 6 L124 6 L98 69 L6 69 Z" fill="url(#sapGrad)"/>
+  <!-- SAP Wordmark -->
+  <text x="22" y="52" font-family="'Segoe UI', 'Arial Black', Impact, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF" letter-spacing="-1">SAP</text>
+</svg>

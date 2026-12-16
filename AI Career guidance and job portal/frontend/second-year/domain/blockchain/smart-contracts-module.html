@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 02: Smart Contracts | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="smart_contracts_module">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">// SPDX-License-Identifier: MIT</span>
+        <span style="top: 25%; right: 12%;">pragma solidity ^0.8.24;</span>
+        <span style="top: 52%; left: 16%;">mapping(address =&gt; uint256) public balances;</span>
+        <span style="top: 72%; right: 20%;">emit Transfer(msg.sender, to, amount);</span>
+        <span style="top: 86%; left: 30%;">modifier onlyOwner() { require(...) }</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="blockchain.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 02 • YOUR LEARNING PATH</span>
+                <h1 class="module-page-title">Smart Contracts</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-blue">
+                    <span style="font-family: var(--font-mono); font-weight: 800; font-size: 1.6rem;">&lt;/&gt;</span>
+                </div>
+                <div class="hero-text">
+                    <h1>Solidity Smart Contract Development</h1>
+                    <p>Learn to write autonomous, self-executing code on the Ethereum Virtual Machine (EVM). Master security modifiers, gas optimization, events, and testnet deployment.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Autonomous Code</strong>
+                    <span>Contracts execute exactly as programmed without middlemen, censorship, or downtime.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Gas Optimization</strong>
+                    <span>Storage (SSTORE) costs 20,000 gas. Learn to use <code>calldata</code> and tight variable packing.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Events & Logs</strong>
+                    <span>Emit EVM logs so frontend dApps can track transactions cheaply without reading storage.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Testnet Deployment</strong>
+                    <span>Compile using Remix IDE or Hardhat and deploy live to Ethereum Sepolia testnet.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Solidity Essentials</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Writing a Complete Smart Contract -->
+                <div class="topic-card">
+                    <h3>1. Complete Smart Contract Structure</h3>
+                    <p>Every Solidity contract starts with an open-source SPDX license and compiler pragma. State variables are stored permanently on the blockchain ledger.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • BankVault.sol</div>
+                        <pre><code>// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+contract BankVault {
+    address public immutable owner;
+    mapping(address => uint256) public balances;
+
+    event Deposit(address indexed sender, uint256 amount);
+    event Withdraw(address indexed receiver, uint256 amount);
+
+    error InsufficientBalance(uint256 available, uint256 required);
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    function deposit() external payable {
+        require(msg.value > 0, "Deposit must be > 0");
+        balances[msg.sender] += msg.value;
+        emit Deposit(msg.sender, msg.value);
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Function Types & Modifiers -->
+                <div class="topic-card">
+                    <h3>2. Access Control & Custom Modifiers</h3>
+                    <p>Modifiers enforce pre-conditions before executing function logic. Protect sensitive admin functions from unauthorized callers.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • AccessControl.sol</div>
+                        <pre><code>modifier onlyOwner() {
+    require(msg.sender == owner, "Caller is not the contract owner");
+    _; // Merges original function execution here
+}
+
+// Function types:
+// - view: Reads on-chain state without spending gas (when called off-chain)
+// - pure: Performs pure math without reading storage
+// - payable: Accepts real ETH cryptocurrency transfers
+
+function getBalance(address user) external view returns (uint256) {
+    return balances[user];
+}
+
+function calculateFee(uint256 amount) public pure returns (uint256) {
+    return (amount * 2) / 100; // 2% protocol fee
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Withdrawals & CEI Pattern -->
+                <div class="topic-card">
+                    <h3>3. Checks-Effects-Interactions (CEI) Pattern</h3>
+                    <p>Prevent reentrancy attacks by updating internal balance state before transferring external ETH cryptocurrency.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Solidity • SecureWithdraw.sol</div>
+                        <pre><code>function withdraw(uint256 amount) external {
+    // 1. CHECKS: Validate conditions
+    if (balances[msg.sender] < amount) {
+        revert InsufficientBalance(balances[msg.sender], amount);
+    }
+
+    // 2. EFFECTS: Update state before external call!
+    balances[msg.sender] -= amount;
+
+    // 3. INTERACTIONS: Transfer external ETH
+    (bool success, ) = payable(msg.sender).call{value: amount}("");
+    require(success, "ETH transfer failed");
+
+    emit Withdraw(msg.sender, amount);
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Deploying to Sepolia Testnet -->
+                <div class="topic-card">
+                    <h3>4. Deploying via Remix IDE / Hardhat</h3>
+                    <p>Compile Solidity into EVM bytecode and an Application Binary Interface (ABI). Deploy to testnet with zero real-world cost using free Sepolia faucet ETH.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Hardhat • deploy.js</div>
+                        <pre><code>const hre = require("hardhat");
+
+async function main() {
+    const Vault = await hre.ethers.getContractFactory("BankVault");
+    const vault = await Vault.deploy();
+    await vault.waitForDeployment();
+
+    console.log(`Vault deployed to Sepolia: ${vault.target}`);
+}
+
+main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Master Solidity Data Types & Mappings</h4>
+                            <p>Understand key-value mappings (<code>mapping(address =&gt; uint256)</code>) and array gas trade-offs.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Write and Apply Custom Modifiers (e.g. onlyOwner)</h4>
+                            <p>Enforce role-based access control and state validation using <code>require()</code> and custom errors.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Prevent Reentrancy via Checks-Effects-Interactions</h4>
+                            <p>Protect vault contracts from recursive external call drain vulnerabilities.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Deploy a Contract to Ethereum Sepolia Testnet</h4>
+                            <p>Connect MetaMask to Remix IDE or Hardhat and inspect transactions on Sepolia Etherscan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What is the difference between `view` and `pure` functions in Solidity?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">view functions can modify storage; pure functions cannot</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="view functions can read storage variables but cannot alter them. pure functions neither read nor modify storage state.">view can read contract storage; pure cannot read or modify storage</div>
+                        <div class="quiz-opt" data-correct="false">pure functions can accept ETH; view functions cannot</div>
+                        <div class="quiz-opt" data-correct="false">Both require 21,000 gas when called by an external frontend</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In Solidity 0.8+, why are custom errors (`error MyError()`) preferred over `require(condition, "error string")`?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Custom errors are supported on Bitcoin</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Custom errors avoid storing expensive string error messages in EVM bytecode, significantly reducing contract deployment and execution gas costs.">They consume much less gas by encoding errors as 4-byte selectors instead of strings</div>
+                        <div class="quiz-opt" data-correct="false">require() was deprecated in Solidity 0.8.0</div>
+                        <div class="quiz-opt" data-correct="false">They automatically refund all gas to the miner</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Smart Contract Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is a Reentrancy Attack and how was the original DAO hacked?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        A reentrancy attack occurs when a vulnerable contract transfers ETH to an external contract before updating its internal balance. The attacker's <code>fallback()</code> or <code>receive()</code> function calls back into the vulnerable withdraw function repeatedly, draining the contract before the balance deduction line is ever reached. It is prevented using OpenZeppelin's <code>ReentrancyGuard</code> or the Checks-Effects-Interactions pattern.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is the difference between `memory`, `storage`, and `calldata` in Solidity?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <code>storage</code> represents permanent state stored on the blockchain ledger (most expensive). <code>memory</code> is temporary mutable memory that exists only during function execution. <code>calldata</code> is temporary, non-modifiable execution data where function arguments for external functions are stored, costing the least gas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How does Gas work in Ethereum and what is the base fee vs priority fee (EIP-1559)?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Gas measures computational effort. Every EVM opcode costs a specific gas amount (e.g. ADD = 3 gas, SSTORE = 20,000 gas). Under EIP-1559, total fee = Gas Units × (Base Fee + Priority Fee). The Base Fee is dynamically calculated by network demand and is permanently burned (reducing ETH supply), while the Priority Fee (tip) goes to the validator.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.soliditylang.org/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="res-info">
+                        <h4>Solidity Official Documentation</h4>
+                        <span>Complete syntax reference & compiler guides</span>
+                    </div>
+                </a>
+
+                <a href="https://remix.ethereum.org/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>Remix Ethereum IDE</h4>
+                        <span>Browser-based Solidity compiler & testnet runner</span>
+                    </div>
+                </a>
+
+                <a href="https://hardhat.org/docs" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-hammer"></i></div>
+                    <div class="res-info">
+                        <h4>Hardhat Documentation</h4>
+                        <span>Ethereum development environment for professionals</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="blockchain-basics-module.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Blockchain Basics</span>
+            </a>
+            <a href="web3-fundamentals-module.html" class="btn-nav-next">
+                <span>Next Module: Web3 Fundamentals</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

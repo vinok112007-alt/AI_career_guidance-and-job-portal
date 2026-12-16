@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Git & GitHub | Full Stack Development
+    </title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Common Learning CSS -->
+
+    <link
+        rel="stylesheet"
+        href="backend-learning.css">
+
+
+    <!-- Git Page CSS -->
+
+    <link
+        rel="stylesheet"
+        href="git-github.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     ANIMATED BACKGROUND
+========================================================= -->
+
+<canvas id="gitParticles"></canvas>
+
+<div class="git-grid"></div>
+
+
+<div class="floating-git-elements">
+
+    <span class="float-icon icon-1">
+        <i class="fa-brands fa-git-alt"></i>
+    </span>
+
+    <span class="float-icon icon-2">
+        <i class="fa-brands fa-github"></i>
+    </span>
+
+    <span class="float-icon icon-3">
+        <i class="fa-solid fa-code-branch"></i>
+    </span>
+
+    <span class="float-icon icon-4">
+        <i class="fa-solid fa-code-commit"></i>
+    </span>
+
+    <span class="float-icon icon-5">
+        <i class="fa-solid fa-code-pull-request"></i>
+    </span>
+
+    <span class="float-icon icon-6">
+        <i class="fa-solid fa-terminal"></i>
+    </span>
+
+</div>
+
+
+<div class="git-glow glow-one"></div>
+<div class="git-glow glow-two"></div>
+<div class="git-glow glow-three"></div>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav class="learning-nav">
+
+
+    <div class="nav-left">
+
+
+        <a
+            href="fullstack.html"
+            class="back-button">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Full Stack
+
+        </a>
+
+
+        <div class="page-title">
+
+
+            <div class="page-title-icon">
+
+                <i class="fa-brands fa-github"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    2ND YEAR
+                </span>
+
+                <strong>
+                    Git & GitHub
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="nav-progress">
+
+        <span id="progressText">
+            0% Complete
+        </span>
+
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<header class="git-hero reveal">
+
+
+    <div class="hero-git-badge">
+
+        <i class="fa-brands fa-git-alt"></i>
+
+        VERSION CONTROL & COLLABORATION
+
+    </div>
+
+
+    <span class="hero-kicker">
+
+        2ND YEAR FULL STACK DEVELOPMENT
+
+    </span>
+
+
+    <h1>
+
+        Git
+        <span>&</span>
+        GitHub
+
+    </h1>
+
+
+    <p>
+
+        Learn version control, Git commands, branching,
+        GitHub repositories, Pull Requests and real-world
+        developer collaboration workflows.
+
+    </p>
+
+
+    <div class="git-hero-stats">
+
+
+        <div class="git-stat">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <div>
+
+                <strong>
+                    7
+                </strong>
+
+                <span>
+                    Lessons
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="git-stat">
+
+            <i class="fa-solid fa-terminal"></i>
+
+            <div>
+
+                <strong>
+                    12+
+                </strong>
+
+                <span>
+                    Commands
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="git-stat">
+
+            <i class="fa-solid fa-code-branch"></i>
+
+            <div>
+
+                <strong>
+                    7
+                </strong>
+
+                <span>
+                    Workflow Steps
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="git-stat">
+
+            <i class="fa-solid fa-circle-question"></i>
+
+            <div>
+
+                <strong>
+                    10
+                </strong>
+
+                <span>
+                    Test Qns
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</header>
+
+
+<!-- =========================================================
+     MAIN LAYOUT
+========================================================= -->
+
+<main class="git-learning-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="git-sidebar">
+
+
+        <div class="sidebar-header">
+
+            <span class="sidebar-label">
+
+                YOUR LEARNING PATH
+
+            </span>
+
+
+            <h3>
+
+                Git & GitHub Roadmap
+
+            </h3>
+
+        </div>
+
+
+        <div
+            id="lessonList"
+            class="lesson-list">
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <section class="git-content">
+
+
+        <!-- =================================================
+             01 OVERVIEW
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                01 • OVERVIEW
+
+            </span>
+
+
+            <h2>
+
+                Git & GitHub
+
+            </h2>
+
+
+            <div
+                id="overviewContent"
+                class="overview-card">
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             02 CORE CONCEPTS
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                02 • CORE CONCEPTS
+
+            </span>
+
+
+            <h2>
+
+                Git & GitHub Concepts
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Click
+                <strong>Open Notes</strong>
+                to study each concept in detail.
+
+            </p>
+
+
+            <div
+                id="conceptGrid"
+                class="git-concept-grid">
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             03 GIT COMMANDS
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                03 • COMMANDS
+
+            </span>
+
+
+            <h2>
+
+                Essential Git Commands
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Learn the most commonly used Git commands.
+                Click Copy Command to copy them directly.
+
+            </p>
+
+
+            <div
+                id="commandGrid"
+                class="git-command-grid">
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             04 BUILD REAL WORKFLOW
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                04 • BUILD IT
+
+            </span>
+
+
+            <h2>
+
+                Real GitHub Project Workflow
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Use this workflow when uploading a local
+                project to GitHub.
+
+            </p>
+
+
+            <div class="code-card">
+
+
+                <div class="code-header">
+
+
+                    <div class="code-title">
+
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+
+                        <span class="file-name">
+                            git-workflow.txt
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="copy-code-btn"
+                        onclick="copyWorkflowCode()">
+
+                        <i class="fa-regular fa-copy"></i>
+
+                        Copy
+
+                    </button>
+
+
+                </div>
+
+
+                <pre id="gitWorkflowCode"><code># 1. Go to your project
+cd my-project
+
+# 2. Initialize Git
+git init
+
+# 3. Check repository status
+git status
+
+# 4. Add files
+git add .
+
+# 5. Create first commit
+git commit -m "Initial commit"
+
+# 6. Create a repository on GitHub
+
+# 7. Connect local repository to GitHub
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+
+# 8. Rename branch to main
+git branch -M main
+
+# 9. Push project to GitHub
+git push -u origin main
+
+# Future changes
+git add .
+git commit -m "Update project"
+git push</code></pre>
+
+
+            </div>
+
+
+            <div class="code-note">
+
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+
+                <div>
+
+                    <strong>
+                        Important:
+                    </strong>
+
+                    Never upload passwords, API keys,
+                    database credentials or .env files
+                    to a public GitHub repository.
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             05 WORKFLOW
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                05 • HOW IT WORKS
+
+            </span>
+
+
+            <h2>
+
+                Git Development Workflow
+
+            </h2>
+
+
+            <div
+                id="stepsContainer"
+                class="git-steps">
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             06 RESOURCES
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                06 • LEARNING RESOURCES
+
+            </span>
+
+
+            <h2>
+
+                Learn From Online Resources
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Open the official documentation and online
+                learning resources directly.
+
+            </p>
+
+
+            <div
+                id="resourcesGrid"
+                class="git-resources-grid">
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             07 TEST
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                07 • QUICK TEST
+
+            </span>
+
+
+            <h2>
+
+                Test Your Git Knowledge
+
+            </h2>
+
+
+            <p class="section-description">
+
+                Answer all 10 questions to calculate your score.
+
+            </p>
+
+
+            <div
+                id="quizContainer"
+                class="git-quiz-container">
+            </div>
+
+
+            <button
+                class="submit-quiz-btn"
+                onclick="submitGitQuiz()">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Test
+
+            </button>
+
+
+            <div
+                id="quizResult"
+                class="quiz-result">
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             08 ASSIGNMENT
+        ================================================== -->
+
+        <section class="git-section reveal">
+
+
+            <span class="section-kicker">
+
+                08 • PRACTICE
+
+            </span>
+
+
+            <h2>
+
+                Practice Assignment
+
+            </h2>
+
+
+            <div class="assignment-card">
+
+
+                <div class="assignment-icon">
+
+                    <i class="fa-brands fa-github"></i>
+
+                </div>
+
+
+                <div class="assignment-content">
+
+
+                    <span class="assignment-level">
+
+                        BEGINNER → INTERMEDIATE
+
+                    </span>
+
+
+                    <h3>
+
+                        Upload Your Full Stack Project to GitHub
+
+                    </h3>
+
+
+                    <p>
+
+                        Create a Git repository for one of your
+                        projects and publish it on GitHub.
+
+                    </p>
+
+
+                    <div class="assignment-tasks">
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Create Git repository
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Create meaningful commits
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Create a GitHub repository
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Connect remote origin
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Push project to GitHub
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Create a feature branch
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Create a Pull Request
+
+                        </div>
+
+
+                        <div>
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Write a professional README
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button
+                        id="assignmentButton"
+                        class="assignment-complete-btn"
+                        onclick="completeAssignment()">
+
+                        <i class="fa-solid fa-flag-checkered"></i>
+
+                        Mark Assignment Complete
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             COMPLETION
+        ================================================== -->
+
+        <section class="completion-section reveal">
+
+
+            <div class="completion-icon">
+
+                <i class="fa-brands fa-github"></i>
+
+            </div>
+
+
+            <h2>
+
+                Ready to Use Git Like a Developer?
+
+            </h2>
+
+
+            <p>
+
+                Complete all lessons, practice Git commands,
+                publish a project and test your GitHub knowledge.
+
+            </p>
+
+
+            <button
+                class="complete-module-btn"
+                onclick="completeModule()">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                Complete Module
+
+            </button>
+
+
+        </section>
+
+
+        <!-- =================================================
+             PREVIOUS / NEXT
+        ================================================== -->
+
+        <div class="module-navigation">
+
+
+            <a
+                href="authentication-security.html"
+                class="module-nav-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Previous Module
+
+            </a>
+
+
+            <a
+                href="deployment-cloud-basics.html"
+                class="module-nav-btn next">
+
+                Next Module
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     NOTES MODAL
+========================================================= -->
+
+<div
+    id="notesModal"
+    class="git-notes-modal"
+    aria-hidden="true">
+
+
+    <div
+        class="notes-overlay"
+        onclick="closeNotes()">
+    </div>
+
+
+    <div class="notes-modal-content">
+
+
+        <button
+            class="notes-close"
+            onclick="closeNotes()"
+            aria-label="Close notes">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <div
+            class="notes-modal-icon"
+            id="notesIcon">
+
+            <i class="fa-brands fa-git-alt"></i>
+
+        </div>
+
+
+        <span class="modal-label">
+
+            GIT & GITHUB NOTES
+
+        </span>
+
+
+        <h2 id="notesTitle">
+
+            Git Notes
+
+        </h2>
+
+
+        <div
+            id="notesContent"
+            class="notes-content">
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    id="gitToast"
+    class="git-toast">
+
+
+    <i class="fa-solid fa-circle-check"></i>
+
+
+    <span id="toastMessage">
+
+        Done!
+
+    </span>
+
+
+</div>
+
+
+<script src="git-github.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | VP Career Guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/student-dashboard.css?v=20261216" />
+</head>
+<body>
+  <!-- Flowing Neon Cosmic Wave Background -->
+  <div class="cosmic-wave-bg" aria-hidden="true">
+    <svg class="cosmic-wave-svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveFlow1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.55" />
+          <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.65" />
+          <stop offset="78%" stop-color="#a855f7" stop-opacity="0.62" />
+          <stop offset="100%" stop-color="#ec4899" stop-opacity="0.55" />
+        </linearGradient>
+        <linearGradient id="waveFlow2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25" />
+          <stop offset="50%" stop-color="#6366f1" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#ec4899" stop-opacity="0.3" />
+        </linearGradient>
+      </defs>
+      <path d="M0,160 C240,80 520,220 820,120 C1100,30 1280,150 1440,95 L1440,240 L0,240 Z" fill="url(#waveFlow2)" />
+      <path d="M0,190 C320,125 600,230 960,145 C1200,90 1350,185 1440,145 L1440,240 L0,240 Z" fill="url(#waveFlow1)" />
+    </svg>
+  </div>
+
+  <div class="stu-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="stuSidebar" class="stu-sidebar">
+      <div>
+        <div class="brand-head">
+          <svg class="brand-cap-svg" viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="stuCapGrad" x1="0" y1="0" x2="64" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+            <path d="M6 16L32 5L58 16L32 27L6 16Z" fill="url(#stuCapGrad)" />
+            <path d="M18 23V34C18 38 24.5 41 32 41C39.5 41 46 38 46 34V23L32 29L18 23Z" fill="url(#stuCapGrad)" opacity="0.78" />
+            <circle cx="52" cy="11" r="2.6" fill="#fde047" />
+          </svg>
+          <div>
+            <h2>VP Career <span>Guidance</span></h2>
+            <small>Student Career Hub</small>
+          </div>
+        </div>
+
+        <nav class="stu-nav" aria-label="Student Navigation">
+          <button class="nav-btn active" data-sec="overview">
+            <span class="nav-btn-l"><i class="fa-solid fa-house"></i> Dashboard</span>
+          </button>
+          <button class="nav-btn" data-sec="jobs">
+            <span class="nav-btn-l"><i class="fa-solid fa-briefcase"></i> Open Jobs</span>
+          </button>
+          <button class="nav-btn" data-sec="applications">
+            <span class="nav-btn-l"><i class="fa-solid fa-folder-open"></i> My Applications</span>
+          </button>
+          <button class="nav-btn" data-sec="interviews">
+            <span class="nav-btn-l"><i class="fa-solid fa-users-rectangle"></i> My Interviews</span>
+          </button>
+          <button class="nav-btn" data-sec="messages">
+            <span class="nav-btn-l"><i class="fa-solid fa-envelope-open-text"></i> Recruiter Messages</span>
+          </button>
+          <button class="nav-btn" data-sec="notifications">
+            <span class="nav-btn-l"><i class="fa-solid fa-bell"></i> Notifications</span>
+            <span id="stuNotifBadge" class="nav-badge">0</span>
+          </button>
+          <button class="nav-btn" data-sec="profile">
+            <span class="nav-btn-l"><i class="fa-solid fa-user-gear"></i> Profile &amp; Support</span>
+          </button>
+          <a href="index.html" class="nav-btn">
+            <span class="nav-btn-l"><i class="fa-solid fa-globe"></i> Portal Home</span>
+          </a>
+          <button id="stuLogoutBtn" class="nav-btn logout">
+            <span class="nav-btn-l"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-study-art">
+        <img src="assets/images/student-sidebar-study.jpg" alt="Student learning illustration" />
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="stu-main">
+      <header class="stu-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button id="mobileNavBtn" class="mobile-toggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+          <div>
+            <div id="stuWelcome" class="stu-welcome-title">Welcome! 👋</div>
+            <div id="stuSubMeta" class="stu-welcome-sub">Loading student profile from MySQL...</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="roadmaps/resume-builder.html" class="top-pill-cyan"><i class="fa-solid fa-file-lines"></i> Resume Builder</a>
+          <a href="second-year/profile.html" class="top-pill-dark"><i class="fa-solid fa-user"></i> Full Profile</a>
+        </div>
+      </header>
+
+      <main class="stu-content">
+        <!-- OVERVIEW SECTION -->
+        <section id="sec-overview" class="section-view active">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <h1>Your Personalized Career Hub</h1>
+              <p id="stuHeroSummary">Track your learning progress, apply to recruiter job openings, and manage interview schedules in real time.</p>
+            </div>
+            <div class="hero-right-cluster">
+              <svg class="hero-grad-cap" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroCapTop" x1="15" y1="10" x2="105" y2="55" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="55%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                  </linearGradient>
+                  <linearGradient id="heroCapBase" x1="30" y1="42" x2="90" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563eb" />
+                    <stop offset="100%" stop-color="#1e1b4b" />
+                  </linearGradient>
+                </defs>
+                <path d="M10 34L60 12L110 34L60 56L10 34Z" fill="url(#heroCapTop)" stroke="#93c5fd" stroke-width="1.5" />
+                <path d="M32 45V65C32 72 44.5 78 60 78C75.5 78 88 72 88 65V45L60 57L32 45Z" fill="url(#heroCapBase)" stroke="#60a5fa" stroke-width="1.2" />
+                <path d="M98 39V63" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+                <circle cx="98" cy="65" r="4.5" fill="#fbbf24" />
+              </svg>
+              <button class="hero-browse-btn" data-jump="jobs">
+                <i class="fa-solid fa-magnifying-glass"></i> Browse Open Jobs
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 DYNAMIC MYSQL KPI CARDS + DREAM LEARN ACHIEVE -->
+          <div class="kpi-bento-grid">
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-gold"><i class="fa-solid fa-trophy"></i></span>
+                <span>XP Earned</span>
+              </div>
+              <strong id="kpiXp">0</strong>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-flame"><i class="fa-solid fa-fire"></i></span>
+                <span>Learning Streak</span>
+              </div>
+              <strong id="kpiStreak">0 Days</strong>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-cyan"><i class="fa-solid fa-puzzle-piece"></i></span>
+                <span>Completed Modules</span>
+              </div>
+              <strong id="kpiModules">0</strong>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-green"><i class="fa-solid fa-circle-check"></i></span>
+                <span>Tests Attempted</span>
+              </div>
+              <strong id="kpiTests">0</strong>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-amber"><i class="fa-solid fa-lightbulb"></i></span>
+                <span>Coding Solved</span>
+              </div>
+              <strong id="kpiCoding">0</strong>
+            </div>
+
+            <div class="kpi-card" data-jump="applications">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-blue"><i class="fa-solid fa-briefcase"></i></span>
+                <span>Applied Jobs</span>
+              </div>
+              <strong id="kpiApps">0</strong>
+            </div>
+
+            <div class="kpi-card" data-jump="applications">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-indigo"><i class="fa-solid fa-chart-simple"></i></span>
+                <span>Shortlisted</span>
+              </div>
+              <strong id="kpiShortlisted">0</strong>
+            </div>
+
+            <div class="kpi-card" data-jump="interviews">
+              <div class="kpi-head">
+                <span class="kpi-icon-orb orb-pink"><i class="fa-solid fa-calendar-check"></i></span>
+                <span>Interviews</span>
+              </div>
+              <strong id="kpiInterviews">0</strong>
+            </div>
+
+            <div class="dream-banner-slot">
+              <div class="dream-tagline">
+                <div class="dream-words">Dream &bull; Learn &bull; Achieve</div>
+                <svg class="dream-swoosh" viewBox="0 0 320 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="swooshGrad" x1="0" y1="0" x2="290" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                      <stop offset="35%" stop-color="#f59e0b" />
+                      <stop offset="75%" stop-color="#ec4899" />
+                      <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 18 C95 25 205 22 285 9" stroke="url(#swooshGrad)" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M286 9 L308 3 L299 17 L295 12 Z" fill="#e0f2fe" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAREER JOURNEY & AI LEARNING TOOLS -->
+          <div class="tools-shell-card">
+            <div class="tools-shell-head">
+              <div class="tools-shell-title">
+                <span class="tools-rocket-badge"><i class="fa-solid fa-rocket"></i></span>
+                <span>Career Journey &amp; AI Learning Tools</span>
+              </div>
+              <i class="fa-solid fa-sparkles" style="color:#a5b4fc;font-size:1rem;"></i>
+            </div>
+
+            <div class="quick-links-grid">
+              <a class="quick-tile" href="roadmaps/first-year.html">
+                <span class="tile-icon-box"><i class="fa-solid fa-flag"></i></span>
+                <div><strong>1st Year Roadmap</strong><span>Programming Foundations</span></div>
+              </a>
+              <a class="quick-tile" href="second-year/domain-dashboard.html">
+                <span class="tile-icon-box"><i class="fa-solid fa-laptop-code"></i></span>
+                <div><strong>2nd Year Domains</strong><span>13 Technical Tracks</span></div>
+              </a>
+              <a class="quick-tile" href="third-year/domain-dashboard.html">
+                <span class="tile-icon-box purple"><i class="fa-solid fa-star"></i></span>
+                <div><strong>3rd Year Specialization</strong><span>Labs, Projects &amp; Quizzes</span></div>
+              </a>
+              <a class="quick-tile" href="fourth-year/domain-dashboard.html">
+                <span class="tile-icon-box gold"><i class="fa-solid fa-award"></i></span>
+                <div><strong>Final Year Placement</strong><span>Mock Tests &amp; Drives</span></div>
+              </a>
+              <a class="quick-tile" href="roadmaps/ai-mentor.html">
+                <span class="tile-icon-box"><i class="fa-solid fa-robot"></i></span>
+                <div><strong>AI Career Mentor</strong><span>Instant AI Career Q&amp;A</span></div>
+              </a>
+              <a class="quick-tile" href="roadmaps/mock-interview.html">
+                <span class="tile-icon-box pink"><i class="fa-solid fa-microphone"></i></span>
+                <div><strong>Mock Interview</strong><span>Practice Interview Sessions</span></div>
+              </a>
+              <a class="quick-tile" href="roadmaps/coding-practice.html">
+                <span class="tile-icon-box"><i class="fa-solid fa-code"></i></span>
+                <div><strong>Coding Practice</strong><span>Solve &amp; Submit to DB</span></div>
+              </a>
+              <a class="quick-tile" href="roadmaps/resume-builder.html">
+                <span class="tile-icon-box purple"><i class="fa-solid fa-file-lines"></i></span>
+                <div><strong>Resume Builder</strong><span>Syncs Directly to Recruiters</span></div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- JOBS -->
+        <section id="sec-jobs" class="section-view">
+          <div class="glass-panel">
+            <div class="panel-head">
+              <h2>Open Jobs from Portal Recruiters</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="stuJobSearch" class="input-dark" type="text" placeholder="Search role, company, skill..." />
+                <button id="stuJobSearchBtn" class="btn btn-primary">Search</button>
+              </div>
+            </div>
+            <div id="stuJobsGrid" class="jobs-grid"></div>
+          </div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section id="sec-applications" class="section-view">
+          <div class="glass-panel">
+            <div class="panel-head"><h2>My Job Applications</h2></div>
+            <div id="stuAppsTable" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- INTERVIEWS -->
+        <section id="sec-interviews" class="section-view">
+          <div class="glass-panel">
+            <div class="panel-head"><h2>Scheduled Interviews</h2></div>
+            <div id="stuInterviewsTable" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section id="sec-messages" class="section-view">
+          <div class="glass-panel">
+            <div class="panel-head"><h2>Messages from Recruiters</h2></div>
+            <div id="stuMessagesBox"></div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section id="sec-notifications" class="section-view">
+          <div class="glass-panel">
+            <div class="panel-head">
+              <h2>Notifications &amp; Announcements</h2>
+              <button id="markAllReadBtn" class="btn btn-ghost">Mark All Read</button>
+            </div>
+            <div id="stuNotificationsBox"></div>
+          </div>
+        </section>
+
+        <!-- PROFILE & SUPPORT -->
+        <section id="sec-profile" class="section-view">
+          <div class="glass-panel">
+            <div class="panel-head"><h2>Update My MySQL Profile</h2></div>
+            <form id="stuQuickProfileForm">
+              <div class="form-grid">
+                <input id="pfName" class="input-dark" placeholder="Full Name" required />
+                <input id="pfPhone" class="input-dark" placeholder="Phone" />
+                <input id="pfCollege" class="input-dark" placeholder="College Name" />
+                <input id="pfDept" class="input-dark" placeholder="Department (e.g. CSE)" />
+                <input id="pfYear" class="input-dark" placeholder="Academic Year" />
+                <input id="pfCgpa" class="input-dark" type="number" step="0.01" placeholder="CGPA (e.g. 8.5)" />
+                <input id="pfGradYear" class="input-dark" placeholder="Graduation Year (e.g. 2027)" />
+                <input id="pfSkills" class="input-dark" placeholder="Technical Skills (comma separated)" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile to MySQL</button>
+            </form>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-head"><h2>Contact Admin / Submit Support Request</h2></div>
+            <form id="stuSupportForm">
+              <div class="form-grid">
+                <input id="supSubject" class="input-dark" placeholder="Subject" required />
+                <select id="supCategory" class="select-dark">
+                  <option>General</option>
+                  <option>Job Application Issue</option>
+                  <option>Technical Bug</option>
+                  <option>Account &amp; Profile</option>
+                </select>
+              </div>
+              <textarea id="supMsg" class="textarea-dark" placeholder="Describe your issue or question..." required style="margin-bottom:12px;"></textarea>
+              <button type="submit" class="btn btn-cyan">Submit to Admin Dashboard</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box"></div>
+  <script src="js/student-dashboard.js?v=20261216"></script>
+</body>
+</html>

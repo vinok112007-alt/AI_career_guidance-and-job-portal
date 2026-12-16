@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Development | AI Career</title>
+
+    <link rel="stylesheet" href="fullstack.css?v=20261232">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>🎓 AI Career</h2>
+    </div>
+
+    <ul>
+
+        <li class="active" onclick="location.href='fullstack.html'">
+            <i class="fas fa-home"></i>
+            Dashboard
+        </li>
+
+        <li onclick="location.href='weekly-planner.html'">
+            <i class="fas fa-calendar"></i>
+            Weekly Planner
+        </li>
+
+        <li onclick="location.href='weekly-test.html'">
+            <i class="fas fa-question-circle"></i>
+            Weekly Test
+        </li>
+
+        <li onclick="location.href='../../../roadmaps/monthly-planner.html'">
+            <i class="fas fa-file-alt"></i>
+            Monthly Planner
+        </li>
+
+        <li onclick="location.href='../../../coding-practice/coding-dashboard.html'">
+            <i class="fas fa-laptop-code"></i>
+            Coding Practice
+        </li>
+
+        <li onclick="location.href='../../../roadmaps/mini-projects.html'">
+            <i class="fas fa-code"></i>
+            Mini Projects
+        </li>
+
+        <li onclick="location.href='monthly-test.html'">
+            <i class="fas fa-award"></i>
+            Monthly Test
+        </li>
+
+        <li onclick="location.href='../../../roadmaps/resources.html'">
+            <i class="fas fa-video"></i>
+            Learning Resources
+        </li>
+
+        <li onclick="location.href='../../../roadmaps/ai-suggestion.html'">
+            <i class="fas fa-robot"></i>
+            AI Suggestion
+        </li>
+
+        <li onclick="location.href='../../../roadmaps/progress.html'">
+            <i class="fas fa-chart-line"></i>
+            Progress
+        </li>
+
+        <li onclick="window.location.href='../../../coding-practice/mock-interview-weekly.html?domain=fullstack&year=2nd'">
+            <i class="fas fa-stopwatch"></i>
+            Mock Interview (12W)
+        </li>
+
+        <li onclick="window.location.href='../../../index.html'">
+            <i class="fas fa-arrow-left"></i>
+            Back Home
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<div class="main-content">
+
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>💻 Full Stack Development</h1>
+
+            <p>
+                Build modern web applications from frontend to backend
+            </p>
+
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <a href="../../profile.html?from=fullstack" title="Open & Edit Student Profile" style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                <i class="fa-solid fa-user"></i> Profile
+            </a>
+            <button onclick="continueLearning()">
+                Continue Learning
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PROGRESS
+    ====================================================== -->
+
+    <div class="progress-card">
+
+        <h2>Your Progress</h2>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill" id="progressFill">
+                12%
+            </div>
+
+        </div>
+
+        <div class="progress-info">
+
+            <span id="progressText">
+                12% Completed
+            </span>
+
+            <span>
+                Full Stack Journey
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CORE LEARNING
+    ====================================================== -->
+
+    <section class="module-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>Core Learning</h2>
+
+                <p>
+                    Learn the essential technologies required to become a Full Stack Developer
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- 01 -->
+
+            <div class="dashboard-card"
+            onclick="window.location.href='fullstack-roadmap.html'">
+                 
+                <i class="fas fa-road"></i>
+
+                <h3>Full Stack Roadmap</h3>
+
+                <p>
+                    Complete Full Stack learning path
+                </p>
+
+            </div>
+            
+            
+
+
+            <!-- 02 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='html-fundamentals.html'">
+
+                <i class="fas fa-palette"></i>
+
+                <h3>Frontend Development</h3>
+
+                <p>
+                    HTML • CSS • JavaScript • Responsive UI
+                </p>
+
+            </div>
+
+
+            <!-- 03 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='react-fundamentals.html'">
+
+                <i class="fab fa-react"></i>
+
+                <h3>React Development</h3>
+
+                <p>
+                    Components • Hooks • Router • API
+                </p>
+
+            </div>
+
+
+            <!-- 04 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='backend-development.html'">
+
+                <i class="fas fa-server"></i>
+
+                <h3>Backend Development</h3>
+
+                <p>
+                    Node.js • Express.js • Server
+                </p>
+
+            </div>
+            <!-- 05 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='api-development.html'">
+
+                <i class="fas fa-plug"></i>
+
+                <h3>API Development</h3>
+
+                <p>
+                    REST API • HTTP • JSON • CRUD
+                </p>
+
+            </div>
+
+
+            <!-- 06 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='database-development.html'">
+
+                <i class="fas fa-database"></i>
+
+                <h3>Database Development</h3>
+
+                <p>
+                    SQL • MySQL • MongoDB • Database Design
+                </p>
+
+            </div>
+
+
+            <!-- 07 -->
+
+            <div class="dashboard-card"
+                 onclick="openModule('authentication-security.html')">
+
+                <i class="fas fa-shield-halved"></i>
+
+                <h3>Authentication & Security</h3>
+
+                <p>
+                    JWT • Authorization • Web Security
+                </p>
+
+            </div>
+
+
+            <!-- 08 -->
+
+            <div class="dashboard-card"
+                 onclick="openModule('git-github.html')">
+
+                <i class="fab fa-github"></i>
+
+                <h3>Git & GitHub</h3>
+
+                <p>
+                    Git • Branches • GitHub • Collaboration
+                </p>
+
+            </div>
+
+
+            <!-- 09 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='deployment-cloud-basics.html'">
+
+                <i class="fas fa-cloud"></i>
+
+                <h3>Deployment & Cloud Basics</h3>
+
+                <p>
+                    Hosting • Deployment • Cloud Fundamentals
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PRACTICE
+    ====================================================== -->
+
+    <section class="module-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+
+            <div>
+
+                <h2>Practice</h2>
+
+                <p>
+                    Practice what you learn through tests, coding and projects
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- 01 -->
+
+            <div class="dashboard-card"
+                 onclick="location.href='weekly-planner.html'">
+
+                <i class="fas fa-calendar-week"></i>
+
+                <h3>Weekly Planner</h3>
+
+                <p>
+                    Week-by-week Full Stack learning plan
+                </p>
+
+            </div>
+
+
+            <!-- 02 -->
+
+            <div class="dashboard-card"
+                 onclick="location.href='weekly-test.html'">
+
+                <i class="fas fa-circle-question"></i>
+
+                <h3>Weekly Test</h3>
+
+                <p>
+                    Weekly topic test • Timer • Score
+                </p>
+
+            </div>
+
+
+            <!-- 03 -->
+
+            <div class="dashboard-card"
+                 onclick="location.href='monthly-test.html'">
+
+                <i class="fas fa-chart-column"></i>
+
+                <h3>Monthly Test</h3>
+
+                <p>
+                    Complete monthly assessment
+                </p>
+
+            </div>
+
+
+            <!-- 04 -->
+
+            <div class="dashboard-card"
+                 onclick="location.href='../../../coding-practice/coding-dashboard.html?year=2&language=java'">
+
+                <i class="fas fa-code"></i>
+
+                <h3>Coding Practice</h3>
+
+                <p>
+                    • Java • SQL • Problem Solving
+                </p>
+
+            </div>
+
+
+            <!-- 05 -->
+
+            <div class="dashboard-card"
+            
+               
+    onclick="location.href='fullstack-assignments.html'">
+                
+                <i class="fas fa-clipboard-check"></i>
+
+                <h3>Assignments</h3>
+
+                <p>
+                    Topic-based practical assignments
+                </p>
+
+            </div>
+
+
+            <!-- 06 -->
+
+            <!--<div class="dashboard-card"
+                 onclick="location.href='../../../roadmaps/mini-projects.html'">
+
+                <i class="fas fa-rocket"></i>
+
+                <h3>Mini Projects</h3>
+
+                <p>
+                    Beginner & intermediate projects
+                </p>
+
+            </div>-->
+
+
+            <!-- 07 -->
+
+            <div class="dashboard-card"
+                  onclick="window.location.href='fullstack-project.html'">
+
+                <i class="fas fa-layer-group"></i>
+
+                <h3>Full Stack Projects</h3>
+
+                <p>
+                    Build real-world applications
+                </p>
+
+            </div>
+
+
+            <!-- 08 -->
+
+            <div class="dashboard-card"
+                  onclick="window.location.href='study-materials.html'">
+                 
+
+                <i class="fas fa-book-open"></i>
+
+                <h3>Resources</h3>
+
+                <p>
+                    Videos • PDFs • Notes • References
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ACADEMIC LEARNING
+    ====================================================== -->
+
+    <!--<section class="module-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="fas fa-book"></i>
+            </div>
+
+            <div>
+
+                <h2>Academic Learning</h2>
+
+                <p>
+                    Stay on track with your college subjects and academic preparation
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">-->
+
+
+            <!-- 01 -->
+
+           <!---- <div class="dashboard-card"
+                 onclick="openModule('academic-subjects.html')">
+
+                <i class="fas fa-book-open"></i>
+
+                <h3>Academic Subjects</h3>
+
+                <p>
+                    Department-wise semester subjects
+                </p>
+
+            </div>-->
+
+
+            <!-- 02 -->
+
+           <!---- <div class="dashboard-card"
+                 onclick="openModule('subject-notes.html')">
+
+                <i class="fas fa-file-lines"></i>
+
+                <h3>Subject Notes</h3>
+
+                <p>
+                    Unit-wise notes and study materials
+                </p>
+
+            <
+
+
+            
+
+            <div class="dashboard-card"
+                 onclick="openModule('academic-assignments.html')">
+
+                <i class="fas fa-pen-to-square"></i>
+
+                <h3>Academic Assignments</h3>
+
+                <p>
+                    Subject assignments and submissions
+                </p>
+
+            </div>
+
+
+             04 
+
+            <div class="dashboard-card"
+                 onclick="openModule('academic-tests.html')">
+
+                <i class="fas fa-file-circle-check"></i>
+
+                <h3>Academic Tests</h3>
+
+                <p>
+                    Unit tests • Internal preparation
+                </p>
+
+            </div>
+
+
+             05
+
+            <div class="dashboard-card"
+                 onclick="openModule('previous-year-questions.html')">
+
+                <i class="fas fa-file-circle-question"></i>
+
+                <h3>Previous Year Questions</h3>
+
+                <p>
+                    University questions and practice
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>-->
+
+
+
+    <!-- =====================================================
+         CAREER PREPARATION
+    ====================================================== -->
+
+    <section class="module-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+
+            <div>
+
+                <h2>Career Preparation</h2>
+
+                <p>
+                    Prepare for internships, interviews and placement opportunities
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- 01 -->
+
+            <div class="dashboard-card"
+              onclick="window.location.href='aptitude-practice.html'">
+
+                 
+
+                <i class="fas fa-brain"></i>
+
+                <h3>Aptitude Practice</h3>
+
+                <p>
+                    Quantitative • Logical • Verbal
+                </p>
+
+            </div>
+
+
+            <!-- 02 -->
+
+            <div class="dashboard-card"
+             onclick="window.location.href='hr-interview.html'">
+                
+
+                <i class="fas fa-comments"></i>
+
+                <h3>HR Interview</h3>
+
+                <p>
+                    HR questions • Hints • Practice
+                </p>
+
+            </div>
+
+
+            <!-- 03 -->
+
+            <div class="dashboard-card"
+                  onclick="window.location.href='technical-interview.html'">
+
+                <i class="fas fa-user-gear"></i>
+
+                <h3>Technical Interview</h3>
+
+                <p>
+                    Full Stack technical questions
+                </p>
+
+            </div>
+
+
+            <!-- 04 -->
+
+            <div class="dashboard-card"
+                 onclick="window.location.href='../../../coding-practice/mock-interview-weekly.html?domain=fullstack&year=2nd'">
+
+                <i class="fas fa-user-tie"></i>
+
+                <h3>Mock Interview Test Question</h3>
+
+                <p>
+                    12 Weeks • 20 Questions/Week • 240 Unique Qs
+                </p>
+
+            </div>
+
+
+            <!-- 05 -->
+
+            <div class="dashboard-card"
+                 onclick="location.href='../../../roadmaps/resume-builder.html'">
+
+                <i class="fas fa-file"></i>
+
+                <h3>Resume Builder</h3>
+
+                <p>
+                    Create ATS-friendly resume
+                </p>
+
+            </div>
+
+
+            <!-- 06 -->
+
+            <div class="dashboard-card"
+                 onclick="openModule('../../../roadmaps/certificates.html')">
+
+                <i class="fas fa-graduation-cap"></i>
+
+                <h3>Courses & Certifications</h3>
+
+                <p>
+                    Learn • Complete • Earn certificates
+                </p>
+
+            </div>
+
+
+            <!-- 07 -->
+
+            <!--<div class="dashboard-card"
+                 onclick="location.href='../../../roadmaps/company-preparation.html'">
+
+                <i class="fas fa-building"></i>
+
+                <h3>Company Preparation</h3>
+
+                <p>
+                    Skills • Rounds • Company-specific preparation
+                </p>
+
+            </div>-->
+
+
+            <!-- 08 -->
+
+            <!--<div class="dashboard-card"
+                 onclick="openModule('../../../roadmaps/internship.html')">
+
+                <i class="fas fa-briefcase"></i>
+
+                <h3>Internship Preparation</h3>
+
+                <p>
+                    Skills • Projects • Application preparation
+                </p>
+
+            </div>-->
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CAREER & AI
+    ====================================================== -->
+
+    <section class="module-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="fas fa-star"></i>
+            </div>
+
+            <div>
+
+                <h2>Career & AI</h2>
+
+                <p>
+                    Build your professional profile and get personalized guidance
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- 01 -->
+
+            <div class="dashboard-card"
+                  onclick="window.location.href='ai-mentor 2.html'">
+
+                <i class="fas fa-robot"></i>
+
+                <h3>AI Mentor</h3>
+
+                <p>
+                    Personalized 24×7 career guidance
+                </p>
+
+            </div>
+
+
+            <!-- 02 -->
+
+           <!-- <div class="dashboard-card"
+                 onclick="openModule('../../../roadmaps/progress.html')">
+
+                <i class="fas fa-chart-line"></i>
+
+                <h3>Progress & Performance</h3>
+
+                <p>
+                    Track skills • Scores • Learning progress
+                </p>
+
+            </div>-->
+
+
+            <!-- 03 -->
+
+            <div class="dashboard-card"
+                  onclick="window.location.href='paper-presentation.html'">
+
+                <i class="fas fa-microphone"></i>
+
+                <h3>Paper Presentation</h3>
+
+                <p>
+                    Topics • Abstracts • PPT • Viva
+                </p>
+
+            </div>
+
+
+            <!-- 04 -->
+
+          <!-- <div class="dashboard-card"
+                 onclick="openModule('fullstack-project.html')">
+
+                <i class="fas fa-lightbulb"></i>
+
+                <h3>Project Ideas</h3>
+
+                <p>
+                    Real-world Full Stack project ideas
+                </p>
+
+            </div>-->
+
+
+            <!-- 05 -->
+
+            <!--<div class="dashboard-card"
+                 onclick="openModule('../../../roadmaps/resume-builder.html')">
+
+                <i class="fas fa-globe"></i>
+
+                <h3>Portfolio Builder</h3>
+
+                <p>
+                    Build your developer portfolio
+                </p>
+
+            </div>-->
+
+
+            <!-- 06 -->
+
+            <!--<div class="dashboard-card"
+                 onclick="location.href='../../../roadmaps/certificates.html'">
+
+                <i class="fas fa-certificate"></i>
+
+                <h3>Certificates</h3>
+
+                <p>
+                    View & download earned certificates
+                </p>
+
+            </div>-->
+
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="fullstack.js"></script>
+
+<script>
+
+    function openModule(page) {
+
+        window.location.href = page;
+
+    }
+
+
+    function continueLearning() {
+
+        window.location.href = "weekly-planner.html";
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

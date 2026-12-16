@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML Quizzes & Assessments | AI Career Platform</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-quiz.css">
+    <style>
+        .stage-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(0, 212, 255, 0.15);
+            border-color: var(--cyan);
+            color: #fff;
+        }
+        .test-view-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .test-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .back-link {
+            background: none;
+            border: none;
+            color: var(--cyan);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-link:hover {
+            color: #fff;
+        }
+        .q-badge {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--cyan);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .question-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+        .option-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .option-item:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 212, 255, 0.08);
+            color: #fff;
+        }
+        .option-item.selected {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: var(--cyan);
+            color: #fff;
+            font-weight: 600;
+        }
+        .option-indicator {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .option-item.selected .option-indicator {
+            border-color: var(--cyan);
+            background: var(--cyan);
+            color: #071421;
+        }
+        .test-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .btn-submit-test {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 30%, #00d4ff 68%, #10b981 100%) !important;
+            background-size: 260% 260% !important;
+            animation: rainbowShift 4s ease infinite !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            color: #fff !important;
+            padding: 11px 28px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700 !important;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(236, 72, 153, 0.4), 0 0 15px rgba(0, 212, 255, 0.3) !important;
+        }
+        .btn-submit-test:hover {
+            transform: translateY(-3px) scale(1.025) !important;
+            box-shadow: 
+                0 8px 30px rgba(236, 72, 153, 0.65), 
+                0 0 25px rgba(0, 212, 255, 0.55), 
+                0 0 25px rgba(16, 185, 129, 0.5) !important;
+        }
+        .result-panel {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .result-badge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid #10b981;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px auto;
+        }
+        .result-badge.fail {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+        .review-box {
+            margin-top: 35px;
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+        }
+        .review-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--border-card);
+        }
+        .review-item.correct {
+            border-left-color: #10b981;
+        }
+        .review-item.incorrect {
+            border-left-color: #ef4444;
+        }
+        .review-explanation {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+<!-- FLOATING PARTICLES & AMBIENT GLOW ORBS -->
+<div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-green"></div>
+</div>
+
+<div class="particles" aria-hidden="true">
+    <span>&lt;AI/ML&gt;</span>
+    <span>{Tensors}</span>
+    <span>PyTorch</span>
+    <span>NumPy</span>
+    <span>Pandas</span>
+    <span>f(x)=W·x+b</span>
+    <span>NeuralNet</span>
+    <span>YOLOv8</span>
+    <span>CNN</span>
+    <span>Transformer</span>
+    <span>LLM</span>
+    <span>Backprop</span>
+    <span>Softmax</span>
+    <span>Loss: 0.001</span>
+    <span>Epoch 50</span>
+    <span>ReLU()</span>
+    <span>Scikit-Learn</span>
+    <span>GPU: CUDA</span>
+    <span>RAG</span>
+    <span>Vectors</span>
+</div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>AIML</span> Assessments
+        </div>
+
+        <nav>
+            <a href="aiml.html"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="aiml-weekly-planner.html"><i class="fas fa-calendar-alt"></i> Weekly Planner</a>
+            <a href="aiml-monthly-planner.html"><i class="fas fa-calendar-check"></i> Monthly Planner</a>
+            <a href="aiml-coding-practice.html"><i class="fas fa-laptop-code"></i> Coding Lab</a>
+            <a href="aiml-quiz.html" class="active"><i class="fas fa-clipboard-check"></i> Assessments</a>
+            <a href="aiml-paper-presentation.html"><i class="fas fa-file-alt"></i> Paper Studio</a>
+            <a href="../../domain-dashboard.html"><i class="fas fa-arrow-left"></i> Domains</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-box">
+            <h1>AIML Topic Assessments & Quizzes</h1>
+            <p>Test your conceptual knowledge across 20 modules designed for second-year B.Tech students. All attempts are saved to your authentic academic profile.</p>
+        </div>
+
+        <!-- Stage Filter Buttons -->
+        <div class="stage-filters" id="stageFilters">
+            <button class="filter-btn active" onclick="filterByStage('all')">All Modules (20)</button>
+            <button class="filter-btn" onclick="filterByStage(1)">Stage 1: Foundations</button>
+            <button class="filter-btn" onclick="filterByStage(2)">Stage 2: Machine Learning</button>
+            <button class="filter-btn" onclick="filterByStage(3)">Stage 3: Deep Learning & GenAI</button>
+            <button class="filter-btn" onclick="filterByStage(4)">Stage 4: MLOps & Capstone</button>
+        </div>
+
+        <!-- Assessment Test Active Workspace (Initially Hidden) -->
+        <section id="testWorkspace" class="test-view-container" style="display: none;">
+            <div class="test-top-bar">
+                <div>
+                    <button class="back-link" onclick="exitTestWorkspace()">
+                        <i class="fas fa-arrow-left"></i> Back to All Quizzes
+                    </button>
+                    <h2 id="activeQuizTitle" style="margin-top: 8px; font-size: 20px; color: #fff;">Module Assessment</h2>
+                </div>
+                <div style="text-align: right;">
+                    <span class="q-badge" id="questionCounter">Question 1 / 10</span>
+                </div>
+            </div>
+
+            <!-- Question Screen -->
+            <div id="questionScreen">
+                <div class="question-title" id="questionText">Question loading...</div>
+                <div class="options-list" id="optionsList"></div>
+
+                <div class="test-actions">
+                    <button class="nav-btn" id="prevQBtn" onclick="navigateQuestion(-1)">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <div>
+                        <button class="nav-btn" id="nextQBtn" onclick="navigateQuestion(1)">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-submit-test" id="submitAssessmentBtn" onclick="submitAssessment()">
+                            <i class="fas fa-paper-plane"></i> Submit Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultScreen" style="display: none;" class="result-panel">
+                <div class="result-badge" id="resultBadge">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 id="resultHeading" style="font-size: 26px; margin-bottom: 6px;">Assessment Completed!</h2>
+                <p id="resultSubtext" style="color: var(--text-muted); font-size: 15px; margin-bottom: 20px;">Your score has been stored in your academic records.</p>
+
+                <div style="font-size: 42px; font-weight: 800; color: var(--cyan); margin-bottom: 10px;">
+                    <span id="finalScore">0</span> / <span id="finalTotal">10</span>
+                    <span style="font-size: 20px; font-weight: 500; color: var(--text-dim); margin-left: 10px;">(<span id="finalPercentage">0</span>%)</span>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 14px; justify-content: center;">
+                    <button class="nav-btn" onclick="retakeCurrentQuiz()">
+                        <i class="fas fa-redo"></i> Retake Assessment
+                    </button>
+                    <button class="btn-submit-test" style="background: linear-gradient(135deg, var(--cyan), var(--blue));" onclick="exitTestWorkspace()">
+                        Done <i class="fas fa-check"></i>
+                    </button>
+                </div>
+
+                <!-- Detailed Answers Review -->
+                <div class="review-box" id="answersReviewContainer">
+                    <h3 style="color: #fff; margin-bottom: 18px; font-size: 18px;">Detailed Question Review & Explanations</h3>
+                    <div id="reviewItemsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quizzes Grid -->
+        <section id="quizzesGridSection">
+            <div class="quizzes-grid" id="quizzesGrid">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Student Real Attempt History -->
+        <section class="history-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="font-size: 18px; font-weight: 700; color: #fff;">
+                    <i class="fas fa-history" style="color: var(--cyan); margin-right: 8px;"></i>
+                    Your Real Attempt History
+                </h3>
+                <span style="font-size: 12px; color: var(--text-dim);">Stored in MySQL database</span>
+            </div>
+
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Module / Test</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                        <th>Attempted At</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-dim); padding: 25px;">
+                            No test attempts recorded yet. Choose any module above to begin your first assessment!
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Curriculum Data -->
+    <script src="aiml-curriculum.js"></script>
+    <!-- Quiz Script -->
+    <script src="aiml-quiz.js"></script>
+</body>
+</html>

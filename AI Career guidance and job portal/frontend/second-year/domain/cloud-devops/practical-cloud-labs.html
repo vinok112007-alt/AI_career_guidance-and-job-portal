@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>14. Practical Cloud Labs: Linux, Docker, AWS & Kubernetes Hands-On | Cloud &amp; DevOps Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Cloud Coding Lab</span>
+            </a>
+            <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="back-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>200 DSA Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-terminal"></i>
+                <span>MODULE 14 • 3RD &amp; 4TH YEAR ADVANCED TRACK</span>
+            </div>
+            <h1>14. Practical Cloud Labs: Linux, Docker, AWS & Kubernetes Hands-On</h1>
+            <p>Solve real-world operational scenarios across all 4 production environments — Linux System Labs, Docker Container Labs, AWS CLI Cloud Labs, and Kubernetes Troubleshooting Labs — right inside an interactive command simulator.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Topic-Complete Guide</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>Linux • Docker • AWS • K8s</strong>
+                        <span>4 Lab Environments</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>Interactive Shell</strong>
+                        <span>Type or Click Commands</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>6 Verified Guides</strong>
+                        <span>100% Free Online Links</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Overview & Production Why -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. Why Practical Hands-On Troubleshooting Wins DevOps Interviews</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                Hiring managers routinely drop candidates into broken terminal scenarios: a web service returning 502, an unstartable container, a CrashLoopBackOff Kubernetes pod, or an unauthorized IAM role. Practicing real CLI commands builds instant muscle memory.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Relevance:</strong> Hands-on debugging labs across Linux, Docker, AWS & Kubernetes directly mirror SRE & Platform Engineer live coding rounds.
+            </div>
+        </section>
+
+        <!-- Section 2: Module-Specific Study Plan -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. 4-Lab Daily Execution Routine</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">LAB 1 • LINUX</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Systemd, Ports & Memory</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Inspect failed services, open sockets (ss -tulnp), disk space & top memory consumers.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">LAB 2 • DOCKER</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Builds, Logs & Exec</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Build tagged images, check container health, inspect CPU/RAM stats, and debug shells.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">LAB 3 • AWS CLI</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">IAM, EC2, S3 & EKS</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Verify caller identity, list running EC2 hosts, sync S3 builds, and configure kubeconfig.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">LAB 4 • KUBERNETES</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Pods, HPA & Rollbacks</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Inspect events with describe, tail --previous crash logs, and rollback bad deploys.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Production Runbooks for Linux, Docker, AWS & Kubernetes Labs</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Review and copy the essential runbook commands for all 4 lab suites:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item open">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lab 1 Runbook: Linux Server Diagnostics & Permissions</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Verify active systemd units, check listening ports, inspect disk space, and spot memory pressure.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>systemctl status nginx --no-pager
+journalctl -u nginx -n 40 --no-pager
+ss -tulnp
+df -h && free -h</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lab 2 Runbook: Docker Multi-Stage Build & Live Debugging</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Inspect running containers, tail stdout/stderr, check healthchecks, and shell into active containers.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>docker build -t api:v2 .
+docker ps -a
+docker stats --no-stream
+docker logs -f --tail 50 api</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lab 3 Runbook: AWS CLI Operations (STS, S3, EC2 & EKS)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Verify active IAM role, inspect running EC2 instances, sync artifacts cleanly to S3, and attach EKS credentials.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>aws sts get-caller-identity
+aws ec2 describe-instances --filters 'Name=instance-state-name,Values=running' --output table
+aws s3 sync ./dist s3://prod-static-site --delete
+aws eks update-kubeconfig --region ap-south-1 --name prod-eks</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lab 4 Runbook: Kubernetes Troubleshooting & Instant Rollback</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Debug CrashLoopBackOff pods via describe & previous logs, inspect HPA autoscaling, and revert failing rollouts.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>kubectl get pods -A -o wide
+kubectl describe pod api-67b8d9-k92pl -n prod
+kubectl logs api-67b8d9-k92pl -n prod --previous
+kubectl rollout undo deployment/api -n prod</code></pre>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Module-Specific Interactive Feature & Lab -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Interactive Live Command Simulator (Type Real Commands or Click Quick Run!)</span>
+            </div>
+            
+            <div class="lab-card">
+                <span class="lab-badge">INTERACTIVE SANDBOX SHELL • LINUX • DOCKER • AWS • K8S</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="mod14Tabs">
+                    <button type="button" class="filter-btn active" onclick="switchMod14Lab('linux', this)">Linux Labs</button>
+                    <button type="button" class="filter-btn" onclick="switchMod14Lab('docker', this)">Docker Labs</button>
+                    <button type="button" class="filter-btn" onclick="switchMod14Lab('aws', this)">AWS Labs</button>
+                    <button type="button" class="filter-btn" onclick="switchMod14Lab('k8s', this)">Kubernetes Labs</button>
+                </div>
+                <p id="mod14Prompt" style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;"></p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="mod14QuickBtns"></div>
+                <pre id="mod14Console" style="padding:14px;border-radius:12px;background:#030712;border:1px solid rgba(56,189,248,0.32);color:#67e8f9;font-family:'Fira Code',monospace;font-size:12.5px;min-height:135px;max-height:240px;overflow-y:auto;white-space:pre-wrap;">Ready! Click any command or type below (help, clear, docker ps, kubectl get pods...).</pre>
+                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                    <input type="text" id="mod14Input" placeholder="Type Linux, Docker, AWS, or kubectl command and press Enter..." style="flex:1;min-width:240px;padding:10px 12px;border-radius:10px;background:#030712;border:1px solid rgba(56,189,248,0.35);color:#fff;font-family:'Fira Code',monospace;font-size:12.5px;" onkeydown="if(event.key==='Enter') execMod14Typed()">
+                    <button type="button" class="filter-btn" onclick="execMod14Typed()"><i class="fa-solid fa-terminal"></i> Execute</button>
+                    <button type="button" id="mod14CompleteBtn" class="resource-link-btn" onclick="completeMod14Lab()"><i class="fa-solid fa-check-double"></i> Verify Active Lab</button>
+                </div>
+            </div>
+        
+        </section>
+
+        <!-- Section 5: Verified Documentation & Online Resources -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Free Interactive Linux, Docker, AWS & K8s Lab Platforms</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>Killercoda Interactive Linux & K8s Labs</h4>
+                <p>Free browser-based Kubernetes & Linux troubleshooting scenarios</p>
+            </div>
+            <a href="https://killercoda.com/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Play with Docker Classroom</h4>
+                <p>Interactive multi-container & Swarm browser training labs</p>
+            </div>
+            <a href="https://training.play-with-docker.com/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>AWS Skill Builder Free Cloud Labs</h4>
+                <p>Official AWS interactive cloud courses & architecture labs</p>
+            </div>
+            <a href="https://explore.skillbuilder.aws/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Ubuntu Command Line Beginners Tutorial</h4>
+                <p>Hands-on Linux terminal files, permissions & shell fundamentals</p>
+            </div>
+            <a href="https://ubuntu.com/tutorials/command-line-for-beginners" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Ubuntu Server Production Docs</h4>
+                <p>Official Linux administration guide for production deployments</p>
+            </div>
+            <a href="https://ubuntu.com/server/docs/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Kubernetes Basics Interactive Tutorials</h4>
+                <p>Official step-by-step Pods, Services & scaling tutorials</p>
+            </div>
+            <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Mission -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Continue Inside the Full Cloud Terminal & 100 Coding Lab</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                Launch the persistent DevOps Terminal Lab or solve 100 practical Docker, K8s, AWS, and Terraform challenges.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                                <a href="cloud-devops-terminal.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Open Full DevOps Terminal Lab</span>
+                </a>
+                <a href="cloud-devops-coding-practice.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Solve 100 Coding Practice Lab</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Cloud Hub</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+    <script>
+    function copyCodeSnippet(btn) {
+      const pre = btn.parentElement.querySelector("pre code");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent);
+      const orig = btn.innerHTML;
+      btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied";
+      setTimeout(() => btn.innerHTML = orig, 1400);
+    }
+    </script>
+    <script>
+const LAB_SUITES = {
+  linux: {
+    desc: "Linux Lab Mission: Check nginx status, active sockets, and disk/memory health.",
+    cmds: [
+      {label:"systemctl status nginx",out:"● nginx.service - High performance web server\n   Active: active (running) | Main PID: 1842"},
+      {label:"ss -tulnp",out:"tcp LISTEN 0 511 0.0.0.0:443 users:(('nginx',pid=1842))\ntcp LISTEN 0 128 0.0.0.0:22 users:(('sshd',pid=904))"},
+      {label:"df -h",out:"Filesystem  Size  Used Avail Use% Mounted on\n/dev/nvme0n1 50G  14G   36G  28% /"}
+    ]
+  },
+  docker: {
+    desc: "Docker Lab Mission: Inspect running containers, resource stats, and compose startup.",
+    cmds: [
+      {label:"docker ps",out:"CONTAINER ID  IMAGE       STATUS              PORTS\na1b2c3d4e5f6  api:v2.4.1  Up 2h (healthy)     0.0.0.0:8080->8080/tcp"},
+      {label:"docker stats --no-stream",out:"CONTAINER  CPU %  MEM USAGE / LIMIT   MEM %\na1b2c3d4   1.42%  118MiB / 512MiB     23.05%"},
+      {label:"docker compose up -d",out:"[+] Running 3/3 ✔ Network app-net ✔ Container redis ✔ Container api"}
+    ]
+  },
+  aws: {
+    desc: "AWS Lab Mission: Confirm active IAM role, running EC2 hosts, and EKS kubeconfig.",
+    cmds: [
+      {label:"aws sts get-caller-identity",out:"{\n  \"Account\": \"123456789012\",\n  \"Arn\": \"arn:aws:iam::123456789012:role/DevOpsEngineerRole\"\n}"},
+      {label:"aws ec2 describe-instances",out:"i-0a9f4421 | t3.medium | running | 10.0.14.22 | ap-south-1a"},
+      {label:"aws eks update-kubeconfig",out:"Updated context arn:aws:eks:ap-south-1:123456789012:cluster/prod-eks"}
+    ]
+  },
+  k8s: {
+    desc: "Kubernetes Lab Mission: Check running pods, inspect HPA scale targets, and verify rollouts.",
+    cmds: [
+      {label:"kubectl get pods -n prod",out:"NAME              READY STATUS  RESTARTS AGE\napi-67b8d9-k92pl  1/1   Running 0        42m"},
+      {label:"kubectl get hpa -n prod",out:"NAME    REFERENCE       TARGETS  MIN MAX REPLICAS\napi-hpa Deployment/api  38%/70%  2   12  2"},
+      {label:"kubectl rollout status deploy/api",out:"deployment \"api\" successfully rolled out"}
+    ]
+  }
+};
+let curLabKey = "linux";
+function switchMod14Lab(k, btnEl) {
+  curLabKey = k;
+  document.querySelectorAll("#mod14Tabs button").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  const s = LAB_SUITES[k];
+  document.getElementById("mod14Prompt").textContent = s.desc;
+  document.getElementById("mod14QuickBtns").innerHTML = s.cmds.map((c, i) =>
+    "<button type='button' class='filter-btn' onclick='runMod14Cmd(" + i + ")'>$ " + c.label + "</button>"
+  ).join("");
+  document.getElementById("mod14Console").textContent = "Switched to " + k.toUpperCase() + " lab environment. Click or type a command!";
+}
+function runMod14Cmd(idx) {
+  const c = LAB_SUITES[curLabKey].cmds[idx];
+  document.getElementById("mod14Console").textContent = "$ " + c.label + "\n" + c.out;
+}
+function execMod14Typed() {
+  const inp = document.getElementById("mod14Input");
+  const cmd = inp.value.trim();
+  if (!cmd) return;
+  const con = document.getElementById("mod14Console");
+  if (cmd === "clear") { con.textContent = "Console cleared."; inp.value = ""; return; }
+  if (cmd === "help") { con.textContent = "Available quick commands: systemctl status nginx, ss -tulnp, df -h, docker ps, docker stats, aws sts get-caller-identity, kubectl get pods, clear"; inp.value = ""; return; }
+  const all = [].concat(...Object.values(LAB_SUITES).map(s => s.cmds));
+  const hit = all.find(x => cmd.toLowerCase().includes(x.label.split(" ").slice(0,2).join(" ")));
+  con.textContent = "$ " + cmd + "\n" + (hit ? hit.out : "Executed cleanly (exit 0) inside simulated " + curLabKey + " sandbox.");
+  inp.value = "";
+}
+function completeMod14Lab() {
+  document.getElementById("mod14Console").innerHTML = "<span style='color:#00f5a0;font-weight:700;'>LAB VERIFIED! " + curLabKey.toUpperCase() + " hands-on checklist completed (+25 Cloud XP).</span>";
+  if (window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(document.getElementById("mod14CompleteBtn"));
+}
+document.addEventListener("DOMContentLoaded", () => switchMod14Lab("linux", document.querySelector("#mod14Tabs button")));
+</script>
+</body>
+</html>

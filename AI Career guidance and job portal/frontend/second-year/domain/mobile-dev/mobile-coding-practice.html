@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Mobile Coding Practice Lab | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="mobile-coding-practice.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- TOP NAV -->
+    <header class="lab-navbar">
+        <div class="nav-left">
+            <a href="mobile-dev.html" class="nav-back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Hub</span>
+            </a>
+            <div class="lab-brand">
+                <i class="fa-solid fa-laptop-code brand-icon"></i>
+                <div>
+                    <h1>Mobile Coding Practice Lab</h1>
+                    <span class="sub-brand">100 Curated Problems • Kotlin, Java, Flutter & Android DSA</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="progress-capsule">
+                <span class="capsule-label">Progress:</span>
+                <div class="capsule-bar">
+                    <div class="capsule-fill" id="labProgressFill" style="width: 0%;"></div>
+                </div>
+                <strong id="labProgressText">0 / 100 Solved (0%)</strong>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="btn-tool" id="resetProgressBtn" title="Reset local solved questions">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Reset</span>
+            </button>
+            <a href="mobile-technical-interview.html" class="btn-interview-link">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Tech Interview Lab</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN LAB WORKSPACE -->
+    <div class="lab-container">
+
+        <!-- LEFT PANEL: QUESTION LIST & FILTER -->
+        <aside class="sidebar-questions" id="questionSidebar">
+            <div class="sidebar-header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="questionSearchInput" placeholder="Search 100 questions (e.g. Activity, Bloc, Coroutines)...">
+                </div>
+
+                <div class="category-filters">
+                    <button class="filter-chip active" data-filter="all">All (100)</button>
+                    <button class="filter-chip" data-filter="Kotlin & Java Core">Kotlin / Java (25)</button>
+                    <button class="filter-chip" data-filter="Dart & Flutter Logic">Dart / Flutter (25)</button>
+                    <button class="filter-chip" data-filter="Mobile DSA & Problem Solving">Mobile DSA (25)</button>
+                    <button class="filter-chip" data-filter="Android Architecture & Networking">Android & DB (25)</button>
+                </div>
+
+                <div class="difficulty-filters">
+                    <button class="diff-btn active" data-diff="all">All</button>
+                    <button class="diff-btn diff-easy" data-diff="Easy">Easy</button>
+                    <button class="diff-btn diff-medium" data-diff="Medium">Med</button>
+                    <button class="diff-btn diff-hard" data-diff="Hard">Hard</button>
+                </div>
+            </div>
+
+            <!-- Scrollable list of 100 questions -->
+            <div class="question-list-scroll" id="questionListContainer">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </aside>
+
+        <!-- RIGHT PANEL: PROBLEM WORKSPACE -->
+        <main class="problem-workspace">
+            <!-- Problem Description Column -->
+            <div class="problem-desc-col">
+                <div class="desc-card" id="problemDescCard">
+                    <!-- Dynamic Problem Details -->
+                    <div class="desc-header">
+                        <div class="desc-badge-row">
+                            <span class="category-badge" id="descCategory">Category</span>
+                            <span class="difficulty-badge" id="descDifficulty">Easy</span>
+                            <span class="solved-status" id="descSolvedStatus">
+                                <i class="fa-regular fa-circle"></i> Unsolved
+                            </span>
+                        </div>
+                        <h2 class="problem-title" id="descTitle">Select a Question to Begin</h2>
+                    </div>
+
+                    <div class="desc-content">
+                        <div class="section-block">
+                            <h3>Problem Statement</h3>
+                            <div class="statement-body" id="descStatement">
+                                Choose any of the 100 curated mobile development coding questions from the sidebar on the left.
+                            </div>
+                        </div>
+
+                        <div class="section-block" id="examplesBlock">
+                            <h3>Examples & Test Cases</h3>
+                            <div id="descExamples">
+                                <!-- Example cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="section-block" id="constraintsBlock">
+                            <h3>Constraints & Specifications</h3>
+                            <ul class="constraints-list" id="descConstraints">
+                                <li>Time Limit: 2.0s</li>
+                                <li>Memory Limit: 256MB</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-block" id="hintsBlock">
+                            <button class="btn-hint-toggle" id="toggleHintBtn">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span>Show Solution Hint</span>
+                            </button>
+                            <div class="hint-body" id="descHint" style="display: none;">
+                                <!-- Hint injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Editor & Runner Column -->
+            <div class="editor-col">
+                <div class="editor-header">
+                    <div class="editor-meta">
+                        <span class="file-name" id="editorFileName">Solution.kt</span>
+                        <div class="lang-selector-wrap">
+                            <label for="langSelect"><i class="fa-solid fa-code"></i></label>
+                            <select id="langSelect">
+                                <option value="kotlin">Kotlin</option>
+                                <option value="java">Java</option>
+                                <option value="dart">Dart</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="editor-tools">
+                        <button class="tool-btn" id="resetCodeBtn" title="Reset to starter code">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                        </button>
+                        <button class="tool-btn" id="copyCodeBtn" title="Copy code">
+                            <i class="fa-solid fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Code Editor Area -->
+                <div class="code-editor-area">
+                    <textarea id="codeEditor" spellcheck="false" placeholder="// Write your solution here..."></textarea>
+                </div>
+
+                <!-- Runner Controls & Output -->
+                <div class="runner-panel">
+                    <div class="runner-controls">
+                        <button class="btn-run" id="runCodeBtn">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Run Test Cases</span>
+                        </button>
+                        <button class="btn-submit" id="submitCodeBtn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Submit Solution</span>
+                        </button>
+                    </div>
+
+                    <div class="runner-output-wrap">
+                        <div class="output-tabs">
+                            <button class="tab-btn active" data-tab="testResults">Test Results</button>
+                            <button class="tab-btn" data-tab="consoleOutput">Console Output</button>
+                        </div>
+                        <div class="tab-body active" id="testResultsTab">
+                            <div class="test-result-placeholder">
+                                <i class="fa-solid fa-terminal"></i>
+                                <span>Click <strong>Run Test Cases</strong> or <strong>Submit Solution</strong> to test your code.</span>
+                            </div>
+                        </div>
+                        <div class="tab-body" id="consoleOutputTab" style="display: none;">
+                            <pre class="console-text" id="consoleOutputPre">Execution logs will appear here...</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Data & Scripts -->
+    <script src="mobile-coding-questions-data.js"></script>
+    <script src="mobile-coding-practice.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

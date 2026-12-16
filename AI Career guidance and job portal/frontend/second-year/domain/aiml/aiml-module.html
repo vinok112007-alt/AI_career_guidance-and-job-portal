@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML Module Learning | AI Career Guidance</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =========================================================
+     FLOATING BACKGROUND PARTICLES & AMBIENT GLOW ORBS
+========================================================= -->
+<div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-green"></div>
+</div>
+
+<div class="particles" aria-hidden="true">
+    <span>&lt;AI/ML&gt;</span>
+    <span>{Tensors}</span>
+    <span>PyTorch</span>
+    <span>NumPy</span>
+    <span>Pandas</span>
+    <span>f(x)=W·x+b</span>
+    <span>NeuralNet</span>
+    <span>YOLOv8</span>
+    <span>CNN</span>
+    <span>Transformer</span>
+    <span>LLM</span>
+    <span>Backprop</span>
+    <span>Softmax</span>
+    <span>Loss: 0.001</span>
+    <span>Epoch 50</span>
+    <span>ReLU()</span>
+    <span>Scikit-Learn</span>
+    <span>GPU: CUDA</span>
+    <span>RAG</span>
+    <span>Vectors</span>
+</div>
+
+<!-- =========================================================
+     TOP NAVIGATION BAR
+========================================================= -->
+
+<header class="topbar">
+
+    <div class="top-left">
+        <a href="aiml.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>AIML Dashboard</span>
+        </a>
+    </div>
+
+    <div class="module-header-title">
+        <span class="eyebrow" id="moduleEyebrow">STAGE 1 • MODULE 01</span>
+        <h1 id="topbarModuleTitle">Python Programming for AIML</h1>
+    </div>
+
+    <div class="progress-widget">
+        <span>Module Progress:</span>
+        <strong id="moduleProgressPercent">0%</strong>
+        <div class="progress-track-small">
+            <div class="progress-fill-small" id="moduleProgressBar"></div>
+        </div>
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN CONTAINER
+========================================================= -->
+
+<main class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>2nd Year AIML Learning Module</span>
+            </div>
+
+            <h2 id="heroModuleTitle">Master <span>Python</span> for AI Engineering</h2>
+
+            <p id="heroModuleDesc">
+                Build foundational computational thinking, object-oriented pipelines, and data manipulation skills tailored for machine learning models.
+            </p>
+
+            <div class="hero-actions">
+                <button class="btn-primary" id="startModuleBtn" onclick="openFirstLesson()">
+                    <i class="fas fa-play"></i>
+                    <span>Start Learning 🚀</span>
+                </button>
+                <button class="btn-secondary" onclick="openModuleQuiz()">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Take Module Quiz</span>
+                </button>
+                <button class="btn-secondary" onclick="openModuleCodingPractice()">
+                    <i class="fas fa-code"></i>
+                    <span>Coding Practice</span>
+                </button>
+            </div>
+
+            <div class="hero-stats-row">
+                <div class="hero-stat-item">
+                    <strong id="statHeroLessons">14</strong>
+                    <span>Core Lessons</span>
+                </div>
+                <div class="hero-stat-item">
+                    <strong id="statHeroExercises">14</strong>
+                    <span>Code Exercises</span>
+                </div>
+                <div class="hero-stat-item">
+                    <strong id="statHeroQuestions">10</strong>
+                    <span>Quiz Questions</span>
+                </div>
+                <div class="hero-stat-item">
+                    <strong>1</strong>
+                    <span>Practical Project</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CODE WINDOW PREVIEW -->
+        <div class="code-window">
+
+            <div class="window-header">
+                <div class="window-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <span class="window-title" id="codeWindowTitle">python_demo.py</span>
+            </div>
+
+            <div class="code-content">
+<pre><code id="codeWindowContent"># Core Python for AI
+import math
+
+def sigmoid(x):
+    return 1.0 / (1.0 + math.exp(-x))
+
+print(f"Sigmoid(0): {sigmoid(0):.4f}")
+print(f"Sigmoid(2): {sigmoid(2):.4f}")
+</code></pre>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ORDERED LESSONS LIST
+    ====================================================== -->
+
+    <section class="lessons-section">
+
+        <div class="section-title-box">
+            <h2><i class="fas fa-list-check" style="color:var(--cyan);"></i> Ordered Lesson Curriculum</h2>
+            <p>Study each lesson sequentially. Real progress persists to your student record in MySQL.</p>
+        </div>
+
+        <div class="lessons-grid" id="lessonsGrid">
+            <!-- Rendered dynamically by aiml-module.js -->
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     DEDICATED LESSON READER MODAL
+========================================================= -->
+
+<div class="modal-overlay" id="lessonModal">
+
+    <div class="modal-container">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="eyebrow" id="modalLessonNum">LESSON 01</span>
+                <h2 id="modalLessonTitle">Lesson Title</h2>
+            </div>
+
+            <button class="modal-close-btn" onclick="closeLessonModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Modal Body Content -->
+        <div class="modal-body" id="modalLessonBody">
+
+            <!-- 1. Detailed Explanation -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-book-open"></i> Educational Explanation</h3>
+                <p class="lesson-text" id="lessonOverviewText">Overview content goes here.</p>
+            </div>
+
+            <!-- 2. Definitions -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-spell-check"></i> Key Definitions</h3>
+                <div class="definitions-grid" id="lessonDefinitionsGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- 3. Step-by-Step Concepts -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-layer-group"></i> Step-by-Step Concepts</h3>
+                <ul class="concept-list" id="lessonConceptsList">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+
+            <!-- 4. Practical Python Code Example with LIVE RUNNER -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fab fa-python"></i> Python Implementation & Live Runner</h3>
+                <p class="lesson-text" style="margin-bottom: 12px; font-size: 13px;">
+                    You can edit the code below and run it directly against the backend Python engine.
+                </p>
+
+                <div class="code-runner-box">
+                    <div class="code-runner-header">
+                        <span class="window-title">interactive_script.py</span>
+                        <button class="run-code-btn" id="runCodeBtn" onclick="runCurrentLessonCode()">
+                            <i class="fas fa-play"></i> Run Code Live
+                        </button>
+                    </div>
+
+                    <textarea class="code-textarea" id="lessonCodeEditor" spellcheck="false"></textarea>
+
+                    <div class="output-console" id="lessonCodeOutput">Click 'Run Code Live' to execute on Python 3 backend...</div>
+                </div>
+
+                <!-- 5. Expected Output -->
+                <div class="expected-output-box">
+                    <h5><i class="fas fa-terminal"></i> Labeled Expected Output:</h5>
+                    <pre id="lessonExpectedOutput"></pre>
+                </div>
+            </div>
+
+            <!-- 6. Common Mistakes -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-triangle-exclamation" style="color:var(--warning);"></i> Common Mistakes & Pitfalls</h3>
+                <ul class="mistakes-list" id="lessonMistakesList">
+                    <!-- Populated dynamically -->
+                </ul>
+            </div>
+
+            <!-- 7. Hands-on Exercise -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-laptop-code"></i> Hands-on Practice Exercise</h3>
+                <div class="expected-output-box" style="background:rgba(0, 212, 255, 0.05); border-color:rgba(0, 212, 255, 0.25);">
+                    <h5 id="exerciseTitle" style="color:var(--cyan);">Exercise Title</h5>
+                    <p class="lesson-text" id="exerciseInstructions" style="font-size: 14px; margin-bottom: 10px;"></p>
+                    <small style="color:var(--warning);"><i class="fas fa-lightbulb"></i> Hint: <span id="exerciseHint"></span></small>
+                </div>
+            </div>
+
+            <!-- 8. Interactive Knowledge Check -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-check-circle"></i> Knowledge Check Questions</h3>
+                <div id="lessonKnowledgeCheckList">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- 9. Official References -->
+            <div class="lesson-section-block">
+                <h3 class="lesson-section-title"><i class="fas fa-external-link-alt"></i> Official References & Documentation</h3>
+                <div class="references-list" id="lessonReferencesList">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal Footer Controls -->
+        <div class="modal-footer">
+            <button class="btn-secondary" id="prevLessonBtn" onclick="navigateLesson(-1)">
+                <i class="fas fa-arrow-left"></i> Previous Lesson
+            </button>
+
+            <button class="mark-complete-btn" id="markCompleteBtn" onclick="toggleCurrentLessonCompletion()">
+                <i class="fas fa-check"></i>
+                <span id="markCompleteBtnText">Mark as Complete</span>
+            </button>
+
+            <button class="btn-primary" id="nextLessonBtn" onclick="navigateLesson(1)">
+                Next Lesson <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODULE QUIZ MODAL
+========================================================= -->
+
+<div class="modal-overlay" id="quizModal">
+
+    <div class="modal-container" style="max-width: 850px;">
+
+        <div class="modal-header">
+            <div class="modal-header-info">
+                <span class="eyebrow">MODULE ASSESSMENT</span>
+                <h2 id="quizModalTitle">Module Assessment Quiz</h2>
+            </div>
+
+            <button class="modal-close-btn" onclick="closeQuizModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="modal-body" id="quizModalBody">
+            <div id="quizQuestionsContainer">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <div id="quizResultBox" style="display:none; text-align:center; padding: 30px;">
+                <!-- Quiz score & review -->
+            </div>
+        </div>
+
+        <div class="modal-footer" id="quizFooter">
+            <button class="btn-secondary" onclick="closeQuizModal()">Cancel</button>
+            <button class="btn-primary" id="submitQuizBtn" onclick="submitModuleQuiz()">
+                Submit Assessment <i class="fas fa-check-double"></i>
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SCRIPTS
+========================================================= -->
+
+<!-- Curriculum Dataset -->
+<script src="aiml-curriculum.js"></script>
+
+<!-- Module Viewer Controller -->
+<script src="aiml-module.js"></script>
+
+</body>
+</html>

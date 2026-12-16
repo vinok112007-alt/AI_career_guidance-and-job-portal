@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071329">
+    <meta name="description"
+        content="A practical second-year Embedded Systems roadmap with verified documentation, hands-on milestones, interview preparation and aptitude practice.">
+    <title>Embedded Systems | CareerGuide AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="embedded.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="ambient-grid" aria-hidden="true">
+        <span>GPIO</span><span>0x3F</span><span>I2C</span><span>IRQ</span><span>1010</span><span>UART</span><span>ADC</span><span>RTOS</span>
+    </div>
+    <div class="particle-field" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="ambient-photos" aria-hidden="true"><img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=500&amp;q=75"
+            alt=""><img
+            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=500&amp;q=75"
+            alt=""><img
+            src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&amp;fit=crop&amp;w=500&amp;q=75"
+            alt=""></div>
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="../../domain-dashboard.html" aria-label="Back to career domains">
+            <span class="brand-mark"><i class="fa-solid fa-microchip"></i></span>
+            <span>EMBEDDED<span class="brand-sub">LEARN · BUILD · INNOVATE</span></span>
+        </a>
+        <div class="track-label">YOUR LEARNING LAB</div>
+        <nav class="side-nav" aria-label="Page sections">
+            <a class="active" href="#overview"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="#roadmap"><i class="fa-solid fa-location-dot"></i> Learning Roadmap</a>
+            <a href="#modules"><i class="fa-solid fa-book-open"></i> Modules</a>
+            <a href="../../../coding-practice/coding-dashboard.html?language=c"><i class="fa-solid fa-laptop-code"></i>
+                C Coding Practice</a>
+            <a href="#projects"><i class="fa-solid fa-code"></i> Projects</a>
+            <a href="#placement"><i class="fa-solid fa-briefcase"></i> Career Preparation</a>
+            <a href="#practice"><i class="fa-solid fa-trophy"></i> Quiz & Assessment</a>
+            <a href="#planner"><i class="fa-solid fa-calendar-days"></i> Study Planner</a>
+            <a href="#resources"><i class="fa-solid fa-folder-open"></i> Resources</a>
+            <a href="#community"><i class="fa-solid fa-users"></i> Community</a>
+            <a href="#about"><i class="fa-solid fa-circle-info"></i> About</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="hardware-stamp"><span class="status-dot"></span><span id="networkStatus">CHECKING
+                    CONNECTION</span></div>
+            <a class="back-link" href="../../domain-dashboard.html"><i class="fa-solid fa-arrow-left"></i> All career
+                domains</a>
+        </div>
+    </aside>
+
+    <main class="main" id="overview">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><i
+                    class="fa-solid fa-bars"></i></button>
+            <div class="crumb">SECOND YEAR <span>/</span> EMBEDDED SYSTEMS</div>
+            <label class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch"
+                    type="search" placeholder="Search modules, topics, resources..."
+                    aria-label="Search modules, topics and resources"></label>
+            <div class="topbar-right"><span class="live-tag"><span class="status-dot"></span> <span
+                        id="networkStatus">CHECKING</span></span><time id="localClock"
+                    aria-label="Your local time">--:--:--</time><button class="theme-toggle" type="button"
+                    data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme"><i
+                        class="fa-solid fa-sun"></i></button><a class="student-chip" href="../../profile.html?from=embedded" title="Open & Edit Student Profile" style="text-decoration:none;"><span>ES</span> Profile <i
+                        class="fa-solid fa-user-pen"></i></a></div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-line"></span> SECOND YEAR · LEARN · BUILD · INNOVATE</div>
+                <h1>Embedded <em>Systems</em></h1>
+                <h2 class="hero-subtitle">Your complete learning & career guide</h2>
+                <p class="hero-intro">From C and digital electronics to microcontrollers, real-time firmware and the
+                    projects that prove your skills. Start with the board and tools you can access.</p>
+                <div class="hero-actions"><a class="button button-primary" href="#modules"><i
+                            class="fa-solid fa-play"></i> Start learning</a><a class="button button-outline"
+                        href="../../../coding-practice/coding-dashboard.html?language=c"><i
+                            class="fa-solid fa-laptop-code"></i> 100 C Problems</a><a class="text-link button-outline"
+                        href="#roadmap"><i class="fa-solid fa-map"></i> View roadmap</a></div>
+                <div class="hero-facts">
+                    <div><strong>10</strong><span>learning modules</span></div>
+                    <div><strong>24</strong><span>weekly milestones</span></div>
+                    <div><strong>05</strong><span>hands-on projects</span></div>
+                </div>
+            </div>
+            <div class="hero-art" role="img" aria-label="Photograph of an electronic circuit board">
+                <div class="photo-wash"></div>
+                <div class="art-grid"></div>
+                <div class="hero-chip-visual" aria-hidden="true">
+                    <div class="chip-face"><i class="fa-solid fa-microchip"></i><span>MCU CORE</span></div>
+                </div>
+                <span class="float-chip chip-one" aria-hidden="true">GPIO</span>
+                <span class="float-chip chip-two" aria-hidden="true">I2C / SDA</span>
+                <span class="float-chip chip-three" aria-hidden="true">3V3</span>
+                <div class="board-caption"><span>FIELD STUDY 001</span><span>MCU / INPUT / OUTPUT</span></div>
+                <div class="signal-card"><span class="signal-label">YOUR PROGRESS</span>
+                    <div class="signal-row"><strong id="progressPercent">0%</strong><span class="signal-mark"><i
+                                class="fa-solid fa-chart-simple"></i> saved in this browser</span></div>
+                    <div class="progress-track"><span id="progressBar"></span></div>
+                    <ul class="hero-progress-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Modules completed <strong><span
+                                    id="completedCount">0</span> / 9</strong></li>
+                        <li><i class="fa-solid fa-circle-check"></i> Projects done <strong><span
+                                    id="projectDoneCount">0</span> / 5</strong></li>
+                        <li><i class="fa-solid fa-circle-check"></i> Quiz score <strong id="quizBestScore">--</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="snapshot" aria-label="Learning track status">
+            <div class="snapshot-item"><span class="snapshot-icon"><i class="fa-solid fa-clock"></i></span>
+                <div><span class="snapshot-label">YOUR LOCAL TIME</span><strong id="snapshotTime">--:--</strong></div>
+            </div>
+            <div class="snapshot-item"><span class="snapshot-icon orange"><i
+                        class="fa-solid fa-calendar-day"></i></span>
+                <div><span class="snapshot-label">TODAY</span><strong id="snapshotDate">Loading date</strong></div>
+            </div>
+            <div class="snapshot-item"><span class="snapshot-icon blue"><i class="fa-solid fa-bookmark"></i></span>
+                <div><span class="snapshot-label">NEXT UNFINISHED MILESTONE</span><strong id="nextMilestone">Week 01 · C
+                        foundations</strong></div>
+            </div>
+            <div class="snapshot-note"><i class="fa-solid fa-circle-info"></i><span>Clock and progress are live.
+                    Completion is saved in this browser; no device telemetry is simulated.</span></div>
+        </section>
+
+        <section class="section modules-section" id="modules">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> LEARN BY BUILDING</div>
+                    <h2>Learning <em>modules</em></h2>
+                    <p>Open any module for a dedicated study page with expanded notes, guided practice, a knowledge
+                        check and verified online references.</p>
+                </div><span class="section-index">10 MODULES</span>
+            </div>
+            <div class="module-controls">
+                <div class="module-filters" role="group" aria-label="Filter modules"><button
+                        class="module-filter active" data-level="all">All</button><button class="module-filter"
+                        data-level="Beginner">Beginner</button><button class="module-filter"
+                        data-level="Intermediate">Intermediate</button><button class="module-filter"
+                        data-level="Advanced">Advanced</button></div><span class="module-filter-note">Select a module to
+                    study its contents</span>
+            </div>
+            <div class="module-grid" id="moduleGrid"></div>
+        </section>
+
+        <section class="image-atlas" aria-label="Embedded systems workbench gallery">
+            <a class="atlas-image atlas-board" href="#modules"><img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                    alt="Close-up of a printed circuit board and electronic components" loading="lazy"><span>01 /
+                    CIRCUIT BOARDS</span></a>
+            <a class="atlas-image atlas-workbench" href="#projects"><img
+                    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                    alt="Engineer working at a technical workstation" loading="lazy"><span>02 / ENGINEERING
+                    WORKBENCH</span></a>
+            <a class="atlas-image atlas-firmware" href="#placement"><img
+                    src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                    alt="Laptop used for firmware development and debugging" loading="lazy"><span>03 / FIRMWARE &
+                    DEBUG</span></a>
+        </section>
+
+        <section class="section roadmap-section" id="roadmap">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> THE STUDY PLAN</div>
+                    <h2>Build it in <em>stages.</em></h2>
+                    <p>Plan for 4 to 6 focused study hours per week alongside college. Each checkmark is your own
+                        progress, stored on this device.</p>
+                </div><span class="section-index">01 — 06</span>
+            </div>
+            <div class="roadmap-grid" id="roadmapGrid"></div>
+        </section>
+
+        <section class="section projects-section" id="projects">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> LEARN BY MAKING</div>
+                    <h2>Build real <em>projects</em></h2>
+                    <p>Five progressive project briefs. Complete the work on hardware or a simulator, then mark it done
+                        yourself.</p>
+                </div><span class="section-index"><span id="projectsHeadingCount">0</span> / 5 DONE</span>
+            </div>
+            <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <section class="section planner-section" id="planner">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> A FLEXIBLE WEEK</div>
+                    <h2>Study <em>planner</em></h2>
+                    <p>A suggested weekly rhythm you can adapt around college. Tick off a session after you actually
+                        complete it.</p>
+                </div><span class="section-index">YOUR PLAN</span>
+            </div>
+            <div class="planner-layout">
+                <div class="planner-grid" id="plannerGrid"></div>
+                <aside class="planner-note"><i class="fa-solid fa-calendar-check"></i>
+                    <h3>Make consistency practical.</h3>
+                    <p>Short, regular sessions beat one long cram. Use the module notes to prepare, then spend time
+                        compiling, wiring, debugging or explaining what you built.</p><span id="plannerProgress">0 of 5
+                        sessions checked</span>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section resources-section" id="resources">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> THE REFERENCE BENCH</div>
+                    <h2>Learn from <em>the source.</em></h2>
+                    <p>Official documentation, free project documentation and topic-specific video searches. External
+                        links open in a new tab.</p>
+                </div><span class="section-index">LIBRARY</span>
+            </div>
+            <div class="resource-controls">
+                <div class="resource-tabs" role="group" aria-label="Filter resources"><button
+                        class="resource-tab active" data-filter="all">All resources</button><button class="resource-tab"
+                        data-filter="firmware">Firmware</button><button class="resource-tab"
+                        data-filter="hardware">Hardware</button><button class="resource-tab" data-filter="rtos">RTOS &
+                        tools</button><button class="resource-tab" data-filter="video">Video searches</button></div>
+                <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="resourceSearch"
+                        type="search" placeholder="Find a topic" aria-label="Search learning resources"></label>
+            </div>
+            <div class="resource-grid" id="resourceGrid"></div>
+            <p class="source-note"><i class="fa-solid fa-shield-halved"></i> Links go to official project documentation,
+                a C language reference, a free RTOS book and YouTube topic searches. Availability may change at the
+                source.</p>
+        </section>
+
+        <section class="section practice-section" id="practice">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> CHECK YOUR FUNDAMENTALS</div>
+                    <h2>Think like an <em>engineer.</em></h2>
+                    <p>Short original questions across C, digital logic, electronics, protocols and quantitative
+                        aptitude. Each answer includes a reason.</p>
+                </div><span class="section-index">PRACTICE</span>
+            </div>
+            <div class="quiz-layout">
+                <div class="quiz-card">
+                    <div class="quiz-top"><span class="quiz-kicker"><i class="fa-solid fa-terminal"></i> KNOWLEDGE
+                            CHECK</span><span id="quizCounter">QUESTION 01 / 08</span></div>
+                    <div class="quiz-progress"><span id="quizProgress"></span></div>
+                    <h3 id="questionText"></h3>
+                    <div class="answer-list" id="answerList"></div>
+                    <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+                    <div class="quiz-footer"><span id="quizScore">Score: 0 / 0</span><button
+                            class="button button-primary" id="nextQuestion" disabled>Check answer <i
+                                class="fa-solid fa-arrow-right"></i></button></div>
+                </div>
+                <aside class="practice-aside"><span class="aside-icon"><i class="fa-solid fa-lightbulb"></i></span>
+                    <h3>For interviews, explain the why.</h3>
+                    <p>Say your reasoning aloud: what assumption did you make, what changes the output, and where might
+                        a real device fail?</p>
+                    <div class="practice-tags"><span>C &
+                            memory</span><span>Electronics</span><span>Protocols</span><span>Quantitative</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section placement-section" id="placement">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> TURN SKILLS INTO EVIDENCE</div>
+                    <h2>Prepare for <em>the role.</em></h2>
+                    <p>Hiring varies by company. These are common entry-level role families and the skills you can
+                        demonstrate through projects, labs and interview practice.</p>
+                </div><span class="section-index">CAREER</span>
+            </div>
+            <div class="role-grid">
+                <article class="role-card"><span class="role-no">01</span><i class="fa-solid fa-microchip"></i>
+                    <h3>Embedded Firmware Engineer</h3>
+                    <p>Write and debug C/C++ firmware for microcontrollers and connected products.</p>
+                    <div class="role-skills"><span>C / C++</span><span>MCU peripherals</span><span>Debugging</span>
+                    </div>
+                </article>
+                <article class="role-card"><span class="role-no">02</span><i class="fa-solid fa-wave-square"></i>
+                    <h3>Embedded Test Engineer</h3>
+                    <p>Validate board and firmware behaviour; automate tests and isolate faults.</p>
+                    <div class="role-skills"><span>Test design</span><span>UART / tools</span><span>Documentation</span>
+                    </div>
+                </article>
+                <article class="role-card"><span class="role-no">03</span><i class="fa-solid fa-tower-broadcast"></i>
+                    <h3>IoT / Edge Firmware</h3>
+                    <p>Connect sensor-based devices using a supported MCU networking stack.</p>
+                    <div class="role-skills"><span>ESP-IDF</span><span>Networking</span><span>Power basics</span></div>
+                </article>
+            </div>
+            <div class="placement-columns">
+                <article class="placement-panel">
+                    <div class="panel-title"><i class="fa-solid fa-list-check"></i>
+                        <h3>Placement preparation checklist</h3>
+                    </div>
+                    <ul>
+                        <li><span>01</span>
+                            <div><strong>C and problem solving</strong><small>Pointers, arrays, structs, bitwise
+                                    operations, memory, complexity and clear coding practice.</small></div>
+                        </li>
+                        <li><span>02</span>
+                            <div><strong>Electronics and MCU fundamentals</strong><small>GPIO, pull-ups, ADC, PWM,
+                                    timers, interrupts, memory map and reset/start-up basics.</small></div>
+                        </li>
+                        <li><span>03</span>
+                            <div><strong>Interfaces and debugging</strong><small>Explain UART, I2C, SPI trade-offs; use
+                                    a datasheet, serial logs and a debugger to diagnose faults.</small></div>
+                        </li>
+                        <li><span>04</span>
+                            <div><strong>RTOS and reliability</strong><small>Tasks, scheduling, queues, mutexes, timing,
+                                    watchdogs, race conditions and resource limits.</small></div>
+                        </li>
+                        <li><span>05</span>
+                            <div><strong>Project proof and communication</strong><small>Publish a readable repository,
+                                    schematic/block diagram, test evidence, design choices and limitations.</small>
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+                <article class="placement-panel capstone-panel">
+                    <div class="panel-title"><i class="fa-solid fa-screwdriver-wrench"></i>
+                        <h3>Capstone: sensor to reliable system</h3>
+                    </div>
+                    <p>Build a small instrument that reads a sensor, filters or validates readings, reports through a
+                        documented interface, and recovers safely from a fault.</p>
+                    <div class="capstone-flow"><span>Read</span><i
+                            class="fa-solid fa-arrow-right"></i><span>Process</span><i
+                            class="fa-solid fa-arrow-right"></i><span>Communicate</span></div>
+                    <ul class="capstone-list">
+                        <li>Choose a board you can access; document its exact model and voltage limits.</li>
+                        <li>Keep application logic separate from drivers; handle invalid readings and timeouts.</li>
+                        <li>Test normal, boundary and disconnect cases; record observed results, not claimed results.
+                        </li>
+                        <li>Add a wiring diagram, build steps, short demo and honest limitations to your portfolio.</li>
+                    </ul><a class="text-link" href="https://projecthub.arduino.cc/" target="_blank"
+                        rel="noopener noreferrer">Browse real Arduino project examples <i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </article>
+            </div>
+            <div class="interview-strip">
+                <div><span class="eyebrow"><span class="eyebrow-line"></span> INTERVIEW LOOP</span>
+                    <h3>Practice the questions behind the job.</h3>
+                </div>
+                <div class="interview-topics"><span>volatile vs. const</span><span>interrupt vs.
+                        polling</span><span>stack vs. heap</span><span>I2C vs. SPI</span><span>race
+                        conditions</span><span>debugging a stuck device</span></div><a class="button button-outline"
+                    href="https://www.youtube.com/results?search_query=embedded+systems+firmware+interview+questions+C+microcontroller"
+                    target="_blank" rel="noopener noreferrer">Explore interview walkthroughs <i
+                        class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </section>
+
+        <section class="section quick-access-section" aria-labelledby="quickAccessTitle">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-line"></span> PICK UP WHERE YOU LEFT OFF</div>
+                    <h2 id="quickAccessTitle">Quick <em>access</em></h2>
+                </div><span class="section-index">STUDY TOOLS</span>
+            </div>
+            <div class="quick-access-grid"><a href="../../../coding-practice/coding-dashboard.html?language=c"><i
+                        class="fa-solid fa-laptop-code"></i><span><strong>C Coding Practice</strong><small>100 Embedded
+                            C problems</small></span><i class="fa-solid fa-arrow-right"></i></a><a href="#resources"><i
+                        class="fa-solid fa-book-open"></i><span><strong>Resources</strong><small>Notes · Docs ·
+                            Videos</small></span><i class="fa-solid fa-arrow-right"></i></a><a href="#projects"><i
+                        class="fa-solid fa-folder-open"></i><span><strong>Projects</strong><small>Build step by
+                            step</small></span><i class="fa-solid fa-arrow-right"></i></a><a href="#practice"><i
+                        class="fa-solid fa-trophy"></i><span><strong>Aptitude quiz</strong><small>Check your
+                            concepts</small></span><i class="fa-solid fa-arrow-right"></i></a><a href="#planner"><i
+                        class="fa-solid fa-calendar-days"></i><span><strong>Study planner</strong><small>Plan this
+                            week</small></span><i class="fa-solid fa-arrow-right"></i></a><a href="#placement"><i
+                        class="fa-solid fa-briefcase"></i><span><strong>Career guide</strong><small>Prepare for
+                            roles</small></span><i class="fa-solid fa-arrow-right"></i></a></div>
+        </section>
+
+        <section class="community-strip" id="community">
+            <div><span class="eyebrow"><span class="eyebrow-line"></span> LEARN WITH THE COMMUNITY</span>
+                <h2>Ask. Share. <em>Build.</em></h2>
+            </div>
+            <p>Use official project forums to compare notes, ask for help with reproducible details, and learn from
+                other builders.</p><a class="button button-outline" href="https://forum.arduino.cc/" target="_blank"
+                rel="noopener noreferrer">Arduino Forum <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a
+                class="button button-outline" href="https://github.com/espressif/esp-idf/discussions" target="_blank"
+                rel="noopener noreferrer">ESP-IDF Discussions <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </section>
+        <footer class="footer" id="about"><a class="brand footer-brand" href="../../domain-dashboard.html"><span
+                    class="brand-mark"><i class="fa-solid fa-microchip"></i></span><span>EMBEDDED SYSTEMS<span
+                        class="brand-sub">SECOND YEAR LEARNING TRACK</span></span></a><span>Learning references are
+                linked to their publishers. Check your exact board datasheet and voltage limits before wiring
+                hardware.</span><a href="#overview">Back to top ↑</a></footer>
+    </main>
+    <script src="embedded.js"></script>
+    <script src="embedded-theme.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web3 & Blockchain Technical Interview Lab | 720 Questions • 18 Companies & Protocols</title>
+
+<!-- Fonts & Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<!-- Stylesheet -->
+<link rel="stylesheet" href="blockchain-technical-interview.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- Ambient futuristic backdrop -->
+<div class="bg">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+    <canvas id="particlesCanvas" class="particles-bg"></canvas>
+</div>
+
+<!-- Header Topbar -->
+<header class="topbar">
+    <div class="topbar-left">
+        <a class="nav-back-hub" href="blockchain.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>BlockLearn Hub</span>
+        </a>
+        <div class="brand">
+            <span class="brand-icon"><i class="fa-brands fa-ethereum"></i></span>
+            <span>Web3 Technical Interview Lab</span>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#companies">Companies & Protocols</a>
+        <a href="blockchain-practice.html">100 Solidity Lab</a>
+        <a href="blockchain.html#learning-path">Core Modules</a>
+        <a href="blockchain.html#career-prep">Career Hub</a>
+    </nav>
+
+    <div class="topbar-actions">
+        <button id="themeBtn" class="icon-btn" title="Toggle Theme">☾</button>
+    </div>
+</header>
+
+<main>
+
+<!-- Hero Section -->
+<section id="home" class="hero section">
+    <div class="hero-copy">
+        <div class="eyebrow">
+            <span class="pulse-dot"></span> 2nd Year → Web3 & Blockchain Placement Preparation
+        </div>
+        <h1>
+            Web3 Technical <span>Interview Lab</span>
+        </h1>
+        <p>
+            Master 720 authentic technical interview questions across 18 leading Web3 protocols and global software tech firms.
+            Covers Solidity, EVM Architecture, Smart Contract Security, Ethers.js, DeFi Protocols, Cryptography, and Blockchain DSA.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn primary blinking-glow-btn" id="quickPracticeBtn">
+                <i class="fa-solid fa-bolt"></i> Quick Practice (Random 10)
+            </button>
+            <a href="blockchain-practice.html" class="btn secondary">
+                <i class="fa-solid fa-code"></i> 100 Solidity Coding Lab
+            </a>
+            <button class="btn ghost" id="resumeBtn">
+                <i class="fa-solid fa-play"></i> Resume Last Protocol
+            </button>
+        </div>
+
+        <div class="hero-pills">
+            <span><i class="fa-solid fa-building"></i> 18 Top Protocols & Firms</span>
+            <span><i class="fa-solid fa-circle-question"></i> 40 Questions per Company</span>
+            <span><i class="fa-solid fa-shield-halved"></i> Security & Auditing Focus</span>
+            <span><i class="fa-solid fa-floppy-disk"></i> Progress Saved in LocalStorage</span>
+        </div>
+    </div>
+
+    <!-- Hero Stats Card -->
+    <div class="hero-card">
+        <div class="live-dot"></div>
+        <span class="card-tag">INTERVIEW SIMULATOR</span>
+        <h3>Targeted Protocol Prep</h3>
+        <div class="mini-row">
+            <b id="heroCompanyCount">18</b>
+            <small>Company & Protocol Rooms</small>
+        </div>
+        <div class="mini-row">
+            <b id="heroPromptCount">720</b>
+            <small>Web3 Interview Questions</small>
+        </div>
+        <div class="mini-row">
+            <b id="heroSolvedCount">0</b>
+            <small>Mastered by You</small>
+        </div>
+        <div class="progress">
+            <i id="heroProgress"></i>
+        </div>
+        <div class="progress-caption">
+            <span id="heroProgressText">0% Complete</span>
+            <button id="resetProgressBtn" class="link-btn" title="Reset your saved progress">Reset</button>
+        </div>
+    </div>
+</section>
+
+<!-- Company & Protocol Selector -->
+<section id="companies" class="section">
+    <div class="section-title">
+        <div>
+            <h2>Select a Company or Web3 Protocol</h2>
+            <p>Practice authentic interview rounds tailored to each engineering organization</p>
+        </div>
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="companySearch" placeholder="Search protocol (e.g. Ethereum, Polygon, ConsenSys, TCS)...">
+        </div>
+    </div>
+
+    <div class="company-grid" id="companyGrid"></div>
+</section>
+
+<!-- Active Interview Arena Section -->
+<section id="interviewArena" class="section arena-section">
+    <div class="arena-header">
+        <div class="arena-info">
+            <div class="arena-logo" id="activeCompanyLogo">ETH</div>
+            <div>
+                <span class="arena-eyebrow" id="activeCompanyType">Web3 Core Protocol</span>
+                <h2 id="activeCompanyName">Ethereum Foundation</h2>
+            </div>
+        </div>
+
+        <div class="arena-controls">
+            <!-- Filter Pills -->
+            <div class="filter-pills" id="categoryFilterPills">
+                <button class="pill active" data-cat="all">All (40)</button>
+                <button class="pill" data-cat="Solidity">Solidity (10)</button>
+                <button class="pill" data-cat="EVM">EVM & Crypto (8)</button>
+                <button class="pill" data-cat="Security">Security (8)</button>
+                <button class="pill" data-cat="DeFi">DeFi & Web3 (8)</button>
+                <button class="pill" data-cat="DSA">DSA (6)</button>
+            </div>
+
+            <!-- Keyword Search -->
+            <div class="arena-search">
+                <i class="fa-solid fa-filter"></i>
+                <input type="text" id="questionSearch" placeholder="Filter questions by keyword (e.g. reentrancy, gas, storage)...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Question Count & Mastery Bar -->
+    <div class="arena-stats-bar">
+        <span>Showing <strong id="visibleCount">40</strong> Questions</span>
+        <div class="mastery-summary">
+            <span>Protocol Mastery:</span>
+            <div class="mini-bar-track">
+                <div class="mini-bar-fill" id="companyMasteryFill" style="width: 0%;"></div>
+            </div>
+            <strong id="companyMasteryPct">0%</strong>
+        </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div class="questions-list" id="questionsList"></div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-wrap">
+        <p>© 2026 BlockLearn. Web3 & Blockchain Placement Preparation Suite for 2nd Year Engineering Students.</p>
+        <div class="footer-links">
+            <a href="blockchain.html">Hub Home</a>
+            <a href="blockchain-practice.html">100 Coding Practice</a>
+            <a href="../fullstack/aptitude-practice.html">Aptitude Arena</a>
+            <a href="../fullstack/hr-interview.html">HR Behavioral Lab</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="blockchain-technical-interview.js"></script>
+</body>
+</html>

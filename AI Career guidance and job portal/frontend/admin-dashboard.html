@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | VP Career Guidance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/admin-dashboard.css?v=20261215" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="adminSidebar" class="admin-sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="vpGrad" x1="0" y1="0" x2="64" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+              </defs>
+              <path d="M8 15L32 5L56 15L32 25L8 15Z" fill="url(#vpGrad)" opacity="0.95" />
+              <path d="M18 22V32C18 36 25 40 32 40C39 40 46 36 46 32V22L32 28L18 22Z" fill="url(#vpGrad)" opacity="0.72" />
+              <circle cx="52" cy="11" r="2.5" fill="#fde047" />
+            </svg>
+          </div>
+          <div class="brand-title">VP Career Guidance</div>
+          <div class="brand-sub">AI Powered Career Path</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin Navigation">
+          <button class="nav-item active" data-section="overview">
+            <span class="nav-item-left"><i class="fa-solid fa-house"></i> Admin Dashboard</span>
+          </button>
+          <button class="nav-item" data-section="student-performance">
+            <span class="nav-item-left"><i class="fa-solid fa-user-graduate"></i> Student Performance</span>
+          </button>
+          <button class="nav-item" data-section="users">
+            <span class="nav-item-left"><i class="fa-solid fa-users"></i> User Management</span>
+          </button>
+          <button class="nav-item" data-section="recruiters">
+            <span class="nav-item-left"><i class="fa-solid fa-building-user"></i> Recruiter Management</span>
+            <span id="navRecruiterBadge" class="nav-pill-count">0</span>
+          </button>
+          <button class="nav-item" data-section="jobs">
+            <span class="nav-item-left"><i class="fa-solid fa-briefcase"></i> Job Management</span>
+            <span id="navJobBadge" class="nav-pill-count">0</span>
+          </button>
+          <button class="nav-item" data-section="applications">
+            <span class="nav-item-left"><i class="fa-solid fa-file-signature"></i> Application Management</span>
+          </button>
+          <button class="nav-item" data-section="ai-monitoring">
+            <span class="nav-item-left"><i class="fa-solid fa-brain"></i> AI Career Monitoring</span>
+          </button>
+          <button class="nav-item" data-section="content">
+            <span class="nav-item-left"><i class="fa-solid fa-layer-group"></i> Content Management</span>
+          </button>
+          <button class="nav-item" data-section="analytics">
+            <span class="nav-item-left"><i class="fa-solid fa-chart-line"></i> Analytics &amp; Reports</span>
+          </button>
+          <button class="nav-item" data-section="notifications">
+            <span class="nav-item-left"><i class="fa-solid fa-bell"></i> Notifications &amp; Support</span>
+            <span id="navSupportBadge" class="nav-pill-count">0</span>
+          </button>
+          <button class="nav-item" data-section="activity-logs">
+            <span class="nav-item-left"><i class="fa-solid fa-clipboard-list"></i> Activity Logs</span>
+          </button>
+          <button class="nav-item" data-section="settings">
+            <span class="nav-item-left"><i class="fa-solid fa-gear"></i> System &amp; Backup</span>
+          </button>
+
+          <div class="nav-divider"></div>
+          <button id="sidebarLogoutBtn" class="nav-item logout-item">
+            <span class="nav-item-left"><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-promo-card">
+        <div class="promo-rocket"><i class="fa-solid fa-rocket"></i></div>
+        <div class="promo-text">
+          <strong>Build Better Careers Together</strong>
+          <span>VP Career Guidance</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-greeting">
+            <h2>Welcome back, <span id="topbarAdminName">Admin</span>! 👑</h2>
+            <p>Manage. Monitor. Grow. · Real-Time MySQL Platform Telemetry</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="refreshAllBtn" class="btn btn-ghost btn-sm" title="Refresh Database Stats">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+
+          <button id="topbarNotifBtn" class="icon-circle-btn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span id="topbarBadge" class="notif-badge">0</span>
+          </button>
+
+          <div class="admin-profile-wrap">
+            <button id="adminProfileBtn" class="admin-profile-btn">
+              <span id="adminAvatarInitial" class="admin-avatar">A</span>
+              <span id="adminDisplayRole">Admin</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;color:#94a3b8;"></i>
+            </button>
+            <div id="profileDropdown" class="profile-dropdown">
+              <button class="dropdown-item" data-section-jump="settings"><i class="fa-solid fa-user-shield"></i> Admin Settings</button>
+              <button id="dropdownBackupBtn" class="dropdown-item"><i class="fa-solid fa-download"></i> Export DB Backup</button>
+              <button id="dropdownLogoutBtn" class="dropdown-item danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- 1. OVERVIEW SECTION -->
+        <section id="section-overview" class="view-section active">
+          <div class="admin-hero">
+            <div class="hero-brand-cluster">
+              <div class="hero-shield"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="hero-text">
+                <h1>Admin <span>Dashboard</span></h1>
+                <p>Complete real-time oversight across students, recruiters, jobs, AI career tools, and placements</p>
+              </div>
+            </div>
+
+            <div class="hero-status-widgets">
+              <div class="hero-widget">
+                <div class="hero-widget-icon"><i class="fa-regular fa-calendar"></i></div>
+                <div class="hero-widget-meta">
+                  <strong id="liveDateText">--</strong>
+                  <span id="liveTimeText">--:--</span>
+                </div>
+              </div>
+              <div class="hero-widget">
+                <div class="hero-widget-icon online"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="hero-widget-meta">
+                  <strong>System Status</strong>
+                  <span id="liveSystemStatus"><span class="pulse-dot"></span>Checking MySQL...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary 5 Featured KPI Cards (Matching Reference Colors, 100% Real Data) -->
+          <div class="kpi-primary-grid">
+            <div class="kpi-hero-card grad-blue" data-jump="users">
+              <div class="kpi-hero-top">
+                <span class="kpi-icon-badge"><i class="fa-solid fa-users"></i></span>
+              </div>
+              <div id="kpiActiveUsers" class="kpi-value">0</div>
+              <div class="kpi-title">Total Active Users</div>
+              <div id="kpiActiveUsersSub" class="kpi-sub">Loading MySQL count...</div>
+              <i class="fa-solid fa-users kpi-watermark"></i>
+            </div>
+
+            <div class="kpi-hero-card grad-purple" data-jump="jobs">
+              <div class="kpi-hero-top">
+                <span class="kpi-icon-badge"><i class="fa-solid fa-briefcase"></i></span>
+              </div>
+              <div id="kpiTotalJobs" class="kpi-value">0</div>
+              <div class="kpi-title">Total Job Postings</div>
+              <div id="kpiTotalJobsSub" class="kpi-sub">0 Active Openings</div>
+              <i class="fa-solid fa-briefcase kpi-watermark"></i>
+            </div>
+
+            <div class="kpi-hero-card grad-cyan" data-jump="recruiters">
+              <div class="kpi-hero-top">
+                <span class="kpi-icon-badge"><i class="fa-solid fa-building"></i></span>
+              </div>
+              <div id="kpiTotalRecruiters" class="kpi-value">0</div>
+              <div class="kpi-title">Total Recruiters</div>
+              <div id="kpiRecruitersSub" class="kpi-sub">0 Pending Approval</div>
+              <i class="fa-solid fa-building kpi-watermark"></i>
+            </div>
+
+            <div class="kpi-hero-card grad-amber" data-jump="applications">
+              <div class="kpi-hero-top">
+                <span class="kpi-icon-badge"><i class="fa-solid fa-file-lines"></i></span>
+              </div>
+              <div id="kpiTotalApps" class="kpi-value">0</div>
+              <div class="kpi-title">Total Applications</div>
+              <div id="kpiAppsSub" class="kpi-sub">0 Pending Review</div>
+              <i class="fa-solid fa-file-lines kpi-watermark"></i>
+            </div>
+
+            <div class="kpi-hero-card grad-pink" data-jump="applications">
+              <div class="kpi-hero-top">
+                <span class="kpi-icon-badge"><i class="fa-solid fa-circle-check"></i></span>
+              </div>
+              <div id="kpiShortlisted" class="kpi-value">0</div>
+              <div class="kpi-title">Shortlisted Candidates</div>
+              <div id="kpiShortlistedSub" class="kpi-sub">0 Interviews Scheduled</div>
+              <i class="fa-solid fa-circle-check kpi-watermark"></i>
+            </div>
+          </div>
+
+          <!-- Secondary 9 Clickable Real KPIs (Completing all 14 Metrics) -->
+          <div class="kpi-secondary-grid">
+            <div class="kpi-mini-card" data-jump="users">
+              <div class="kpi-mini-head"><span>Registered Students</span><i class="fa-solid fa-user-graduate"></i></div>
+              <div id="kpiTotalStudents" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="jobs">
+              <div class="kpi-mini-head"><span>Active Job Openings</span><i class="fa-solid fa-bolt"></i></div>
+              <div id="kpiActiveJobs" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="applications">
+              <div class="kpi-mini-head"><span>Pending Applications</span><i class="fa-solid fa-hourglass-half"></i></div>
+              <div id="kpiPendingApps" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="applications">
+              <div class="kpi-mini-head"><span>Selected Candidates</span><i class="fa-solid fa-award"></i></div>
+              <div id="kpiSelected" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="applications">
+              <div class="kpi-mini-head"><span>Rejected Applications</span><i class="fa-solid fa-circle-xmark"></i></div>
+              <div id="kpiRejected" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="applications">
+              <div class="kpi-mini-head"><span>Interviews Scheduled</span><i class="fa-solid fa-calendar-check"></i></div>
+              <div id="kpiInterviews" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="analytics">
+              <div class="kpi-mini-head"><span>Successful Placements</span><i class="fa-solid fa-trophy"></i></div>
+              <div id="kpiPlacements" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="recruiters">
+              <div class="kpi-mini-head"><span>Pending Recruiter Approvals</span><i class="fa-solid fa-user-clock"></i></div>
+              <div id="kpiPendingRecruiters" class="kpi-mini-val">0</div>
+            </div>
+            <div class="kpi-mini-card" data-jump="jobs">
+              <div class="kpi-mini-head"><span>Pending Job Approvals</span><i class="fa-solid fa-clipboard-check"></i></div>
+              <div id="kpiPendingJobs" class="kpi-mini-val">0</div>
+            </div>
+          </div>
+
+          <!-- Bento Grid Top -->
+          <div class="overview-bento-top">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-chart-area"></i> Platform Analytics</div>
+                <select id="overviewRangeSelect" class="select-dark" aria-label="Overview Date Range">
+                  <option value="6m" selected>Last 6 Months</option>
+                  <option value="30d">Last 30 Days</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="12m">Last 12 Months</option>
+                </select>
+              </div>
+              <div class="chart-box">
+                <canvas id="overviewPlatformChart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-chart-pie"></i> User Distribution</div>
+              </div>
+              <div class="chart-box">
+                <canvas id="overviewUserDistChart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+              </div>
+              <div class="quick-actions-grid">
+                <button class="quick-btn qb-purple" data-jump="users">
+                  <i class="fa-solid fa-users-gear"></i><span>Manage Users</span>
+                </button>
+                <button class="quick-btn qb-blue" data-jump="jobs">
+                  <i class="fa-solid fa-briefcase"></i><span>Review Jobs</span>
+                </button>
+                <button class="quick-btn qb-cyan" data-jump="applications">
+                  <i class="fa-solid fa-file-circle-check"></i><span>View Applications</span>
+                </button>
+                <button class="quick-btn qb-pink" data-jump="analytics">
+                  <i class="fa-solid fa-chart-column"></i><span>Generate Report</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Grid Bottom -->
+          <div class="overview-bento-bottom">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Activities</div>
+                <button class="link-btn" data-jump="activity-logs">View All &rarr;</button>
+              </div>
+              <div id="overviewRecentActivities" class="activity-feed"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-building-columns"></i> Top Companies</div>
+                <button class="link-btn" data-jump="recruiters">View All &rarr;</button>
+              </div>
+              <div id="overviewTopCompanies" class="company-bar-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-server"></i> System Overview</div>
+              </div>
+              <div id="overviewSystemMetrics" class="sys-overview-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STUDENT PERFORMANCE MONITORING -->
+        <section id="section-student-performance" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Student Performance Monitoring</h2>
+              <p>Calculated strictly from recorded modules, test attempts, coding submissions, applications, and career activities in MySQL.</p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <input id="perfSearch" class="input-dark" type="text" placeholder="Search student name, email, college..." style="min-width:240px;" />
+            <input id="perfDept" class="input-dark" type="text" placeholder="Department (e.g. CSE, IT)" />
+            <input id="perfGradYear" class="input-dark" type="text" placeholder="Graduation / Year" />
+            <button id="perfFilterBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Filter</button>
+            <button id="perfResetBtn" class="btn btn-ghost">Reset</button>
+          </div>
+
+          <div id="studentPerformanceContainer" class="perf-cards-grid"></div>
+          <div id="perfPagination" class="pagination-bar"></div>
+        </section>
+
+        <!-- 3. USER MANAGEMENT -->
+        <section id="section-users" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>User Management</h2>
+              <p>Inspect, search, activate/suspend, or remove registered Student and Recruiter accounts.</p>
+            </div>
+          </div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-user-tab="students">Registered Students</button>
+            <button class="sub-tab" data-user-tab="recruiters">Registered Recruiters</button>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <input id="userSearch" class="input-dark" type="text" placeholder="Search by name or email..." style="min-width:230px;" />
+            <input id="userDept" class="input-dark" type="text" placeholder="Department" />
+            <input id="userGradYear" class="input-dark" type="text" placeholder="Year / Grad Year" />
+            <select id="userStatusFilter" class="select-dark">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+            <button id="userFilterBtn" class="btn btn-primary"><i class="fa-solid fa-filter"></i> Apply</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="table-wrap">
+              <div id="usersTableContainer"></div>
+            </div>
+            <div id="usersPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- 4. RECRUITER MANAGEMENT -->
+        <section id="section-recruiters" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Recruiter &amp; Company Management</h2>
+              <p>Verify company authenticity, review hiring totals, and approve, reject, or suspend recruiter accounts.</p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <input id="recSearch" class="input-dark" type="text" placeholder="Search recruiter, company, location..." style="min-width:240px;" />
+            <select id="recVerifyFilter" class="select-dark">
+              <option value="">All Verification States</option>
+              <option value="Pending">Pending</option>
+              <option value="Verified">Verified</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+            <button id="recFilterBtn" class="btn btn-primary"><i class="fa-solid fa-filter"></i> Apply</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="table-wrap" id="recruitersTableContainer"></div>
+            <div id="recruitersPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- 5. JOB MANAGEMENT -->
+        <section id="section-jobs" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Job Management</h2>
+              <p>Review, approve, reject, edit, close, or remove job openings posted across the portal.</p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <input id="jobSearch" class="input-dark" type="text" placeholder="Search job title, company, skills, location..." style="min-width:250px;" />
+            <select id="jobApprovalFilter" class="select-dark">
+              <option value="">All Approval States</option>
+              <option value="Pending">Pending Approval</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="jobActiveFilter" class="select-dark">
+              <option value="">Active &amp; Closed</option>
+              <option value="active">Active Only</option>
+              <option value="closed">Closed Only</option>
+            </select>
+            <button id="jobFilterBtn" class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filter</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="table-wrap" id="jobsTableContainer"></div>
+            <div id="jobsPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- 6. APPLICATION MANAGEMENT -->
+        <section id="section-applications" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Application Management</h2>
+              <p>Inspect every student job application, resume attachment, application status, and scheduled interview.</p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <input id="appSearch" class="input-dark" type="text" placeholder="Search student, job, company..." />
+            <select id="appJobFilter" class="select-dark"><option value="">All Jobs</option></select>
+            <select id="appCompanyFilter" class="select-dark"><option value="">All Companies</option></select>
+            <select id="appDeptFilter" class="select-dark"><option value="">All Departments</option></select>
+            <select id="appStatusFilter" class="select-dark">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Reviewed">Reviewed</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <input id="appDateFrom" class="input-dark" type="date" title="From Date" />
+            <input id="appDateTo" class="input-dark" type="date" title="To Date" />
+            <button id="appFilterBtn" class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filter</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="table-wrap" id="applicationsTableContainer"></div>
+            <div id="applicationsPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- 7. AI CAREER MONITORING -->
+        <section id="section-ai-monitoring" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>AI Career Guidance Monitoring</h2>
+              <p>Live status and genuine database-recorded usage across AI Mentor, Mock Interviews, Resume Analysis, and Planners.</p>
+            </div>
+          </div>
+
+          <div id="aiMonitoringStatusBanner" class="glass-card" style="margin-bottom:16px;"></div>
+          <div id="aiMonitoringKpis" class="kpi-secondary-grid" style="margin-bottom:16px;"></div>
+
+          <div class="split-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-robot"></i> Recorded AI Request History</div>
+              </div>
+              <div id="aiHistoryContainer" class="table-wrap"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-microphone-lines"></i> Recorded AI Mock Interviews</div>
+              </div>
+              <div id="aiMockInterviewsContainer" class="table-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. CONTENT MANAGEMENT -->
+        <section id="section-content" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Content &amp; Curriculum Management</h2>
+              <p>Create, edit, and manage Aptitude/Technical questions, Coding challenges, HR Interview questions, and Learning Roadmaps.</p>
+            </div>
+          </div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab active" data-content-tab="questions">Aptitude &amp; Technical Questions</button>
+            <button class="sub-tab" data-content-tab="coding">Coding Questions</button>
+            <button class="sub-tab" data-content-tab="resources">Roadmaps, HR &amp; Materials</button>
+          </div>
+
+          <div id="contentTabContainer" class="glass-card"></div>
+        </section>
+
+        <!-- 9. ANALYTICS & REPORTS (12 REAL CHARTS) -->
+        <section id="section-analytics" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Platform Analytics &amp; Reports</h2>
+              <p>12 database-driven visualizations responding strictly to real MySQL records and selected date windows.</p>
+            </div>
+            <button id="exportAnalyticsCsvBtn" class="btn btn-cyan"><i class="fa-solid fa-file-csv"></i> Export Report CSV</button>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <select id="analyticsRangeSelect" class="select-dark">
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+              <option value="6m" selected>Last 6 Months</option>
+              <option value="12m">Last 12 Months</option>
+              <option value="custom">Custom Date Range</option>
+            </select>
+            <input id="analyticsStart" class="input-dark" type="date" style="display:none;" />
+            <input id="analyticsEnd" class="input-dark" type="date" style="display:none;" />
+            <button id="analyticsApplyBtn" class="btn btn-primary"><i class="fa-solid fa-chart-line"></i> Update Charts</button>
+          </div>
+
+          <div class="charts-grid-2">
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-user-plus"></i> Monthly Student Registration</div></div><div class="chart-box"><canvas id="chStudentReg"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-building-circle-check"></i> Monthly Recruiter Registration</div></div><div class="chart-box"><canvas id="chRecruiterReg"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-briefcase"></i> Monthly Job Posting Trends</div></div><div class="chart-box"><canvas id="chJobTrends"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-paper-plane"></i> Monthly Application Trends</div></div><div class="chart-box"><canvas id="chAppTrends"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-users"></i> Student vs Recruiter Distribution</div></div><div class="chart-box"><canvas id="chUserDist"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-graduation-cap"></i> Department-Wise Student Statistics</div></div><div class="chart-box"><canvas id="chDeptStats"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-award"></i> Actual Placement Pipeline</div></div><div class="chart-box"><canvas id="chPlacementStats"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-list-check"></i> Application Status Distribution</div></div><div class="chart-box"><canvas id="chAppStatus"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-code"></i> Most Demanded Technical Skills</div></div><div class="chart-box"><canvas id="chTopSkills"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-book-open-reader"></i> Student Learning Progress</div></div><div class="chart-box"><canvas id="chLearningProg"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-calendar-check"></i> Interview Outcomes</div></div><div class="chart-box"><canvas id="chInterviewStats"></canvas></div></div>
+            <div class="glass-card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-city"></i> Company-Wise Hiring Statistics</div></div><div class="chart-box"><canvas id="chCompanyHiring"></canvas></div></div>
+          </div>
+        </section>
+
+        <!-- 10. NOTIFICATIONS, ANNOUNCEMENTS & SUPPORT -->
+        <section id="section-notifications" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Notifications, Announcements &amp; Support Requests</h2>
+              <p>Broadcast real database notifications to students/recruiters, publish announcements, and resolve support tickets.</p>
+            </div>
+          </div>
+
+          <div class="split-2" style="margin-bottom:16px;">
+            <form id="sendNotifForm" class="glass-card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-paper-plane"></i> Send Direct / Group Notification</div></div>
+              <div class="form-field">
+                <label>Audience</label>
+                <select id="notifTargetRole" class="select-dark">
+                  <option value="all_students">All Registered Students</option>
+                  <option value="all_recruiters">All Registered Recruiters</option>
+                  <option value="student">Specific Student (by ID)</option>
+                  <option value="recruiter">Specific Recruiter (by ID)</option>
+                </select>
+              </div>
+              <div id="notifTargetIdWrap" class="form-field" style="display:none;">
+                <label>User ID</label>
+                <input id="notifTargetId" class="input-dark" type="number" min="1" placeholder="Enter Student or Recruiter ID" />
+              </div>
+              <div class="form-field">
+                <label>Title</label>
+                <input id="notifTitle" class="input-dark" type="text" required placeholder="Notification title" />
+              </div>
+              <div class="form-field">
+                <label>Message</label>
+                <textarea id="notifMessage" class="textarea-dark" required placeholder="Message stored directly in MySQL notifications..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Notification</button>
+            </form>
+
+            <form id="publishAnnouncementForm" class="glass-card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-bullhorn"></i> Publish Platform Announcement</div></div>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label>Audience</label>
+                  <select id="annAudience" class="select-dark">
+                    <option value="all">All Students &amp; Recruiters</option>
+                    <option value="students">Students Only</option>
+                    <option value="recruiters">Recruiters Only</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Priority</label>
+                  <select id="annPriority" class="select-dark">
+                    <option value="normal">Normal</option>
+                    <option value="important">Important</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label>Announcement Title</label>
+                <input id="annTitle" class="input-dark" type="text" required placeholder="Placement Drive / Maintenance notice..." />
+              </div>
+              <div class="form-field">
+                <label>Details</label>
+                <textarea id="annMessage" class="textarea-dark" required placeholder="Write announcement content..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-cyan"><i class="fa-solid fa-bullhorn"></i> Publish Announcement</button>
+            </form>
+          </div>
+
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-headset"></i> User Complaints &amp; Support Tickets</div></div>
+            <div id="supportTicketsContainer" class="table-wrap"></div>
+          </div>
+
+          <div class="split-2">
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-bullhorn"></i> Published Announcements</div></div>
+              <div id="announcementsHistoryContainer"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-clock"></i> Notification Delivery History</div></div>
+              <div id="notificationsHistoryContainer" class="table-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. ACTIVITY LOGS -->
+        <section id="section-activity-logs" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>Platform Activity Logs</h2>
+              <p>Complete MySQL audit trail across user registrations, logins, job approvals, recruiter verification, and admin actions.</p>
+            </div>
+          </div>
+
+          <div class="filter-toolbar glass-card">
+            <input id="logSearch" class="input-dark" type="text" placeholder="Search log description or actor..." style="min-width:240px;" />
+            <select id="logActorFilter" class="select-dark">
+              <option value="">All Roles</option>
+              <option value="student">Student</option>
+              <option value="recruiter">Recruiter</option>
+              <option value="admin">Admin</option>
+            </select>
+            <select id="logActionFilter" class="select-dark">
+              <option value="">All Action Types</option>
+              <option value="registration">Registration</option>
+              <option value="login">Login</option>
+              <option value="job_posted">Job Posted</option>
+              <option value="job_approval">Job Moderation</option>
+              <option value="recruiter_verification">Recruiter Verification</option>
+              <option value="account_change">Account Changes</option>
+              <option value="admin_action">Admin Actions</option>
+            </select>
+            <button id="logFilterBtn" class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filter</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="table-wrap" id="activityLogsContainer"></div>
+            <div id="logsPagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- 12. SYSTEM SETTINGS & BACKUP -->
+        <section id="section-settings" class="view-section">
+          <div class="page-header-bar">
+            <div>
+              <h2>System Settings &amp; Database Backup</h2>
+              <p>Manage Administrator credentials and download real MySQL platform snapshots.</p>
+            </div>
+          </div>
+
+          <div class="split-2" style="margin-bottom:16px;">
+            <form id="adminProfileForm" class="glass-card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-user-shield"></i> Administrator Profile</div></div>
+              <div class="form-field">
+                <label>Username</label>
+                <input id="setAdminUsername" class="input-dark" type="text" disabled />
+              </div>
+              <div class="form-field">
+                <label>Full Name</label>
+                <input id="setAdminName" class="input-dark" type="text" required />
+              </div>
+              <div class="form-field">
+                <label>Email Address</label>
+                <input id="setAdminEmail" class="input-dark" type="email" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Admin Profile</button>
+            </form>
+
+            <form id="adminPasswordForm" class="glass-card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-key"></i> Change Admin Password</div></div>
+              <div class="form-field">
+                <label>Current Password</label>
+                <input id="setCurPwd" class="input-dark" type="password" required />
+              </div>
+              <div class="form-field">
+                <label>New Password</label>
+                <input id="setNewPwd" class="input-dark" type="password" minlength="6" required />
+              </div>
+              <button type="submit" class="btn btn-cyan">Update Password</button>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-database"></i> Real MySQL Data Backup</div></div>
+            <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:14px;">
+              Download a real-time JSON snapshot of all Students, Recruiters, Jobs, Applications, and summary counts directly from MySQL.
+            </p>
+            <button id="downloadBackupBtn" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-down"></i> Download MySQL JSON Snapshot</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="adminModalBackdrop" class="modal-backdrop">
+    <div id="adminModalCard" class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="adminModalTitle">Details</h3>
+        <button id="adminModalClose" class="modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script src="js/admin-dashboard.js?v=20261215"></script>
+</body>
+</html>

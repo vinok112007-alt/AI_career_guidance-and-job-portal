@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Python Coding Practice | AI Career Guidance</title>
+
+    <link rel="stylesheet"
+          href="../css/problem.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- Monaco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div id="particles-js"></div>
+
+<div class="gradient-bg"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar glass">
+
+    <div class="logo">
+
+        <i class="fas fa-code"></i>
+
+        <h2>
+            AI Career Guidance
+        </h2>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <div class="xp-box">
+
+            ⭐ XP :
+
+            <span id="xpValue">
+                0
+            </span>
+
+        </div>
+
+
+        <div class="streak-box">
+
+            🔥 Streak :
+
+            <span id="streakValue">
+                1
+            </span>
+
+        </div>
+
+
+        <a id="dashboardLink" href="coding-dashboard.html"
+           class="back-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+
+<div class="container">
+
+
+    <!-- =================================================
+         LEFT PANEL
+    ================================================== -->
+
+    <section class="left-panel glass">
+
+
+        <!-- Problem Header -->
+
+        <div class="problem-header">
+
+            <span id="problemNumber" class="problem-number">Problem</span>
+
+            <h1 id="problemTitle">
+                Loading...
+            </h1>
+
+            <span id="difficultyBadge"
+                  class="difficulty-badge">
+                Easy
+            </span>
+
+        </div>
+
+
+        <!-- Problem Meta -->
+
+        <div class="problem-meta">
+
+            <div>
+
+                ⭐ XP :
+
+                <span id="problemXP">
+                    0
+                </span>
+
+            </div>
+
+
+            <div>
+
+                ⏱ Time :
+
+                <span id="problemTime">
+                    1 sec
+                </span>
+
+            </div>
+
+
+            <div>
+
+                💾 Memory :
+
+                <span id="problemMemory">
+                    256 MB
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             TABS
+        ================================================== -->
+
+        <div class="tabs">
+
+            <button class="tab active"
+                    data-tab="description">
+
+                Description
+
+            </button>
+
+
+            <button class="tab"
+                    data-tab="examples">
+
+                Examples
+
+            </button>
+
+
+            <button class="tab"
+                    data-tab="constraints">
+
+                Constraints
+
+            </button>
+
+
+            <button class="tab"
+                    data-tab="submissions">
+
+                Submissions
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             DESCRIPTION
+        ================================================== -->
+
+        <div class="tab-content active"
+             id="description">
+
+            <h2>
+                Problem Description
+            </h2>
+
+            <p id="problemDescription">
+                Loading...
+            </p>
+
+            <h3>Input Format</h3>
+            <p id="problemInputFormat"></p>
+
+            <h3>Output Format</h3>
+            <p id="problemOutputFormat"></p>
+
+            <h3>How to Solve</h3>
+            <p id="problemHint"></p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXAMPLES
+        ================================================== -->
+
+        <div class="tab-content"
+             id="examples">
+
+            <h2>
+                Examples
+            </h2>
+
+            <div id="examplesContainer">
+
+                <div class="example-box">
+
+                    <h4>
+                        Input
+                    </h4>
+
+                    <pre id="exampleInput">
+                    </pre>
+
+
+                    <h4>
+                        Output
+                    </h4>
+
+                    <pre id="exampleOutput">
+                    </pre>
+
+
+                    <h4>
+                        Explanation
+                    </h4>
+
+                    <p id="exampleExplanation">
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CONSTRAINTS
+        ================================================== -->
+
+        <div class="tab-content"
+             id="constraints">
+
+            <h2>
+                Constraints
+            </h2>
+
+            <ul id="constraintList">
+
+                <li>
+                    Loading...
+                </li>
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SUBMISSIONS
+        ================================================== -->
+
+        <div class="tab-content"
+             id="submissions">
+
+            <h2>
+                Your Previous Attempts
+            </h2>
+
+            <div id="submissionHistory">
+
+                No submissions yet.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT PANEL
+    ================================================== -->
+
+    <section class="right-panel glass">
+
+
+        <!-- Editor Header -->
+
+        <div class="editor-header">
+
+            <div>
+
+                <h3 id="languageLabel">
+                    Python 3
+                </h3>
+
+            </div>
+
+
+            <div class="editor-buttons">
+
+
+                <button id="resetCode">
+
+                    <i class="fas fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+
+                <button id="runCode">
+
+                    <i class="fas fa-play"></i>
+
+                    Run Code
+
+                </button>
+
+
+                <button id="submitCode">
+
+                    <i class="fas fa-paper-plane"></i>
+
+                    Submit
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Monaco Editor -->
+
+        <div id="editor"></div>
+
+        <textarea id="fallbackEditor" class="fallback-editor" aria-label="Code editor" spellcheck="false" hidden></textarea>
+
+
+
+        <!-- Console -->
+
+        <div class="console">
+
+            <h3>
+                🖥 Console
+            </h3>
+
+            <pre id="consoleOutput">
+Ready to run Python code 🚀
+            </pre>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- =====================================================
+     TEST CASE RESULTS
+===================================================== -->
+
+<section class="test-result glass">
+
+    <div class="result-header">
+
+        <h2>
+
+            <i class="fas fa-vial"></i>
+
+            Test Cases
+
+        </h2>
+
+
+        <span id="statusBadge"
+              class="pending">
+
+            Waiting...
+
+        </span>
+
+    </div>
+
+
+    <div id="testCases">
+
+        <div class="test-case">
+
+            <h4>
+                Test Cases
+            </h4>
+
+            <p>
+                Run your code to execute the test cases.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SUCCESS MODAL
+===================================================== -->
+
+<div id="successModal"
+     class="modal">
+
+    <div class="modal-content glass">
+
+        <div class="success-icon">
+            🎉
+        </div>
+
+
+        <h1>
+            Congratulations!
+        </h1>
+
+
+        <p>
+            All test cases passed successfully.
+        </p>
+
+
+        <div class="reward">
+
+            ⭐ +
+
+            <span id="earnedXP">
+                0
+            </span>
+
+            XP
+
+        </div>
+
+
+        <button id="successNextProblem">
+
+            Next Challenge →
+
+        </button>
+
+
+        <button id="successClose">
+
+            Stay Here
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     CERTIFICATE MODAL
+===================================================== -->
+
+<div id="certificateModal"
+     class="modal">
+
+    <div class="modal-content glass">
+
+        <div class="success-icon">
+            🏆
+        </div>
+
+
+        <h2>
+            Achievement Unlocked
+        </h2>
+
+
+        <p>
+            Python Beginner Badge Earned
+        </p>
+
+
+        <button id="closeCertificate">
+
+            Awesome!
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     LOADING SCREEN
+===================================================== -->
+
+<div id="loadingScreen">
+
+    <div class="loader"></div>
+
+    <h2>
+        Loading Python Problem...
+    </h2>
+
+</div>
+
+
+
+<!-- =====================================================
+     FLOATING BUTTONS
+===================================================== -->
+
+<div class="floating-buttons">
+
+    <button id="themeBtn"
+            title="Toggle Theme">
+
+        🌙
+
+    </button>
+
+
+    <button id="fullscreenBtn"
+            title="Fullscreen Editor">
+
+        ⛶
+
+    </button>
+
+</div>
+
+
+
+<!-- =====================================================
+     CONFETTI
+===================================================== -->
+
+<canvas id="confettiCanvas"></canvas>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT FILES
+===================================================== -->
+
+<script src="../js/problems.js"></script>
+
+<script src="../js/c-problems.js?v=1"></script>
+
+<script src="../js/coding-languages.js"></script>
+
+<script src="../js/problem.js"></script>
+
+<script src="../js/particles.js"></script>
+
+
+
+<!-- =====================================================
+     PARTICLES
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (
+        typeof tsParticles !== "undefined" &&
+        document.getElementById("particles-js")
+    ) {
+
+        tsParticles.load("particles-js", {
+
+            background: {
+                color: "#050816"
+            },
+
+            fpsLimit: 60,
+
+            particles: {
+
+                number: {
+                    value: 70
+                },
+
+                color: {
+                    value: [
+                        "#00E5FF",
+                        "#00FF99",
+                        "#8B5CF6"
+                    ]
+                },
+
+                shape: {
+                    type: "circle"
+                },
+
+                opacity: {
+                    value: 0.5
+                },
+
+                size: {
+                    value: {
+                        min: 2,
+                        max: 5
+                    }
+                },
+
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "none",
+                    outModes: {
+                        default: "bounce"
+                    }
+                },
+
+                links: {
+                    enable: true,
+                    distance: 140,
+                    color: "#38bdf8",
+                    opacity: 0.25
+                }
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

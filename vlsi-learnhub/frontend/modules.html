@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core VLSI Modules | VLSI LearnHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="modules">
+  <header id="navbarMount"></header>
+
+  <section class="page-banner">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+      <div>
+        <span class="badge badge-cyan">9 Core Silicon Modules • 62 Structured Lessons</span>
+        <h1 id="modulesPageTitle">Core VLSI Learning Modules</h1>
+        <p id="modulesPageSubtitle">Select any module to launch dedicated lessons with notes, circuit diagrams, examples, practice questions, and completion tracking.</p>
+      </div>
+      <button id="backToModulesBtn" class="btn btn-outline btn-sm" style="display:none;">
+        <i data-lucide="arrow-left" width="16" height="16"></i> All 9 Modules
+      </button>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:26px;">
+    <!-- Overview Grid of 9 Modules -->
+    <section id="modulesOverviewSection">
+      <div class="filter-bar">
+        <button class="filter-pill active" data-diff="All">All Levels</button>
+        <button class="filter-pill" data-diff="Beginner">Beginner</button>
+        <button class="filter-pill" data-diff="Intermediate">Intermediate</button>
+        <button class="filter-pill" data-diff="Advanced">Advanced</button>
+      </div>
+      <div id="modulesGridMount" class="grid-3">
+        <div class="state-box">Loading VLSI modules...</div>
+      </div>
+    </section>
+
+    <!-- Dedicated Module Workspace -->
+    <section id="moduleReaderSection" style="display:none;">
+      <div class="glass-card" id="moduleHeaderCard" style="margin-bottom:18px;"></div>
+      <div class="modules-workspace">
+        <aside class="glass-card" style="padding:16px;">
+          <h4 style="margin-bottom:12px;color:var(--cyan);">Module Topics</h4>
+          <div id="lessonListMount"></div>
+        </aside>
+        <article class="glass-card" id="lessonContentMount">
+          <div class="state-box">Select a lesson to view notes and diagrams.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footerMount"></footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/diagrams.js"></script>
+  <script src="/js/modules.js"></script>
+</body>
+</html>
+

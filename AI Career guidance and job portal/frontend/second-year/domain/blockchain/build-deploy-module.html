@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 06: Build & Deploy Full-Stack dApps | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="build_deploy_module">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">npx hardhat run scripts/deploy.js --network sepolia</span>
+        <span style="top: 25%; right: 12%;">npx hardhat verify --network sepolia 0x71C...</span>
+        <span style="top: 52%; left: 16%;">const contract = await ethers.getContractFactory("dAppCore");</span>
+        <span style="top: 72%; right: 20%;">ipfs://QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco</span>
+        <span style="top: 86%; left: 30%;">slither . --filter-paths "node_modules"</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="blockchain.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 06 • YOUR LEARNING PATH</span>
+                <h1 class="module-page-title">Build & Deploy Full-Stack dApps</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-emerald">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Full-Stack Web3 Application Engineering</h1>
+                    <p>Assemble every layer of decentralized engineering: compile Solidity with Hardhat/Foundry, write automated unit tests, deploy to Sepolia testnet, verify contract source code on Etherscan, and connect to a Next.js/React frontend with IPFS storage.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Professional Tooling</strong>
+                    <span>Use Hardhat or Foundry to compile, run local EVM forks (Anvil/Hardhat Node), and write test suites.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Sepolia Testnet Deployment</strong>
+                    <span>Deploy using Alchemy/Infura RPC nodes and fund transactions using zero-cost Sepolia test ETH faucets.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Etherscan Verification</strong>
+                    <span>Verify source code so users and auditors can inspect contract functions and execute on-chain calls publicly.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>IPFS Decentralized Storage</strong>
+                    <span>Store frontends and dynamic NFT asset metadata on IPFS via Pinata to prevent centralized server shutdowns.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Architecture -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h2 class="section-title">The Complete Full-Stack dApp Stack</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Hardhat Project Setup -->
+                <div class="topic-card">
+                    <h3>1. Hardhat Setup & Configuration</h3>
+                    <p>Hardhat is the industry-standard developer environment. Manage networks, compiler versions, and private keys securely in <code>hardhat.config.js</code>.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">hardhat.config.js • Sepolia Network Config</div>
+                        <pre><code>require("@nomicfoundation/hardhat-toolbox");
+require("dotenv").config();
+
+module.exports = {
+  solidity: {
+    version: "0.8.24",
+    settings: {
+      optimizer: { enabled: true, runs: 200 }
+    }
+  },
+  networks: {
+    sepolia: {
+      url: `https://eth-sepolia.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`,
+      accounts: [process.env.SEPOLIA_PRIVATE_KEY]
+    }
+  },
+  etherscan: {
+    apiKey: process.env.ETHERSCAN_API_KEY
+  }
+};</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Automated Unit Testing -->
+                <div class="topic-card">
+                    <h3>2. Automated Smart Contract Testing</h3>
+                    <p>Smart contracts are immutable; bugs cannot be patched after deployment! Test edge cases, reverts, events, and balance updates before launching.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">test/dAppTest.js • Chai & Ethers.js Testing</div>
+                        <pre><code>const { expect } = require("chai");
+const { ethers } = require("hardhat");
+
+describe("Marketplace dApp", function () {
+  it("Should transfer token and emit ItemPurchased event", async function () {
+    const [owner, buyer] = await ethers.getSigners();
+    const Marketplace = await ethers.getContractFactory("Marketplace");
+    const market = await Marketplace.deploy();
+    await market.waitForDeployment();
+
+    // List item
+    await market.listItem("CyberBlade", ethers.parseEther("0.1"));
+
+    // Buyer purchases item
+    await expect(market.connect(buyer).buyItem(1, { value: ethers.parseEther("0.1") }))
+      .to.emit(market, "ItemPurchased")
+      .withArgs(1, buyer.address);
+  });
+});</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Deployment & Verification -->
+                <div class="topic-card">
+                    <h3>3. Deploy Script & Etherscan Verification</h3>
+                    <p>Deploy contracts to the Sepolia testnet using automated scripts and verify source code immediately so users see the green verified badge on Etherscan.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Terminal CLI • Deploy & Verify Commands</div>
+                        <pre><code># 1. Compile smart contracts
+npx hardhat compile
+
+# 2. Run automated test suite
+npx hardhat test
+
+# 3. Deploy to Ethereum Sepolia Testnet
+npx hardhat run scripts/deploy.js --network sepolia
+# Output: Marketplace deployed to: 0x8a92Fe9B2677b068dFf621375B891A803D00465c
+
+# 4. Verify contract source code on Etherscan
+npx hardhat verify --network sepolia 0x8a92Fe9B2677b068dFf621375B891A803D00465c</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Pinata IPFS Decentralized Storage -->
+                <div class="topic-card">
+                    <h3>4. IPFS Decentralized Media & Metadata Storage</h3>
+                    <p>Store user avatars, NFT artworks, and JSON metadata on the InterPlanetary File System (IPFS) to guarantee permanence without cloud hosting bills.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">JavaScript • Uploading to IPFS with Pinata SDK</div>
+                        <pre><code>import { PinataSDK } from "pinata-web3";
+
+const pinata = new PinataSDK({
+  pinataJwt: process.env.PINATA_JWT,
+  pinataGateway: "gateway.pinata.cloud"
+});
+
+// Upload metadata JSON
+const metadata = {
+  name: "Web3 Pioneer #42",
+  description: "Certified 2nd Year Blockchain Developer",
+  image: "ipfs://QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG",
+  attributes: [
+    { trait_type: "Skill", value: "Solidity & Hardhat" },
+    { trait_type: "Testnet", value: "Sepolia" }
+  ]
+};
+
+const upload = await pinata.upload.json(metadata);
+console.log("IPFS URI:", `ipfs://${upload.IpfsHash}`);</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 5: Security Auditing Checklist -->
+                <div class="topic-card">
+                    <h3>5. Smart Contract Pre-Deployment Security Audit</h3>
+                    <p>Run automated static analyzers like Slither and inspect critical vulnerability vectors before releasing real funds into contract pools.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Security Audit Checklist • Key Vulnerabilities</div>
+                        <pre><code>[x] 1. Reentrancy: Apply OpenZeppelin ReentrancyGuard & CEI Pattern
+[x] 2. Access Control: Use Ownable2Step to prevent accidental ownership burns
+[x] 3. Flash Loan Resilience: Use Chainlink TWAP oracles, avoid instant spot reserves
+[x] 4. Integer Overflows: Handled automatically in Solidity ^0.8.x
+[x] 5. Gas Griefing: Avoid unbounded for-loops over dynamic address arrays
+[x] 6. Static Analysis: Run 'slither .' to detect high/medium severity flaws</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 6: Frontend dApp Integration -->
+                <div class="topic-card">
+                    <h3>6. Frontend dApp Integration (React + Wagmi / Viem)</h3>
+                    <p>Connect user wallets, execute contract write functions with gas estimation, and display transaction confirmations with modern Web3 UI libraries.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">React • Writing Contract State with Wagmi Hook</div>
+                        <pre><code>import { useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
+import { parseEther } from 'viem';
+import MARKET_ABI from './MarketplaceABI.json';
+
+export function BuyButton({ itemId, priceInEth }) {
+  const { data: hash, writeContract, isPending } = useWriteContract();
+  const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({ hash });
+
+  const handleBuy = () => {
+    writeContract({
+      address: '0x8a92Fe9B2677b068dFf621375B891A803D00465c',
+      abi: MARKET_ABI,
+      functionName: 'buyItem',
+      args: [itemId],
+      value: parseEther(priceInEth)
+    });
+  };
+
+  return (
+    <button onClick={handleBuy} disabled={isPending || isConfirming}>
+      {isPending ? "Confirm in Wallet..." : isConfirming ? "Mining Block..." : isSuccess ? "Purchased!" : "Buy Now"}
+    </button>
+  );
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 2nd Year Capstone Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">2nd Year Milestone: dApp Deployment Checklist</h2>
+            </div>
+
+            <div class="checklist-grid">
+                <div class="check-item" data-step="1">
+                    <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                    <div class="check-text">
+                        <h4>1. Set Up Local Developer Workspace</h4>
+                        <p>Initialize Node.js project, install Hardhat, configure dotenv for secrets, and compile sample contracts.</p>
+                    </div>
+                </div>
+
+                <div class="check-item" data-step="2">
+                    <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                    <div class="check-text">
+                        <h4>2. Write 100% Automated Unit Tests</h4>
+                        <p>Write tests covering every state modification function, revert condition, and custom event in Mocha/Chai.</p>
+                    </div>
+                </div>
+
+                <div class="check-item" data-step="3">
+                    <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                    <div class="check-text">
+                        <h4>3. Deploy to Sepolia Testnet & Verify</h4>
+                        <p>Acquire testnet ETH from Google Web3 Sepolia Faucet, deploy contract, and verify on Sepolia Etherscan.</p>
+                    </div>
+                </div>
+
+                <div class="check-item" data-step="4">
+                    <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                    <div class="check-text">
+                        <h4>4. Connect React Frontend & Pinata IPFS</h4>
+                        <p>Build React/Next.js UI with RainbowKit wallet connection, upload assets to IPFS, and publish live on Vercel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Knowledge Check -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                </div>
+                <h2 class="section-title">Interactive Knowledge Check</h2>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Question 1 -->
+                <div class="quiz-question-wrap" data-q="1">
+                    <h3>Q1: Where should private keys and RPC API keys be stored in a production Web3 project?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" data-correct="false" data-reason="Never commit secrets to GitHub repositories!">Inside hardhat.config.js directly and pushed to public GitHub</button>
+                        <button class="quiz-opt" data-correct="true" data-reason="Spot on! A local .env file included in .gitignore keeps private keys safe from theft.">In a local .env file excluded from version control via .gitignore</button>
+                        <button class="quiz-opt" data-correct="false" data-reason="Contract state variables are visible to everyone on-chain.">Stored as a private string variable inside the Solidity smart contract</button>
+                        <button class="quiz-opt" data-correct="false" data-reason="Public IPFS files are readable by anyone in the world.">Uploaded to IPFS as a public metadata JSON document</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question-wrap" data-q="2">
+                    <h3>Q2: Why is source code verification on Etherscan essential for a decentralized application?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" data-correct="false" data-reason="Verification does not reduce gas costs for executing functions.">It reduces the gas price required to call smart contract functions by 50%</button>
+                        <button class="quiz-opt" data-correct="true" data-reason="Correct! Verification matches compiled bytecode with human-readable Solidity source code for transparency.">It allows users to verify that the deployed bytecode matches the open-source Solidity code</button>
+                        <button class="quiz-opt" data-correct="false" data-reason="Smart contracts cannot be hidden from the EVM.">It keeps the smart contract hidden from unauthorized users</button>
+                        <button class="quiz-opt" data-correct="false" data-reason="Verification does not generate cryptocurrency tokens.">It generates free Sepolia testnet tokens automatically</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question-wrap" data-q="3">
+                    <h3>Q3: Which static analysis tool is widely used by professional Web3 security auditors to detect Solidity vulnerabilities?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" data-correct="false" data-reason="ESLint checks JavaScript syntax, not Solidity smart contract vulnerabilities.">ESLint</button>
+                        <button class="quiz-opt" data-correct="true" data-reason="Brilliant! Slither by Trail of Bits performs static analysis to find vulnerabilities, reentrancy flaws, and gas optimizations.">Slither (by Trail of Bits)</button>
+                        <button class="quiz-opt" data-correct="false" data-reason="Postman tests RESTful HTTP APIs, not EVM smart contracts.">Postman</button>
+                        <button class="quiz-opt" data-correct="false" data-reason="Webpack is a JavaScript module bundler.">Webpack</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Real Learning Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Official Documentation & Dev Tools</h2>
+            </div>
+
+            <div class="resources-grid">
+                <a href="https://hardhat.org/docs" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-hammer"></i></div>
+                    <div class="res-info">
+                        <h4>Hardhat Official Documentation</h4>
+                        <span>Step-by-step guides for compiling, testing, and deploying</span>
+                    </div>
+                </a>
+
+                <a href="https://book.getfoundry.sh/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="res-info">
+                        <h4>The Foundry Book</h4>
+                        <span>Fast, modular Ethereum development in Rust/Solidity</span>
+                    </div>
+                </a>
+
+                <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                    <div class="res-info">
+                        <h4>Google Cloud Web3 Sepolia Faucet</h4>
+                        <span>Claim free testnet ETH daily to deploy contracts</span>
+                    </div>
+                </a>
+
+                <a href="https://sepolia.etherscan.io/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div class="res-info">
+                        <h4>Sepolia Etherscan Block Explorer</h4>
+                        <span>Verify contracts, trace transactions, and inspect logs</span>
+                    </div>
+                </a>
+
+                <a href="https://docs.pinata.cloud/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div class="res-info">
+                        <h4>Pinata IPFS Documentation</h4>
+                        <span>Decentralized media and metadata upload guide</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/crytic/slither" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="res-info">
+                        <h4>Slither Static Analyzer</h4>
+                        <span>Trail of Bits smart contract security audit framework</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="nfts-digital-assets-module.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: NFTs & Digital Assets</span>
+            </a>
+            <a href="blockchain-technical-interview.html" class="btn-nav-next">
+                <span>Next: Web3 Technical Interview Lab</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

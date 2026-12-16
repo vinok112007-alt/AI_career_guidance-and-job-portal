@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4th-Year VLSI &amp; Chip Design Industry Portal | CareerGuide AI</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="../../../second-year/domain/vlsi/vlsi.css?v=20261207" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-theme="cyber">
+  <div class="silicon-grid-bg" aria-hidden="true"></div>
+  <div class="floating-vlsi-bg" aria-hidden="true">
+    <span class="float-chip-tag" style="left:6%;animation-delay:0s;animation-duration:19s;">RISC-V RTL</span>
+    <span class="float-chip-tag purple" style="left:19%;animation-delay:-4s;animation-duration:23s;">SV + UVM</span>
+    <span class="float-chip-tag emerald" style="left:33%;animation-delay:-9s;animation-duration:21s;">MCMM STA &amp; CDC</span>
+    <span class="float-chip-tag" style="left:47%;animation-delay:-2s;animation-duration:24s;">IR Drop / EM</span>
+    <span class="float-chip-tag purple" style="left:61%;animation-delay:-12s;animation-duration:20s;">DFT Scan / ATPG</span>
+    <span class="float-chip-tag emerald" style="left:75%;animation-delay:-6s;animation-duration:22s;">FinFET / 6T SRAM</span>
+    <span class="float-chip-tag" style="left:89%;animation-delay:-14s;animation-duration:18s;">RTL-to-GDSII</span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="vlsiSidebar">
+      <div>
+        <a class="brand-box" href="#heroSection">
+          <div class="brand-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div><div class="brand-title">Final-Year VLSI Hub</div><span class="brand-sub">UVM · STA · DFT · GDSII</span></div>
+        </a>
+        <ul class="sidebar-menu">
+          <li><a class="side-link active" href="#heroSection"><i class="fa-solid fa-house"></i><span>Final Yr Overview</span></a></li>
+          <li><a class="side-link" href="#modulesSection"><i class="fa-solid fa-layer-group"></i><span>8 Industry Modules</span><span class="side-badge" id="sideModsBadge">0/8</span></a></li>
+          <li><a class="side-link" href="#vlsiPracticeDashSection"><i class="fa-solid fa-laptop-code"></i><span>Practice Dashboard (122)</span></a></li>
+          <li><a class="side-link" href="#projectsSection"><i class="fa-solid fa-rocket"></i><span>10 Tapeout Capstones</span></a></li>
+          <li><a class="side-link" href="#internshipsSection"><i class="fa-solid fa-briefcase"></i><span>Graduate Roles</span></a></li>
+          <li><a class="side-link" href="#vlsiReferralsSection"><i class="fa-solid fa-building-circle-check"></i><span>Company Referrals</span></a></li>
+          <li><a class="side-link" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th"><i class="fa-solid fa-brain"></i><span>Aptitude Practice</span></a></li>
+          <li><a class="side-link" href="#vlsiMock105Section"><i class="fa-solid fa-comments"></i><span>105+ Mock Interview Qs</span></a></li>
+          <li><a class="side-link" href="../../../coding-practice/mock-interview-weekly.html?domain=vlsi&year=4th"><i class="fa-solid fa-microchip"></i><span>Mock Interview Test (12W)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <a class="back-domains-link" href="../../domain-dashboard.html"><i class="fa-solid fa-arrow-left"></i> 4th Year Domains</a>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"><i class="fa-solid fa-bars"></i></button>
+          <a class="nav-pill active" href="#heroSection">4th Year VLSI</a>
+          <a class="nav-pill" href="#modulesSection">8 Modules</a>
+          <a class="nav-pill" href="#vlsiPracticeDashSection">Practice Dashboard</a>
+          <a class="nav-pill" href="#projectsSection">Capstones</a>
+          <a class="nav-pill" href="#vlsiReferralsSection">Referrals</a>
+          <a class="nav-pill" href="#vlsiMock105Section">105+ Mock Qs</a>
+          <a class="nav-pill" href="../../../coding-practice/mock-interview-weekly.html?domain=vlsi&year=4th">Mock Interview (12W)</a>
+        </div>
+        <div class="topbar-right">
+          <div class="theme-pills" title="Switch Theme">
+            <button class="theme-dot cyber active" data-theme-set="cyber"></button>
+            <button class="theme-dot silicon" data-theme-set="silicon"></button>
+            <button class="theme-dot plasma" data-theme-set="plasma"></button>
+          </div>
+          <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="vlsiGlobalSearch" placeholder="Search UVM, RISC-V, MCMM, DFT, FinFET..."></div>
+          <button class="profile-chip-btn" type="button" onclick="window.location.href='../../../second-year/profile.html'"><i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i> Profile</button>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <section class="hero-banner" id="heroSection">
+          <div class="hero-bg-art" style="background-image:url('../../../second-year/domain/vlsi/assets/vlsi-hero-chip.jpg');"></div>
+          <div class="hero-content">
+            <p class="hero-tagline">FINAL-YEAR SILICON TRACK • RTL-TO-GDSII &amp; SEMICONDUCTOR PLACEMENT</p>
+            <h1 class="hero-title"><span class="grad-span">VLSI &amp; Chip Design</span><br />Final Year Industry Portal</h1>
+            <p class="hero-sub">Architect pipelined RISC-V processors, SystemVerilog UVM environments, MCMM/CDC STA signoff, Physical Design IR-Drop/EM closure, Scan/ATPG DFT, FinFET physics, 10 tapeout capstones, company referrals &amp; 105+ Mock Interview Questions.</p>
+            <div class="hero-btn-row">
+              <a href="#modulesSection" class="btn-glow-primary"><i class="fa-solid fa-play"></i> 8 Industry Modules</a>
+              <a href="../../../coding-practice/domain-tech-lab.html?domain=vlsi&year=4th" class="btn-outline-cyber"><i class="fa-solid fa-laptop-code"></i> Open 122-Q Practice Dashboard</a>
+              <a href="#vlsiMock105Section" class="btn-outline-cyber"><i class="fa-solid fa-comments"></i> 105+ Mock Interview Qs</a>
+              <a href="../../../coding-practice/mock-interview-weekly.html?domain=vlsi&year=4th" class="btn-outline-cyber"><i class="fa-solid fa-microchip"></i> Mock Interview (12W &bull; 240 Qs)</a>
+            </div>
+          </div>
+          <div class="hero-visual-panel">
+            <img src="../../../second-year/domain/vlsi/assets/vlsi-hero-chip.jpg" alt="3D Silicon Microchip Die" />
+          </div>
+        </section>
+
+        <section class="kpi-grid-4" id="kpiStripMount"></section>
+
+        <section class="panel-card" id="modulesSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <h3>Final-Year VLSI Modules (01 – 08)</h3>
+                <small style="color:var(--text-muted);">RISC-V Microarch, SV/UVM, Constrained Random Verification, MCMM STA &amp; CDC, Advanced PD, DFT, FinFET &amp; Signoff</small>
+              </div>
+            </div>
+            <select id="vlsiLevelFilter" class="pill-dark" style="padding:7px 12px;cursor:pointer;">
+              <option value="all">All Levels (8)</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiModulesGrid"></div>
+        </section>
+
+        <section class="panel-card" id="vlsiPracticeDashSection"></section>
+
+        <section class="panel-card" id="projectsSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-rocket"></i></div>
+              <div><h3>10 Industry-Level VLSI &amp; Tapeout Capstones</h3><small style="color:var(--text-muted);">5-Stage RISC-V, UVM AXI4, Async CDC FIFO, 2-Way Cache, OpenLane Sky130 GDSII &amp; DFT MBIST</small></div>
+            </div>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiProjectsGrid"></div>
+        </section>
+
+        <section class="panel-card" id="internshipsSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <div><h3>Semiconductor Internships &amp; Graduate Tracks (8 Portals)</h3><small style="color:var(--text-muted);">NVIDIA • AMD • Qualcomm • Intel • Texas Instruments • Broadcom • Synopsys • ARM</small></div>
+            </div>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiInternshipsGrid"></div>
+        </section>
+
+        <section class="panel-card" id="vlsiReferralsSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-building-circle-check"></i></div>
+              <div><h3>Company Referrals &amp; Final Year Placement Hub (10 Top Silicon Employers)</h3><small style="color:var(--text-muted);">Targeted interview preparation &amp; career portals across top ASIC, Verification, STA &amp; EDA companies</small></div>
+            </div>
+          </div>
+          <div class="vlsi-adv-grid" id="vlsiReferralsGrid"></div>
+        </section>
+
+        <section class="panel-card" id="vlsiAptitudeSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-brain"></i></div>
+              <div><h3>Aptitude Practice Arena (Full Stack Placement Portal)</h3><small style="color:var(--text-muted);">990+ Quantitative, Logical Reasoning, Verbal Ability &amp; Timed Semiconductor Test Prep</small></div>
+            </div>
+            <a href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th" class="btn-glow-primary" style="padding:8px 16px;">Open Aptitude Arena &rarr;</a>
+          </div>
+          <div class="vlsi-adv-grid">
+            <article class="vlsi-box" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th'">
+              <div><span class="vlsi-chip">QUANTITATIVE</span><h4 style="margin:8px 0 4px;">Quantitative Aptitude (990+ Qs)</h4><p style="font-size:0.82rem;opacity:.86;margin:0;">Time &amp; Work, Probability, Permutations, Percentages &amp; Number Systems.</p></div>
+              <a class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+            </article>
+            <article class="vlsi-box" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th'">
+              <div><span class="vlsi-chip amber">LOGICAL &amp; DI</span><h4 style="margin:8px 0 4px;">Logical Reasoning &amp; Data Interpretation</h4><p style="font-size:0.82rem;opacity:.86;margin:0;">Puzzles, Syllogisms, Seating, Coding-Decoding &amp; Placement Mock Rounds.</p></div>
+              <a class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+            </article>
+            <article class="vlsi-box" style="cursor:pointer;" onclick="window.location.href='../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th'">
+              <div><span class="vlsi-chip green">VERBAL &amp; TIMED</span><h4 style="margin:8px 0 4px;">Verbal Ability &amp; Timed Assessment</h4><p style="font-size:0.82rem;opacity:.86;margin:0;">Bookmarks, XP Progress, Streak &amp; Mixed Placement Assessments.</p></div>
+              <a class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;" href="../../../second-year/domain/fullstack/aptitude-practice.html?from=vlsi&year=4th" onclick="event.stopPropagation()">Start Practice &rarr;</a>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="portal-footer">
+        <span>4th-Year VLSI &amp; Chip Design Portal • CareerGuide AI</span>
+        <span>8 Industry Modules • 122 Practice Challenges • 105+ Mock Interview Qs</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../../../js/vlsi-advanced-data.js?v=20261214"></script>
+  <script src="../../../js/vlsi-120-lab.js?v=20261214"></script>
+  <script src="../../../js/vlsi-advanced.js?v=20261214"></script>
+  <script src="../../../js/domain-mock-100-renderer.js?v=20261214"></script>
+  <script src="../../../js/vlsi-105-mock-questions.js?v=20261214"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initAdvancedVlsiHub) window.initAdvancedVlsiHub({ yearMode: "4th" });
+      if (window.renderDomainMock100Section && window.VLSI_105_MOCK_QUESTIONS) {
+        window.renderDomainMock100Section({
+          hostId: "vlsiMock105Section",
+          insertAfterSelector: "#vlsiAptitudeSection",
+          domainId: "vlsi-4th",
+          title: "VLSI & Semiconductor Placement Mock Interview Hub",
+          subtitle: "105 high-frequency interview questions spanning Digital Logic, Verilog/SV, UVM, STA/CDC, Synthesis, Physical Design PnR, DFT Scan/ATPG & FinFET CMOS.",
+          questions: window.VLSI_105_MOCK_QUESTIONS
+        });
+      }
+    });
+  </script>
+</body>
+</html>

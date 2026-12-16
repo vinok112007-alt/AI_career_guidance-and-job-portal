@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Version Control with Git & GitOps Workflows | Cloud &amp; DevOps Engineering</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn" style="border-color:rgba(0,217,255,0.4); color:var(--cyan); background:rgba(0,217,255,0.08);">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Coding Practice Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero Section -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-brands fa-git-alt"></i>
+                <span>MODULE 02 • 2ND YEAR INDUSTRY TRACK</span>
+            </div>
+            <h1>Version Control with Git & GitOps Workflows</h1>
+            <p>Master Git branching models (Trunk-Based Development vs GitFlow), rebase vs merge, commit hygiene, semantic release tags, merge conflict resolution, and the foundational GitOps philosophy using declarative repositories.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Deep Dive Curriculum</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>15+ Commands</strong>
+                        <span>Production Tooling</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>1 Hands-on Lab</strong>
+                        <span>Portfolio Mission</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>100% Free</strong>
+                        <span>Verified Resources</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: What is it & Why Learn It? -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. What is GitOps & Version Control &amp; Why is it Critical?</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                In modern cloud engineering, everything—application source code, Dockerfiles, Kubernetes manifests, and Terraform infrastructure—is stored in Git. Understanding how to manage pull requests, protect main branches, sign commits with GPG, and automate deployments upon commit push is the cornerstone of DevOps.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Demand:</strong> Over 85% of Cloud, DevOps, and SRE campus placement technical interview rounds directly evaluate this domain skill.
+            </div>
+        </section>
+
+        <!-- Section 2: How to Study (4-Phase Roadmap) -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. How to Master this Module: 4-Phase Study Plan</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">PHASE 1: CONCEPTS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Fundamentals &amp; Architecture</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Understand core theory, underlying kernel/platform architecture, and terminology.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">PHASE 2: HANDS-ON</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">CLI &amp; Local Labs</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Execute terminal commands, write configs/manifests, and debug error codes locally.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">PHASE 3: CODING LAB</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Solve 100 Coding Problems</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Solve practical scripting and automation challenges in the 100 Coding Practice Lab.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">PHASE 4: PLACEMENT</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Weekly Tests &amp; Interviews</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Test your knowledge in weekly sprint assessments and practice technical interview questions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons & Commands -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Deep Dive Lessons &amp; Production Tooling</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Click any lesson below to inspect in-depth explanations and copy production-ready command syntax:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 1: The Three Trees of Git & Staging Mechanics</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Understand the Working Directory, the Staging Index, and the Git Commit Object store (SHA-1/SHA-256 hashes). Learn how git diff tracks changes and how to construct atomic, well-described commits using Conventional Commits ('feat(auth): ...', 'fix(api): ...').</p>
+                <div class="code-box"><pre><code>git status
+git diff --staged
+git commit -m "feat(network): configure private subnet CIDR blocks"
+git log --oneline --graph --all</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 2: Branching Strategies & Merge vs. Rebase</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Contrast Trunk-Based Development (short-lived feature branches merged frequently to main) with GitFlow. Master fast-forward merges, interactive rebasing ('git rebase -i HEAD~3') to squash messy WIP commits, and resolving merge conflicts cleanly.</p>
+                <div class="code-box"><pre><code>git checkout -b feature/docker-multi-stage
+git fetch origin
+git rebase origin/main
+git merge --ff-only feature/docker-multi-stage</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 3: Git Remote Collaboration, PRs & Branch Protection</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Understand remotes (origin, upstream), SSH authentication keys, and GitHub branch protection rules (requiring CI checks to pass, code review approvals, and linear history). Learn git stash for temporary context switching.</p>
+                <div class="code-box"><pre><code>git remote -v
+git push -u origin feature/docker-multi-stage
+git stash push -m "work in progress for k8s"
+git stash pop</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 4: Declarative GitOps Principles</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Discover the core tenets of GitOps: (1) Entire system described declaratively, (2) Desired state versioned in Git, (3) Automated agents pull changes to match desired state (e.g. ArgoCD, Flux), and (4) Continuous drift detection.</p>
+                <div class="code-box"><pre><code># GitOps directory structure
+infra-repo/
+  ├── environments/
+  │   ├── staging/deployment.yaml
+  │   └── production/deployment.yaml
+  └── cert-manager/issuer.yaml</code></pre></div>
+            </div>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 4: Hands-on Lab Challenge -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Hands-on Portfolio Lab Mission</span>
+            </div>
+            <div class="lab-card">
+                <span class="lab-badge">PORTFOLIO LAB CHALLENGE</span>
+                <h3 style="font-size: 18px; color: #fff; margin-bottom: 10px;">Production Engineering Challenge</h3>
+                <p style="font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 16px;">
+                    Initialize a GitOps infrastructure repository. Create two branch-protected environments ('staging' and 'production'). Implement a feature branch with a Dockerized app deployment manifest, squash your commits interactively into a clean single conventional commit, and create a simulated pull request with automated lint verification.
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="cloud-devops-terminal.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18;">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Open Interactive Terminal Lab</span>
+                    </a>
+                    <a href="cloud-devops-coding-practice.html" class="resource-link-btn">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Solve in 100 Coding Lab</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Documentation & Free Guides -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Documentation &amp; Free Guides</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>Pro Git Book (Official Free)</h4>
+                <p>The complete, definitive book on Git internals and commands</p>
+            </div>
+            <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>GitHub Docs on Protected Branches</h4>
+                <p>Industry standards for branch security and reviewer policies</p>
+            </div>
+            <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-a-repository" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>OpenGitOps Specification</h4>
+                <p>The official standard principles defining GitOps workflows</p>
+            </div>
+            <a href="https://opengitops.dev/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>GitLab CI/CD Git Workflows</h4>
+                <p>Comparison guide of Trunk-based vs Feature branching</p>
+            </div>
+            <a href="https://docs.gitlab.com/ee/topics/git/git_workflows.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Actions -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Ready to Test Your Knowledge?</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Jump directly into the 100 Coding Practice Lab to write and run code, or take the 52-Week sprint assessment to record your verified XP.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                <a href="cloud-devops-coding-practice.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18; padding: 10px 22px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Practice in 100 Coding Lab</span>
+                </a>
+                <a href="cloud-devops-weekly-test.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Take Weekly Test</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

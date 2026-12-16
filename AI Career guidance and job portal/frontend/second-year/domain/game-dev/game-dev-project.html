@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Dev & AR/VR Capstone Projects Lab | 2nd Year Engineering</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="game-dev.css">
+    <link rel="stylesheet" href="game-dev-project.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Canvas for Floating Cyber Particles -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <!-- Ambient Glowing Orbs Background -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-pink"></div>
+    </div>
+
+    <!-- MAIN WRAPPER -->
+    <div class="projects-container">
+        <!-- TOP NAVBAR -->
+        <header class="projects-navbar">
+            <a href="game-dev.html" class="navbar-brand">
+                <img src="assets/sidebar_brand_logo.png" alt="Logo" class="nav-logo-img">
+                <div>
+                    <h2>Game Dev Projects Lab</h2>
+                    <span>2nd Year • Immersive Portfolios & Capstones</span>
+                </div>
+            </a>
+
+            <nav class="projects-nav-links">
+                <a href="game-dev.html"><i class="fa-solid fa-house"></i> Hub Dashboard</a>
+                <a href="game-dev-roadmap.html"><i class="fa-solid fa-route"></i> Roadmap</a>
+                <a href="game-dev-coding-practice.html"><i class="fa-solid fa-code"></i> Coding Lab</a>
+                <a href="game-dev-weekly-test.html"><i class="fa-solid fa-calendar-check"></i> Weekly Tests</a>
+                <a href="game-dev-arvr-interview.html"><i class="fa-solid fa-vr-cardboard"></i> AR/VR Interview</a>
+                
+                <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <div class="user-account-capsule">
+                    <div class="user-avatar-badge">V</div>
+                    <span class="user-name">Vinothini K</span>
+                </div>
+            </nav>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="projects-hero">
+            <div class="hero-badge">
+                <i class="fa-solid fa-rocket"></i> Verified Production-Ready Capstones
+            </div>
+            <h1>Build, Play & Ship<br><span>Industry-Ready Game & XR Projects</span></h1>
+            <p>Explore full real-world game development capstones built by senior developers and alumni. Complete with live in-browser playable demos, verified GitHub repositories, architectural diagrams, and download links.</p>
+
+            <div class="projects-stats-row">
+                <div class="p-stat-box">
+                    <strong>6</strong>
+                    <span>Complete Capstones</span>
+                </div>
+                <div class="p-stat-box">
+                    <strong>100%</strong>
+                    <span>Verified GitHub Source</span>
+                </div>
+                <div class="p-stat-box">
+                    <strong>Unity / UE5 / XR</strong>
+                    <span>Modern Stacks</span>
+                </div>
+                <div class="p-stat-box">
+                    <strong>Live Demos</strong>
+                    <span>In-Browser WebGL & WebXR</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTER TABS -->
+        <div class="filter-tabs-row">
+            <button class="filter-pill active" onclick="filterProjects('all')">All Capstones (6)</button>
+            <button class="filter-pill" onclick="filterProjects('unity')">Unity (C#)</button>
+            <button class="filter-pill" onclick="filterProjects('unreal')">Unreal Engine 5 (C++)</button>
+            <button class="filter-pill" onclick="filterProjects('arvr')">Spatial AR / VR</button>
+            <button class="filter-pill" onclick="filterProjects('webxr')">WebXR / Three.js</button>
+        </div>
+
+        <!-- PROJECTS GRID -->
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Dynamically populated via game-dev-project.js -->
+        </div>
+    </div>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="module-modal-overlay" id="projectDetailModal" onclick="if(event.target === this) closeProjectModal()">
+        <div class="module-modal project-detail-card" id="projectModalContent">
+            <!-- Content filled dynamically -->
+        </div>
+    </div>
+
+    <script src="game-dev.js"></script>
+    <script src="game-dev-project.js"></script>
+</body>
+</html>

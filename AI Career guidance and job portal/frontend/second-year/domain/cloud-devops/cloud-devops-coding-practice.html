@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>100 Cloud &amp; DevOps Coding Practice Lab | 2nd Year Industry Track</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cloud-devops-coding-practice.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+        <div class="orb orb-purple"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo" onclick="window.location.href='cloud-devops.html'" style="cursor: pointer;">
+            <div class="logo-box">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div>
+                <span>Cloud &amp; DevOps Coding Lab</span>
+                <small style="display:block; font-size:11px; color:var(--text-dim); font-weight:500;">
+                    100 Hands-On Linux, Python, Docker, K8s &amp; IaC Problems
+                </small>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 14px;">
+            <div class="header-stats-badge">
+                <i class="fa-solid fa-circle-check" style="color:var(--emerald);"></i>
+                <span>Solved: <strong id="solvedCountDisplay">0</strong> / 100</span>
+            </div>
+
+            <div class="xp-pill-badge">
+                <i class="fa-solid fa-bolt" style="color: var(--cyan);"></i>
+                <span id="totalXpDisplay">0 XP</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="cloud-devops.html"><i class="fa-solid fa-house"></i> DevOps Hub</a>
+            <a href="cloud-devops-weekly-test.html"><i class="fa-solid fa-calendar-week"></i> Weekly Tests</a>
+            <a href="cloud-devops-monthly-test.html"><i class="fa-solid fa-award"></i> Monthly Tests</a>
+            <a href="cloud-devops-coding-practice.html" class="active"><i class="fa-solid fa-code"></i> Coding Lab</a>
+            <a href="cloud-devops-technical-interview.html"><i class="fa-solid fa-server"></i> Technical</a>
+            <a href="cloud-devops-aptitude.html"><i class="fa-solid fa-brain"></i> Aptitude</a>
+            <a href="cloud-devops-hr-interview.html"><i class="fa-solid fa-user-tie"></i> HR Lab</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="workspace-layout">
+
+            <!-- Sidebar Problem Selector (100 Problems) -->
+            <aside class="problems-sidebar">
+                <div class="sidebar-top-meta">
+                    <h3><i class="fa-solid fa-list-check" style="color:var(--cyan);"></i> 100 Problems</h3>
+                    <span class="badge-pill" id="totalFilteredBadge">100 Problems</span>
+                </div>
+
+                <!-- Search Input -->
+                <div class="problem-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="problemSearchInput" placeholder="Search by name, Linux, Docker, K8s..." oninput="handleSearch()">
+                </div>
+
+                <!-- Category Dropdown Filter -->
+                <select class="category-select" id="problemCategorySelect" onchange="filterProblems()">
+                    <option value="all">All 7 Categories (100 Problems)</option>
+                    <option value="linux_bash">1. Linux &amp; Shell Scripting (15)</option>
+                    <option value="python_auto">2. Python Cloud Automation (15)</option>
+                    <option value="docker_containers">3. Docker &amp; Containers (15)</option>
+                    <option value="kubernetes_k8s">4. Kubernetes (K8s) (15)</option>
+                    <option value="terraform_iac">5. Terraform &amp; IaC (15)</option>
+                    <option value="cicd_gitops">6. CI/CD &amp; GitOps (10)</option>
+                    <option value="sre_observability">7. SRE, Security &amp; Observability (15)</option>
+                </select>
+
+                <!-- Difficulty Filter Chips -->
+                <div class="diff-chips-row">
+                    <button class="diff-chip active" data-diff="all" onclick="filterDifficulty('all')">All</button>
+                    <button class="diff-chip" data-diff="Easy" onclick="filterDifficulty('Easy')">Easy</button>
+                    <button class="diff-chip" data-diff="Medium" onclick="filterDifficulty('Medium')">Medium</button>
+                    <button class="diff-chip" data-diff="Hard" onclick="filterDifficulty('Hard')">Hard</button>
+                </div>
+
+                <!-- Problem List Scroll Area -->
+                <div id="problemsListContainer" class="problems-scroll-list">
+                    <!-- Populated dynamically with 100 problems -->
+                </div>
+            </aside>
+
+            <!-- Editor & Live Runner Workspace -->
+            <section class="editor-panel">
+
+                <!-- Problem Statement Banner -->
+                <div class="problem-desc-box">
+                    <div class="desc-header-row">
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap: wrap;">
+                            <span class="badge-tag" id="problemCategoryTag">Linux &amp; Shell Scripting</span>
+                            <span class="diff-tag pill-easy" id="problemDiffTag">Easy</span>
+                            <span class="xp-badge"><i class="fa-solid fa-bolt"></i> +25 XP</span>
+                            <span id="problemSolvedStatusBadge" style="display: none; background: rgba(0, 245, 160, 0.2); color: var(--emerald); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">
+                                <i class="fa-solid fa-circle-check"></i> SOLVED
+                            </span>
+                        </div>
+                        <button class="btn-hint" onclick="toggleHint()"><i class="fa-solid fa-lightbulb"></i> View Hint</button>
+                    </div>
+
+                    <h2 id="activeProblemTitle"><i class="fa-solid fa-terminal" style="color:var(--cyan);"></i> Problem 01: Web Server Log 500 Error Extractor</h2>
+                    <p id="activeProblemStatement">Given a list of HTTP access log lines, filter and count all occurrences of HTTP status code 500.</p>
+                    
+                    <div id="activeProblemHintBox" class="hint-box" style="display:none;">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="activeProblemHint">Split each log line by whitespace, check status code at index 8.</span>
+                    </div>
+                </div>
+
+                <!-- Code Editor Area -->
+                <div class="editor-container-wrapper">
+                    <div class="editor-header-bar">
+                        <div class="editor-title">
+                            <i class="fa-solid fa-code" style="color: var(--cyan);"></i>
+                            <span>solution.py</span>
+                        </div>
+                        <div class="editor-lang-badge">
+                            <span>Python 3.13 / Automation Script</span>
+                        </div>
+                    </div>
+                    <textarea class="code-editor-area" id="codingEditor" spellcheck="false" placeholder="# Write your Cloud & DevOps solution here..."></textarea>
+                </div>
+
+                <!-- Editor Action Toolbar -->
+                <div class="editor-toolbar">
+                    <div class="env-indicator">
+                        <i class="fa-brands fa-python" style="color:var(--cyan); font-size:16px;"></i>
+                        <span>Safe In-Browser &amp; Cluster Simulation Runtime</span>
+                    </div>
+
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-reset" onclick="resetStarterCode()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                        <button class="btn-run" onclick="runPracticeCode()"><i class="fa-solid fa-play"></i> Run Code</button>
+                        <button class="btn-submit" onclick="submitPracticeCode()"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify</button>
+                    </div>
+                </div>
+
+                <!-- Test Case Results / Console Output Box -->
+                <div class="console-output" id="codingOutput">
+                    <div class="console-welcome">
+                        <i class="fa-solid fa-terminal" style="color:var(--cyan); font-size:24px; margin-bottom:8px;"></i>
+                        <p>Click <strong>Run Code</strong> to execute your solution, or <strong>Submit &amp; Verify</strong> to validate against test cases.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Toast Notice -->
+    <div class="toast-notice" id="toastNotice">
+        <i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i>
+        <span id="toastNoticeMsg">Problem Solved!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="cloud-devops-year-nav.js"></script>
+    <script src="cloud-devops-coding-questions-data.js"></script>
+    <script src="cloud-devops-coding-practice.js"></script>
+
+</body>
+
+</html>

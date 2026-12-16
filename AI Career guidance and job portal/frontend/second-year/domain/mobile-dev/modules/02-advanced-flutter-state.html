@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>02. Advanced Flutter & State Management | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_02_flutter_state">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">Riverpod Provider</span>
+        <span style="top:30%; right:14%;">Bloc / Cubit</span>
+        <span style="top:48%; left:18%;">GoRouter Deep Links</span>
+        <span style="top:66%; right:22%;">Immutable Widgets</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 02 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Advanced Flutter & State Management</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-blue">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Advanced Flutter, Riverpod, Bloc/Cubit & Routing</h1>
+                    <p>Level up beyond setState(): build decoupled, testable reactive apps using Provider, Riverpod compile-safe providers, Bloc/Cubit streams, declarative GoRouter navigation, and reusable const widgets.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Stateless & Stateful Mastery</strong>
+                    <span>Key preservation, initState/didUpdateWidget/dispose, and const constructors.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Provider & Riverpod</strong>
+                    <span>Dependency-injected reactive state with zero BuildContext runtime errors.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Bloc / Cubit Pattern</strong>
+                    <span>Event -> State streams cleanly separating presentation from business logic.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Declarative Routing</strong>
+                    <span>Type-safe multi-screen navigation, guards, and nested tabs via GoRouter.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Cubit / BLoC Predictable State Streams</h3>
+                    <p>Emit immutable state classes from a Cubit or Bloc so UI widgets simply react via BlocBuilder.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • cart_cubit.dart</div>
+                        <pre><code>class CartCubit extends Cubit<int> {
+  CartCubit() : super(0);
+  void addItem() => emit(state + 1);
+  void clearCart() => emit(0);
+}
+// UI reads: context.watch<CartCubit>().state</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Declarative Navigation with GoRouter</h3>
+                    <p>Define clean URL-like paths, parameters, and auth redirect guards for multi-screen apps.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • app_router.dart</div>
+                        <pre><code>final router = GoRouter(
+  routes: [
+    GoRoute(path: '/', builder: (_, __) => const HomeScreen()),
+    GoRoute(
+      path: '/product/:id',
+      builder: (_, state) => ProductScreen(id: state.pathParameters['id']!),
+    ),
+  ],
+);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Build a Multi-Screen E-Commerce Flutter App</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Build a 4-screen app (Catalog -> Product Detail -> Cart Drawer -> Checkout) powered by Cubit or Riverpod state management and GoRouter multi-screen navigation.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Extract Reusable Const Widgets</h4>
+                            <p>Break down cards and primary buttons into standalone reusable widgets.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Manage Global Cart State via Bloc/Riverpod</h4>
+                            <p>Reflect cart item badge updates live across all screens without manual prop drilling.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Configure Multi-Screen GoRouter Navigation</h4>
+                            <p>Support deep parameter routes (/product/:id) and back-stack handling.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Which Flutter state management package removes BuildContext lookup errors by defining providers globally at compile time?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">InheritedWidget</div><div class="quiz-opt" data-correct="true" data-reason="Riverpod decouples providers from the Flutter widget tree, eliminating ProviderNotFoundException.">Riverpod</div><div class="quiz-opt" data-correct="false">GlobalKey</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. How does a Cubit differ from a full Bloc?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Cubit simplifies BLoC by invoking methods directly rather than dispatching Event objects.">Cubit exposes methods directly instead of requiring Event classes</div><div class="quiz-opt" data-correct="false">Cubit cannot emit asynchronous states</div><div class="quiz-opt" data-correct="false">Cubit only works on iOS</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (Advanced Flutter & State)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: When should you use const constructors in Flutter?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Using const prevents Flutter from recreating unchanged widget instances on parent rebuilds, reducing GC churn and keeping UI at 60/120fps.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: Provider vs Riverpod vs Bloc — how to choose?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Use Provider/Riverpod for clean reactive state & DI in small-to-medium/large apps; choose Bloc when teams need strict Event-driven traceability, analytics logging, and debounce transformers.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: Explain the StatefulWidget lifecycle order.</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">createState() -> initState() -> didChangeDependencies() -> build() -> (didUpdateWidget / setState) -> deactivate() -> dispose().</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/options" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-book"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Official State Management</h4>
+                        <span>Google docs comparing Provider, Riverpod & Bloc</span>
+                    </div>
+                </a>
+                <a href="https://riverpod.dev/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-water"></i></div>
+                    <div class="res-info">
+                        <h4>Riverpod Official Documentation</h4>
+                        <span>Reactive caching, providers & async notifiers in Dart</span>
+                    </div>
+                </a>
+                <a href="https://bloclibrary.dev/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <div class="res-info">
+                        <h4>Bloc Library Documentation</h4>
+                        <span>Bloc, Cubit & FlutterBloc architecture examples</span>
+                    </div>
+                </a>
+                <a href="https://pub.dev/packages/go_router" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-route"></i></div>
+                    <div class="res-info">
+                        <h4>go_router Package (pub.dev)</h4>
+                        <span>Declarative deep-link routing for Flutter</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="01-ui-ux-prototyping.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: UI/UX Prototyping</span>
+            </a>
+            <a href="03-mobile-app-architecture.html" class="btn-nav-next">
+                <span>Next: App Architecture</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

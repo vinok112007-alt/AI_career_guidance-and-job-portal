@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career - Mock Interview</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(90, 100, 255, 0.18), transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(0, 220, 255, 0.12), transparent 25%),
+                linear-gradient(135deg, #07111f, #0b1730 50%, #08101e);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           FLOATING BACKGROUND
+        ========================== */
+
+        .background-animation {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating {
+            position: absolute;
+            border: 1px solid rgba(115, 145, 255, 0.15);
+            background: rgba(90, 110, 255, 0.04);
+            backdrop-filter: blur(5px);
+            color: rgba(140, 170, 255, 0.25);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .circle1 {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            left: 8%;
+            top: 15%;
+        }
+
+        .circle2 {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            right: 12%;
+            top: 20%;
+            animation-delay: 2s;
+        }
+
+        .square1 {
+            width: 110px;
+            height: 110px;
+            transform: rotate(25deg);
+            right: 18%;
+            bottom: 10%;
+            animation-delay: 1s;
+        }
+
+        .code-float {
+            position: absolute;
+            font-size: 42px;
+            opacity: 0.08;
+            animation: codeMove 10s linear infinite;
+        }
+
+        .code1 {
+            left: 25%;
+            top: 12%;
+        }
+
+        .code2 {
+            right: 8%;
+            top: 55%;
+            animation-delay: 3s;
+        }
+
+        .code3 {
+            left: 5%;
+            bottom: 12%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        @keyframes codeMove {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-40px) rotate(10deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            position: relative;
+            z-index: 10;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            background: rgba(7, 15, 32, 0.72);
+            border-bottom: 1px solid rgba(120, 150, 255, 0.12);
+            backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #5668ff, #00d9ff);
+            box-shadow: 0 0 25px rgba(75, 130, 255, 0.35);
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, #8ea1ff, #65eaff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #6d5cff, #00cfff);
+        }
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .main {
+            position: relative;
+            z-index: 2;
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px 70px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: rgba(93, 112, 255, 0.12);
+            border: 1px solid rgba(108, 135, 255, 0.2);
+            color: #9eafff;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 10px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg, #8999ff, #59e8ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #9caaca;
+            font-size: 15px;
+        }
+
+        /* =========================
+           INTERVIEW SETUP
+        ========================== */
+
+        .setup {
+            background: rgba(16, 28, 54, 0.76);
+            border: 1px solid rgba(120, 145, 255, 0.16);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+            backdrop-filter: blur(18px);
+            margin-bottom: 25px;
+        }
+
+        .setup h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .option {
+            cursor: pointer;
+            padding: 20px;
+            border-radius: 17px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            transform: translateY(-5px);
+            border-color: rgba(95, 157, 255, 0.5);
+            background: rgba(75, 110, 255, 0.08);
+        }
+
+        .option.active {
+            border-color: #6079ff;
+            background: linear-gradient(
+                135deg,
+                rgba(86, 105, 255, 0.2),
+                rgba(0, 207, 255, 0.08)
+            );
+            box-shadow: 0 0 25px rgba(85, 110, 255, 0.12);
+        }
+
+        .option-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .option h3 {
+            margin-bottom: 5px;
+        }
+
+        .option p {
+            color: #8d9ab3;
+            font-size: 12px;
+        }
+
+        .start-area {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .start-btn {
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(90deg, #5669ff, #00cfff);
+            box-shadow: 0 10px 30px rgba(61, 119, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(61, 119, 255, 0.45);
+        }
+
+        /* =========================
+           INTERVIEW AREA
+        ========================== */
+
+        .interview {
+            display: none;
+        }
+
+        .interview.show {
+            display: block;
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .interview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .question-count {
+            color: #9caaca;
+            font-size: 14px;
+        }
+
+        .timer {
+            padding: 9px 15px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            font-weight: 700;
+            color: #66e8ff;
+        }
+
+        .progress-bar {
+            height: 7px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.07);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #5d6dff, #00d9ff);
+            transition: width 0.4s;
+        }
+
+        .interview-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+
+        /* =========================
+           QUESTION CARD
+        ========================== */
+
+        .question-card {
+            padding: 30px;
+            border-radius: 25px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(24, 40, 74, 0.9),
+                    rgba(12, 25, 50, 0.9)
+                );
+            border: 1px solid rgba(108, 135, 255, 0.15);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+        }
+
+        .question-label {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            background: rgba(77, 111, 255, 0.12);
+            color: #8fa3ff;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .question-card h2 {
+            font-size: clamp(21px, 3vw, 29px);
+            line-height: 1.4;
+            margin-bottom: 22px;
+        }
+
+        .hint {
+            color: #8998b4;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .answer-box {
+            width: 100%;
+            min-height: 160px;
+            resize: vertical;
+            background: rgba(3, 10, 25, 0.65);
+            border: 1px solid rgba(125, 150, 255, 0.14);
+            border-radius: 17px;
+            padding: 17px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        .answer-box:focus {
+            border-color: #637bff;
+            box-shadow: 0 0 25px rgba(80, 110, 255, 0.1);
+        }
+
+        .answer-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 13px;
+        }
+
+        .mic-btn {
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .mic-btn.recording {
+            background: rgba(255, 65, 105, 0.18);
+            border-color: #ff547a;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 25px rgba(255, 50, 100, 0.35);
+            }
+        }
+
+        .char-count {
+            color: #77849d;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(90deg, #596cff, #00c8ff);
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           SIDE PANEL
+        ========================== */
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .side-card {
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(18, 31, 59, 0.75);
+            border: 1px solid rgba(120, 145, 255, 0.13);
+            backdrop-filter: blur(15px);
+        }
+
+        .side-card h3 {
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .tip {
+            display: flex;
+            gap: 10px;
+            padding: 9px 0;
+            color: #a2aec4;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .tip span {
+            color: #6de5ff;
+        }
+
+        .skill {
+            margin-bottom: 13px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 6px;
+            color: #a5b1c8;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6477ff, #00d9ff);
+            transition: 1s;
+        }
+
+        /* =========================
+           FEEDBACK
+        ========================== */
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(25, 43, 70, 0.8);
+            border: 1px solid rgba(95, 210, 255, 0.15);
+            animation: appear 0.5s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 30px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #72a1ff, #5deaff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .feedback-list {
+            list-style: none;
+        }
+
+        .feedback-list li {
+            padding: 9px 0;
+            color: #a8b4c8;
+            font-size: 13px;
+        }
+
+        .feedback-list li::before {
+            content: "✓";
+            color: #58e2ff;
+            margin-right: 8px;
+        }
+
+        .next-btn {
+            margin-top: 15px;
+            padding: 11px 20px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(92, 116, 255, 0.2);
+            border: 1px solid rgba(110, 140, 255, 0.25);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* =========================
+           RESULT
+        ========================== */
+
+        .result {
+            display: none;
+            text-align: center;
+            padding: 45px 25px;
+            border-radius: 25px;
+            background: rgba(18, 32, 60, 0.88);
+            border: 1px solid rgba(105, 135, 255, 0.15);
+            animation: appear 0.7s ease;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .result h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            color: #9aa8bf;
+            margin-bottom: 25px;
+        }
+
+        .final-score {
+            font-size: 65px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #7287ff, #5deaff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .result-stats {
+            max-width: 600px;
+            margin: 25px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 17px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.04);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .stat span {
+            font-size: 11px;
+            color: #8996ad;
+        }
+
+        .restart {
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(90deg, #5b6fff, #00ceff);
+            cursor: pointer;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 850px) {
+
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .main {
+                padding: 25px 15px 50px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .profile span {
+                display: none;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =========================
+     FLOATING BACKGROUND
+========================== -->
+
+<div class="background-animation">
+
+    <div class="floating circle1"></div>
+    <div class="floating circle2"></div>
+    <div class="floating square1"></div>
+
+    <div class="code-float code1">&lt;/&gt;</div>
+    <div class="code-float code2">{ }</div>
+    <div class="code-float code3">?</div>
+
+</div>
+
+
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🤖
+        </div>
+
+        <span>AI Career</span>
+
+    </div>
+
+    <div class="profile">
+
+        <div class="avatar">
+            👩‍💻
+        </div>
+
+        <span>1st Year Student</span>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================== -->
+
+<main class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            ✨ AI Powered Practice
+        </div>
+
+        <h1>
+            Mock <span class="gradient">Interview</span>
+        </h1>
+
+        <p>
+            Practice interviews designed specially for first-year students.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         SETUP
+    ========================== -->
+
+    <section class="setup" id="setup">
+
+        <h2>🎯 Choose Your Interview Type</h2>
+
+        <div class="setup-grid">
+
+            <div class="option active" data-type="HR">
+
+                <div class="option-icon">🗣️</div>
+
+                <h3>HR Interview</h3>
+
+                <p>
+                    Self introduction, strengths,
+                    goals and communication.
+                </p>
+
+            </div>
+
+
+            <div class="option" data-type="Technical">
+
+                <div class="option-icon">💻</div>
+
+                <h3>Technical Basics</h3>
+
+                <p>
+                    Programming, HTML, CSS,
+                    JavaScript and CS fundamentals.
+                </p>
+
+            </div>
+
+
+            <div class="option" data-type="Aptitude">
+
+                <div class="option-icon">🧠</div>
+
+                <h3>Aptitude</h3>
+
+                <p>
+                    Logical thinking, numbers,
+                    reasoning and problem solving.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="start-area">
+
+            <button class="start-btn" onclick="startInterview()">
+                🚀 Start Mock Interview
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         INTERVIEW
+    ========================== -->
+
+    <section class="interview" id="interview">
+
+        <div class="interview-top">
+
+            <div class="question-count" id="questionCount">
+                Question 1 of 5
+            </div>
+
+            <div class="timer" id="timer">
+                ⏱️ 02:00
+            </div>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div class="progress" id="progress"></div>
+
+        </div>
+
+
+        <div class="interview-grid">
+
+
+            <!-- QUESTION -->
+
+            <div>
+
+                <div class="question-card">
+
+                    <div class="question-label" id="questionCategory">
+                        HR Interview
+                    </div>
+
+                    <h2 id="questionText">
+                        Tell me about yourself.
+                    </h2>
+
+                    <p class="hint" id="questionHint">
+                        💡 Tip: Mention your education,
+                        interests, skills and career goal.
+                    </p>
+
+
+                    <textarea
+                        class="answer-box"
+                        id="answer"
+                        placeholder="Type your answer here..."
+                        oninput="updateCharacterCount()"
+                    ></textarea>
+
+
+                    <div class="answer-tools">
+
+                        <button
+                            class="mic-btn"
+                            id="micBtn"
+                            onclick="startVoice()"
+                        >
+                            🎤 Speak Answer
+                        </button>
+
+                        <span class="char-count" id="charCount">
+                            0 characters
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="submit-btn"
+                        onclick="submitAnswer()"
+                    >
+                        Submit Answer →
+                    </button>
+
+
+                    <!-- FEEDBACK -->
+
+                    <div class="feedback" id="feedback">
+
+                        <div class="feedback-header">
+
+                            <div>
+                                <strong>🤖 AI Feedback</strong>
+                            </div>
+
+                            <div class="score" id="score">
+                                8/10
+                            </div>
+
+                        </div>
+
+
+                        <ul
+                            class="feedback-list"
+                            id="feedbackList"
+                        ></ul>
+
+
+                        <button
+                            class="next-btn"
+                            onclick="nextQuestion()"
+                        >
+                            Next Question →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDE PANEL -->
+
+            <aside class="side-panel">
+
+
+                <div class="side-card">
+
+                    <h3>💡 Interview Tips</h3>
+
+                    <div class="tip">
+                        <span>●</span>
+                        Speak clearly and confidently.
+                    </div>
+
+                    <div class="tip">
+                        <span>●</span>
+                        Keep your answer simple.
+                    </div>
+
+                    <div class="tip">
+                        <span>●</span>
+                        Give real examples.
+                    </div>
+
+                    <div class="tip">
+                        <span>●</span>
+                        Don't memorize answers.
+                    </div>
+
+                </div>
+
+
+                <div class="side-card">
+
+                    <h3>📊 Your Skills</h3>
+
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>Communication</span>
+                            <span id="communicationValue">0%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div
+                                class="skill-fill"
+                                id="communication"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>Confidence</span>
+                            <span id="confidenceValue">0%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div
+                                class="skill-fill"
+                                id="confidence"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>Technical Knowledge</span>
+                            <span id="technicalValue">0%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div
+                                class="skill-fill"
+                                id="technical"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="side-card">
+
+                    <h3>🎓 1st Year Focus</h3>
+
+                    <div class="tip">
+                        <span>✓</span>
+                        Build strong fundamentals.
+                    </div>
+
+                    <div class="tip">
+                        <span>✓</span>
+                        Improve communication.
+                    </div>
+
+                    <div class="tip">
+                        <span>✓</span>
+                        Practice basic coding.
+                    </div>
+
+                    <div class="tip">
+                        <span>✓</span>
+                        Explore career options.
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         RESULT
+    ========================== -->
+
+    <section class="result" id="result">
+
+        <div class="result-icon">
+            🏆
+        </div>
+
+        <h2>
+            Interview Completed!
+        </h2>
+
+        <p>
+            Great job! Keep practicing to improve your confidence.
+        </p>
+
+        <div class="final-score" id="finalScore">
+            80%
+        </div>
+
+
+        <div class="result-stats">
+
+            <div class="stat">
+
+                <strong id="correctAnswers">
+                    4/5
+                </strong>
+
+                <span>Good Answers</span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <strong id="averageScore">
+                    8.0
+                </strong>
+
+                <span>Average Score</span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <strong>
+                    Beginner
+                </strong>
+
+                <span>Current Level</span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="restart"
+            onclick="restartInterview()"
+        >
+            🔄 Practice Again
+        </button>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    /* ==================================
+       QUESTIONS
+    =================================== */
+
+    const questions = {
+
+        HR: [
+
+            {
+                question: "Tell me about yourself.",
+                hint: "💡 Mention your education, interests, skills and career goal."
+            },
+
+            {
+                question: "Why did you choose Information Technology?",
+                hint: "💡 Explain what attracted you towards technology."
+            },
+
+            {
+                question: "What are your strengths?",
+                hint: "💡 Mention 2 or 3 strengths with examples."
+            },
+
+            {
+                question: "What is your short-term career goal?",
+                hint: "💡 Explain what you want to achieve during college."
+            },
+
+            {
+                question: "How do you handle a difficult subject?",
+                hint: "💡 Explain your learning and problem-solving approach."
+            },
+            {
+        question: "Why did you choose your college?",
+        hint: "💡 Explain what influenced your decision and what you expect from your college."
+    },
+
+    {
+        question: "What are your hobbies and interests?",
+        hint: "💡 Mention your hobbies and explain what you learn from them."
+    },
+
+    {
+        question: "What is your favorite subject?",
+        hint: "💡 Mention the subject and explain why you enjoy learning it."
+    },
+
+    {
+        question: "Which programming language are you learning?",
+        hint: "💡 Mention the language and explain why you started learning it."
+    },
+
+    {
+        question: "What have you learned during your first year?",
+        hint: "💡 Mention technical subjects, programming concepts, projects or personal skills."
+    },
+    {
+        question: "What are your weaknesses?",
+        hint: "💡 Mention one genuine weakness and explain how you are working to improve it."
+    },
+
+    {
+        question: "How do you manage your time?",
+        hint: "💡 Explain how you balance academics, coding, activities and personal time."
+    },
+
+    {
+        question: "How do you handle failure?",
+        hint: "💡 Explain how you learn from mistakes and try again."
+    },
+
+    {
+        question: "Are you comfortable working in a team?",
+        hint: "💡 Explain your teamwork experience and how you contribute to a team."
+    },
+
+    {
+        question: "What role do you usually take in a team?",
+        hint: "💡 Explain whether you prefer leading, organizing, supporting or solving technical problems."
+    },
+    {
+        question: "How do you handle disagreements with your teammates?",
+        hint: "💡 Explain how you listen, communicate and find a practical solution."
+    },
+
+    {
+        question: "How do you improve your communication skills?",
+        hint: "💡 Mention activities such as presentations, discussions, reading or speaking practice."
+    },
+
+    {
+        question: "What motivates you to learn?",
+        hint: "💡 Explain what motivates you to learn new subjects, technologies or skills."
+    },
+
+    {
+        question: "How do you learn something you don't understand?",
+        hint: "💡 Explain your approach using practice, documentation, videos, teachers or asking questions."
+    },
+
+    {
+        question: "What is one skill you want to improve?",
+        hint: "💡 Mention a specific skill and explain how you plan to improve it."
+    },
+
+    {
+        question: "Have you participated in any college activities?",
+        hint: "💡 Mention events, clubs, competitions, workshops or technical activities."
+    },
+
+    {
+        question: "Have you worked on any project?",
+        hint: "💡 Briefly explain your project, your role and what you learned."
+    },
+    {
+        question: "What was your biggest challenge in your first year?",
+        hint: "💡 Explain the challenge and how you handled it."
+    },
+
+    {
+        question: "What did you learn from your first-year experience?",
+        hint: "💡 Mention academic, technical, communication or personal lessons."
+    },
+
+    {
+        question: "Where do you see yourself after graduation?",
+        hint: "💡 Explain the type of career or role you want to pursue."
+    },
+
+    {
+        question: "What are your career interests?",
+        hint: "💡 Mention areas such as software development, AI, cybersecurity, data science or web development."
+    },
+
+    {
+        question: "Why should you start preparing for your career from first year?",
+        hint: "💡 Explain the importance of building skills, projects and experience early."
+    },
+
+    {
+        question: "What do you know about the IT industry?",
+        hint: "💡 Mention your basic understanding of software companies, technologies and current career opportunities."
+    },
+
+    {
+        question: "What is your dream job?",
+        hint: "💡 Mention the role you want and explain why it interests you."
+    },
+
+    {
+        question: "What is one achievement you are proud of?",
+        hint: "💡 Mention an academic, technical, extracurricular or personal achievement."
+    },
+    {
+        question: "Who is your role model and why?",
+        hint: "💡 Mention a person who inspires you and explain the qualities you admire."
+    },
+
+    {
+        question: "How do you react to criticism?",
+        hint: "💡 Explain how you accept useful feedback and use it to improve."
+    },
+
+    {
+        question: "Are you willing to learn new technologies?",
+        hint: "💡 Explain why continuous learning is important in the IT field."
+    },
+
+    {
+        question: "What do you expect from your college life?",
+        hint: "💡 Mention learning, friendships, projects, competitions, internships and personal growth."
+    },
+
+    {
+        question: "What is your biggest goal during your college years?",
+        hint: "💡 Mention the skills, projects, internships or achievements you want to accomplish."
+    }
+
+
+
+        ],
+
+
+        Technical: [
+
+            {
+                question: "What is a programming language?",
+                hint: "💡 Explain it in simple words and give an example."
+            },
+
+            {
+                question: "What is the difference between HTML and CSS?",
+                hint: "💡 Explain the purpose of both technologies."
+            },
+
+            {
+                question: "What is a variable in programming?",
+                hint: "💡 Explain what variables store and give an example."
+            },
+
+            {
+                question: "What is an algorithm?",
+                hint: "💡 Explain it using a simple real-world example."
+            },
+
+            {
+                question: "What is the difference between frontend and backend?",
+                hint: "💡 Explain what each side does in a web application."
+            },
+            {
+        question: "What is a data type?",
+        hint: "💡 Explain why programming languages use different data types."
+    },
+
+    {
+        question: "What is a constant in programming?",
+        hint: "💡 Explain how a constant differs from a variable."
+    },
+
+    {
+        question: "What is a function?",
+        hint: "💡 Explain why functions are useful and give a simple example."
+    },
+
+    {
+        question: "What is a loop in programming?",
+        hint: "💡 Explain why loops are used and mention one example."
+    },
+
+    {
+        question: "What is a conditional statement?",
+        hint: "💡 Explain how if-else statements are used to make decisions."
+    },
+
+    {
+        question: "What is an array?",
+        hint: "💡 Explain how an array stores multiple values."
+    },
+
+    {
+        question: "What is a string?",
+        hint: "💡 Explain what type of data a string represents and give an example."
+    },
+
+    {
+        question: "What is debugging?",
+        hint: "💡 Explain how programmers find and fix errors in their code."
+    },
+
+    {
+        question: "What is a syntax error?",
+        hint: "💡 Explain what happens when programming language rules are not followed."
+    },
+
+    {
+        question: "What is the difference between a compiler and an interpreter?",
+        hint: "💡 Explain how they process and execute programming code."
+    },
+
+    {
+        question: "What is source code?",
+        hint: "💡 Explain what programmers write before a program is executed."
+    },
+
+    {
+        question: "What is software?",
+        hint: "💡 Explain what software is and give two examples."
+    },
+
+    {
+        question: "What is hardware?",
+        hint: "💡 Explain the physical components of a computer with examples."
+    },
+
+    {
+        question: "What is an operating system?",
+        hint: "💡 Explain its role in managing computer hardware and software."
+    },
+    {
+        question: "What is a database?",
+        hint: "💡 Explain why databases are used to store information."
+    },
+
+    {
+        question: "What is SQL?",
+        hint: "💡 Explain what SQL is used for when working with databases."
+    },
+
+    {
+        question: "What is the difference between a website and a web application?",
+        hint: "💡 Explain how their purpose and user interaction can differ."
+    },
+
+    {
+        question: "What is the Internet?",
+        hint: "💡 Explain how computers and devices communicate through the Internet."
+    },
+
+    {
+        question: "What is a web browser?",
+        hint: "💡 Explain its purpose and give two examples."
+    },
+
+    {
+        question: "What is a URL?",
+        hint: "💡 Explain what a URL represents when accessing a website."
+    },
+
+    {
+        question: "What is Git?",
+        hint: "💡 Explain how Git helps programmers manage their code."
+    },
+
+    {
+        question: "What is GitHub?",
+        hint: "💡 Explain how GitHub is used to store and collaborate on code."
+    },
+    {
+        question: "What is an API?",
+        hint: "💡 Explain how an API allows different software applications to communicate."
+    },
+
+    {
+        question: "What is cybersecurity?",
+        hint: "💡 Explain why protecting computers, networks and data is important."
+    },
+
+    {
+        question: "What is Artificial Intelligence?",
+        hint: "💡 Explain AI in simple words and give one real-world example."
+    },
+
+    {
+        question: "What is a programming bug?",
+        hint: "💡 Explain what a bug is and give a simple example."
+    },
+
+    {
+        question: "Why is problem-solving important in programming?",
+        hint: "💡 Explain how programmers use logical thinking to solve problems."
+    },
+
+    {
+        question: "What is pseudocode?",
+        hint: "💡 Explain how pseudocode helps programmers plan a solution before coding."
+    },
+    {
+        question: "What is a flowchart?",
+        hint: "💡 Explain how a flowchart represents the steps of a process."
+    },
+
+    {
+        question: "What is object-oriented programming?",
+        hint: "💡 Explain the basic idea of organizing programs using objects and classes."
+    },
+
+    {
+        question: "What is a class and what is an object?",
+        hint: "💡 Explain the basic relationship between a class and an object."
+    },
+
+    {
+        question: "Why should a programmer learn more than one programming language?",
+        hint: "💡 Explain how different languages are useful for different purposes."
+    }
+
+        ],
+
+
+        Aptitude: [
+
+            {
+                question: "If 5 books cost ₹500, what is the cost of 1 book?",
+                hint: "💡 Divide the total cost by the number of books."
+            },
+
+            {
+                question: "What is 20% of 250?",
+                hint: "💡 Convert percentage into a fraction."
+            },
+
+            {
+                question: "A number is increased from 100 to 120. What is the percentage increase?",
+                hint: "💡 Use percentage increase formula."
+            },
+
+            {
+                question: "If a train travels 60 km in 2 hours, what is its average speed?",
+                hint: "💡 Speed = Distance / Time."
+            },
+
+            {
+                question: "Find the next number: 2, 4, 8, 16, ?",
+                hint: "💡 Look for the mathematical pattern."
+            },
+            {
+        question: "What is 25% of 400?",
+        hint: "💡 Convert 25% into a fraction and multiply by 400."
+    },
+
+    {
+        question: "A shirt costs ₹800 and has a 10% discount. What is the selling price?",
+        hint: "💡 First calculate the discount amount, then subtract it from the original price."
+    },
+
+    {
+        question: "If 3 pens cost ₹45, how much will 8 pens cost?",
+        hint: "💡 Find the cost of one pen first."
+    },
+
+    {
+        question: "Find the average of 10, 20, 30, 40 and 50.",
+        hint: "💡 Add all numbers and divide by the number of values."
+    },
+
+    {
+        question: "A student scored 80 out of 100. What is the percentage?",
+        hint: "💡 Percentage = (Obtained Marks / Total Marks) × 100."
+    },
+
+    {
+        question: "Find the next number: 5, 10, 15, 20, ?",
+        hint: "💡 Identify the difference between consecutive numbers."
+    },
+
+    {
+        question: "Find the next number: 3, 6, 12, 24, ?",
+        hint: "💡 Look at how each number changes to the next."
+    },
+    {
+        question: "If 10 workers complete a job in 6 days, how many worker-days are required?",
+        hint: "💡 Multiply the number of workers by the number of days."
+    },
+
+    {
+        question: "A car travels 120 km in 3 hours. What is its average speed?",
+        hint: "💡 Use Speed = Distance / Time."
+    },
+
+    {
+        question: "A person buys an item for ₹500 and sells it for ₹600. What is the profit?",
+        hint: "💡 Profit = Selling Price − Cost Price."
+    },
+
+    {
+        question: "A person buys an item for ₹800 and sells it for ₹720. What is the loss?",
+        hint: "💡 Loss = Cost Price − Selling Price."
+    },
+
+    {
+        question: "What is the ratio of 10 to 20?",
+        hint: "💡 Simplify both numbers using their common factor."
+    },
+
+    {
+        question: "If 4 notebooks cost ₹120, how much will 10 notebooks cost?",
+        hint: "💡 Find the price of one notebook first."
+    },
+
+    {
+        question: "A number is decreased from 200 to 150. What is the percentage decrease?",
+        hint: "💡 Percentage decrease = (Decrease / Original Value) × 100."
+    },
+    {
+        question: "If a student studies 3 hours per day, how many hours will they study in 7 days?",
+        hint: "💡 Multiply the daily study time by the number of days."
+    },
+
+    {
+        question: "Find the missing number: 10, 20, 30, 40, ?",
+        hint: "💡 Identify the common difference."
+    },
+
+    {
+        question: "Find the missing number: 1, 4, 9, 16, ?",
+        hint: "💡 Think about square numbers."
+    },
+
+    {
+        question: "If 2x = 20, what is the value of x?",
+        hint: "💡 Divide both sides by 2."
+    },
+
+    {
+        question: "If x + 15 = 30, what is the value of x?",
+        hint: "💡 Subtract 15 from both sides."
+    },
+
+    {
+        question: "A clock shows 3:00. What is the angle between the hour and minute hands?",
+        hint: "💡 Think about the positions of the two hands at 3:00."
+    },
+
+    {
+        question: "If today is Monday, what day will it be after 10 days?",
+        hint: "💡 Divide 10 by 7 and consider the remainder."
+    },
+
+     {
+        question: "A shop gives a 20% discount on an item priced at ₹1,000. What is the discount amount?",
+        hint: "💡 Calculate 20% of the original price."
+    },
+
+    {
+        question: "What is the simple interest on ₹1,000 at 10% per year for 2 years?",
+        hint: "💡 Use SI = (P × R × T) / 100."
+    },
+
+    {
+        question: "A father is 40 years old and his son is 10 years old. What is their age ratio?",
+        hint: "💡 Write their ages as a ratio and simplify it."
+    },
+
+    {
+        question: "If 60% of a class of 50 students are girls, how many girls are there?",
+        hint: "💡 Calculate 60% of 50."
+    },
+
+    {
+        question: "A person walks 5 km north and then 5 km south. How far is the person from the starting point?",
+        hint: "💡 Consider the final position after both movements."
+    },
+
+    {
+        question: "Find the odd one out: 2, 4, 6, 9, 10.",
+        hint: "💡 Look for the number that does not follow the pattern."
+    },
+
+    {
+        question: "If all cats are animals and some animals are pets, can we conclude that all cats are pets?",
+        hint: "💡 Carefully examine what the statements actually prove."
+    },
+
+    {
+        question: "A bag contains 3 red balls and 2 blue balls. What is the probability of picking a red ball?",
+        hint: "💡 Probability = Favorable outcomes / Total outcomes."
+    },
+
+    {
+        question: "If 1 dozen bananas cost ₹240, what is the cost of 5 bananas?",
+        hint: "💡 One dozen contains 12 items. Find the cost of one banana first."
+    },
+
+    {
+        question: "A student has ₹500 and spends ₹275. How much money is left?",
+        hint: "💡 Subtract the amount spent from the total amount."
+    },
+
+    {
+        question: "If 5 machines produce 500 units in one hour, how many units does each machine produce per hour?",
+        hint: "💡 Divide the total production by the number of machines."
+    },
+
+    {
+        question: "Find the next number: 100, 90, 80, 70, ?",
+        hint: "💡 Identify how much is being subtracted each time."
+    },
+
+    {
+        question: "If a number is multiplied by 5 and the result is 45, what is the number?",
+        hint: "💡 Divide 45 by 5."
+    }
+
+]
+
+        
+
+    };
+
+
+    /* ==================================
+       VARIABLES
+    =================================== */
+
+    let selectedType = "HR";
+
+    let currentQuestion = 0;
+
+    let totalScore = 0;
+
+    let timerSeconds = 120;
+
+    let timerInterval;
+
+    let submitted = false;
+
+
+    /* ==================================
+       SELECT INTERVIEW TYPE
+    =================================== */
+
+    document.querySelectorAll(".option").forEach(option => {
+
+        option.addEventListener("click", function () {
+
+            document.querySelectorAll(".option")
+                .forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+
+            selectedType = this.dataset.type;
+
+        });
+
+    });
+
+
+    /* ==================================
+       START INTERVIEW
+    =================================== */
+
+    function startInterview() {
+
+        currentQuestion = 0;
+
+        totalScore = 0;
+
+        submitted = false;
+
+        document.getElementById("setup")
+            .style.display = "none";
+
+        document.getElementById("result")
+            .classList.remove("show");
+
+        document.getElementById("interview")
+            .classList.add("show");
+
+        loadQuestion();
+
+        startTimer();
+
+    }
+
+
+    /* ==================================
+       LOAD QUESTION
+    =================================== */
+
+    function loadQuestion() {
+
+        const data = questions[selectedType];
+
+        const q = data[currentQuestion];
+
+        document.getElementById("questionText")
+            .textContent = q.question;
+
+        document.getElementById("questionHint")
+            .textContent = q.hint;
+
+        document.getElementById("questionCategory")
+            .textContent = selectedType + " Interview";
+
+        document.getElementById("questionCount")
+            .textContent =
+            `Question ${currentQuestion + 1} of ${data.length}`;
+
+        const percentage =
+            (currentQuestion / data.length) * 100;
+
+        document.getElementById("progress")
+            .style.width = percentage + "%";
+
+        document.getElementById("answer").value = "";
+
+        document.getElementById("charCount")
+            .textContent = "0 characters";
+
+        document.getElementById("feedback")
+            .classList.remove("show");
+
+        submitted = false;
+
+    }
+
+
+    /* ==================================
+       CHARACTER COUNT
+    =================================== */
+
+    function updateCharacterCount() {
+
+        const value =
+            document.getElementById("answer").value;
+
+        document.getElementById("charCount")
+            .textContent =
+            value.length + " characters";
+
+    }
+
+
+    /* ==================================
+       SUBMIT ANSWER
+    =================================== */
+
+    function submitAnswer() {
+
+        if (submitted) return;
+
+        const answer =
+            document.getElementById("answer").value.trim();
+
+        if (answer.length < 5) {
+
+            alert(
+                "Please type a little more before submitting your answer."
+            );
+
+            return;
+        }
+
+        submitted = true;
+
+        let score = calculateScore(answer);
+
+        totalScore += score;
+
+        document.getElementById("score")
+            .textContent = score + "/10";
+
+        generateFeedback(answer, score);
+
+        updateSkills(score);
+
+        document.getElementById("feedback")
+            .classList.add("show");
+
+    }
+
+
+    /* ==================================
+       SCORE CALCULATION
+    =================================== */
+
+    function calculateScore(answer) {
+
+        const length = answer.length;
+
+        if (length > 250) return 9;
+
+        if (length > 160) return 8;
+
+        if (length > 100) return 7;
+
+        if (length > 60) return 6;
+
+        if (length > 30) return 5;
+
+        return 4;
+
+    }
+
+
+    /* ==================================
+       AI FEEDBACK
+    =================================== */
+
+    function generateFeedback(answer, score) {
+
+        const list =
+            document.getElementById("feedbackList");
+
+        list.innerHTML = "";
+
+
+        let feedback = [];
+
+
+        if (score >= 8) {
+
+            feedback.push(
+                "Excellent answer structure."
+            );
+
+            feedback.push(
+                "You explained your thoughts clearly."
+            );
+
+            feedback.push(
+                "Your answer shows good confidence."
+            );
+
+        } else if (score >= 6) {
+
+            feedback.push(
+                "Good attempt. Your answer has the basic idea."
+            );
+
+            feedback.push(
+                "Try adding one real example."
+            );
+
+            feedback.push(
+                "Speak with a little more confidence."
+            );
+
+        } else {
+
+            feedback.push(
+                "Good start, but your answer is too short."
+            );
+
+            feedback.push(
+                "Add more details to explain your idea."
+            );
+
+            feedback.push(
+                "Try using a simple example."
+            );
+
+        }
+
+
+        feedback.forEach(item => {
+
+            const li =
+                document.createElement("li");
+
+            li.textContent = item;
+
+            list.appendChild(li);
+
+        });
+
+    }
+
+
+    /* ==================================
+       UPDATE SKILLS
+    =================================== */
+
+    function updateSkills(score) {
+
+        const value = score * 10;
+
+        const communication =
+            document.getElementById("communication");
+
+        const confidence =
+            document.getElementById("confidence");
+
+        const technical =
+            document.getElementById("technical");
+
+
+        communication.style.width =
+            value + "%";
+
+        confidence.style.width =
+            Math.max(value - 5, 0) + "%";
+
+        technical.style.width =
+            Math.max(value - 10, 0) + "%";
+
+
+        document.getElementById("communicationValue")
+            .textContent = value + "%";
+
+        document.getElementById("confidenceValue")
+            .textContent =
+            Math.max(value - 5, 0) + "%";
+
+        document.getElementById("technicalValue")
+            .textContent =
+            Math.max(value - 10, 0) + "%";
+
+    }
+
+
+    /* ==================================
+       NEXT QUESTION
+    =================================== */
+
+    function nextQuestion() {
+
+        const total =
+            questions[selectedType].length;
+
+        currentQuestion++;
+
+        if (currentQuestion >= total) {
+
+            finishInterview();
+
+            return;
+        }
+
+        loadQuestion();
+
+    }
+
+
+    /* ==================================
+       TIMER
+    =================================== */
+
+    function startTimer() {
+
+        clearInterval(timerInterval);
+
+        timerSeconds = 120;
+
+        updateTimer();
+
+
+        timerInterval =
+            setInterval(() => {
+
+                timerSeconds--;
+
+                updateTimer();
+
+
+                if (timerSeconds <= 0) {
+
+                    clearInterval(timerInterval);
+
+                    alert(
+                        "Time's up! Please submit your answer."
+                    );
+
+                }
+
+            }, 1000);
+
+    }
+
+
+    function updateTimer() {
+
+        const minutes =
+            Math.floor(timerSeconds / 60);
+
+        const seconds =
+            timerSeconds % 60;
+
+        document.getElementById("timer")
+            .textContent =
+            `⏱️ ${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+    }
+
+
+    /* ==================================
+       VOICE INPUT
+    =================================== */
+
+    function startVoice() {
+
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+
+        if (!SpeechRecognition) {
+
+            alert(
+                "Voice recognition is not supported in this browser. Please use Chrome."
+            );
+
+            return;
+
+        }
+
+
+        const recognition =
+            new SpeechRecognition();
+
+        recognition.lang = "en-US";
+
+        recognition.continuous = false;
+
+        recognition.interimResults = false;
+
+
+        const button =
+            document.getElementById("micBtn");
+
+
+        button.classList.add("recording");
+
+        button.textContent =
+            "🔴 Listening...";
+
+
+        recognition.start();
+
+
+        recognition.onresult = function(event) {
+
+            const text =
+                event.results[0][0].transcript;
+
+            document.getElementById("answer")
+                .value += text + " ";
+
+            updateCharacterCount();
+
+        };
+
+
+        recognition.onend = function() {
+
+            button.classList.remove("recording");
+
+            button.textContent =
+                "🎤 Speak Answer";
+
+        };
+
+    }
+
+
+    /* ==================================
+       FINISH INTERVIEW
+    =================================== */
+
+    function finishInterview() {
+
+        clearInterval(timerInterval);
+
+        document.getElementById("interview")
+            .classList.remove("show");
+
+        document.getElementById("result")
+            .classList.add("show");
+
+
+        const total =
+            questions[selectedType].length;
+
+        const percentage =
+            Math.round(
+                (totalScore / (total * 10)) * 100
+            );
+
+
+        document.getElementById("finalScore")
+            .textContent =
+            percentage + "%";
+
+
+        document.getElementById("averageScore")
+            .textContent =
+            (totalScore / total).toFixed(1);
+
+
+        document.getElementById("correctAnswers")
+            .textContent =
+            Math.round(totalScore / 2) +
+            "/" +
+            total;
+
+    }
+
+
+    /* ==================================
+       RESTART
+    =================================== */
+
+    function restartInterview() {
+
+        document.getElementById("result")
+            .classList.remove("show");
+
+        document.getElementById("setup")
+            .style.display = "block";
+
+        document.getElementById("interview")
+            .classList.remove("show");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

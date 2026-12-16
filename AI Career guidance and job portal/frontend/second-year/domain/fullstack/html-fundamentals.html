@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="HTML Fundamentals learning module for second-year students">
+
+    <title>HTML Fundamentals | AI Career Guidance</title>
+
+    <link rel="stylesheet" href="html-fundamentals.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND FLOATING HTML ELEMENTS
+    ====================================================== -->
+
+    <div class="floating-elements" aria-hidden="true">
+
+        <span>&lt;html&gt;</span>
+        <span>&lt;div&gt;</span>
+        <span>&lt;section&gt;</span>
+        <span>&lt;header&gt;</span>
+        <span>&lt;form&gt;</span>
+        <span>&lt;button&gt;</span>
+        <span>&lt;h1&gt;</span>
+        <span>&lt;p&gt;</span>
+        <span>&lt;img&gt;</span>
+        <span>&lt;a&gt;</span>
+        <span>&lt;article&gt;</span>
+        <span>&lt;footer&gt;</span>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+    ====================================================== -->
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <a href="fullstack.html"
+               class="back-btn">
+
+                ← Frontend Development
+
+            </a>
+
+        </div>
+
+
+        <div class="page-title">
+
+            <span class="eyebrow">
+                FRONTEND DEVELOPMENT • WEEK 02
+            </span>
+
+            <h1>
+                HTML Fundamentals
+            </h1>
+
+            <p>
+                Learn how webpages are structured before moving into CSS
+                and JavaScript.
+            </p>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <span>
+                Module Progress
+            </span>
+
+            <strong id="moduleProgress">
+                0%
+            </strong>
+
+            <div class="progress-track">
+
+                <div id="moduleProgressBar"
+                     class="progress-bar">
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <div class="status-badge">
+
+                    <span class="status-dot"></span>
+
+                    2nd Year Learning Module
+
+                </div>
+
+
+                <h2>
+
+                    Build the
+                    <span>structure</span>
+                    of the web.
+
+                </h2>
+
+
+                <p>
+
+                    HTML is not just about writing tags.
+                    You need to understand how browsers interpret
+                    documents, how semantic structure improves
+                    accessibility and how forms, links, media and
+                    tables work together.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="startLearningBtn">
+
+                        Start Learning 🚀
+
+                    </button>
+
+
+                    <button
+                        class="secondary-btn"
+                        id="continueBtn">
+
+                        Continue Learning
+
+                    </button>
+
+                </div>
+
+
+                <div class="hero-stats">
+
+                    <div class="hero-stat">
+
+                        <strong>6</strong>
+
+                        <span>
+                            Core Topics
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>12</strong>
+
+                        <span>
+                            Practice Tasks
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>10</strong>
+
+                        <span>
+                            Test Questions
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>1</strong>
+
+                        <span>
+                            Mini Project
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HTML CODE VISUAL -->
+
+            <div class="code-window">
+
+                <div class="window-header">
+
+                    <div class="window-dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <span class="file-name">
+                        student-profile.html
+                    </span>
+
+                </div>
+
+
+                <div class="code-content">
+
+<pre><code><span class="tag">&lt;!DOCTYPE</span>
+<span class="attribute">html</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;html</span>
+<span class="attribute">lang</span>=<span class="string">"en"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;body&gt;</span>
+
+    <span class="tag">&lt;h1&gt;</span>
+      My Developer Journey
+    <span class="tag">&lt;/h1&gt;</span>
+
+    <span class="tag">&lt;p&gt;</span>
+      Learning frontend development.
+    <span class="tag">&lt;/p&gt;</span>
+
+    <span class="tag">&lt;/body&gt;</span>
+
+<span class="tag">&lt;/html&gt;</span></code></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LEARNING PATH
+        ================================================== -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        LEARNING PATH
+                    </span>
+
+                    <h2>
+                        Master HTML step by step
+                    </h2>
+
+                    <p>
+                        Complete each topic before moving to the next one.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topic-grid">
+
+
+                <!-- TOPIC 01 -->
+
+                <article
+                    class="topic-card"
+                    data-topic="1">
+
+                    <div class="topic-number">
+                        01
+                    </div>
+
+                    <div class="topic-icon">
+                        🌐
+                    </div>
+
+                    <span class="topic-level">
+                        BEGINNER
+                    </span>
+
+                    <h3>
+                        HTML Document Structure
+                    </h3>
+
+                    <p>
+
+                        Understand DOCTYPE, html, head, body,
+                        metadata and how browsers read an HTML document.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>DOCTYPE</span>
+                        <span>head</span>
+                        <span>body</span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="1">
+
+                        Learn Topic →
+
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 02 -->
+
+                <article
+                    class="topic-card"
+                    data-topic="2">
+
+                    <div class="topic-number">
+                        02
+                    </div>
+
+                    <div class="topic-icon">
+                        🧱
+                    </div>
+
+                    <span class="topic-level">
+                        BEGINNER
+                    </span>
+
+                    <h3>
+                        HTML Elements & Attributes
+                    </h3>
+
+                    <p>
+
+                        Learn headings, paragraphs, divs, spans,
+                        attributes and how elements are nested.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>Elements</span>
+                        <span>Attributes</span>
+                        <span>Nesting</span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="2">
+
+                        Learn Topic →
+
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 03 -->
+
+                <article
+                    class="topic-card"
+                    data-topic="3">
+
+                    <div class="topic-number">
+                        03
+                    </div>
+
+                    <div class="topic-icon">
+                        🧭
+                    </div>
+
+                    <span class="topic-level">
+                        IMPORTANT
+                    </span>
+
+                    <h3>
+                        Semantic HTML
+                    </h3>
+
+                    <p>
+
+                        Use header, nav, main, section, article,
+                        aside and footer to create meaningful structure.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>Semantic</span>
+                        <span>Accessibility</span>
+                        <span>SEO</span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="3">
+
+                        Learn Topic →
+
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 04 -->
+
+                <article
+                    class="topic-card"
+                    data-topic="4">
+
+                    <div class="topic-number">
+                        04
+                    </div>
+
+                    <div class="topic-icon">
+                        🔗
+                    </div>
+
+                    <span class="topic-level">
+                        BEGINNER
+                    </span>
+
+                    <h3>
+                        Links & Media
+                    </h3>
+
+                    <p>
+
+                        Work with hyperlinks, images, audio, video
+                        and accessible alternative text.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>Links</span>
+                        <span>Images</span>
+                        <span>Media</span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="4">
+
+                        Learn Topic →
+
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 05 -->
+
+                <article
+                    class="topic-card"
+                    data-topic="5">
+
+                    <div class="topic-number">
+                        05
+                    </div>
+
+                    <div class="topic-icon">
+                        📝
+                    </div>
+
+                    <span class="topic-level">
+                        IMPORTANT
+                    </span>
+
+                    <h3>
+                        Forms & Input
+                    </h3>
+
+                    <p>
+
+                        Learn form structure, labels, input types,
+                        validation attributes and user data collection.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>Forms</span>
+                        <span>Inputs</span>
+                        <span>Validation</span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="5">
+
+                        Learn Topic →
+
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 06 -->
+
+                <article
+                    class="topic-card"
+                    data-topic="6">
+
+                    <div class="topic-number">
+                        06
+                    </div>
+
+                    <div class="topic-icon">
+                        📊
+                    </div>
+
+                    <span class="topic-level">
+                        PRACTICE
+                    </span>
+
+                    <h3>
+                        Tables & Lists
+                    </h3>
+
+                    <p>
+
+                        Create ordered lists, unordered lists and
+                        accessible data tables.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>Lists</span>
+                        <span>Tables</span>
+                        <span>Data</span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="6">
+
+                        Learn Topic →
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             WHAT YOU WILL LEARN
+        ================================================== -->
+
+        <section class="section learning-section">
+
+            <div class="learning-panel">
+
+                <div class="learning-content">
+
+                    <span class="section-label">
+                        CORE KNOWLEDGE
+                    </span>
+
+                    <h2>
+                        What you should understand
+                        after this module
+                    </h2>
+
+                    <p>
+
+                        By the end of HTML fundamentals,
+                        you should be able to create a complete
+                        webpage without copying a tutorial.
+
+                    </p>
+
+                </div>
+
+
+                <div class="knowledge-list">
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Document Structure
+                            </strong>
+
+                            <p>
+                                Build a valid HTML document from scratch.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Semantic Structure
+                            </strong>
+
+                            <p>
+                                Choose meaningful HTML elements.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Forms
+                            </strong>
+
+                            <p>
+                                Collect user input with accessible forms.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Media
+                            </strong>
+
+                            <p>
+                                Add images, audio and video correctly.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRACTICE AREA
+        ================================================== -->
+
+        <section
+            class="section practice-section"
+            id="practice">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        PRACTICE
+                    </span>
+
+                    <h2>
+                        Don't just read. Build.
+                    </h2>
+
+                    <p>
+                        Complete these tasks after learning the concepts.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="practice-grid">
+
+
+                <article class="practice-card">
+
+                    <span class="practice-icon">
+                        🧩
+                    </span>
+
+                    <span class="practice-label">
+                        PRACTICE 01
+                    </span>
+
+                    <h3>
+                        Create a Personal Profile
+                    </h3>
+
+                    <p>
+
+                        Create a webpage containing your name,
+                        education, skills, hobbies, projects and
+                        contact information.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Use semantic HTML
+                        </li>
+
+                        <li>
+                            Add headings and paragraphs
+                        </li>
+
+                        <li>
+                            Add an image
+                        </li>
+
+                        <li>
+                            Add a contact form
+                        </li>
+
+                    </ul>
+
+
+                    <button
+                        class="practice-btn"
+                        data-practice="1">
+
+                        Start Practice →
+
+                    </button>
+
+                </article>
+
+
+
+                <article class="practice-card">
+
+                    <span class="practice-icon">
+                        🎓
+                    </span>
+
+                    <span class="practice-label">
+                        PRACTICE 02
+                    </span>
+
+                    <h3>
+                        Build Student Information Table
+                    </h3>
+
+                    <p>
+
+                        Create a table containing student names,
+                        department, year, marks and grade.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Use table headings
+                        </li>
+
+                        <li>
+                            Use table rows
+                        </li>
+
+                        <li>
+                            Use colspan / rowspan
+                        </li>
+
+                        <li>
+                            Keep the structure accessible
+                        </li>
+
+                    </ul>
+
+
+                    <button
+                        class="practice-btn"
+                        data-practice="2">
+
+                        Start Practice →
+
+                    </button>
+
+                </article>
+
+
+
+                <article class="practice-card">
+
+                    <span class="practice-icon">
+                        📝
+                    </span>
+
+                    <span class="practice-label">
+                        PRACTICE 03
+                    </span>
+
+                    <h3>
+                        Build Registration Form
+                    </h3>
+
+                    <p>
+
+                        Build a realistic student registration form
+                        using different input types.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Text input
+                        </li>
+
+                        <li>
+                            Email and password
+                        </li>
+
+                        <li>
+                            Radio and checkbox
+                        </li>
+
+                        <li>
+                            Select and textarea
+                        </li>
+
+                    </ul>
+
+
+                    <button
+                        class="practice-btn"
+                        data-practice="3">
+
+                        Start Practice →
+
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ASSIGNMENT
+        ================================================== -->
+
+        <section class="section assignment-section">
+
+            <div class="assignment-panel">
+
+                <div class="assignment-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            WEEKLY ASSIGNMENT
+                        </span>
+
+                        <h2>
+                            Student Portfolio Page
+                        </h2>
+
+                    </div>
+
+
+                    <span class="difficulty">
+                        EASY → MEDIUM
+                    </span>
+
+                </div>
+
+
+                <p class="assignment-description">
+
+                    Create a complete personal portfolio using
+                    HTML only. The objective is to check whether
+                    you understand structure and semantic elements
+                    before CSS is introduced.
+
+                </p>
+
+
+                <div class="requirements">
+
+                    <div>
+                        <strong>01</strong>
+                        <span>Header + Navigation</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>About Me section</span>
+                    </div>
+
+                    <div>
+                        <strong>03</strong>
+                        <span>Education section</span>
+                    </div>
+
+                    <div>
+                        <strong>04</strong>
+                        <span>Skills list</span>
+                    </div>
+
+                    <div>
+                        <strong>05</strong>
+                        <span>Projects section</span>
+                    </div>
+
+                    <div>
+                        <strong>06</strong>
+                        <span>Contact form</span>
+                    </div>
+
+                </div>
+
+
+                <div class="assignment-footer">
+
+                    <div>
+
+                        <span>
+                            Estimated time
+                        </span>
+
+                        <strong>
+                            2–3 Hours
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn"
+                        id="assignmentBtn">
+
+                        Mark Assignment Started
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TEST
+        ================================================== -->
+
+        <section class="section test-section">
+
+            <div class="test-panel">
+
+                <div class="test-info">
+
+                    <span class="section-label">
+                        KNOWLEDGE TEST
+                    </span>
+
+                    <h2>
+                        Test your HTML understanding
+                    </h2>
+
+                    <p>
+
+                        10 questions • Multiple choice •
+                        Instant result
+
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        id="startTestBtn">
+
+                        Start HTML Test 🧠
+
+                    </button>
+
+                </div>
+
+
+                <div class="test-preview">
+
+                    <div class="question-number">
+                        QUESTION 01
+                    </div>
+
+                    <h3>
+                        Which element represents
+                        the main content of a webpage?
+                    </h3>
+
+                    <div class="preview-option">
+                        &lt;header&gt;
+                    </div>
+
+                    <div class="preview-option correct">
+                        &lt;main&gt;
+                    </div>
+
+                    <div class="preview-option">
+                        &lt;footer&gt;
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CAREER CONNECTION
+        ================================================== -->
+
+        <section class="section career-section">
+
+            <div class="career-card">
+
+                <div class="career-icon">
+                    💼
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        CAREER CONNECTION
+                    </span>
+
+                    <h2>
+                        Why HTML matters in interviews
+                    </h2>
+
+                    <p>
+
+                        Frontend interviews often start with HTML and CSS
+                        because these concepts reveal whether you understand
+                        the browser or only know how to copy UI code.
+
+                    </p>
+
+
+                    <div class="career-points">
+
+                        <span>
+                            ✓ Semantic HTML
+                        </span>
+
+                        <span>
+                            ✓ Accessibility
+                        </span>
+
+                        <span>
+                            ✓ Forms
+                        </span>
+
+                        <span>
+                            ✓ SEO basics
+                        </span>
+
+                        <span>
+                            ✓ DOM structure
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             NEXT STEP
+        ================================================== -->
+
+        <section class="next-section">
+
+            <div>
+
+                <span class="section-label">
+                    NEXT MODULE
+                </span>
+
+                <h2>
+                    CSS Fundamentals
+                </h2>
+
+                <p>
+                    Once you can structure a page,
+                    learn how to make it beautiful and responsive.
+                </p>
+
+            </div>
+
+
+            <button
+                class="next-btn"
+                id="nextModuleBtn"
+                type="button"
+               onclick="window.location.href='css-fundamentals.html'">
+
+                Continue to CSS →
+               
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         TOPIC MODAL
+    ====================================================== -->
+
+    <div
+        class="modal"
+        id="topicModal">
+
+        <div class="modal-card">
+
+            <button
+                class="close-modal"
+                id="closeModal">
+
+                ×
+
+            </button>
+
+
+            <span
+                class="section-label"
+                id="modalLabel">
+
+                TOPIC
+
+            </span>
+
+
+            <h2 id="modalTitle">
+                HTML Topic
+            </h2>
+
+
+            <p id="modalDescription">
+                Topic description.
+            </p>
+
+
+            <div class="modal-content-grid">
+
+                <div>
+
+                    <h3>
+                        What you will learn
+                    </h3>
+
+                    <ul id="modalTopics">
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Practical task
+                    </h3>
+
+                    <p id="modalTask">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="completeTopicBtn">
+
+                Mark Topic Complete ✓
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TEST MODAL
+    ====================================================== -->
+
+    <div
+        class="modal"
+        id="testModal">
+
+        <div class="modal-card test-modal-card">
+
+            <button
+                class="close-modal"
+                id="closeTestModal">
+
+                ×
+
+            </button>
+
+
+            <div class="test-top">
+
+                <span
+                    class="section-label"
+                    id="testQuestionNumber">
+
+                    QUESTION 1 / 10
+
+                </span>
+
+                <span
+                    id="testScore">
+                    Score: 0
+                </span>
+
+            </div>
+
+
+            <h2 id="testQuestion">
+                Question goes here
+            </h2>
+
+
+            <div
+                class="test-options"
+                id="testOptions">
+
+            </div>
+
+
+            <div class="test-footer">
+
+                <span id="testFeedback">
+                    Select an answer
+                </span>
+
+                <button
+                    class="primary-btn"
+                    id="nextQuestionBtn">
+
+                    Next →
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast">
+
+        Progress saved ✓
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="html-fundamentals.js"></script>
+
+</body>
+
+</html>

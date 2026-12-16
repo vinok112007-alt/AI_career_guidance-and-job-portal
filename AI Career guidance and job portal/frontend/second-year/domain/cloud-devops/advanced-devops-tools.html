@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>13. Advanced DevOps Tools: Terraform, Ansible, Helm & Nginx | Cloud &amp; DevOps Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Cloud Coding Lab</span>
+            </a>
+            <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="back-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>200 DSA Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-toolbox"></i>
+                <span>MODULE 13 • 3RD &amp; 4TH YEAR ADVANCED TRACK</span>
+            </div>
+            <h1>13. Advanced DevOps Tools: Terraform, Ansible, Helm & Nginx</h1>
+            <p>Combine the four industry-standard tools powering automated cloud delivery: Terraform declarative infrastructure provisioning, Ansible idempotent fleet configuration, Helm v3 Kubernetes packaging, and Nginx edge reverse proxying & rate limiting.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Topic-Complete Guide</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>Terraform • Ansible • Helm • Nginx</strong>
+                        <span>4 Toolchain Pillars</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>Config Deck</strong>
+                        <span>Live Tool Templates</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>6 Verified Guides</strong>
+                        <span>100% Free Online Links</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Overview & Production Why -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. How Terraform, Ansible, Helm & Nginx Work Together in Production</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                Each tool owns a clean layer: Terraform builds VPCs, EKS clusters, and RDS databases; Ansible hardens OS instances and configures systemd daemons agentlessly over SSH; Helm packages microservice Deployments cleanly across dev/stage/prod; Nginx terminates TLS and load-balances HTTP traffic safely.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Relevance:</strong> Explaining the boundary between Provisioning (Terraform), Configuration Management (Ansible), K8s Packaging (Helm), and Ingress (Nginx) wins senior-grade DevOps interviews.
+            </div>
+        </section>
+
+        <!-- Section 2: Module-Specific Study Plan -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. 4-Layer Production Toolchain Blueprint</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">LAYER 1 • PROVISION</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Terraform Modules & State</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Declare AWS infrastructure with remote S3 + DynamoDB locking and plan reviews.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">LAYER 2 • CONFIGURE</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Ansible Playbooks & Roles</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Automate SSH server setup idempotently with roles, Jinja2 templates & handlers.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">LAYER 3 • PACKAGE</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Helm v3 Kubernetes Charts</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Template K8s manifests via values-prod.yaml and roll out with --atomic safety.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">LAYER 4 • EDGE PROXY</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Nginx Upstream & Rate Limit</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Balance traffic across container pools with SSL, gzip, and limit_req_zone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Deep Dive Across Terraform, Ansible, Helm & Nginx</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Expand any tool below to copy clean production configurations:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item open">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 1. Terraform: Remote S3 State Locking & Modular AWS Blueprints</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Keep team Terraform state synchronized and protected against concurrent edits using S3 encryption + DynamoDB state locks.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>terraform {
+  backend "s3" {
+    bucket         = "org-terraform-state-prod"
+    key            = "eks-cluster/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "terraform-state-locks"
+    encrypt        = true
+  }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 2. Ansible: Idempotent Playbooks, Jinja2 Templates & Handlers</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Provision packages and push dynamic templates across hundreds of nodes over SSH, restarting services only when files change.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>- name: Configure Nginx Edge Proxies
+  hosts: edge_nodes
+  become: true
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt: { name: nginx, state: present, update_cache: true }
+    - name: Deploy Reverse Proxy Config
+      ansible.builtin.template: { src: app.conf.j2, dest: /etc/nginx/sites-enabled/app.conf }
+      notify: Reload Nginx
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service: { name: nginx, state: reloaded }</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 3. Helm v3: Parameterized Kubernetes Charts & Atomic Rollbacks</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Deploy multi-environment microservices cleanly with Chart.yaml + values overrides and auto-rollback if health probes fail.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>helm lint ./charts/api-service
+helm upgrade --install api-prod ./charts/api-service \
+  -n production --create-namespace \
+  -f ./charts/api-service/values-prod.yaml \
+  --atomic --timeout 5m</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 4. Nginx: Upstream Load Balancing, TLS & Rate Limiting</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Protect microservices from burst spikes with limit_req_zone and distribute requests cleanly across healthy backend pools.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>limit_req_zone $binary_remote_addr zone=api_limit:10m rate=25r/s;
+upstream backend_pool {
+  least_conn;
+  server 10.0.1.12:8080 max_fails=3 fail_timeout=15s;
+  server 10.0.1.13:8080 max_fails=3 fail_timeout=15s;
+}
+server {
+  listen 443 ssl http2;
+  location /api/ {
+    limit_req zone=api_limit burst=40 nodelay;
+    proxy_pass http://backend_pool;
+  }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Module-Specific Interactive Feature & Lab -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Interactive Toolchain Blueprint Switcher & CLI Checklist</span>
+            </div>
+            
+            <div class="lab-card">
+                <span class="lab-badge">TERRAFORM • ANSIBLE • HELM • NGINX WORKFLOWS</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="mod13Tabs">
+                    <button type="button" class="filter-btn active" onclick="switchMod13('tf', this)">Terraform HCL</button>
+                    <button type="button" class="filter-btn" onclick="switchMod13('ans', this)">Ansible Playbook</button>
+                    <button type="button" class="filter-btn" onclick="switchMod13('helm', this)">Helm v3 Release</button>
+                    <button type="button" class="filter-btn" onclick="switchMod13('ng', this)">Nginx Upstream</button>
+                </div>
+                <pre id="mod13Box" style="padding:14px;border-radius:12px;background:#030712;border:1px solid rgba(56,189,248,0.3);color:#6ee7b7;font-family:'Fira Code',monospace;font-size:12.5px;white-space:pre-wrap;"></pre>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                    <button type="button" class="resource-link-btn" onclick="copyMod13(this)"><i class="fa-solid fa-copy"></i> Copy Commands</button>
+                    <button type="button" id="mod13DoneBtn" class="resource-link-btn" onclick="verifyMod13()"><i class="fa-solid fa-check-double"></i> Mark Toolchain Reviewed</button>
+                </div>
+            </div>
+        
+        </section>
+
+        <!-- Section 5: Verified Documentation & Online Resources -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Terraform, Ansible, Helm & Nginx Documentation</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>HashiCorp Terraform Documentation</h4>
+                <p>HCL syntax, AWS provider blocks, modules & remote state</p>
+            </div>
+            <a href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Terraform AWS EKS Deployment Tutorial</h4>
+                <p>Official HashiCorp guide provisioning EKS clusters with IaC</p>
+            </div>
+            <a href="https://developer.hashicorp.com/terraform/tutorials/kubernetes/eks" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Ansible Official Documentation</h4>
+                <p>Playbooks, roles, inventories, handlers & Jinja2 templates</p>
+            </div>
+            <a href="https://docs.ansible.com/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Helm Official Documentation</h4>
+                <p>Chart templates, hooks, values overrides & rollbacks</p>
+            </div>
+            <a href="https://helm.sh/docs/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>NGINX Official Documentation</h4>
+                <p>Core directives, reverse proxy, TLS & rate limiting guide</p>
+            </div>
+            <a href="https://nginx.org/en/docs/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Kubernetes Ingress-NGINX Docs</h4>
+                <p>Canary weights, annotations & SSL passthrough in Kubernetes</p>
+            </div>
+            <a href="https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#canary" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Mission -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Build IaC & Pipeline Projects Next</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                Apply Terraform, Ansible, Helm & Nginx inside the 100 Cloud Coding Practice Lab and real-time portfolio blueprints.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                                <a href="cloud-devops-coding-practice.html?category=terraform_iac" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code-merge"></i>
+                    <span>15 Terraform IaC Labs</span>
+                </a>
+                <a href="cloud-devops-coding-practice.html?category=kubernetes_k8s" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                    <span>15 Kubernetes Labs</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Cloud Hub</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+    <script>
+    function copyCodeSnippet(btn) {
+      const pre = btn.parentElement.querySelector("pre code");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent);
+      const orig = btn.innerHTML;
+      btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied";
+      setTimeout(() => btn.innerHTML = orig, 1400);
+    }
+    </script>
+    <script>
+const MOD13_DATA = {
+  tf: "# Terraform Safe Production Workflow\nterraform init\nterraform fmt -check -recursive\nterraform validate\nterraform plan -out=tfplan\nterraform apply tfplan",
+  ans: "# Ansible Dry-Run Diff & Execution\nansible-inventory -i inventory/prod.ini --graph\nansible-playbook site.yml --check --diff\nansible-playbook site.yml",
+  helm: "# Helm v3 Validation, Atomic Deploy & Rollback\nhelm lint ./charts/orders\nhelm template prod ./charts/orders -f values-prod.yaml\nhelm upgrade --install prod ./charts/orders --atomic\nhelm history prod -n production",
+  ng: "# Nginx Syntax Validation & Graceful Zero-Downtime Reload\nsudo nginx -t\nsudo systemctl reload nginx\ntail -f /var/log/nginx/error.log"
+};
+function switchMod13(k, btn) {
+  document.querySelectorAll("#mod13Tabs button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.getElementById("mod13Box").textContent = MOD13_DATA[k];
+}
+function copyMod13(btn) {
+  if (!navigator.clipboard) return;
+  navigator.clipboard.writeText(document.getElementById("mod13Box").textContent);
+  btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied!";
+}
+function verifyMod13() {
+  if (window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(document.getElementById("mod13DoneBtn"));
+}
+document.addEventListener("DOMContentLoaded", () => switchMod13("tf", document.querySelector("#mod13Tabs button")));
+</script>
+</body>
+</html>

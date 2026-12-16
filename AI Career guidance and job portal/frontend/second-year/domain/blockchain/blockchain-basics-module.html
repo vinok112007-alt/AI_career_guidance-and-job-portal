@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 01: Blockchain Basics | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="blockchain_basics_module">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 12%; left: 10%;">SHA-256 Hash: 0x8f3c...91b</span>
+        <span style="top: 28%; right: 14%;">Proof of Work vs Proof of Stake</span>
+        <span style="top: 55%; left: 18%;">Merkle Root: a3f1...e90</span>
+        <span style="top: 74%; right: 22%;">P2P Gossip Protocol</span>
+        <span style="top: 86%; left: 32%;">Genesis Block #0</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="blockchain.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 01 • YOUR LEARNING PATH</span>
+                <h1 class="module-page-title">Blockchain Basics</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-cyan">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Foundations of Distributed Ledger Technology</h1>
+                    <p>Understand how cryptographic hashing, peer-to-peer consensus, and immutable block chains form the trustless backbone of Bitcoin, Ethereum, and Web3.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Cryptographic Hashing</strong>
+                    <span>One-way mathematical functions (SHA-256 / Keccak-256) where any data change alters the entire hash.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Immutability & Merkle Trees</strong>
+                    <span>Transactions are hashed hierarchically into a single Merkle Root. Altering one transaction invalidates the block.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Consensus Mechanisms</strong>
+                    <span>Proof of Work (energy-intensive mining) vs Proof of Stake (validators staking capital to secure the network).</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Public vs Private Chains</strong>
+                    <span>Permissionless public networks (Ethereum, Bitcoin) vs permissioned enterprise ledgers (Hyperledger Fabric).</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Architecture -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h2 class="section-title">Core Blockchain Architecture</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Block Anatomy & Hashing -->
+                <div class="topic-card">
+                    <h3>1. Block Structure & Cryptographic Chaining</h3>
+                    <p>Every block contains a header with its timestamp, nonce, Merkle root of transactions, and the cryptographic hash of the previous block.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Block Structure • JSON Representation</div>
+                        <pre><code>{
+  "blockNumber": 19482103,
+  "timestamp": 1711582910,
+  "previousHash": "0x4a9e21...8b1c",
+  "hash": "0x7f12bc...904e",
+  "nonce": 2049182,
+  "merkleRoot": "0x1b44c8...fa77",
+  "transactions": [
+    { "from": "0xAlice", "to": "0xBob", "value": "1.5 ETH" },
+    { "from": "0xCarol", "to": "0xDave", "value": "0.25 ETH" }
+  ]
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Merkle Trees -->
+                <div class="topic-card">
+                    <h3>2. Merkle Trees & Light Client Verification</h3>
+                    <p>Merkle Trees summarize thousands of transactions into a single 32-byte hash. This allows smartphones and light nodes to verify transactions with O(log N) proofs without downloading entire gigabyte blockchains.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Merkle Tree Calculation Flow</div>
+                        <pre><code>            [Top: Merkle Root Hash (ABCD)]
+                     /              \
+           [Hash AB]                  [Hash CD]
+            /      \                  /      \
+      [Hash A]   [Hash B]       [Hash C]   [Hash D]
+         |          |              |          |
+      [Tx 1]     [Tx 2]         [Tx 3]     [Tx 4]</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Proof of Work vs Proof of Stake -->
+                <div class="topic-card">
+                    <h3>3. Consensus: Proof of Work vs Proof of Stake</h3>
+                    <p>Consensus protocols guarantee that all decentralized nodes agree on the true history of the ledger without trusting a central server.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Consensus Comparison</div>
+                        <pre><code>Feature           | Proof of Work (PoW)  | Proof of Stake (PoS)
+------------------|----------------------|----------------------
+Security Resource | Computational Power  | Staked Crypto Capital
+Validators        | Miners               | Stakers (32 ETH min)
+Energy Footprint  | Extremely High       | 99.95% Lower
+Block Production  | Finding Valid Nonce  | Pseudo-random Lottery
+Penalties         | Wasted Electricity   | Slashing of Stake</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Public vs Private vs Layer 2 -->
+                <div class="topic-card">
+                    <h3>4. Layer 1 vs Layer 2 Scaling</h3>
+                    <p>Layer 1 blockchains (Ethereum, Solana) provide base consensus and security. Layer 2 Rollups (Arbitrum, Optimism, Base, Polygon) bundle transactions off-chain to achieve low fees.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Scaling Solutions</div>
+                        <pre><code>// Layer 1 (Base Chain):
+- Ethereum: ~15 TPS, Maximum Security & Decentralization
+
+// Layer 2 (Optimistic & ZK Rollups):
+- Optimism / Arbitrum: 2000+ TPS, 95% cheaper gas fees
+- Execute off-chain, publish cryptographic fraud/validity proofs to L1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand Cryptographic Hashes & Avalanche Effect</h4>
+                            <p>Explain how altering a single bit in a message completely randomizes the resulting 256-bit hash.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Trace how Blocks Link together via Previous Hashes</h4>
+                            <p>Explain why tampering with block #5 breaks the hash links for all subsequent blocks up to the head.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Explain How Ethereum Staking & Slashing Works</h4>
+                            <p>Describe how validators earn yield for proposing valid blocks and lose capital (slashed) for double signing.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Distinguish Layer 1 Networks from Layer 2 Rollups</h4>
+                            <p>Understand why Web3 dApps deploy to Arbitrum, Base, and Polygon to provide fast sub-cent transaction speeds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What makes a blockchain immutable (tamper-proof)?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">It is stored on a password-protected cloud server</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Each block header references the cryptographic hash of the previous block. Changing past data changes its hash, breaking the entire chain across all peer nodes.">Each block contains the cryptographic hash of the previous block verified by peer nodes</div>
+                        <div class="quiz-opt" data-correct="false">Governments enforce regulations on miners</div>
+                        <div class="quiz-opt" data-correct="false">Transactions are written in plain text files</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In Proof of Stake, what prevents malicious validators from approving false transactions?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">They must solve complex mathematical puzzles</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Validators must deposit (stake) 32 ETH. If they attempt malicious activity such as double voting, the protocol slashes (burns) their staked capital.">Slashing: the protocol automatically confiscates and burns their staked funds</div>
+                        <div class="quiz-opt" data-correct="false">Their IP address is permanently banned from the internet</div>
+                        <div class="quiz-opt" data-correct="false">Nothing, anyone can approve false transactions freely</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Blockchain Basics Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is the Blockchain Trilemma coined by Vitalik Buterin?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The Blockchain Trilemma states that it is extremely difficult for a decentralized network to simultaneously achieve <strong>Decentralization</strong>, <strong>Security</strong>, and <strong>Scalability</strong>. Typically, traditional Layer 1s prioritize decentralization and security (Bitcoin, Ethereum), requiring Layer 2 rollups to solve the scalability bottleneck.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is the purpose of a Nonce in block mining?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        A Nonce ("Number used Once") is an arbitrary number miners iterate through in Proof of Work to generate a block hash that meets the network's difficulty target (e.g., starting with a specific number of leading zeros).
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How does a 51% Attack work?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        A 51% attack occurs when an entity gains control of more than 50% of the network's mining hashrate (in PoW) or staked capital (in PoS). This allows the attacker to prevent transaction confirmations, reverse recent payments, and execute double-spending attacks.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://ethereum.org/en/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-ethereum"></i></div>
+                    <div class="res-info">
+                        <h4>Ethereum.org Developer Docs</h4>
+                        <span>Official introduction to Ethereum & EVM</span>
+                    </div>
+                </a>
+
+                <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-bitcoin"></i></div>
+                    <div class="res-info">
+                        <h4>Bitcoin Whitepaper (Satoshi Nakamoto)</h4>
+                        <span>The original 9-page foundational paper</span>
+                    </div>
+                </a>
+
+                <a href="blockchain-technical-interview.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-user-gear"></i></div>
+                    <div class="res-info">
+                        <h4>Web3 Technical Interview Lab</h4>
+                        <span>720 Questions across 18 Companies & Protocols</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="blockchain.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+            <a href="smart-contracts-module.html" class="btn-nav-next">
+                <span>Next Module: Smart Contracts</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

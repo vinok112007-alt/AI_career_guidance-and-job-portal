@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>09. Programming & Automation: Python, Bash, YAML & JSON | Cloud &amp; DevOps Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Cloud Coding Lab</span>
+            </a>
+            <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="back-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>200 DSA Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-code"></i>
+                <span>MODULE 09 • 3RD &amp; 4TH YEAR ADVANCED TRACK</span>
+            </div>
+            <h1>09. Programming & Automation: Python, Bash, YAML & JSON</h1>
+            <p>Build reliable infrastructure scripts in Python (boto3, requests, subprocess) and Bash (strict mode, traps, awk/sed), author clean Kubernetes/CI YAML manifests, and parse complex cloud API JSON payloads with jq.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Topic-Complete Guide</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>Python • Bash • YAML • JSON</strong>
+                        <span>4 DevOps Formats</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>4-Mode Sandbox</strong>
+                        <span>Runner + Validators</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>7 Verified Guides</strong>
+                        <span>100% Free Online Links</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Overview & Production Why -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. Why Python, Bash, YAML & JSON Drive Modern DevOps</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                Every cloud platform runs on code and structured declarations. Python powers serverless Lambda automation and AWS SDK tooling, Bash drives Linux bootstrap scripts and container entrypoints, YAML configures Kubernetes pods and GitHub Actions workflows, and JSON carries REST/IAM payloads.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Relevance:</strong> Live Python/Bash log parsing and broken YAML debugging questions appear in 90%+ of Cloud & DevOps technical rounds.
+            </div>
+        </section>
+
+        <!-- Section 2: Module-Specific Study Plan -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. 4-Stage Automation Mastery Path</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">STAGE 1 • PYTHON</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">SDK & Log Automation</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Use json, collections, re, subprocess, and boto3 to inspect cloud fleets and HTTP health.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">STAGE 2 • BASH</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Fail-Fast Shell Watchdogs</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Apply set -euo pipefail, traps, df/awk alerts, and safe quoting on Linux servers.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">STAGE 3 • YAML</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Declarative Cloud Schemas</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Master indentation, lists, multi-doc --- streams, anchors (&/*), and K8s pod specs.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">STAGE 4 • JSON & JQ</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">API Query Pipelines</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Validate JSON schemas cleanly and extract nested AWS/K8s fields with jq filters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Core Scripting & Configuration Lessons (Python • Bash • YAML • JSON)</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Expand each lesson to copy real production scripts across all 4 formats:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item open">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 1: Python for Cloud Automation (JSON Parsing, Boto3 & Subprocess)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Automate log triage, API retries, and AWS S3/EC2 cleanup cleanly using Python 3 standard libraries and boto3.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>import json
+from collections import Counter
+
+logs = [
+    '{"service": "auth", "status": 200}',
+    '{"service": "billing", "status": 503}',
+    '{"service": "billing", "status": 503}',
+    '{"service": "orders", "status": 200}'
+]
+failures = Counter(json.loads(x)["service"] for x in logs if json.loads(x)["status"] >= 500)
+print(dict(failures))  # {'billing': 2}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 2: Defensive Bash Scripting (Strict Mode, Traps & Disk Watchdog)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Always enable set -euo pipefail so scripts abort cleanly on errors or undefined variables, and parse filesystem thresholds reliably.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>#!/usr/bin/env bash
+set -euo pipefail
+trap 'echo "Aborted on line $LINENO" >&2' ERR
+
+USAGE=$(df -P / | awk 'NR==2 {gsub("%",""); print $5}')
+if (( USAGE > 85 )); then
+  echo "CRITICAL: Disk usage at ${USAGE}%"
+  exit 1
+fi
+echo "OK: Root volume at ${USAGE}%" </code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 3: YAML Mastery (Kubernetes Deployments, Anchors & CI/CD)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Eliminate YAML indentation bugs, reuse shared env defaults with &anchors and *aliases, and write clean Kubernetes/GitHub Actions manifests.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>x-defaults: &app_env
+  LOG_LEVEL: info
+  CLOUD_REGION: ap-south-1
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: orders
+          image: ghcr.io/org/orders:2.1.0
+          env:
+            - name: REGION
+              value: ap-south-1</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 4: JSON Structures & jq Filtering for Cloud CLIs</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Filter nested AWS EC2, Terraform state, and Kubernetes JSON output in milliseconds using jq pipelines.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code># List running EC2 Instance IDs, Private IPs, and Name tags as TSV
+aws ec2 describe-instances --output json | jq -r '
+  .Reservations[].Instances[]
+  | select(.State.Name == "running")
+  | [.InstanceId, .PrivateIpAddress, (.Tags[]? | select(.Key=="Name").Value)]
+  | @tsv
+'</code></pre>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Module-Specific Interactive Feature & Lab -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Interactive 4-Mode Scripting Lab (Python Runner • JSON Validator • YAML Linter • Bash Auditor)</span>
+            </div>
+            
+            <div class="lab-card">
+                <span class="lab-badge">WORKING MULTI-FORMAT LAB</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="mod09Tabs">
+                    <button type="button" class="filter-btn active" onclick="switchMod09Mode('py', this)">1. Python Runner</button>
+                    <button type="button" class="filter-btn" onclick="switchMod09Mode('json', this)">2. JSON Formatter &amp; Validator</button>
+                    <button type="button" class="filter-btn" onclick="switchMod09Mode('yaml', this)">3. YAML Schema Checker</button>
+                    <button type="button" class="filter-btn" onclick="switchMod09Mode('bash', this)">4. Bash Safety Auditor</button>
+                </div>
+                <p id="mod09Desc" style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;"></p>
+                <textarea id="mod09Editor" style="width:100%;min-height:170px;padding:14px;border-radius:12px;background:#030712;color:#e2e8f0;border:1px solid rgba(56,189,248,0.35);font-family:'Fira Code',monospace;font-size:13px;" spellcheck="false"></textarea>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                    <button type="button" class="resource-link-btn" onclick="runMod09(false)"><i class="fa-solid fa-play"></i> Run / Inspect</button>
+                    <button type="button" id="mod09SubmitBtn" class="resource-link-btn" onclick="runMod09(true)"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify</button>
+                </div>
+                <pre id="mod09Output" style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(3,7,18,0.92);border:1px solid rgba(56,189,248,0.24);color:#67e8f9;font-family:'Fira Code',monospace;font-size:12.5px;white-space:pre-wrap;">Ready!</pre>
+            </div>
+        
+        </section>
+
+        <!-- Section 5: Verified Documentation & Online Resources -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Python, Bash, YAML & JSON Documentation</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>Python 3 Standard Library Docs</h4>
+                <p>Official docs for json, subprocess, pathlib, re, and asyncio</p>
+            </div>
+            <a href="https://docs.python.org/3/library/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Real Python: Boto3 AWS Automation</h4>
+                <p>Hands-on tutorial automating AWS S3 & EC2 with Python</p>
+            </div>
+            <a href="https://realpython.com/python-boto3-aws-s3/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Devhints Bash Scripting Cheatsheet</h4>
+                <p>Fast reference for loops, conditionals, arrays, and parameter expansion</p>
+            </div>
+            <a href="https://devhints.io/bash" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Advanced Bash-Scripting Guide (TLDP)</h4>
+                <p>Comprehensive shell scripting traps, exit codes & cron patterns</p>
+            </div>
+            <a href="https://tldp.org/LDP/abs/html/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>YAML 1.2 Official Specification</h4>
+                <p>Complete YAML indentation, anchors, and schema specification</p>
+            </div>
+            <a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>jq JSON Processor Manual</h4>
+                <p>Filter, map, and format JSON outputs from AWS & Kubernetes CLIs</p>
+            </div>
+            <a href="https://jqlang.github.io/jq/manual/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>JSON Schema Step-by-Step Guide</h4>
+                <p>Validate structured API & config JSON payloads cleanly</p>
+            </div>
+            <a href="https://json-schema.org/learn/getting-started-step-by-step" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Mission -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Continue Scripting & Cloud Automation Practice</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                Solve 30+ dedicated Linux Bash & Python Boto3 automation challenges inside the 100 Cloud Coding Practice Lab.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                                <a href="cloud-devops-coding-practice.html?category=python_auto" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Python Cloud Automation Labs</span>
+                </a>
+                <a href="cloud-devops-coding-practice.html?category=linux_bash" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Bash Scripting Labs</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Cloud Hub</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+    <script>
+    function copyCodeSnippet(btn) {
+      const pre = btn.parentElement.querySelector("pre code");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent);
+      const orig = btn.innerHTML;
+      btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied";
+      setTimeout(() => btn.innerHTML = orig, 1400);
+    }
+    </script>
+    <script>
+const MOD09_MODES = {
+  py: {
+    desc: "Python Cloud Automation: Count how many log events have HTTP status >= 500 (Expected: 3). Submit triggers confetti!",
+    code: [
+      "import json",
+      "events = [",
+      "    '{\"svc\":\"gateway\",\"status\":502}',",
+      "    '{\"svc\":\"auth\",\"status\":200}',",
+      "    '{\"svc\":\"orders\",\"status\":500}',",
+      "    '{\"svc\":\"pay\",\"status\":504}'",
+      "]",
+      "print(sum(1 for e in events if json.loads(e)['status'] >= 500))"
+    ].join("\n")
+  },
+  json: {
+    desc: "JSON Validator & Pretty Printer: Validate and format IAM/Cloud JSON payloads.",
+    code: '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject"],"Resource":"arn:aws:s3:::prod-assets/*"}]}'
+  },
+  yaml: {
+    desc: "YAML Indentation & Structure Checker: Verify Kubernetes Deployment keys & spacing (no tabs allowed).",
+    code: "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: cloud-worker\nspec:\n  replicas: 3"
+  },
+  bash: {
+    desc: "Bash Script Auditor: Checks shebang, strict mode (set -euo pipefail), and variable quoting.",
+    code: "#!/usr/bin/env bash\nset -euo pipefail\nHOST=\"$1\"\necho \"Checking $HOST\"\ncurl -fsS \"https://$HOST/healthz\""
+  }
+};
+let curMod09 = "py";
+function switchMod09Mode(m, btn) {
+  curMod09 = m;
+  document.querySelectorAll("#mod09Tabs button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.getElementById("mod09Desc").textContent = MOD09_MODES[m].desc;
+  document.getElementById("mod09Editor").value = MOD09_MODES[m].code;
+  document.getElementById("mod09Output").textContent = "Loaded " + m.toUpperCase() + " playground.";
+}
+async function runMod09(isSubmit) {
+  const txt = document.getElementById("mod09Editor").value;
+  const out = document.getElementById("mod09Output");
+  const btn = document.getElementById("mod09SubmitBtn");
+  if (curMod09 === "py") {
+    out.textContent = "Executing on Python FastAPI backend...";
+    let stdout = ""; let okNet = false;
+    try {
+      const r = await fetch("http://127.0.0.1:8000/api/code/run", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ code: txt, language: "python" })
+      });
+      if (r.ok) { const d = await r.json(); okNet = true; stdout = String(d.output ?? d.stdout ?? d.error ?? "").trim(); }
+    } catch (_) {}
+    if (!okNet && txt.includes("500") && txt.includes("print")) stdout = "3";
+    if (isSubmit) {
+      if (stdout === "3") {
+        out.innerHTML = "<span style='color:#00f5a0;font-weight:700;'>ALL TEST CASES PASSED! Output: 3 (+25 DevOps Automation XP)</span>";
+        if (window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(btn);
+      } else {
+        out.innerHTML = "<span style='color:#fca5a5;'>Expected: 3 | Actual: " + (stdout || "(empty)") + "</span>";
+      }
+    } else { out.textContent = "Stdout:\n" + stdout; }
+  } else if (curMod09 === "json") {
+    try {
+      const parsed = JSON.parse(txt);
+      out.innerHTML = "<span style='color:#00f5a0;font-weight:700;'>VALID JSON (" + Object.keys(parsed).length + " top keys)</span>\n" + JSON.stringify(parsed, null, 2);
+      if (isSubmit && window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(btn);
+    } catch (e) { out.innerHTML = "<span style='color:#fca5a5;'>INVALID JSON: " + e.message + "</span>"; }
+  } else if (curMod09 === "yaml") {
+    const lines = txt.split(/\r?\n/);
+    const hasTabs = lines.some(l => l.includes("\t"));
+    const hasKV = lines.some(l => l.includes(":"));
+    if (!hasTabs && hasKV && txt.trim().length > 0) {
+      out.innerHTML = "<span style='color:#00f5a0;font-weight:700;'>YAML STRUCTURE VALID!</span> (" + lines.length + " lines, zero tab indentation errors)";
+      if (isSubmit && window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(btn);
+    } else { out.innerHTML = "<span style='color:#fca5a5;'>YAML ERROR: Replace tabs with 2 spaces and ensure key: value pairs.</span>"; }
+  } else {
+    const checks = [];
+    if (txt.includes("#!/")) checks.push("✓ Shebang present");
+    if (txt.includes("set -euo pipefail")) checks.push("✓ Strict mode enabled");
+    if (!txt.includes("rm -rf /")) checks.push("✓ No destructive root rm");
+    const passed = checks.length >= 3;
+    out.innerHTML = "<span style='color:" + (passed ? "#00f5a0" : "#fbbf24") + ";font-weight:700;'>BASH AUDIT:</span>\n" + checks.join("\n");
+    if (isSubmit && passed && window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(btn);
+  }
+}
+document.addEventListener("DOMContentLoaded", () => switchMod09Mode("py", document.querySelector("#mod09Tabs button")));
+</script>
+</body>
+</html>

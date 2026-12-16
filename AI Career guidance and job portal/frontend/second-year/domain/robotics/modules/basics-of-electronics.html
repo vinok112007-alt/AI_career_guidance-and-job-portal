@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 1: Basics of Electronics | 2nd-Year Robotics Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="../robotics.css?v=20261209" />
+  <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <div class="cyber-robotics-grid" aria-hidden="true"></div>
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;position:relative;z-index:2;">
+    <header class="topbar" style="border-radius:16px;border:1px solid rgba(99,102,241,0.35);margin-bottom:16px;">
+      <div class="topbar-left">
+        <a href="../robotics.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to Robotics Hub</a>
+        <span class="pill-dark" id="modNavPill">Module 1</span>
+      </div>
+      <div class="topbar-right">
+        <button id="completeModuleBtn" class="btn-glow-primary"><i class="fa-solid fa-circle-check"></i> Mark Module Completed</button>
+      </div>
+    </header>
+    <section class="panel-card" id="modHeroCard"></section>
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start;" id="modSplitLayout">
+      <aside class="panel-card" style="padding:14px;">
+        <h4 style="color:var(--cyan);margin-bottom:10px;">Module Topics</h4>
+        <div id="topicListMount" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </aside>
+      <article class="panel-card" id="topicDetailMount"></article>
+    </div>
+  </div>
+  <div class="toast-box" id="botToastBox"></div>
+  <script src="../robotics-data.js?v=20261209"></script>
+  <script src="module-runner.js?v=20261209"></script>
+  <script>window.ROBOTICS_MODULE_RUNNER.initModulePage("basics-of-electronics");</script>
+</body>
+</html>
+

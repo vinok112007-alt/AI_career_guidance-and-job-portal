@@ -1,0 +1,1954 @@
+/* =========================================================
+   AI CAREER GUIDANCE
+   MOCK INTERVIEW - PREMIUM CSS
+   For 1st Year Students
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: #ffffff;
+    background: #050816;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================================
+   ANIMATED BACKGROUND
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -10;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(0, 229, 255, 0.18),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(124, 58, 237, 0.20),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(37, 99, 235, 0.16),
+            transparent 30%
+        );
+
+    animation: backgroundMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove {
+
+    0% {
+        transform: translate3d(-20px, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(30px, -30px, 0) scale(1.05);
+    }
+
+    100% {
+        transform: translate3d(-20px, 40px, 0) scale(1.1);
+    }
+}
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+#tsparticles,
+#particles-js {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    pointer-events: none;
+}
+
+/* =========================================================
+   FLOATING INTERVIEW ICONS
+========================================================= */
+
+.interview-float {
+    position: fixed;
+    z-index: -3;
+    opacity: 0.18;
+    pointer-events: none;
+    animation: floatInterview 8s ease-in-out infinite;
+}
+
+.interview-float i {
+    font-size: 45px;
+}
+
+.float-mic {
+    top: 18%;
+    left: 5%;
+}
+
+.float-code {
+    top: 65%;
+    right: 6%;
+    animation-delay: 2s;
+}
+
+.float-user {
+    bottom: 12%;
+    left: 12%;
+    animation-delay: 4s;
+}
+
+.float-brain {
+    top: 35%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+@keyframes floatInterview {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(8deg);
+    }
+
+    100% {
+        transform: translateY(10px) rotate(-5deg);
+    }
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    width: 100%;
+
+    min-height: 75px;
+
+    padding: 15px 35px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    background: rgba(5, 8, 22, 0.72);
+
+    backdrop-filter: blur(25px);
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.logo-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    box-shadow:
+        0 0 25px rgba(59,130,246,.45);
+
+    animation: logoPulse 3s infinite;
+}
+
+.logo-icon i {
+
+    font-size: 22px;
+}
+
+@keyframes logoPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 15px rgba(59,130,246,.35);
+    }
+
+    50% {
+        box-shadow:
+            0 0 35px rgba(124,58,237,.65);
+    }
+}
+
+.logo h2 {
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   NAV RIGHT
+========================================================= */
+
+.nav-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.nav-stat {
+
+    padding: 9px 16px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.06);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.nav-stat:hover {
+
+    transform: translateY(-3px);
+
+    background: rgba(59,130,246,.16);
+
+    box-shadow:
+        0 0 20px rgba(59,130,246,.25);
+}
+
+.back-btn {
+
+    text-decoration: none;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    transition: .3s;
+}
+
+.back-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(124,58,237,.5);
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.container {
+
+    width: min(1450px, 94%);
+
+    margin: auto;
+
+    padding: 35px 0 70px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.interview-hero {
+
+    position: relative;
+
+    padding: 45px;
+
+    border-radius: 28px;
+
+    margin-bottom: 30px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.20),
+            rgba(124,58,237,.18)
+        );
+
+    border: 1px solid rgba(255,255,255,.10);
+
+    backdrop-filter: blur(25px);
+
+    animation: heroEntry .8s ease;
+}
+
+@keyframes heroEntry {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.interview-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 300px;
+
+    border-radius: 50%;
+
+    right: -100px;
+
+    top: -120px;
+
+    background:
+        rgba(56,189,248,.20);
+
+    filter: blur(70px);
+
+    animation: heroOrb 7s infinite alternate;
+}
+
+@keyframes heroOrb {
+
+    from {
+        transform: translate(0,0);
+    }
+
+    to {
+        transform: translate(-80px,80px);
+    }
+}
+
+.interview-hero h1 {
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    line-height: 1.2;
+
+    margin-bottom: 12px;
+}
+
+.gradient-text {
+
+    background:
+        linear-gradient(
+            90deg,
+            #38bdf8,
+            #8b5cf6,
+            #22c55e
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    background-size: 200%;
+
+    animation: gradientText 5s linear infinite;
+}
+
+@keyframes gradientText {
+
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 200%;
+    }
+}
+
+.interview-hero p {
+
+    max-width: 800px;
+
+    opacity: .75;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+/* =========================================================
+   INTERVIEW STATUS
+========================================================= */
+
+.interview-status {
+
+    margin-top: 25px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.status-pill {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    background: rgba(255,255,255,.07);
+
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.status-online {
+
+    color: #4ade80;
+}
+
+.status-online::before {
+
+    content: "";
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 12px #22c55e;
+
+    animation: onlinePulse 1.5s infinite;
+}
+
+@keyframes onlinePulse {
+
+    50% {
+        opacity: .3;
+    }
+}
+
+/* =========================================================
+   INTERVIEW STATS
+========================================================= */
+
+.interview-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(180px,1fr));
+
+    gap: 20px;
+
+    margin: 30px 0;
+}
+
+.interview-stat-card {
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.055);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    backdrop-filter: blur(20px);
+
+    transition: .4s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.interview-stat-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 80px;
+
+    height: 80px;
+
+    right: -30px;
+
+    bottom: -30px;
+
+    border-radius: 50%;
+
+    background: rgba(56,189,248,.12);
+}
+
+.interview-stat-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25),
+        0 0 25px rgba(56,189,248,.18);
+}
+
+.interview-stat-card i {
+
+    font-size: 25px;
+
+    color: #38bdf8;
+
+    margin-bottom: 15px;
+}
+
+.interview-stat-card h3 {
+
+    font-size: 14px;
+
+    opacity: .65;
+
+    margin-bottom: 8px;
+}
+
+.interview-stat-card h2 {
+
+    font-size: 30px;
+}
+
+/* =========================================================
+   MAIN INTERVIEW GRID
+========================================================= */
+
+.interview-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, .75fr)
+        minmax(450px, 1.6fr)
+        minmax(250px, .7fr);
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+/* =========================================================
+   GLASS CARD
+========================================================= */
+
+.glass {
+
+    background:
+        rgba(255,255,255,.055);
+
+    border:
+        1px solid rgba(255,255,255,.09);
+
+    backdrop-filter:
+        blur(22px);
+
+    -webkit-backdrop-filter:
+        blur(22px);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.18);
+}
+
+/* =========================================================
+   INTERVIEWER PANEL
+========================================================= */
+
+.interviewer-panel {
+
+    padding: 25px;
+
+    text-align: center;
+
+    position: sticky;
+
+    top: 100px;
+}
+
+.interviewer-panel h2 {
+
+    margin-bottom: 5px;
+}
+
+.interviewer-panel > p {
+
+    opacity: .65;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   AI ORB
+========================================================= */
+
+.ai-orb-wrapper {
+
+    width: 180px;
+
+    height: 180px;
+
+    margin: 15px auto 25px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.ai-orb {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #67e8f9,
+            #2563eb 45%,
+            #7c3aed 80%
+        );
+
+    box-shadow:
+        0 0 35px rgba(56,189,248,.6),
+        0 0 80px rgba(124,58,237,.35);
+
+    animation:
+        aiFloat 3s ease-in-out infinite,
+        aiGlow 2s infinite alternate;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.ai-orb i {
+
+    font-size: 45px;
+
+    color: white;
+
+    filter:
+        drop-shadow(
+            0 0 8px rgba(255,255,255,.7)
+        );
+}
+
+.ai-orb-wrapper::before,
+.ai-orb-wrapper::after {
+
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(56,189,248,.45);
+
+    animation: orbRing 3s linear infinite;
+}
+
+.ai-orb-wrapper::before {
+
+    width: 150px;
+
+    height: 150px;
+}
+
+.ai-orb-wrapper::after {
+
+    width: 180px;
+
+    height: 180px;
+
+    animation-delay: 1s;
+}
+
+@keyframes aiFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes aiGlow {
+
+    from {
+        box-shadow:
+            0 0 25px rgba(56,189,248,.45);
+    }
+
+    to {
+        box-shadow:
+            0 0 55px rgba(124,58,237,.7);
+    }
+}
+
+@keyframes orbRing {
+
+    from {
+        transform:
+            rotate(0deg)
+            scale(.85);
+
+        opacity: .7;
+    }
+
+    to {
+        transform:
+            rotate(360deg)
+            scale(1.1);
+
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   INTERVIEWER INFO
+========================================================= */
+
+.interviewer-info {
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.045);
+
+    text-align: left;
+
+    margin-top: 20px;
+}
+
+.interviewer-info div {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 9px 0;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.06);
+
+    font-size: 13px;
+}
+
+.interviewer-info div:last-child {
+
+    border-bottom: none;
+}
+
+.interviewer-info span:first-child {
+
+    opacity: .6;
+}
+
+/* =========================================================
+   QUESTION PANEL
+========================================================= */
+
+.question-panel {
+
+    padding: 30px;
+
+    min-height: 550px;
+
+    position: relative;
+}
+
+.question-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.question-number {
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(37,99,235,.20);
+
+    border:
+        1px solid rgba(59,130,246,.30);
+
+    color: #60a5fa;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+.timer {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.06);
+
+    font-weight: 600;
+
+    font-size: 14px;
+}
+
+.timer.warning {
+
+    color: #fbbf24;
+
+    animation: timerWarning 1s infinite;
+}
+
+.timer.danger {
+
+    color: #f87171;
+
+    animation:
+        timerWarning .5s infinite;
+}
+
+@keyframes timerWarning {
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.question-panel h1 {
+
+    font-size: clamp(23px, 3vw, 32px);
+
+    line-height: 1.4;
+
+    margin-bottom: 15px;
+}
+
+.question-description {
+
+    color: rgba(255,255,255,.68);
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+/* =========================================================
+   TIPS
+========================================================= */
+
+.interview-tip {
+
+    padding: 16px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(59,130,246,.10),
+            rgba(124,58,237,.08)
+        );
+
+    border-left:
+        3px solid #38bdf8;
+
+    margin-bottom: 25px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.interview-tip i {
+
+    color: #facc15;
+
+    margin-right: 7px;
+}
+
+/* =========================================================
+   ANSWER AREA
+========================================================= */
+
+.answer-area {
+
+    margin-top: 20px;
+}
+
+.answer-area textarea {
+
+    width: 100%;
+
+    min-height: 170px;
+
+    resize: vertical;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    outline: none;
+
+    background:
+        rgba(0,0,0,.20);
+
+    color: white;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    transition: .3s;
+}
+
+.answer-area textarea:focus {
+
+    border-color:
+        rgba(56,189,248,.65);
+
+    box-shadow:
+        0 0 25px rgba(56,189,248,.12);
+}
+
+.answer-area textarea::placeholder {
+
+    color:
+        rgba(255,255,255,.35);
+}
+
+/* =========================================================
+   ANSWER CONTROLS
+========================================================= */
+
+.answer-controls {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 15px;
+
+    flex-wrap: wrap;
+}
+
+.voice-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    background:
+        rgba(255,255,255,.06);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.voice-btn:hover {
+
+    background:
+        rgba(59,130,246,.15);
+
+    transform: translateY(-3px);
+}
+
+.voice-btn.recording {
+
+    background:
+        rgba(239,68,68,.16);
+
+    color: #f87171;
+
+    animation:
+        recordingPulse 1s infinite;
+}
+
+@keyframes recordingPulse {
+
+    50% {
+        box-shadow:
+            0 0 25px rgba(239,68,68,.35);
+    }
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.primary-btn {
+
+    border: none;
+
+    color: white;
+
+    padding: 13px 24px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    transition: .3s;
+
+    box-shadow:
+        0 8px 20px rgba(37,99,235,.22);
+}
+
+.primary-btn:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.02);
+
+    box-shadow:
+        0 12px 30px rgba(124,58,237,.35);
+}
+
+.primary-btn:active {
+
+    transform: scale(.97);
+}
+
+/* =========================================================
+   RIGHT PANEL
+========================================================= */
+
+.progress-panel {
+
+    padding: 25px;
+
+    position: sticky;
+
+    top: 100px;
+}
+
+.progress-panel h2 {
+
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   CIRCULAR PROGRESS
+========================================================= */
+
+.progress-circle {
+
+    width: 170px;
+
+    height: 170px;
+
+    margin: 20px auto 30px;
+
+    position: relative;
+}
+
+.progress-circle svg {
+
+    width: 170px;
+
+    height: 170px;
+
+    transform: rotate(-90deg);
+}
+
+.progress-circle circle {
+
+    fill: none;
+
+    stroke-width: 10;
+}
+
+.progress-bg {
+
+    stroke:
+        rgba(255,255,255,.08);
+}
+
+.progress-value {
+
+    stroke:
+        #38bdf8;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 440;
+
+    stroke-dashoffset: 440;
+
+    transition:
+        stroke-dashoffset 1s ease;
+
+    filter:
+        drop-shadow(
+            0 0 8px rgba(56,189,248,.6)
+        );
+}
+
+.progress-number {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.progress-number strong {
+
+    font-size: 30px;
+}
+
+.progress-number span {
+
+    opacity: .55;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.skill-item {
+
+    margin: 20px 0;
+}
+
+.skill-label {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+}
+
+.skill-bar {
+
+    width: 100%;
+
+    height: 8px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    overflow: hidden;
+}
+
+.skill-fill {
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #38bdf8,
+            #8b5cf6
+        );
+
+    animation:
+        skillFill 1.5s ease;
+}
+
+@keyframes skillFill {
+
+    from {
+        width: 0 !important;
+    }
+}
+
+/* =========================================================
+   QUESTION NAVIGATION
+========================================================= */
+
+.question-navigation {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+    margin-top: 25px;
+}
+
+.question-dot {
+
+    width: 34px;
+
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    transition: .3s;
+
+    border:
+        1px solid rgba(255,255,255,.06);
+}
+
+.question-dot:hover {
+
+    transform: translateY(-3px);
+
+    background:
+        rgba(59,130,246,.20);
+}
+
+.question-dot.active {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 0 15px rgba(59,130,246,.35);
+}
+
+.question-dot.completed {
+
+    background:
+        rgba(34,197,94,.18);
+
+    color:
+        #4ade80;
+}
+
+/* =========================================================
+   FEEDBACK PANEL
+========================================================= */
+
+.feedback-panel {
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    backdrop-filter: blur(20px);
+
+    animation:
+        feedbackEntry .5s ease;
+}
+
+@keyframes feedbackEntry {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.ai-score {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #38bdf8;
+}
+
+.feedback-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 15px;
+}
+
+.feedback-item {
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,.045);
+}
+
+.feedback-item h4 {
+
+    font-size: 12px;
+
+    opacity: .55;
+
+    margin-bottom: 7px;
+}
+
+.feedback-item strong {
+
+    font-size: 18px;
+}
+
+/* =========================================================
+   RESULT CARD
+========================================================= */
+
+.result-card {
+
+    padding: 40px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    margin-top: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,99,235,.15),
+            rgba(124,58,237,.15)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    animation:
+        resultEntry .7s ease;
+}
+
+@keyframes resultEntry {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result-icon {
+
+    width: 90px;
+
+    height: 90px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed
+        );
+
+    font-size: 42px;
+
+    animation:
+        resultPulse 2s infinite;
+}
+
+@keyframes resultPulse {
+
+    50% {
+        box-shadow:
+            0 0 40px rgba(124,58,237,.45);
+    }
+}
+
+.result-card h1 {
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+}
+
+.result-card p {
+
+    opacity: .65;
+}
+
+/* =========================================================
+   AI FEEDBACK TAGS
+========================================================= */
+
+.feedback-tags {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.feedback-tag {
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    background:
+        rgba(34,197,94,.12);
+
+    color:
+        #4ade80;
+
+    border:
+        1px solid rgba(34,197,94,.18);
+}
+
+/* =========================================================
+   LOADING OVERLAY
+========================================================= */
+
+.interview-loading {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 999;
+
+    background:
+        rgba(2,6,23,.80);
+
+    backdrop-filter:
+        blur(12px);
+}
+
+.interview-loading.active {
+
+    display: flex;
+}
+
+.loading-box {
+
+    text-align: center;
+}
+
+.ai-loader {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: auto auto 20px;
+
+    border-radius: 50%;
+
+    border:
+        4px solid rgba(255,255,255,.08);
+
+    border-top-color:
+        #38bdf8;
+
+    border-right-color:
+        #8b5cf6;
+
+    animation:
+        loaderRotate 1s linear infinite;
+}
+
+@keyframes loaderRotate {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.interview-toast {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    z-index: 1000;
+
+    padding: 15px 20px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(15,23,42,.90);
+
+    border:
+        1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.35);
+
+    animation:
+        toastIn .4s ease;
+}
+
+@keyframes toastIn {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    margin-top: 50px;
+
+    text-align: center;
+
+    padding: 25px;
+
+    opacity: .5;
+
+    font-size: 13px;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+
+    background:
+        #050816;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            #2563eb,
+            #7c3aed
+        );
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        #38bdf8;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .interview-layout {
+
+        grid-template-columns:
+            1fr 1.5fr;
+    }
+
+    .progress-panel {
+
+        grid-column:
+            1 / -1;
+
+        position: static;
+    }
+
+    .interviewer-panel {
+
+        position: static;
+    }
+
+    .interview-stats {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        padding:
+            12px 18px;
+    }
+
+    .logo h2 {
+
+        display: none;
+    }
+
+    .nav-stat {
+
+        display: none;
+    }
+
+    .container {
+
+        width: 94%;
+
+        padding-top: 20px;
+    }
+
+    .interview-hero {
+
+        padding: 28px 22px;
+    }
+
+    .interview-hero h1 {
+
+        font-size: 30px;
+    }
+
+    .interview-stats {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .interview-stat-card {
+
+        padding: 18px;
+    }
+
+    .interview-layout {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .interviewer-panel,
+    .progress-panel {
+
+        position: static;
+    }
+
+    .question-panel {
+
+        padding: 22px;
+
+        min-height: auto;
+    }
+
+    .question-top {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+    }
+
+    .feedback-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .answer-controls {
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+    }
+
+    .voice-btn,
+    .primary-btn {
+
+        width: 100%;
+
+        justify-content:
+            center;
+    }
+
+    .result-card {
+
+        padding: 30px 20px;
+    }
+
+    .result-card h1 {
+
+        font-size: 30px;
+    }
+
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .interview-stats {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .ai-orb-wrapper {
+
+        transform:
+            scale(.85);
+    }
+
+    .question-panel h1 {
+
+        font-size: 22px;
+    }
+
+    .interview-hero p {
+
+        font-size: 13px;
+    }
+
+}

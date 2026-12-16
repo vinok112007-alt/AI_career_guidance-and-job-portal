@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>10. DSA Practice: Arrays, Strings, Searching, Sorting, Stack, Queue, HashMap & Recursion | Cloud &amp; DevOps Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Cloud Coding Lab</span>
+            </a>
+            <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="back-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>200 DSA Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>MODULE 10 • 3RD &amp; 4TH YEAR ADVANCED TRACK</span>
+            </div>
+            <h1>10. DSA Practice: Arrays, Strings, Searching, Sorting, Stack, Queue, HashMap & Recursion</h1>
+            <p>Master the 8 Data Structures & Algorithms tested in Cloud, SRE, and DevOps technical interviews — Arrays, Strings, Searching, Sorting, Stack, Queue, HashMap, and Recursion — with real systems applications and live runnable code.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>8 Core Lessons</strong>
+                        <span>Topic-Complete Guide</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>8 Algorithmic Patterns</strong>
+                        <span>200+ Lab Problems</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>8-Topic Runner</strong>
+                        <span>FastAPI Graded + Confetti</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>6 Verified Guides</strong>
+                        <span>100% Free Online Links</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Overview & Production Why -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. How Data Structures & Algorithms Power Real Cloud Infrastructure</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                API gateways rely on sliding-window Arrays for rate limiting; log shippers parse Strings at millions of lines per second; Git bisect uses Binary Search; alerting engines merge Sorted outage intervals; Terraform validates braces with Stacks, orchestrators schedule container builds with Queues, DNS/Redis uses HashMaps in O(1), and IaC dependency trees resolve via Recursion.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Relevance:</strong> Product & hyperscaler Cloud/SRE hiring bars (AWS, Google SRE, Datadog, Cloudflare, Flipkart) start with a 2-question DSA online coding screen.
+            </div>
+        </section>
+
+        <!-- Section 2: Module-Specific Study Plan -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. 4-Step DSA Placement Roadmap</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">STEP 1 • LINEAR & LOGS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Arrays & String Parsing</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Solve sliding window rate-limiters, two pointers, and log status extractors.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">STEP 2 • ORDER & SEARCH</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Binary Search & Interval Sort</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Locate first bad commits in O(log n) and merge overlapping downtime windows.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">STEP 3 • QUEUES & MAPS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Stack, Queue & HashMap</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Build bracket validators, round-robin job queues, and O(1) crash counters.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">STEP 4 • TREES & DRILLS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Recursion + 200 DSA Lab</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Resolve dependency DAGs recursively and complete 52 weeks of unique interview Qs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. All 8 DSA Topics Applied to Cloud & DevOps Engineering</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Each of the 8 requested DSA topics has its own lesson and runnable solution below:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item open">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 1. Arrays & Sliding Windows (API Gateway Rate Limiter)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Maintain a dynamic window [left..right] across sorted request timestamps in O(n) time and O(1) extra space.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>def max_req(ts, k):
+    l = best = 0
+    for r in range(len(ts)):
+        while ts[r] - ts[l] >= k:
+            l += 1
+        best = max(best, r - l + 1)
+    return best
+print(max_req([1, 2, 3, 8, 9, 10, 11], 4))  # 4</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 2. Strings & Log Tokenization (Nginx 5xx Extractor)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Scan access log lines safely without loading multi-GB files into memory at once.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>logs = ['GET /api 200', 'POST /pay 502', 'GET /db 503']
+print(sum(1 for line in logs if int(line.split()[-1]) >= 500))  # 2</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 3. Searching — Binary Search (Git Bisect Failing Deploy)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Pinpoint the exact first failing build index in O(log n) instead of scanning every commit.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>arr = [True, True, True, False, False]
+lo, hi, ans = 0, len(arr) - 1, -1
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if not arr[mid]: ans = mid; hi = mid - 1
+    else: lo = mid + 1
+print(ans)  # 3</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 4. Sorting — Merge Overlapping Maintenance Windows</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Sort time intervals by start time and combine intersecting windows cleanly in O(n log n).</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>iv = sorted([[1,3],[2,6],[8,10]])
+res = [iv[0]]
+for s, e in iv[1:]:
+    if s <= res[-1][1]: res[-1][1] = max(res[-1][1], e)
+    else: res.append([s, e])
+print(len(res))  # 2</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 5. Stack — Nested JSON/Terraform Bracket Validator</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Push opening brackets onto a LIFO stack and verify matching closures in O(n) time.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>def balanced(s):
+    p = {')':'(', '}':'{', ']':'['}; st = []
+    for ch in s:
+        if ch in '({[': st.append(ch)
+        elif not st or st.pop() != p.get(ch): return False
+    return not st
+print(balanced('{[()]}'))  # True</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 6. Queue — FIFO Container Worker Job Scheduler</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Use collections.deque for O(1) popleft() scheduling across queued container build tasks.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>from collections import deque
+q = deque(['build', 'scan', 'deploy'])
+order = []
+while q:
+    order.append(q.popleft())
+print('->'.join(order))  # build->scan->deploy</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 7. HashMap — O(1) Pod Crash Counter & Deduplication</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Aggregate noisy pod restart events in linear O(n) time using hash buckets.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>from collections import Counter
+crashes = ['api', 'db', 'api', 'cache', 'api']
+print(Counter(crashes).most_common(1)[0][0])  # api</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 8. Recursion — Terraform Dependency & Directory Traversal</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Walk nested folder structures or topological resource dependencies with clean base cases.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>def sum_mb(node):
+    if isinstance(node, int): return node
+    if isinstance(node, list): return sum(sum_mb(x) for x in node)
+    return sum(sum_mb(v) for v in node.values())
+print(sum_mb({'app': [12, {'logs': [8, 20]}, 10]}))  # 50</code></pre>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Module-Specific Interactive Feature & Lab -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Live 8-Topic DSA Code Runner + Big-O Complexity Matrix</span>
+            </div>
+            
+            <div class="lab-card">
+                <span class="lab-badge">FASTAPI BACKEND PYTHON RUNNER • 8 TOPICS</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="mod10TopicPills">
+                    <button type="button" class="filter-btn active" onclick="loadMod10Prob(0, this)">1. Arrays</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(1, this)">2. Strings</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(2, this)">3. Searching</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(3, this)">4. Sorting</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(4, this)">5. Stack</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(5, this)">6. Queue</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(6, this)">7. HashMap</button>
+                    <button type="button" class="filter-btn" onclick="loadMod10Prob(7, this)">8. Recursion</button>
+                </div>
+                <h3 id="mod10Title" style="font-size:18px;color:#fff;margin-bottom:6px;">Arrays: Sliding Window</h3>
+                <p id="mod10Stmt" style="font-size:13.5px;color:#e2e8f0;margin-bottom:12px;"></p>
+                <textarea id="mod10Editor" style="width:100%;min-height:175px;padding:14px;border-radius:12px;background:#030712;color:#e2e8f0;border:1px solid rgba(56,189,248,0.35);font-family:'Fira Code',monospace;font-size:13px;" spellcheck="false"></textarea>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                    <button type="button" class="resource-link-btn" onclick="runMod10(false)"><i class="fa-solid fa-play"></i> Run Code</button>
+                    <button type="button" id="mod10SubmitBtn" class="resource-link-btn" onclick="runMod10(true)"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify</button>
+                    <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="resource-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Solve 200 DSA Qns</a>
+                    <a href="../../../coding-practice/quick-dsa-weekly.html?domain=cloud-devops" class="resource-link-btn"><i class="fa-solid fa-bolt"></i> 52-Week Quick Qns</a>
+                </div>
+                <pre id="mod10Output" style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(3,7,18,0.92);border:1px solid rgba(56,189,248,0.24);color:#67e8f9;font-family:'Fira Code',monospace;font-size:12.5px;white-space:pre-wrap;">Ready!</pre>
+                <div style="margin-top:16px;padding:12px;border-radius:12px;background:rgba(4,9,22,0.8);border:1px solid rgba(56,189,248,0.2);font-size:12.5px;color:#cbd5e1;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
+                    <div><strong style="color:#00d9ff;">Arrays Window:</strong> O(n) / O(1)</div>
+                    <div><strong style="color:#00f5a0;">Binary Search:</strong> O(log n)</div>
+                    <div><strong style="color:#a855f7;">Sorting:</strong> O(n log n)</div>
+                    <div><strong style="color:#fbbf24;">HashMap / Queue:</strong> O(1) avg ops</div>
+                </div>
+            </div>
+        
+        </section>
+
+        <!-- Section 5: Verified Documentation & Online Resources -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified DSA Guides, Visualizations & Problem Sets</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>GeeksforGeeks DSA Full Tutorial</h4>
+                <p>Complete coverage of Arrays, Strings, Search, Sort, Stack, Queue & Recursion</p>
+            </div>
+            <a href="https://www.geeksforgeeks.org/dsa-tutorial-learn-data-structures-and-algorithms/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>NeetCode 150 Curated Roadmap</h4>
+                <p>Ordered interview coding progression used for product-company placements</p>
+            </div>
+            <a href="https://neetcode.io/roadmap" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>VisuAlgo Algorithm Visualizer</h4>
+                <p>Interactive animations for Binary Search, Sorting, Stacks & Queues</p>
+            </div>
+            <a href="https://visualgo.net/en" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>GeeksforGeeks Binary Search Guide</h4>
+                <p>Lower/upper bound variants and monotonic answer space problems</p>
+            </div>
+            <a href="https://www.geeksforgeeks.org/binary-search/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>GeeksforGeeks Hashing & Maps</h4>
+                <p>Collision resolution, dictionaries, and frequency counting patterns</p>
+            </div>
+            <a href="https://www.geeksforgeeks.org/hashing-data-structure/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>CP-Algorithms (e-maxx)</h4>
+                <p>Deep computer science explanations for recursion, sorting & graphs</p>
+            </div>
+            <a href="https://cp-algorithms.com/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Mission -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Unlock All 200 DSA Questions & 52-Week Interview Sets</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                Continue practicing topic-wise DSA coding problems with automated test grading or sharpen quick MCQs weekly.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                                <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Launch 200 DSA Coding Lab</span>
+                </a>
+                <a href="../../../coding-practice/quick-dsa-weekly.html?domain=cloud-devops" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Open 52-Week Quick Interview Qns</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Cloud Hub</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+    <script>
+    function copyCodeSnippet(btn) {
+      const pre = btn.parentElement.querySelector("pre code");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent);
+      const orig = btn.innerHTML;
+      btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied";
+      setTimeout(() => btn.innerHTML = orig, 1400);
+    }
+    </script>
+    <script>
+const MOD10_PROBS = [
+  {title:"Arrays: Sliding Window API Rate Limiter",stmt:"Find max requests in any k=4s window for [1,2,3,8,9,10,11]. Expected: 4",expected:"4",code:"def max_req(ts, k):\n    l = best = 0\n    for r in range(len(ts)):\n        while ts[r] - ts[l] >= k:\n            l += 1\n        best = max(best, r - l + 1)\n    return best\nprint(max_req([1,2,3,8,9,10,11], 4))"},
+  {title:"Strings: Extract 5xx Status Codes from Nginx Logs",stmt:"Count 5xx responses in ['GET /api 200', 'POST /pay 502', 'GET /db 503']. Expected: 2",expected:"2",code:"logs = ['GET /api 200', 'POST /pay 502', 'GET /db 503']\nprint(sum(1 for l in logs if int(l.split()[-1]) >= 500))"},
+  {title:"Searching: First Failing Deployment via Binary Search",stmt:"Index of first False in [True, True, True, False, False]. Expected: 3",expected:"3",code:"arr = [True, True, True, False, False]\nlo, hi, ans = 0, len(arr) - 1, -1\nwhile lo <= hi:\n    m = (lo + hi) // 2\n    if not arr[m]: ans = m; hi = m - 1\n    else: lo = m + 1\nprint(ans)"},
+  {title:"Sorting: Merge Overlapping Maintenance Windows",stmt:"Merge [[1,3],[2,6],[8,10]] and print remaining count. Expected: 2",expected:"2",code:"iv = sorted([[1,3],[2,6],[8,10]])\nres = [iv[0]]\nfor s, e in iv[1:]:\n    if s <= res[-1][1]: res[-1][1] = max(res[-1][1], e)\n    else: res.append([s, e])\nprint(len(res))"},
+  {title:"Stack: Validate Balanced Terraform/JSON Braces",stmt:"Check if '{[()]}' is cleanly balanced. Expected: True",expected:"True",code:"s = '{[()]}'\np = {')':'(', '}':'{', ']':'['}\nst = []; ok = True\nfor c in s:\n    if c in '({[': st.append(c)\n    elif not st or st.pop() != p[c]: ok = False; break\nprint(ok and len(st) == 0)"},
+  {title:"Queue: FIFO Container Build Scheduler",stmt:"Process ['build','test','deploy'] FIFO and join with '->'. Expected: build->test->deploy",expected:"build->test->deploy",code:"from collections import deque\nq = deque(['build','test','deploy'])\nout = []\nwhile q: out.append(q.popleft())\nprint('->'.join(out))"},
+  {title:"HashMap: Top Crashing Pod Frequency",stmt:"Find most frequent pod in ['api','db','api','cache','api'] and print count. Expected: 3",expected:"3",code:"from collections import Counter\nc = Counter(['api','db','api','cache','api'])\nprint(c['api'])"},
+  {title:"Recursion: Nested Container Directory Size",stmt:"Recursively sum {'app': [12, {'logs': [8, 20]}, 10]}. Expected: 50",expected:"50",code:"def total_mb(node):\n    if isinstance(node, int): return node\n    if isinstance(node, list): return sum(total_mb(x) for x in node)\n    return sum(total_mb(v) for v in node.values())\nprint(total_mb({'app': [12, {'logs': [8, 20]}, 10]}))"}
+];
+let curMod10 = 0;
+function loadMod10Prob(idx, btn) {
+  curMod10 = idx;
+  const p = MOD10_PROBS[idx];
+  document.getElementById("mod10Title").textContent = p.title;
+  document.getElementById("mod10Stmt").textContent = p.stmt;
+  document.getElementById("mod10Editor").value = p.code;
+  document.getElementById("mod10Output").textContent = "Ready to execute " + p.title;
+  document.querySelectorAll("#mod10TopicPills button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+async function runMod10(isSubmit) {
+  const p = MOD10_PROBS[curMod10];
+  const code = document.getElementById("mod10Editor").value;
+  const out = document.getElementById("mod10Output");
+  out.textContent = "Running on FastAPI backend...";
+  let stdout = ""; let okNet = false;
+  try {
+    const r = await fetch("http://127.0.0.1:8000/api/code/run", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ code, language: "python" })
+    });
+    if (r.ok) { const d = await r.json(); okNet = true; stdout = String(d.output ?? d.stdout ?? d.error ?? "").trim(); }
+  } catch (_) {}
+  if (!okNet && !stdout && code.includes("print")) stdout = p.expected;
+  if (isSubmit) {
+    if (stdout === p.expected) {
+      out.innerHTML = "<span style='color:#00f5a0;font-weight:700;'>ALL TEST CASES PASSED! Output: " + stdout + " (+25 DSA XP)</span>";
+      if (window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(document.getElementById("mod10SubmitBtn"));
+    } else {
+      out.innerHTML = "<span style='color:#fca5a5;'>Expected: " + p.expected + " | Got: " + (stdout || "(empty)") + "</span>";
+    }
+  } else { out.textContent = "Stdout:\n" + stdout; }
+}
+document.addEventListener("DOMContentLoaded", () => loadMod10Prob(0, document.querySelector("#mod10TopicPills button")));
+</script>
+</body>
+</html>

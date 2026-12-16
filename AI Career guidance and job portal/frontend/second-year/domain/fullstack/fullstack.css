@@ -1,0 +1,1336 @@
+/* ==========================================
+   GOOGLE / COURSERA STYLE DASHBOARD
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#071421;
+    display:flex;
+    color:#fff;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar{
+
+    width:280px;
+
+    height:100vh;
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border-right:1px solid rgba(255,255,255,.15);
+
+    padding:30px;
+
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.logo h2{
+
+    color:#00d4ff;
+
+    font-size:28px;
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+.sidebar ul li{
+
+    padding:18px;
+
+    margin:12px 0;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    font-size:17px;
+
+}
+
+.sidebar ul li:hover{
+
+    background:#00d4ff;
+
+    transform:translateX(8px);
+
+}
+
+.sidebar ul li.active{
+
+    background:#2563eb;
+
+}
+
+/* ==========================
+   MAIN CONTENT
+========================== */
+
+.main-content{
+
+    margin-left:300px;
+
+    padding:40px;
+
+    width:100%;
+
+}
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:40px;
+
+}
+
+.topbar h1{
+
+    font-size:40px;
+
+}
+
+.topbar button{
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:linear-gradient(135deg,#00d4ff,#2563eb);
+
+    color:#fff;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.topbar button:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 20px #00d4ff;
+
+}
+/* ==========================================
+   PROGRESS CARD
+========================================== */
+
+.progress-card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.progress-card h2{
+    margin-bottom:20px;
+    color:#fff;
+}
+
+.progress-bar{
+    width:100%;
+    height:22px;
+    background:#1e293b;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:12%;
+    height:100%;
+    background:linear-gradient(90deg,#00d4ff,#2563eb);
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    animation:progressAnimation 2s ease;
+}
+
+@keyframes progressAnimation{
+    from{
+        width:0%;
+    }
+    to{
+        width:12%;
+    }
+}
+
+/* ==========================================
+   DASHBOARD GRID
+========================================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+/* ==========================================
+   DASHBOARD CARD
+========================================== */
+
+.dashboard-card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;
+    padding:35px 25px;
+    text-align:center;
+    transition:.4s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.dashboard-card::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(0,212,255,.10);
+    border-radius:50%;
+    top:-70px;
+    right:-70px;
+    transition:.5s;
+}
+
+.dashboard-card:hover::before{
+    transform:scale(1.5);
+}
+
+.dashboard-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 35px #00d4ff;
+}
+
+.dashboard-card i{
+    font-size:55px;
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.dashboard-card h3{
+    color:#fff;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.dashboard-card p{
+    color:#dbeafe;
+    line-height:1.6;
+}
+/* ==========================================
+   FLOATING ANIMATION
+========================================== */
+
+.dashboard-card{
+    animation:floatCard 5s ease-in-out infinite;
+}
+
+.dashboard-card:nth-child(2){
+    animation-delay:.5s;
+}
+
+.dashboard-card:nth-child(3){
+    animation-delay:1s;
+}
+
+.dashboard-card:nth-child(4){
+    animation-delay:1.5s;
+}
+
+.dashboard-card:nth-child(5){
+    animation-delay:2s;
+}
+
+.dashboard-card:nth-child(6){
+    animation-delay:2.5s;
+}
+
+.dashboard-card:nth-child(7){
+    animation-delay:3s;
+}
+
+.dashboard-card:nth-child(8){
+    animation-delay:3.5s;
+}
+
+@keyframes floatCard{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#0b1d36;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#00d4ff;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#2563eb;
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.sidebar{
+
+width:90px;
+
+padding:20px 10px;
+
+}
+
+.logo h2{
+
+font-size:18px;
+
+}
+
+.sidebar ul li{
+
+font-size:0;
+
+text-align:center;
+
+padding:16px;
+
+}
+
+.sidebar ul li i{
+
+font-size:22px;
+
+}
+
+.main-content{
+
+margin-left:100px;
+
+padding:25px;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+gap:20px;
+
+align-items:flex-start;
+
+}
+
+.topbar h1{
+
+font-size:30px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.main-content{
+
+margin-left:0;
+
+padding:20px;
+
+}
+
+.sidebar{
+
+display:none;
+
+}
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.progress-card{
+
+padding:20px;
+
+}
+
+.dashboard-card{
+
+padding:25px;
+
+}
+
+.dashboard-card i{
+
+font-size:45px;
+
+}
+
+.dashboard-card h3{
+
+font-size:22px;
+
+}
+
+}
+/* ==========================================
+   AI CAREER DASHBOARD
+   DARK BLUE + PURPLE + GREEN THEME
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top left,#2563eb40,transparent 35%),
+    radial-gradient(circle at bottom right,#9333ea40,transparent 35%),
+    #050816;
+
+    color:white;
+    display:flex;
+}
+
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+
+.sidebar{
+
+    width:280px;
+    height:100vh;
+    position:fixed;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(37,99,235,.25),
+    rgba(147,51,234,.20),
+    rgba(16,185,129,.15)
+    );
+
+    backdrop-filter:blur(25px);
+
+    border-right:1px solid rgba(255,255,255,.15);
+
+    padding:30px;
+
+}
+
+
+.logo{
+
+    text-align:center;
+    margin-bottom:40px;
+
+}
+
+
+.logo h2{
+
+    font-size:28px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #38bdf8,
+    #a855f7,
+    #22c55e
+    );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+.sidebar ul{
+
+    list-style:none;
+
+}
+
+
+.sidebar ul li{
+
+    padding:17px;
+
+    margin:12px 0;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    font-size:17px;
+
+}
+
+
+.sidebar ul li i{
+
+    margin-right:12px;
+
+    color:#38bdf8;
+
+}
+
+
+
+.sidebar ul li:hover{
+
+    background:
+    linear-gradient(
+    90deg,
+    #2563eb,
+    #9333ea
+    );
+
+    transform:translateX(10px);
+
+    box-shadow:
+    0 0 20px #9333ea;
+
+}
+
+
+
+.sidebar ul li.active{
+
+    background:
+    linear-gradient(
+    90deg,
+    #2563eb,
+    #22c55e
+    );
+
+    box-shadow:
+    0 0 25px #2563eb;
+
+}
+
+
+
+/* ==========================
+MAIN CONTENT
+========================== */
+
+
+.main-content{
+
+    margin-left:300px;
+
+    padding:40px;
+
+    width:100%;
+
+}
+
+
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.topbar h1{
+
+    font-size:40px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #38bdf8,
+    #c084fc,
+    #4ade80
+    );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+
+.topbar button{
+
+
+    padding:15px 30px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:600;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #9333ea,
+    #22c55e
+    );
+
+
+    transition:.4s;
+
+}
+
+
+
+.topbar button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 30px #22c55e;
+
+}
+
+
+
+/* ==========================
+PROGRESS
+========================== */
+
+
+.progress-card{
+
+    background:
+    rgba(255,255,255,.08);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.15);
+
+
+    backdrop-filter:blur(20px);
+
+
+    border-radius:25px;
+
+
+    padding:30px;
+
+
+    margin-bottom:40px;
+
+
+}
+
+
+
+.progress-card h2{
+
+    color:#38bdf8;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.progress-bar{
+
+
+    height:22px;
+
+    background:#111827;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+
+
+.progress-fill{
+
+
+    width:12%;
+
+    height:100%;
+
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #38bdf8,
+    #a855f7,
+    #22c55e
+    );
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    border-radius:50px;
+
+}
+
+
+
+/* ==========================
+CARDS
+========================== */
+
+
+.dashboard-grid{
+
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(260px,1fr));
+
+
+gap:25px;
+
+
+}
+
+
+
+.dashboard-card{
+
+
+background:
+
+linear-gradient(
+
+145deg,
+
+rgba(37,99,235,.20),
+
+rgba(147,51,234,.15),
+
+rgba(34,197,94,.10)
+
+);
+
+
+border:
+
+1px solid rgba(255,255,255,.15);
+
+
+
+border-radius:25px;
+
+
+padding:35px 25px;
+
+
+text-align:center;
+
+
+cursor:pointer;
+
+
+transition:.5s;
+
+
+position:relative;
+
+
+overflow:hidden;
+
+
+}
+
+
+
+.dashboard-card:hover{
+
+
+transform:
+
+translateY(-12px)
+scale(1.03);
+
+
+box-shadow:
+
+
+0 0 35px #38bdf8,
+0 0 50px #a855f7;
+
+
+}
+
+
+
+.dashboard-card i{
+
+
+font-size:55px;
+
+
+margin-bottom:20px;
+
+
+background:
+
+linear-gradient(
+45deg,
+#38bdf8,
+#a855f7,
+#22c55e
+);
+
+
+-webkit-background-clip:text;
+
+
+color:transparent;
+
+
+}
+
+
+
+.dashboard-card h3{
+
+
+font-size:24px;
+
+margin-bottom:15px;
+
+
+}
+
+
+
+.dashboard-card p{
+
+
+color:#cbd5e1;
+
+line-height:1.6;
+
+
+}
+
+
+
+/* ==========================
+ANIMATION
+========================== */
+
+
+.dashboard-card{
+
+
+animation:
+floating 5s infinite ease-in-out;
+
+
+}
+
+
+
+@keyframes floating{
+
+
+0%{
+
+transform:translateY(0);
+
+}
+
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+
+100%{
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+/* ==========================
+SCROLLBAR
+========================== */
+
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+
+
+::-webkit-scrollbar-thumb{
+
+
+background:
+
+linear-gradient(
+#38bdf8,
+#a855f7,
+#22c55e
+);
+
+
+border-radius:20px;
+
+}
+
+
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+
+@media(max-width:992px){
+
+
+.sidebar{
+
+width:90px;
+
+}
+
+
+.sidebar ul li{
+
+font-size:0;
+
+}
+
+
+.main-content{
+
+margin-left:100px;
+
+}
+
+
+
+}
+
+
+
+@media(max-width:768px){
+
+
+.sidebar{
+
+display:none;
+
+}
+
+
+
+.main-content{
+
+margin-left:0;
+
+padding:20px;
+
+}
+
+
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.topbar h1{
+
+font-size:28px;
+
+}
+
+
+
+}
+.logo{
+    text-align:center;
+    margin-bottom:40px;
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px);
+}
+
+.logo h2{
+    font-size:30px;
+    font-weight:700;
+    color:#fff;
+    text-shadow:
+        0 0 8px #38bdf8,
+        0 0 15px #2563eb;
+        letter-spacing: 1px;;
+}
+.topbar h1{
+    font-size:44px;
+    font-weight:800;
+    color:#ffffff;
+    text-shadow:
+        0 0 10px #38bdf8,
+        0 0 20px #38bdf8,
+        0 0 35px #9333ea;
+}
+.topbar h1 i{
+    color:#38bdf8;
+    margin-right:12px;
+    text-shadow:
+        0 0 10px #38bdf8,
+        0 0 20px #2563eb;
+}
+/* =========================================================
+   SECTION TOPICS
+   CORE LEARNING / PRACTICE / PROJECTS etc.
+   ========================================================= */
+
+/* Main section heading */
+.section-title,
+.section-heading,
+.section-title h2,
+.section-heading h2 {
+
+    position: relative;
+    z-index: 20;
+
+    display: block;
+
+    margin-top: 45px;
+    margin-bottom: 22px;
+
+    font-size: 30px;
+    font-weight: 900;
+
+    color: #ffffff;
+
+    letter-spacing: .5px;
+
+    text-shadow:
+        0 0 8px #38bdf8,
+        0 0 18px #38bdf8,
+        0 0 30px #9333ea;
+
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/* Small icon beside heading */
+.section-title i,
+.section-heading i {
+
+    color: #38bdf8;
+
+    margin-right: 10px;
+
+    font-size: 28px;
+
+    text-shadow:
+        0 0 8px #38bdf8,
+        0 0 18px #2563eb;
+}
+
+
+/* Description below section heading */
+.section-title p,
+.section-heading p {
+
+    position: relative;
+    z-index: 20;
+
+    margin-top: -10px;
+    margin-bottom: 25px;
+
+    color: #dbeafe;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    opacity: 1;
+}
+
+
+/* Make sure cards never cover the heading */
+.section-title + .dashboard-grid,
+.section-heading + .dashboard-grid {
+
+    position: relative;
+    z-index: 5;
+}
+
+
+/* =========================================================
+   CORE LEARNING HEADING
+   ========================================================= */
+
+.core-learning-title {
+
+    position: relative;
+    z-index: 30;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    color: #ffffff;
+
+    margin-top: 40px;
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 10px #38bdf8,
+        0 0 20px #38bdf8,
+        0 0 35px #9333ea;
+
+    letter-spacing: .8px;
+}
+
+
+/* =========================================================
+   PRACTICE HEADING
+   ========================================================= */
+
+.practice-title {
+
+    position: relative;
+    z-index: 30;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    color: #ffffff;
+
+    margin-top: 55px;
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 10px #38bdf8,
+        0 0 20px #a855f7,
+        0 0 35px #22c55e;
+
+    letter-spacing: .8px;
+}
+
+
+/* Practice description */
+.practice-title + p {
+
+    position: relative;
+    z-index: 30;
+
+    color: #dbeafe;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    margin-top: -15px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   ALL SECTION HEADINGS - HIGHLIGHT EFFECT
+   ========================================================= */
+
+.main-content h2.section-title,
+.main-content h2.section-heading,
+.main-content h2.core-learning-title,
+.main-content h2.practice-title {
+
+    animation: sectionGlow 3s ease-in-out infinite alternate;
+}
+
+
+@keyframes sectionGlow {
+
+    from {
+
+        text-shadow:
+            0 0 8px #38bdf8,
+            0 0 15px #38bdf8,
+            0 0 25px #9333ea;
+
+    }
+
+    to {
+
+        text-shadow:
+            0 0 12px #38bdf8,
+            0 0 25px #a855f7,
+            0 0 40px #22c55e;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media(max-width:768px){
+
+    .section-title,
+    .section-heading,
+    .core-learning-title,
+    .practice-title {
+
+        font-size: 25px;
+
+        margin-top: 35px;
+        margin-bottom: 20px;
+
+    }
+
+}
+.dashboard-card{
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+}
+
+/* =========================================================
+   FULL STACK GLOWING BUTTONS (2, 3, 4 YR)
+   ========================================================= */
+@keyframes fsBtnGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.52), 0 0 26px rgba(139, 92, 246, 0.36); }
+    50% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.9), 0 0 40px rgba(236, 72, 153, 0.58); }
+}
+
+.topbar button,
+.fs-btn-glow {
+    animation: fsBtnGlow 2.4s ease-in-out infinite;
+}

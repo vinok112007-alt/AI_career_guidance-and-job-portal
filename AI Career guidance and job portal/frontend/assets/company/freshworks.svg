@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <!-- Freshworks Multi-color Ribbon F Mark -->
+  <g transform="translate(36, 10)">
+    <path d="M12 4 L28 4 C35 4 40 9 40 16 C40 23 35 28 28 28 L18 28 L18 48 L8 48 L8 14 C8 8 12 4 12 4 Z" fill="#FF7C43"/>
+    <circle cx="28" cy="16" r="6" fill="#00D4FF"/>
+    <rect x="18" y="25" width="18" height="7" rx="3.5" fill="#6C5CE7"/>
+  </g>
+  <!-- Freshworks Wordmark -->
+  <text x="60" y="94" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#111827" letter-spacing="-0.3">freshworks</text>
+</svg>

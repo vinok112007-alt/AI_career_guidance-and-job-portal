@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Resources | AI Career Guidance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="study-materials.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background">
+        <span>&lt;/&gt;</span>
+        <span>{ JS }</span>
+        <span>React</span>
+        <span>Node.js</span>
+        <span>MongoDB</span>
+        <span>API</span>
+        <span>Git</span>
+        <span>SQL</span>
+        <span>HTML</span>
+        <span>CSS</span>
+    </div>
+
+    <div id="particles"></div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>AI Career Guidance</h2>
+                <span>Full Stack Learning Hub</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="../../../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="weekly-planner.html">
+                <i class="fa-solid fa-calendar"></i>
+                Weekly Planner
+            </a>
+
+            <a href="fullstack-project.html">
+                <i class="fa-solid fa-code"></i>
+                Projects
+            </a>
+
+            <a href="fullstack-assignments.html">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Assignments
+            </a>
+
+            <button id="themeBtn" class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+
+    </header>
+
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <i class="fa-solid fa-book-open"></i>
+                2nd Year • Full Stack Domain
+            </div>
+
+            <h1>
+                Full Stack
+                <span>Learning Resources</span>
+            </h1>
+
+            <p>
+                Learn Full Stack Development through curated videos,
+                notes, PDFs, documentation, references and practical resources.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" onclick="scrollToResources()">
+                    <i class="fa-solid fa-rocket"></i>
+                    Explore Resources
+                </button>
+
+                <button class="secondary-btn" onclick="showBookmarked()">
+                    <i class="fa-solid fa-bookmark"></i>
+                    My Bookmarks
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-orbit">
+
+            <div class="orbit-center">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+
+            <div class="orbit-item item1">
+                <i class="fa-brands fa-html5"></i>
+            </div>
+
+            <div class="orbit-item item2">
+                <i class="fa-brands fa-css3-alt"></i>
+            </div>
+
+            <div class="orbit-item item3">
+                <i class="fa-brands fa-js"></i>
+            </div>
+
+            <div class="orbit-item item4">
+                <i class="fa-brands fa-react"></i>
+            </div>
+
+            <div class="orbit-item item5">
+                <i class="fa-brands fa-node-js"></i>
+            </div>
+
+            <div class="orbit-item item6">
+                <i class="fa-solid fa-database"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Stats -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-video"></i>
+            <strong id="videoCount">0</strong>
+            <span>Video Resources</span>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-file-pdf"></i>
+            <strong id="pdfCount">0</strong>
+            <span>PDF Resources</span>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-note-sticky"></i>
+            <strong id="notesCount">0</strong>
+            <span>Notes</span>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-link"></i>
+            <strong id="referenceCount">0</strong>
+            <span>References</span>
+        </div>
+
+    </section>
+
+
+    <!-- Main -->
+    <main id="resourcesSection">
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search HTML, CSS, JavaScript, React, Node.js..."
+                >
+
+                <button id="clearSearch">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Technology Filters -->
+        <section class="filters">
+
+            <button class="filter-btn active" data-tech="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-tech="HTML">
+                <i class="fa-brands fa-html5"></i>
+                HTML
+            </button>
+
+            <button class="filter-btn" data-tech="CSS">
+                <i class="fa-brands fa-css3-alt"></i>
+                CSS
+            </button>
+
+            <button class="filter-btn" data-tech="JavaScript">
+                <i class="fa-brands fa-js"></i>
+                JavaScript
+            </button>
+
+            <button class="filter-btn" data-tech="React">
+                <i class="fa-brands fa-react"></i>
+                React
+            </button>
+
+            <button class="filter-btn" data-tech="Node.js">
+                <i class="fa-brands fa-node-js"></i>
+                Node.js
+            </button>
+
+            <button class="filter-btn" data-tech="MongoDB">
+                <i class="fa-solid fa-database"></i>
+                MongoDB
+            </button>
+
+            <button class="filter-btn" data-tech="Git">
+                <i class="fa-brands fa-github"></i>
+                Git
+            </button>
+
+        </section>
+
+
+        <!-- Resource Type -->
+        <section class="type-tabs">
+
+            <button class="type-tab active" data-type="all">
+                <i class="fa-solid fa-layer-group"></i>
+                All Resources
+            </button>
+
+            <button class="type-tab" data-type="video">
+                <i class="fa-solid fa-play"></i>
+                Videos
+            </button>
+
+            <button class="type-tab" data-type="pdf">
+                <i class="fa-solid fa-file-pdf"></i>
+                PDFs
+            </button>
+
+            <button class="type-tab" data-type="notes">
+                <i class="fa-solid fa-note-sticky"></i>
+                Notes
+            </button>
+
+            <button class="type-tab" data-type="reference">
+                <i class="fa-solid fa-book"></i>
+                References
+            </button>
+
+        </section>
+
+
+        <!-- Progress -->
+        <section class="learning-progress">
+
+            <div class="progress-header">
+
+                <div>
+                    <span>My Learning Progress</span>
+                    <h3 id="progressText">0% Complete</h3>
+                </div>
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <p>
+                Open resources and mark them as completed to track your learning.
+            </p>
+
+        </section>
+
+
+        <!-- Resource Grid -->
+        <section class="resource-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="small-title">CURATED FOR YOU</span>
+                    <h2>Learning Resources</h2>
+                </div>
+
+                <span id="resultCount">
+                    0 resources
+                </span>
+
+            </div>
+
+            <div id="resourceGrid" class="resource-grid"></div>
+
+            <div id="emptyState" class="empty-state">
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <h3>No resources found</h3>
+
+                <p>
+                    Try another technology, resource type or search keyword.
+                </p>
+
+                <button onclick="resetFilters()">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Learning Roadmap -->
+        <section class="roadmap">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-title">YOUR JOURNEY</span>
+                    <h2>Full Stack Learning Roadmap</h2>
+                </div>
+            </div>
+
+            <div class="roadmap-line"></div>
+
+            <div class="roadmap-grid">
+
+                <div class="roadmap-card">
+                    <span>01</span>
+                    <i class="fa-brands fa-html5"></i>
+                    <h3>HTML + CSS</h3>
+                    <p>
+                        Build strong frontend fundamentals and responsive layouts.
+                    </p>
+                </div>
+
+                <div class="roadmap-card">
+                    <span>02</span>
+                    <i class="fa-brands fa-js"></i>
+                    <h3>JavaScript</h3>
+                    <p>
+                        Learn programming logic, DOM, events and APIs.
+                    </p>
+                </div>
+
+                <div class="roadmap-card">
+                    <span>03</span>
+                    <i class="fa-brands fa-react"></i>
+                    <h3>React</h3>
+                    <p>
+                        Build reusable components and modern interfaces.
+                    </p>
+                </div>
+
+                <div class="roadmap-card">
+                    <span>04</span>
+                    <i class="fa-brands fa-node-js"></i>
+                    <h3>Backend</h3>
+                    <p>
+                        Learn Node.js, Express, REST APIs and authentication.
+                    </p>
+                </div>
+
+                <div class="roadmap-card">
+                    <span>05</span>
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Database</h3>
+                    <p>
+                        Work with MongoDB, CRUD operations and data modelling.
+                    </p>
+                </div>
+
+                <div class="roadmap-card">
+                    <span>06</span>
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Deployment</h3>
+                    <p>
+                        Deploy your frontend, backend and database projects.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Resource Modal -->
+    <div id="resourceModal" class="modal">
+
+        <div class="modal-content">
+
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modalIcon" class="modal-icon"></div>
+
+            <span id="modalType" class="modal-type"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <div class="modal-meta">
+
+                <div>
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span id="modalTechnology"></span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>2nd Year</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-signal"></i>
+                    <span id="modalLevel"></span>
+                </div>
+
+            </div>
+
+            <div class="modal-body">
+
+                <h3>
+                    <i class="fa-solid fa-lightbulb"></i>
+                    What you will learn
+                </h3>
+
+                <ul id="modalTopics"></ul>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <a
+                    id="openResource"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="open-resource"
+                >
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Open Resource
+                </a>
+
+                <button id="completeBtn" class="complete-btn">
+                    <i class="fa-solid fa-check"></i>
+                    Mark Completed
+                </button>
+
+                <button id="bookmarkBtn" class="bookmark-btn">
+                    <i class="fa-regular fa-bookmark"></i>
+                    Bookmark
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Done!</span>
+    </div>
+
+
+    <footer>
+
+        <div>
+            <i class="fa-solid fa-graduation-cap"></i>
+            AI Career Guidance
+        </div>
+
+        <p>
+            Learn • Build • Practice • Deploy
+        </p>
+
+    </footer>
+
+
+    <script src="study-materials.js"></script>
+
+</body>
+</html>
+

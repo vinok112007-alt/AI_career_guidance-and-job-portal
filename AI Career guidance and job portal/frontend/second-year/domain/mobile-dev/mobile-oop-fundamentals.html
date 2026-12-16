@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile OOP Concepts | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="mobile-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mobile_oop_fundamentals">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">interface UserRepository</span>
+        <span style="top: 28%; right: 12%;">class AuthViewModel(private val repo: AuthRepo)</span>
+        <span style="top: 50%; left: 16%;">override fun render()</span>
+        <span style="top: 70%; right: 20%;">abstract class BaseActivity : AppCompatActivity()</span>
+        <span style="top: 88%; left: 30%;">Composition over Inheritance</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 03 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Mobile OOP Concepts</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-blue">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Object-Oriented Programming for Mobile Architecture</h1>
+                    <p>Apply foundational OOP and SOLID design principles to build modular, testable, and maintainable Android and Flutter applications.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Encapsulation</strong>
+                    <span>Protect mutable UI state inside ViewModels using private backing properties and public read-only state.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Polymorphic Interfaces</strong>
+                    <span>Decouple business logic from networking and local storage to allow seamless unit testing with mocks.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Composition in UI</strong>
+                    <span>Assemble flexible mobile UIs by composing small, single-responsibility widgets rather than deep inheritance trees.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Dependency Inversion</strong>
+                    <span>Depend upon abstractions rather than concrete classes for database drivers and API clients.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h2 class="section-title">OOP Principles in Real Mobile Apps</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Encapsulation with Backing Properties -->
+                <div class="topic-card">
+                    <h3>1. Encapsulation & State Protection</h3>
+                    <p>In mobile development, external components should never directly mutate ViewModel state. Use private mutable state with a public immutable flow or LiveData.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • ProfileViewModel.kt</div>
+                        <pre><code>class ProfileViewModel : ViewModel() {
+    // Private mutable state: Only modified internally
+    private val _uiState = MutableStateFlow&lt;ProfileUiState&gt;(ProfileUiState.Loading)
+    
+    // Public read-only exposure: Views can observe but cannot tamper
+    val uiState: StateFlow&lt;ProfileUiState&gt; = _uiState.asStateFlow()
+
+    fun updateBio(newBio: String) {
+        _uiState.value = ProfileUiState.Success(bio = newBio)
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Polymorphism with Repository Interfaces -->
+                <div class="topic-card">
+                    <h3>2. Interfaces & Polymorphic Repositories</h3>
+                    <p>Decouple network data sources from your business logic by coding against interfaces. This allows effortless swapping of production API clients with mock test clients.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • UserRepository.kt</div>
+                        <pre><code>interface UserRepository {
+    suspend fun getUser(id: String): User
+}
+
+// Production Implementation: Talks to Retrofit API
+class NetworkUserRepository(private val api: ApiService) : UserRepository {
+    override suspend fun getUser(id: String) = api.fetchUser(id)
+}
+
+// Testing Implementation: Returns instant fake data
+class FakeUserRepository : UserRepository {
+    override suspend fun getUser(id: String) = User(id, "Test User")
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Composition over Inheritance -->
+                <div class="topic-card">
+                    <h3>3. Favoring Composition over Inheritance</h3>
+                    <p>Both Android Jetpack Compose and Flutter strongly advocate for composition. Assemble buttons, cards, and screens by nesting lightweight components.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Flutter • CompositionDemo.dart</div>
+                        <pre><code>// Composing multiple components together
+class PrimaryActionButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const PrimaryActionButton({required this.label, required this.onTap, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(24)),
+      child: ElevatedButton(
+        onPressed: onTap,
+        child: Text(label),
+      ),
+    );
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Single Responsibility Principle (SRP) -->
+                <div class="topic-card">
+                    <h3>4. Single Responsibility in Mobile Architecture</h3>
+                    <p>Activities and Views handle only UI presentation. ViewModels manage UI logic and state. Repositories handle data fetching and caching.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Clean Mobile Architecture Layers</div>
+                        <pre><code>[UI Layer: Activity / Compose Screen / Flutter Widget]
+                     ↓ (Observes UI State)
+[Presentation Layer: ViewModel / StateNotifier / Bloc]
+                     ↓ (Executes Use Cases)
+[Domain Layer: UseCase / Business Rules]
+                     ↓ (Calls Repository Interface)
+[Data Layer: Repository -> Remote API & Local SQLite DB]</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Encapsulate ViewModel State with Backing Properties</h4>
+                            <p>Expose <code>StateFlow</code> or <code>LiveData</code> as read-only to avoid unintended side effects from UI layers.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Design Pluggable Repository Interfaces</h4>
+                            <p>Separate concrete network/database implementations from domain business rules.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand Why UI Toolkits Favor Composition</h4>
+                            <p>Avoid rigid, deeply nested inheritance hierarchies when structuring views and reusable widgets.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Apply Dependency Injection (Hilt / Koin / GetIt)</h4>
+                            <p>Inject repositories into ViewModels cleanly through constructor parameters.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What design principle is violated when an Android Activity directly makes an HTTP request and parses raw JSON?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Open/Closed Principle</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="The Single Responsibility Principle (SRP) states an entity should only have one reason to change. Activities should only manage UI rendering and user lifecycle events.">Single Responsibility Principle (SRP)</div>
+                        <div class="quiz-opt" data-correct="false">Liskov Substitution Principle</div>
+                        <div class="quiz-opt" data-correct="false">Interface Segregation</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In Kotlin/Android, why is private `_uiState` backed by public `uiState` an example of encapsulation?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">It speeds up JVM garbage collection</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="It hides internal state mutation logic from external UI consumers, ensuring state transitions happen strictly through controlled ViewModel functions.">It restricts state mutation to the ViewModel while granting read-only access to views</div>
+                        <div class="quiz-opt" data-correct="false">It creates a database index automatically</div>
+                        <div class="quiz-opt" data-correct="false">It prevents Android from killing the process</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top OOP Mobile Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is Dependency Injection and why is it critical in mobile apps?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Dependency Injection (DI) is a pattern where an object receives its dependencies from an external assembler rather than instantiating them itself. In mobile apps (using tools like Hilt or Koin), DI simplifies replacing production API clients with mock repositories for automated unit testing and maintains loose coupling.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: Explain Abstract Class vs Interface in Kotlin and Dart.</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        An abstract class can hold mutable state, constructors, and default implementations, but a class can only inherit from one abstract class. Interfaces define contracts that multiple unrelated classes can implement. In modern Kotlin, interfaces can also provide default method implementations.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: What does "Composition over Inheritance" mean in modern UI development?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Inheritance locks classes into rigid parent-child hierarchies that become brittle as requirements evolve. Composition allows combining small, focused widgets (e.g. wrapping a <code>Text</code> inside a <code>Padding</code> inside a <code>Card</code>) to create complex interfaces with maximum flexibility and reusability.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://developer.android.com/topic/architecture" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Guide to App Architecture</h4>
+                        <span>Official Google Android architecture recommendations</span>
+                    </div>
+                </a>
+
+                <a href="https://docs.flutter.dev/app-architecture" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter App Architecture</h4>
+                        <span>Layered architecture & state separation in Flutter</span>
+                    </div>
+                </a>
+
+                <a href="mobile-coding-practice.html?category=mobile-dsa" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>25 OOP & Mobile DSA Problems</h4>
+                        <span>Practice in 100 Coding Practice Lab</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="dart-flutter-fundamentals.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Dart & Flutter</span>
+            </a>
+            <a href="android-studio-fundamentals.html" class="btn-nav-next">
+                <span>Next Module: Android Studio</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="mobile-module.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

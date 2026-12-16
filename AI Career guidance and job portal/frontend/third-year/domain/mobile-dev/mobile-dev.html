@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mobile App Development Learning Hub - Learn Kotlin, Java, Flutter, Dart, Android Studio, SQLite and build real mobile apps.">
+    <link rel="icon" href="data:,">
+    <title>Mobile App Development Learning Hub | 3rd Year Portal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../../../second-year/domain/mobile-dev/mobile-dev.css">
+    <link rel="stylesheet" href="../../../css/mobile-dev-advanced.css?v=20261214">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Background glowing ambient lights -->
+    <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+    <div class="ambient-glow glow-top-right" aria-hidden="true"></div>
+    <div class="ambient-glow glow-center" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+    ====================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="mobile-dev.html" class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span class="icon-code-tag">{ }</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Mobile App Development</span>
+                    <span class="brand-subtitle">Learning Hub</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#core-concepts" class="nav-link">Core Concepts</a>
+                <a href="#coding-practice" class="nav-link">Coding Practice</a>
+                <a href="#career-guidance" class="nav-link">Career Guidance</a>
+                <a href="#learning-roadmap" class="nav-link">Roadmap</a>
+                <a href="#mobAdvProjectsSection" class="nav-link">Projects</a>
+                <a href="#mobInternshipsSection" class="nav-link">Internships</a>
+                <a href="#learning-resources" class="nav-link">Resources</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="../../profile.html?from=mobile-dev" class="back-home-link" title="Open & Edit Student Profile">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="../../domain-dashboard.html" class="back-home-link" title="Back to Domain Dashboard">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#core-concepts" class="btn-start-learning">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>Start Learning</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+
+        <!-- =====================================================
+             HERO SECTION
+        ====================================================== -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <!-- Hero Left Content -->
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-pulse"></span>
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>3rd Year Student?</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Mobile App <span class="gradient-text">Development</span>
+                        <span class="title-sub">Your Journey Starts Here!</span>
+                    </h1>
+
+                    <div class="hero-tagline">
+                        <span class="tag-item">Learn</span>
+                        <span class="tag-dot">•</span>
+                        <span class="tag-item">Practice</span>
+                        <span class="tag-dot">•</span>
+                        <span class="tag-item">Build</span>
+                        <span class="tag-dot">•</span>
+                        <span class="tag-item">Grow</span>
+                    </div>
+
+                    <p class="hero-desc">
+                        Build real apps, strengthen your coding skills, explore career opportunities and become a future-ready mobile app developer.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#core-concepts" class="btn-primary">
+                            <span>Explore Learning Path</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button class="btn-secondary" id="watchIntroBtn">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>Watch Intro</span>
+                        </button>
+                    </div>
+
+                    <!-- Live Progress Stats Card -->
+                    <div class="hero-stats-card">
+                        <div class="stat-item">
+                            <div class="stat-number" id="statsProblemsCount">100</div>
+                            <div class="stat-label">Coding Questions</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Core Modules</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">18</div>
+                            <div class="stat-label">Interview Tech Companies</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="solvedBadge">0%</div>
+                            <div class="stat-label">Your Mastery</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: 3D Animated Smartphone Mockup -->
+                <div class="hero-visual">
+                    <div class="phone-wrapper">
+                        <!-- Floating Neon Badges -->
+                        <div class="floating-badge badge-gear" aria-hidden="true">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+                        <div class="floating-badge badge-code" aria-hidden="true">
+                            <span>&lt;/&gt;</span>
+                        </div>
+                        <div class="floating-badge badge-brackets" aria-hidden="true">
+                            <span>{ }</span>
+                        </div>
+                        <div class="floating-badge badge-kotlin" aria-hidden="true">
+                            <i class="fa-brands fa-android"></i>
+                        </div>
+
+                        <!-- Handwritten Neon Message -->
+                        <div class="handwritten-note">
+                            <span>Small</span>
+                            <span>Steps...</span>
+                            <span>Big</span>
+                            <span>Apps...</span>
+                            <svg class="handwritten-arrow" width="40" height="50" viewBox="0 0 40 50" fill="none">
+                                <path d="M5 5 C 20 20, 25 35, 15 45" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <path d="M10 40 L 15 46 L 22 41" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- 3D Animated Mobile Hero Artwork -->
+                        <div class="hero-phone-img-stage">
+                            <img src="../../../assets/domains/mobile-hero-phone.png" alt="3D Mobile App Development Stack — Android, Flutter, Firebase, Kotlin &amp; Cloud" class="hero-phone-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             QUICK HUB SHORTCUTS (Coding Lab & Interview Banner)
+        ====================================================== -->
+        <section class="quick-banner-section">
+            <div class="quick-banner">
+                <div class="banner-icon">
+                    <i class="fa-solid fa-code-merge"></i>
+                </div>
+                <div class="banner-info">
+                    <span class="banner-tag">EXCLUSIVE PRACTICE SUITE</span>
+                    <h3>100 Mobile Development Coding Practice Lab</h3>
+                    <p>Solve authentic Kotlin, Java, Dart, Mobile DSA, SQLite and Android Architecture questions with in-browser runner.</p>
+                </div>
+                <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?year=3" class="btn-banner-action">
+                    <span>Open 100 Questions Lab</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TWO COLUMN SECTION 1: CORE CONCEPTS & CODING PRACTICE
+        ====================================================== -->
+        <!-- 12 SPECIALIZED MOBILE MODULES, PROJECTS, INTERNSHIPS & PREP -->
+        
+        <!-- =====================================================
+             12 SPECIALIZED CORE CONCEPTS MODULES (01-12)
+        ====================================================== -->
+        <section class="mob-adv-section" id="core-concepts">
+            <div class="mob-sec-head">
+                <div class="mob-sec-left">
+                    <div class="mob-sec-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div>
+                        <h2>12 Industry Mobile Development Learning Modules</h2>
+                        <p class="mob-sec-sub">Click any module card to launch its dedicated interactive webpage with concepts, practical builds, self-check quiz, interview Q&amp;As &amp; verified online resources</p>
+                    </div>
+                </div>
+                <span class="mob-count-pill">12 Full Modules</span>
+            </div>
+            <div class="mob-12mods-grid" id="mob12ModulesGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             REAL-TIME MOBILE APP PROJECTS (10 PROJECTS)
+        ====================================================== -->
+        <section class="mob-adv-section" id="mobAdvProjectsSection">
+            <div class="mob-sec-head">
+                <div class="mob-sec-left">
+                    <div class="mob-sec-icon" style="color:#f59e0b;border-color:rgba(245,158,11,0.36);background:rgba(245,158,11,0.14);"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div>
+                        <h2>Real-Time Mobile App Projects</h2>
+                        <p class="mob-sec-sub">Production mobile blueprints covering BookMyShow Kotlin + Firebase, Flutter BLoC Shop + Razorpay, Offline Notes Sync, Biometric Vault &amp; AI TFLite Scanner</p>
+                    </div>
+                </div>
+                <span class="mob-count-pill">10 Quality Projects</span>
+            </div>
+
+            <div class="mob-filter-row" id="mobProjFilters">
+                <button type="button" class="mob-filter-btn active" data-cat="all">All Projects (10)</button>
+                <button type="button" class="mob-filter-btn" data-cat="flutter">Flutter &amp; UI (3)</button>
+                <button type="button" class="mob-filter-btn" data-cat="android">Android Kotlin (2)</button>
+                <button type="button" class="mob-filter-btn" data-cat="offline">Offline &amp; CI/CD (2)</button>
+                <button type="button" class="mob-filter-btn" data-cat="ai_sec">AI / Security / Maps (3)</button>
+            </div>
+
+            <div class="mob-grid" id="mobAdvProjectsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             MOBILE APP DEVELOPMENT INTERNSHIPS (8 + APPLY LINKS)
+        ====================================================== -->
+        <section class="mob-adv-section" id="mobInternshipsSection">
+            <div class="mob-sec-head">
+                <div class="mob-sec-left">
+                    <div class="mob-sec-icon" style="color:#10b981;border-color:rgba(16,185,129,0.36);background:rgba(16,185,129,0.14);"><i class="fa-solid fa-briefcase"></i></div>
+                    <div>
+                        <h2>Mobile App Development Internships &amp; Industry Tracks</h2>
+                        <p class="mob-sec-sub">Apply directly on official internship portals, study targeted readiness playbooks &amp; track your applications</p>
+                    </div>
+                </div>
+                <span class="mob-count-pill">8 Live Internship Tracks</span>
+            </div>
+
+            <div class="mob-filter-row" id="mobInternFilters">
+                <button type="button" class="mob-filter-btn active" data-cat="all">All Tracks (8)</button>
+                <button type="button" class="mob-filter-btn" data-cat="flutter">Flutter</button>
+                <button type="button" class="mob-filter-btn" data-cat="android">Android Kotlin</button>
+                <button type="button" class="mob-filter-btn" data-cat="uiux">UI/UX &amp; Frontend</button>
+                <button type="button" class="mob-filter-btn" data-cat="full">Full Mobile &amp; SDK</button>
+            </div>
+
+            <div class="mob-grid" id="mobInternshipsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             DSA PRACTICE, FLUTTER/ANDROID INTERVIEW & PORTFOLIO HUB
+        ====================================================== -->
+        <section class="mob-adv-section" id="mobDsaSection">
+            <div class="mob-sec-head">
+                <div class="mob-sec-left">
+                    <div class="mob-sec-icon" style="color:#a855f7;border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.16);"><i class="fa-solid fa-code-branch"></i></div>
+                    <div>
+                        <h2>DSA Practice, Flutter/Android Interview, GitHub &amp; Resume Mastery</h2>
+                        <p class="mob-sec-sub">Arrays/Strings/Sorting/Searching/Trees DSA + Flutter Widgets/State/Lifecycle + Android Activities/Fragments/Intents + 3–4 GitHub Projects + Demo APK + Resume + Mock Architecture Defense</p>
+                    </div>
+                </div>
+                <span class="mob-count-pill">8 Readiness Pillars</span>
+            </div>
+
+            <div class="mob-pillars-grid" id="mobPillarsGrid"></div>
+
+            <!-- Inline Mobile DSA Coding Sandbox -->
+            <div class="mob-runner-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h3 style="font-size:18px;color:#fff;margin:0 0 3px;">
+                            <i class="fa-solid fa-terminal" style="color:#38bdf8;margin-right:6px;"></i> Live Mobile DSA Coding Practice Runner (Arrays, Strings, Sorting, Searching, Trees)
+                        </h3>
+                        <p style="font-size:12.5px;color:#94a3b8;margin:0;">Run Python DSA solutions on the FastAPI judge and click <strong>Submit &amp; Verify</strong> for a celebratory paper burst!</p>
+                    </div>
+                    <span class="mob-chip emerald"><i class="fa-solid fa-bolt"></i> Confetti Burst on Submit</span>
+                </div>
+                <div class="mob-runner-grid">
+                    <div id="mobRunnerProbList"></div>
+                    <div>
+                        <h4 id="mobRunnerTitle" style="font-size:16px;color:#fff;margin:0 0 4px;">Loading...</h4>
+                        <p id="mobRunnerStmt" style="font-size:12.5px;color:#cbd5e1;margin:0 0 10px;"></p>
+                        <textarea id="mobRunnerEditor" class="mob-code-editor" spellcheck="false"></textarea>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+                            <button type="button" id="mobRunnerRunBtn" class="btn-secondary" style="padding:9px 16px;border-radius:10px;font-weight:700;cursor:pointer;"><i class="fa-solid fa-play"></i> Run Code</button>
+                            <button type="button" id="mobRunnerSubmitBtn" class="btn-primary" style="padding:9px 18px;border-radius:10px;font-weight:700;cursor:pointer;"><i class="fa-solid fa-check-double"></i> Submit &amp; Verify</button>
+                        </div>
+                        <pre id="mobRunnerOutput" class="mob-code-output">Ready!</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Launchers to 200 DSA + 52W Quick Interview + 100 Mobile Coding -->
+            <div class="mob-grid" style="margin-top:20px;" id="mobDsaLaunchContainer"></div>
+        </section>
+        
+
+        <section class="dual-grid-section">
+            <div class="dual-grid-container">
+
+                <!-- LEFT: CORE CONCEPTS (6 MODULES) -->
+                <div class="hub-card-panel" id="foundation-basics">
+                    <div class="panel-header">
+                        <div class="panel-icon-circle violet-gradient">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h2 class="panel-title">Core Concepts</h2>
+                            <p class="panel-subtitle">Build the foundation. Understand the basics.</p>
+                        </div>
+                    </div>
+
+                    <div class="core-concepts-grid">
+                        <!-- 1. Java & Kotlin -->
+                        <a href="../../../second-year/domain/mobile-dev/java-kotlin-fundamentals.html" class="concept-card card-green">
+                            <div class="concept-icon green-icon">
+                                <i class="fa-brands fa-android"></i>
+                            </div>
+                            <h3 class="concept-title">Java & Kotlin</h3>
+                            <ul class="concept-list">
+                                <li>• Syntax & Basics</li>
+                                <li>• OOP Concepts</li>
+                                <li>• Android Development</li>
+                            </ul>
+                            <div class="concept-footer">
+                                <span>Open Module</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 2. Dart & Flutter -->
+                        <a href="../../../second-year/domain/mobile-dev/dart-flutter-fundamentals.html" class="concept-card card-cyan">
+                            <div class="concept-icon cyan-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="#38bdf8">
+                                    <path d="M14.314 0L2.3 12 6 15.7 21.686 0h-7.372zM14.314 11.029L8.343 17 12 20.657l6-6-3.686-3.628zM14.314 24h7.372l-5.686-5.686-3.686 3.657 2 2.029z"/>
+                                </svg>
+                            </div>
+                            <h3 class="concept-title">Dart & Flutter</h3>
+                            <ul class="concept-list">
+                                <li>• Dart Basics</li>
+                                <li>• Widgets & UI</li>
+                                <li>• State Management</li>
+                            </ul>
+                            <div class="concept-footer">
+                                <span>Open Module</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 3. OOP (Object Oriented Programming) -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-oop-fundamentals.html" class="concept-card card-blue">
+                            <div class="concept-icon blue-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="concept-title">OOP (Object Oriented Programming)</h3>
+                            <ul class="concept-list">
+                                <li>• Classes & Objects</li>
+                                <li>• Inheritance</li>
+                                <li>• Polymorphism</li>
+                            </ul>
+                            <div class="concept-footer">
+                                <span>Open Module</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 4. Android Studio -->
+                        <a href="../../../second-year/domain/mobile-dev/android-studio-fundamentals.html" class="concept-card card-emerald">
+                            <div class="concept-icon emerald-icon">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <h3 class="concept-title">Android Studio</h3>
+                            <ul class="concept-list">
+                                <li>• Project Setup</li>
+                                <li>• UI Design</li>
+                                <li>• Debugging & Testing</li>
+                            </ul>
+                            <div class="concept-footer">
+                                <span>Open Module</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 5. Database -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-database-fundamentals.html" class="concept-card card-indigo">
+                            <div class="concept-icon indigo-icon">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h3 class="concept-title">Database</h3>
+                            <ul class="concept-list">
+                                <li>• SQLite (Android)</li>
+                                <li>• Firebase</li>
+                                <li>• CRUD Operations</li>
+                            </ul>
+                            <div class="concept-footer">
+                                <span>Open Module</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 6. APIs & Networking -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-api-networking.html" class="concept-card card-sky">
+                            <div class="concept-icon sky-icon">
+                                <div class="api-symbol">API</div>
+                            </div>
+                            <h3 class="concept-title">APIs & Networking</h3>
+                            <ul class="concept-list">
+                                <li>• REST APIs</li>
+                                <li>• JSON</li>
+                                <li>• HTTP Requests</li>
+                            </ul>
+                            <div class="concept-footer">
+                                <span>Open Module</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: CODING PRACTICE (5 CATEGORIES + 100 Qs LINK) -->
+                <div class="hub-card-panel" id="coding-practice">
+                    <div class="panel-header">
+                        <div class="panel-icon-circle blue-gradient">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h2 class="panel-title">Coding Practice</h2>
+                            <p class="panel-subtitle">Practice regularly. Build confidence.</p>
+                        </div>
+                    </div>
+
+                    <div class="coding-practice-list">
+                        <!-- 1. Programming Basics -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?category=kotlin-java" class="practice-item-row">
+                            <div class="badge-number badge-purple">1</div>
+                            <div class="practice-info">
+                                <h4>Programming Basics</h4>
+                                <p>Variables, Data Types, Loops, Functions, Arrays, Strings</p>
+                            </div>
+                            <div class="practice-arrow">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 2. DSA -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?category=mobile-dsa" class="practice-item-row">
+                            <div class="badge-number badge-violet">2</div>
+                            <div class="practice-info">
+                                <h4>DSA (Data Structures & Algorithms)</h4>
+                                <p>Arrays, Linked List, Stack, Queue, Tree, Sorting, Searching</p>
+                            </div>
+                            <div class="practice-arrow">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 3. Mini Apps & Projects -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?category=dart-flutter" class="practice-item-row">
+                            <div class="badge-number badge-magenta">3</div>
+                            <div class="practice-info">
+                                <h4>Mini Apps & Projects</h4>
+                                <p>Calculator, To-Do App, Weather App, Notes App, etc.</p>
+                            </div>
+                            <div class="practice-arrow">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 4. Git & GitHub -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?category=android-room" class="practice-item-row">
+                            <div class="badge-number badge-blue">4</div>
+                            <div class="practice-info">
+                                <h4>Git & GitHub</h4>
+                                <p>Version Control, Repositories, Collaboration</p>
+                            </div>
+                            <div class="practice-arrow">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+
+                        <!-- 5. LeetCode / HackerRank -->
+                        <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?filter=all" class="practice-item-row">
+                            <div class="badge-number badge-dark-blue">5</div>
+                            <div class="practice-info">
+                                <h4>LeetCode / HackerRank</h4>
+                                <p>Solve problems, improve logic, prepare for interviews</p>
+                            </div>
+                            <div class="practice-arrow">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Direct Launch CTA Card -->
+                    <div class="practice-cta-card">
+                        <div class="cta-left">
+                            <div class="cta-pulse-badge">100 PROBLEMS</div>
+                            <h4>Mobile Practice Lab</h4>
+                            <p>Interactive compiler, hints, test cases & progress tracking</p>
+                        </div>
+                        <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?year=3" class="btn-cta-launch">
+                            <span>Open Practice Lab</span>
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TWO COLUMN SECTION 2: CAREER GUIDANCE & ROADMAP
+        ====================================================== -->
+        <section class="dual-grid-section">
+            <div class="dual-grid-container">
+
+                <!-- LEFT: CAREER GUIDANCE -->
+                <div class="hub-card-panel" id="career-guidance">
+                    <div class="panel-header">
+                        <div class="panel-icon-circle emerald-gradient">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h2 class="panel-title">Career Guidance</h2>
+                            <p class="panel-subtitle">Plan your career. Build your future.</p>
+                        </div>
+                    </div>
+
+                    <div class="career-guidance-grid">
+                        <!-- 1. Career Paths -->
+                        <div class="career-card">
+                            <div class="career-icon icon-cyan">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <div class="career-details">
+                                <h3>Career Paths</h3>
+                                <ul>
+                                    <li>• Android Developer</li>
+                                    <li>• Flutter Developer</li>
+                                    <li>• Mobile App Engineer</li>
+                                    <li>• Full Stack Developer</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 2. Internship Preparation -->
+                        <div class="career-card">
+                            <div class="career-icon icon-amber">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="career-details">
+                                <h3>Internship Preparation</h3>
+                                <ul>
+                                    <li>• Resume Building</li>
+                                    <li>• Portfolio</li>
+                                    <li>• Interview Tips</li>
+                                    <li>• Aptitude & Communication</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 3. Skills to Focus -->
+                        <div class="career-card">
+                            <div class="career-icon icon-sky">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <div class="career-details">
+                                <h3>Skills to Focus</h3>
+                                <ul>
+                                    <li>• Problem Solving</li>
+                                    <li>• UI/UX Basics</li>
+                                    <li>• Team Collaboration</li>
+                                    <li>• Version Control (Git)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 4. Portfolio Development -->
+                        <div class="career-card">
+                            <div class="career-icon icon-gold">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="career-details">
+                                <h3>Portfolio Development</h3>
+                                <ul>
+                                    <li>• Build Real Projects</li>
+                                    <li>• Host on GitHub</li>
+                                    <li>• Create a Resume</li>
+                                    <li>• Add to LinkedIn</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Prep Labs Launchers -->
+                    <div class="career-labs-row">
+                        <a href="../../../second-year/domain/mobile-dev/mobile-technical-interview.html?year=3" class="lab-pill-btn lab-tech" title="Technical Interview Practice">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <div>
+                                <strong>Technical Interview</strong>
+                                <span>720 Qs • 18 Companies</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a href="../../../second-year/domain/mobile-dev/mobile-hr-interview.html?year=3" class="lab-pill-btn lab-hr" title="HR Interview Practice">
+                            <i class="fa-solid fa-comments"></i>
+                            <div>
+                                <strong>HR Interview</strong>
+                                <span>Behavioral & STAR</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a href="../../../second-year/domain/fullstack/aptitude-practice.html" class="lab-pill-btn lab-apt" title="Aptitude Practice">
+                            <i class="fa-solid fa-brain"></i>
+                            <div>
+                                <strong>Aptitude Practice</strong>
+                                <span>Quant • Logical • Verbal</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a href="../../../roadmaps/resume-builder.html" class="lab-pill-btn lab-resume" title="ATS Resume Builder">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <div>
+                                <strong>Resume Builder</strong>
+                                <span>ATS-Friendly Mobile CV</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: LEARNING ROADMAP -->
+                <div class="hub-card-panel" id="learning-roadmap">
+                    <div class="panel-header">
+                        <div class="panel-icon-circle purple-gradient">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h2 class="panel-title">Learning Roadmap</h2>
+                            <p class="panel-subtitle">Follow this industry path as a 3rd Year student.</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-timeline">
+                        <!-- Step 1: Semester 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-step-badge step-purple">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h4>Semester 1</h4>
+                                        <span class="timeline-subtag">(Build Basics)</span>
+                                    </div>
+                                    <span class="duration-badge badge-dur-purple">1-2 Months</span>
+                                </div>
+                                <ul class="timeline-list">
+                                    <li>• C / Java Basics</li>
+                                    <li>• OOP Concepts</li>
+                                    <li>• Data Structures (Basics)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Semester 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-step-badge step-cyan">
+                                <i class="fa-solid fa-mobile"></i>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h4>Semester 2</h4>
+                                        <span class="timeline-subtag">(Learn Mobile Dev)</span>
+                                    </div>
+                                    <span class="duration-badge badge-dur-cyan">2-3 Months</span>
+                                </div>
+                                <ul class="timeline-list">
+                                    <li>• Android Development (Basics)</li>
+                                    <li>• UI/UX Design</li>
+                                    <li>• Database (SQLite / Firebase)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Summer / Break -->
+                        <div class="timeline-item">
+                            <div class="timeline-step-badge step-emerald">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h4>Summer / Break</h4>
+                                        <span class="timeline-subtag">(Build Projects)</span>
+                                    </div>
+                                    <span class="duration-badge badge-dur-emerald">1-2 Months</span>
+                                </div>
+                                <ul class="timeline-list">
+                                    <li>• Mini Projects</li>
+                                    <li>• Git & GitHub</li>
+                                    <li>• Learn Flutter (Basics)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: End of 2nd Year -->
+                        <div class="timeline-item">
+                            <div class="timeline-step-badge step-orange">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h4>End of 2nd Year</h4>
+                                        <span class="timeline-subtag">(Be Job Ready)</span>
+                                    </div>
+                                    <span class="duration-badge badge-dur-orange">3-6 Months</span>
+                                </div>
+                                <ul class="timeline-list">
+                                    <li>• Advanced Topics (Coroutines & Compose)</li>
+                                    <li>• More Real-World Projects</li>
+                                    <li>• Internship / Placement Prep</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3: LEARNING RESOURCES (FULL WIDTH)
+        ====================================================== -->
+        <section class="resources-section" id="learning-resources">
+            <div class="hub-card-panel">
+                <div class="panel-header">
+                    <div class="panel-icon-circle blue-gradient">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h2 class="panel-title">Learning Resources</h2>
+                        <p class="panel-subtitle">Best resources to learn and grow.</p>
+                    </div>
+                </div>
+
+                <div class="resources-grid">
+                    <!-- 1. Official Docs -->
+                    <div class="resource-card">
+                        <div class="resource-top">
+                            <div class="resource-icon icon-cyan">
+                                <i class="fa-solid fa-link"></i>
+                            </div>
+                            <h3>Official Docs</h3>
+                        </div>
+                        <ul class="resource-links">
+                            <li><a href="https://developer.android.com/" target="_blank" rel="noopener">• Android Developers</a></li>
+                            <li><a href="https://docs.flutter.dev/" target="_blank" rel="noopener">• Flutter Docs</a></li>
+                            <li><a href="https://dart.dev/guides" target="_blank" rel="noopener">• Dart Language</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. YouTube Channels -->
+                    <div class="resource-card">
+                        <div class="resource-top">
+                            <div class="resource-icon icon-red">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <h3>YouTube Channels</h3>
+                        </div>
+                        <ul class="resource-links">
+                            <li><a href="https://www.youtube.com/@CodeWithHarry" target="_blank" rel="noopener">• CodeWithHarry</a></li>
+                            <li><a href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener">• FreeCodeCamp</a></li>
+                            <li><a href="https://www.youtube.com/@NetNinja" target="_blank" rel="noopener">• The Net Ninja</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. Coding Platforms -->
+                    <div class="resource-card">
+                        <div class="resource-top">
+                            <div class="resource-icon icon-purple">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h3>Coding Platforms</h3>
+                        </div>
+                        <ul class="resource-links">
+                            <li><a href="https://leetcode.com/" target="_blank" rel="noopener">• LeetCode</a></li>
+                            <li><a href="https://www.hackerrank.com/" target="_blank" rel="noopener">• HackerRank</a></li>
+                            <li><a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener">• GeeksforGeeks</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 4. Practice Websites -->
+                    <div class="resource-card">
+                        <div class="resource-top">
+                            <div class="resource-icon icon-blue">
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
+                            <h3>Practice Websites</h3>
+                        </div>
+                        <ul class="resource-links">
+                            <li><a href="https://github.com/" target="_blank" rel="noopener">• GitHub</a></li>
+                            <li><a href="https://codesandbox.io/" target="_blank" rel="noopener">• CodeSandbox</a></li>
+                            <li><a href="https://replit.com/" target="_blank" rel="noopener">• Replit</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. Books (Beginner Friendly) -->
+                    <div class="resource-card">
+                        <div class="resource-top">
+                            <div class="resource-icon icon-emerald">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+                            <h3>Books (Beginner Friendly)</h3>
+                        </div>
+                        <ul class="resource-links">
+                            <li><span>• Head First Java</span></li>
+                            <li><span>• Flutter in Action</span></li>
+                            <li><span>• Clean Code</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- 6. Communities -->
+                    <div class="resource-card">
+                        <div class="resource-top">
+                            <div class="resource-icon icon-magenta">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <h3>Communities</h3>
+                        </div>
+                        <ul class="resource-links">
+                            <li><a href="https://stackoverflow.com/questions/tagged/android" target="_blank" rel="noopener">• Stack Overflow</a></li>
+                            <li><a href="https://www.reddit.com/r/androiddev/" target="_blank" rel="noopener">• Reddit (r/androiddev)</a></li>
+                            <li><a href="https://discord.com/" target="_blank" rel="noopener">• Discord / Telegram Groups</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="hub-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-code-icon">&lt;/&gt;</div>
+            </div>
+
+            <div class="footer-center">
+                <div class="quote-row">
+                    <span class="sprout-icon">🌱</span>
+                    <p class="quote-text">“Consistency today builds your success tomorrow.”</p>
+                </div>
+                <div class="footer-motto">
+                    <span>Keep Learning</span>
+                    <span class="motto-dot">•</span>
+                    <span>Keep Building</span>
+                    <span class="motto-dot">•</span>
+                    <span>Keep Growing</span>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <div class="handwritten-cheer">
+                    <span>You</span>
+                    <span>Can Do It!</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         INTRO MODAL (Watch Intro)
+    ====================================================== -->
+    <div class="modal-overlay" id="introModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i class="fa-solid fa-play-circle"></i>
+                    <h3>Welcome to Mobile App Development!</h3>
+                </div>
+                <button class="modal-close-btn" id="closeIntroBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="intro-preview-banner">
+                    <div class="preview-device">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h4>Your 2nd Year Mobile Mastery Roadmap</h4>
+                        <p>Everything you need to step from zero code to publishing polished Android & Flutter apps.</p>
+                    </div>
+                </div>
+
+                <div class="intro-milestones">
+                    <div class="milestone-box">
+                        <span class="milestone-num">01</span>
+                        <h5>Native vs Cross-Platform</h5>
+                        <p>Learn Kotlin for high-performance native Android apps and Flutter (Dart) to build for iOS & Android with a single codebase.</p>
+                    </div>
+                    <div class="milestone-box">
+                        <span class="milestone-num">02</span>
+                        <h5>Architectures & Databases</h5>
+                        <p>Master MVVM, Room DB, SQLite, Firebase Firestore, and REST APIs with Retrofit/Dio.</p>
+                    </div>
+                    <div class="milestone-box">
+                        <span class="milestone-num">03</span>
+                        <h5>100 Practice Questions & Labs</h5>
+                        <p>Sharpen problem-solving skills with 100 mobile practice questions and 18-company technical interview tests.</p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="../../../second-year/domain/mobile-dev/mobile-coding-practice.html?year=3" class="btn-modal-primary">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Start 100 Questions Practice</span>
+                    </a>
+                    <a href="../../../second-year/domain/mobile-dev/java-kotlin-fundamentals.html" class="btn-modal-secondary">
+                        <i class="fa-brands fa-android"></i>
+                        <span>Start Java & Kotlin Module</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../../second-year/domain/mobile-dev/mobile-year-nav.js"></script>
+    <script src="../../../second-year/domain/mobile-dev/mobile-dev.js"></script>
+    <script src="../../../js/mobile-100-mock-questions.js?v=20261214"></script>
+    <script src="../../../js/mobile-dev-advanced.js?v=20261214"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.initAdvancedMobileHub) {
+          window.initAdvancedMobileHub({ yearMode: "3rd" });
+        }
+      });
+    </script>
+</body>
+</html>

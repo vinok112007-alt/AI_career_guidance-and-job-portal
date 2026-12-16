@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive paper presentation workspace for college students">
+  <title>Paper Presentation Studio | AI Career Guidance</title>
+  <link rel="stylesheet" href="paper-presentation.css">
+  <script src="paper-presentation.js" defer></script>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="javascript:void(0)" aria-label="Paper Studio home">
+        <span class="brand-logo">✦</span>
+        <span>
+          <strong>Paper<span class="gradient-text">Studio</span></strong>
+          <small>AI Career Guidance</small>
+        </span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-view="explore"><span>◈</span> Explore Topics</button>
+      <button class="nav-item" data-view="editor"><span>✎</span> Paper Editor</button>
+      <button class="nav-item" data-view="planner"><span>▤</span> Slide Planner</button>
+      <button class="nav-item" data-view="practice"><span>◷</span> Practice Room</button>
+      <button class="nav-item" data-view="saved"><span>♡</span> My Papers <span id="savedCount" class="nav-count">0</span></button>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <span class="mini-icon">✧</span>
+          <strong>Presentation tip</strong>
+          <p>Start with the problem. Explain your solution with one clear diagram.</p>
+        </div>
+        <button class="nav-item" id="themeToggle"><span id="themeIcon">☼</span> Switch theme</button>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong>Student Workspace</strong><small>Full Stack Learner</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div>
+          <div class="eyebrow">YOUR ACADEMIC WORKSPACE</div>
+          <div class="top-title" id="pageTitle">Dashboard</div>
+        </div>
+        <div class="top-actions">
+          <span class="date-pill" id="todayDate"></span>
+          <button class="primary-btn" id="createTop">＋ Create Paper</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="hero-badge"><span class="live-dot"></span> PRESENTATION WORKSPACE</span>
+            <h1>Ideas become <span class="gradient-text">impactful</span><br>presentations.</h1>
+            <p>Explore technology topics, organize your research, build your paper and practise presenting it with confidence.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-go="explore">Explore Topics <span>↗</span></button>
+              <button class="outline-btn" data-go="editor">Start a Paper</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="floating-paper">
+              <div class="paper-top"><span>RESEARCH PAPER</span><span>✦</span></div>
+              <div class="paper-line wide"></div>
+              <div class="paper-line"></div>
+              <div class="paper-line short"></div>
+              <div class="paper-graph"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="paper-line wide"></div>
+              <div class="paper-line"></div>
+              <div class="paper-stamp">IDEA → IMPACT</div>
+            </div>
+            <span class="float-chip chip-one">Research ✧</span>
+            <span class="float-chip chip-two">Present ✓</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR PROGRESS</span><h2>Workspace overview</h2></div>
+          <span class="muted">Saved automatically in this browser</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▤</span><span class="stat-label">My Papers</span><strong id="statPapers">0</strong><small>Saved paper drafts</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Completed Sections</span><strong id="statSections">0</strong><small>Across your saved papers</small></article>
+          <article class="stat-card"><span class="stat-icon blue">◷</span><span class="stat-label">Practice Sessions</span><strong id="statSessions">0</strong><small>Sessions completed</small></article>
+          <article class="stat-card"><span class="stat-icon orange">✧</span><span class="stat-label">Topics Available</span><strong id="statTopics">12</strong><small>Starter ideas to explore</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="section-heading compact"><div><span class="eyebrow">GET INSPIRED</span><h2>Featured topics</h2></div><button class="text-btn" data-go="explore">View all →</button></div>
+            <div id="featuredTopics" class="featured-grid"></div>
+          </div>
+          <div class="panel">
+            <div class="section-heading compact"><div><span class="eyebrow">CONTINUE WORKING</span><h2>Recent papers</h2></div></div>
+            <div id="recentPapers" class="recent-list"></div>
+          </div>
+        </div>
+
+        <div class="panel quick-guide">
+          <div class="guide-icon">✦</div>
+          <div><span class="eyebrow">THE RESEARCH FLOW</span><h2>From topic to presentation</h2><p>Choose a topic → Read trustworthy sources → Write your own abstract → Organize slides → Rehearse → Present.</p></div>
+          <button class="outline-btn" data-go="planner">Plan my slides ↗</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-explore">
+        <div class="page-intro">
+          <span class="eyebrow">DISCOVER YOUR NEXT IDEA</span>
+          <h1>Explore <span class="gradient-text">research topics</span></h1>
+          <p>Choose a starter topic, learn its basic concept and use it to begin your own research.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="search-wrap"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search topics, keywords..."></div>
+          <select id="domainFilter" aria-label="Filter by domain"><option value="all">All domains</option></select>
+          <select id="levelFilter" aria-label="Filter by difficulty"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        </div>
+        <div class="result-line"><span id="topicResultCount">12 topics</span><span class="muted">Starter ideas — verify details with research sources</span></div>
+        <div class="topic-grid" id="topicGrid"></div>
+        <div id="noTopics" class="empty-state hidden"><span>⌕</span><h3>No matching topics</h3><p>Try another keyword or filter.</p></div>
+      </section>
+
+      <section class="view" id="view-editor">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR RESEARCH, YOUR WORDS</span>
+          <h1>Paper <span class="gradient-text">editor</span></h1>
+          <p>Create and save a paper draft. This editor helps you organize your work; it does not automatically verify research claims.</p>
+        </div>
+        <form id="paperForm" class="panel editor-panel">
+          <div class="form-header"><div><h2>Paper details</h2><p>Complete the fields that are relevant to your topic.</p></div><span class="draft-badge" id="draftStatus">NEW DRAFT</span></div>
+          <input type="hidden" id="paperId">
+          <div class="form-grid">
+            <label class="field full">Paper title <span>*</span><input id="paperTitle" required maxlength="180" placeholder="e.g. AI-Based Smart Agriculture Monitoring"></label>
+            <label class="field">Domain <span>*</span><select id="paperDomain" required></select></label>
+            <label class="field">Difficulty<select id="paperLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+            <label class="field full">Abstract <span>*</span><textarea id="paperAbstract" required maxlength="4000" rows="5" placeholder="Summarize the problem, approach, expected or observed results and significance. Do not invent results."></textarea><small><span id="abstractCount">0</span>/4000 characters</small></label>
+            <label class="field full">Keywords<input id="paperKeywords" maxlength="500" placeholder="Artificial Intelligence, IoT, Smart Agriculture"></label>
+            <label class="field full">Problem statement<textarea id="paperProblem" rows="3" maxlength="2500" placeholder="What problem does your research address?"></textarea></label>
+            <label class="field full">Proposed methodology<textarea id="paperMethod" rows="4" maxlength="3500" placeholder="Explain the design, tools, data and steps you plan to use."></textarea></label>
+            <label class="field full">References / source URLs<textarea id="paperReferences" rows="3" maxlength="3000" placeholder="Add the sources you actually consulted, one per line."></textarea></label>
+          </div>
+          <div class="editor-footer"><span class="muted">Required fields are marked *</span><div class="button-row"><button type="button" class="outline-btn" id="previewPaper">Preview</button><button type="submit" class="primary-btn">Save Paper ✓</button></div></div>
+        </form>
+        <div class="panel preview-panel hidden" id="paperPreview"><div class="section-heading"><h2>Paper preview</h2><button class="text-btn" id="closePreview">Close ×</button></div><div id="previewContent"></div></div>
+      </section>
+
+      <section class="view" id="view-planner">
+        <div class="page-intro">
+          <span class="eyebrow">STRUCTURE YOUR STORY</span>
+          <h1>Slide <span class="gradient-text">planner</span></h1>
+          <p>Build a logical presentation outline. Edit every slide and save the plan with a paper.</p>
+        </div>
+        <div class="panel planner-top">
+          <label class="field">Select a saved paper<select id="plannerPaper"></select></label>
+          <div class="planner-actions"><button class="outline-btn" id="addSlide">＋ Add slide</button><button class="outline-btn" id="resetSlides">Reset outline</button><button class="primary-btn" id="saveSlides">Save slide plan ✓</button></div>
+        </div>
+        <div class="slide-layout"><div id="slideList" class="slide-list"></div><aside class="panel slide-tips"><span class="eyebrow">PRESENTATION TIPS</span><h3>Make every slide count</h3><ul><li>Use one main idea per slide.</li><li>Prefer diagrams over long paragraphs.</li><li>Use readable text and consistent fonts.</li><li>Credit images, data and other people's work.</li><li>Do not present expected results as proven facts.</li></ul><div class="progress-track"><span id="slideProgress"></span></div><small id="slideProgressText" class="muted">0 slides</small></aside></div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-intro">
+          <span class="eyebrow">BUILD YOUR CONFIDENCE</span>
+          <h1>Presentation <span class="gradient-text">practice room</span></h1>
+          <p>Practise speaking aloud, time your session and reflect on your performance.</p>
+        </div>
+        <div class="practice-grid">
+          <div class="panel timer-panel"><span class="eyebrow">PRESENTATION TIMER</span><h2>Practice session</h2><p class="muted">Choose your target duration.</p>
+            <div class="duration-options"><button data-minutes="3">3 min</button><button class="selected" data-minutes="5">5 min</button><button data-minutes="10">10 min</button></div>
+            <div class="timer" id="timerDisplay">05:00</div><div class="timer-status" id="timerStatus">Ready when you are</div>
+            <div class="button-row center"><button class="primary-btn" id="timerStart">▶ Start</button><button class="outline-btn" id="timerReset">↺ Reset</button></div>
+            <div class="timer-track"><span id="timerProgress"></span></div>
+          </div>
+          <div class="panel checklist-panel"><span class="eyebrow">BEFORE YOU PRESENT</span><h2>Readiness checklist</h2><p class="muted">Tick each item when you are ready.</p>
+            <div id="practiceChecklist">
+              <label class="check-row"><input type="checkbox"> I can explain the problem clearly.</label>
+              <label class="check-row"><input type="checkbox"> I understand my methodology.</label>
+              <label class="check-row"><input type="checkbox"> My sources are recorded.</label>
+              <label class="check-row"><input type="checkbox"> My slides are readable.</label>
+              <label class="check-row"><input type="checkbox"> I have practised the conclusion.</label>
+            </div>
+            <div class="check-progress"><div class="progress-track"><span id="checkProgress"></span></div><span id="checkCount">0/5 complete</span></div>
+          </div>
+        </div>
+        <div class="panel reflection-panel"><span class="eyebrow">AFTER PRACTICE</span><h2>Reflect on your session</h2><p class="muted">Be honest. This is for your own improvement.</p>
+          <label class="field">Confidence rating <select id="confidence"><option value="5">5 — Very confident</option><option value="4">4 — Confident</option><option value="3" selected>3 — Getting there</option><option value="2">2 — Need more practice</option><option value="1">1 — Just starting</option></select></label>
+          <label class="field">What went well?<textarea id="wentWell" rows="2" maxlength="1000" placeholder="Mention one thing you did well..."></textarea></label>
+          <label class="field">What will you improve next time?<textarea id="improveNext" rows="2" maxlength="1000" placeholder="Choose one practical improvement..."></textarea></label>
+          <button class="primary-btn" id="savePractice">Save practice reflection ✓</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-saved">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR RESEARCH LIBRARY</span>
+          <h1>My <span class="gradient-text">papers</span></h1>
+          <p>Open drafts, update your content, plan slides or export your paper notes.</p>
+        </div>
+        <div class="filter-bar"><div class="search-wrap"><span>⌕</span><input id="savedSearch" type="search" placeholder="Search your saved papers..."></div><select id="savedDomainFilter"><option value="all">All domains</option></select></div>
+        <div id="savedGrid" class="topic-grid"></div>
+        <div id="savedEmpty" class="empty-state hidden"><span>▤</span><h3>Your library is waiting</h3><p>Create a paper or save a topic to get started.</p><button class="primary-btn" data-go="editor">Create your first paper</button></div>
+      </section>
+
+      <footer class="footer">Paper Studio <span>•</span> Research responsibly. Present confidently.</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="topicModal">
+    <div class="modal panel"><button class="modal-close" id="closeTopicModal" aria-label="Close">×</button><div id="topicModalContent"></div></div>
+  </div>
+</body>
+</html>

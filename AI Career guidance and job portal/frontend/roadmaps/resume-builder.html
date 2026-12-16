@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Builder</title>
+
+    <link rel="stylesheet" href="../css/resume-builder.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =====================================================
+     PARTICLE BACKGROUND
+===================================================== -->
+
+<canvas id="particleCanvas"></canvas>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="ambient ambient-three"></div>
+
+
+<!-- =====================================================
+     TOP NAVBAR
+===================================================== -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <span>✦</span>
+        </div>
+
+        <div>
+            <h1>AI Resume Builder</h1>
+            <p>Build an ATS-ready resume</p>
+        </div>
+
+    </div>
+
+
+    <div class="top-actions">
+
+        <button class="top-btn" onclick="saveResume()">
+            💾 Save
+        </button>
+
+        <button class="top-btn" onclick="exportJSON()">
+            ↓ Export
+        </button>
+
+        <label class="top-btn import-btn">
+            ↑ Import
+            <input
+                type="file"
+                id="importFile"
+                accept=".json"
+                onchange="importJSON(event)"
+            >
+        </label>
+
+        <button class="primary-btn" id="downloadPdfBtn" onclick="downloadResumePDF()">
+            📥 Download PDF
+        </button>
+
+        <button class="top-btn" onclick="printResume()" title="Print / Save via browser">
+            🖨 Print
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN APPLICATION
+===================================================== -->
+
+<main class="app-container">
+
+
+    <!-- =================================================
+         LEFT EDITOR
+    ================================================== -->
+
+    <section class="editor-panel">
+
+        <!-- Progress -->
+
+        <div class="progress-card">
+
+            <div class="progress-top">
+
+                <div>
+                    <span class="small-label">RESUME COMPLETENESS</span>
+                    <strong id="completionText">0%</strong>
+                </div>
+
+                <div class="completion-ring">
+                    <span id="completionRing">0%</span>
+                </div>
+
+            </div>
+
+            <div class="progress-bar">
+                <div id="completionBar"></div>
+            </div>
+
+            <p id="completionMessage">
+                Start adding your information to build your resume.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PERSONAL INFORMATION
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon blue">
+                    👤
+                </div>
+
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Tell recruiters who you are</p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Full Name *</label>
+                    <input
+                        id="fullName"
+                        type="text"
+                        placeholder="e.g. Vinothini K"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>Professional Title *</label>
+                    <input
+                        id="jobTitle"
+                        type="text"
+                        placeholder="e.g. Full Stack Developer"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>Email *</label>
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>Phone</label>
+                    <input
+                        id="phone"
+                        type="text"
+                        placeholder="+91 98765 43210"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>Location</label>
+                    <input
+                        id="location"
+                        type="text"
+                        placeholder="Chennai, Tamil Nadu"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>Portfolio</label>
+                    <input
+                        id="portfolio"
+                        type="text"
+                        placeholder="yourportfolio.com"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>LinkedIn</label>
+                    <input
+                        id="linkedin"
+                        type="text"
+                        placeholder="linkedin.com/in/yourname"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>GitHub</label>
+                    <input
+                        id="github"
+                        type="text"
+                        placeholder="github.com/username"
+                        oninput="updateResume()"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PROFESSIONAL SUMMARY
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon purple">
+                    ✨
+                </div>
+
+                <div>
+                    <h2>Professional Summary</h2>
+                    <p>Make your first impression count</p>
+                </div>
+
+                <button
+                    class="ai-btn"
+                    onclick="generateSummary()">
+                    ✨ AI Suggest
+                </button>
+
+            </div>
+
+
+            <textarea
+                id="summary"
+                rows="6"
+                placeholder="Write a concise 3–4 line professional summary..."
+                oninput="updateResume()"
+            ></textarea>
+
+
+            <div class="textarea-footer">
+
+                <span>
+                    <span id="summaryCount">0</span>/500 characters
+                </span>
+
+                <span class="tip">
+                    💡 Mention your role, skills, experience and career goal.
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             JOB DESCRIPTION
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon orange">
+                    🎯
+                </div>
+
+                <div>
+                    <h2>Target Job</h2>
+                    <p>Optimize your resume for a specific job</p>
+                </div>
+
+                <button
+                    class="ai-btn orange-btn"
+                    onclick="analyzeJob()">
+                    🔍 Analyze
+                </button>
+
+            </div>
+
+
+            <textarea
+                id="jobDescription"
+                rows="7"
+                placeholder="Paste the target job description here...
+
+Example:
+We are looking for a Full Stack Developer with experience in React, Node.js, MongoDB, REST APIs and Git..."
+            ></textarea>
+
+
+            <div id="keywordResults" class="keyword-results"></div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXPERIENCE
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon green">
+                    💼
+                </div>
+
+                <div>
+                    <h2>Work Experience</h2>
+                    <p>Show your impact, not just responsibilities</p>
+                </div>
+
+            </div>
+
+
+            <div id="experienceContainer"></div>
+
+
+            <button
+                class="add-btn"
+                onclick="addExperience()">
+                + Add Experience
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EDUCATION
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon cyan">
+                    🎓
+                </div>
+
+                <div>
+                    <h2>Education</h2>
+                    <p>Add your academic background</p>
+                </div>
+
+            </div>
+
+
+            <div id="educationContainer"></div>
+
+
+            <button
+                class="add-btn"
+                onclick="addEducation()">
+                + Add Education
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SKILLS
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon pink">
+                    🛠️
+                </div>
+
+                <div>
+                    <h2>Skills</h2>
+                    <p>Add technical and professional skills</p>
+                </div>
+
+                <button
+                    class="ai-btn"
+                    onclick="suggestSkills()">
+                    ✨ Suggest
+                </button>
+
+            </div>
+
+
+            <div class="skill-input-row">
+
+                <input
+                    id="skillInput"
+                    type="text"
+                    placeholder="Type a skill and press Enter..."
+                >
+
+                <button onclick="addSkill()">
+                    Add
+                </button>
+
+            </div>
+
+
+            <div id="skillsContainer" class="skills-container"></div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PROJECTS
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon violet">
+                    🚀
+                </div>
+
+                <div>
+                    <h2>Projects</h2>
+                    <p>Prove what you can build</p>
+                </div>
+
+            </div>
+
+
+            <div id="projectsContainer"></div>
+
+
+            <button
+                class="add-btn"
+                onclick="addProject()">
+                + Add Project
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CERTIFICATIONS
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon yellow">
+                    🏆
+                </div>
+
+                <div>
+                    <h2>Certifications</h2>
+                    <p>Show verified knowledge</p>
+                </div>
+
+            </div>
+
+
+            <div id="certificationsContainer"></div>
+
+
+            <button
+                class="add-btn"
+                onclick="addCertification()">
+                + Add Certification
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             ACHIEVEMENTS
+        ================================================== -->
+
+        <div class="editor-card">
+
+            <div class="section-heading">
+
+                <div class="section-icon red">
+                    🥇
+                </div>
+
+                <div>
+                    <h2>Achievements</h2>
+                    <p>Highlight meaningful accomplishments</p>
+                </div>
+
+            </div>
+
+
+            <textarea
+                id="achievements"
+                rows="5"
+                placeholder="Example:
+• First Prize – Project Presentation, GCE Erode
+• Participated in Smart India Hackathon
+• Completed 100+ coding problems"
+                oninput="updateResume()"
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT SIDE
+    ================================================== -->
+
+    <aside class="right-panel">
+
+
+        <!-- ATS SCORE -->
+
+        <div class="ats-card">
+
+            <div class="ats-header">
+
+                <div>
+                    <span class="small-label">ATS SCORE</span>
+                    <h2 id="atsScore">0</h2>
+                </div>
+
+                <div class="score-circle">
+                    <span id="scoreCircle">0</span>
+                </div>
+
+            </div>
+
+
+            <div class="score-bar">
+                <div id="atsBar"></div>
+            </div>
+
+
+            <p id="atsMessage">
+                Complete your resume to calculate the score.
+            </p>
+
+        </div>
+
+
+
+        <!-- AI INSIGHTS -->
+
+        <div class="insights-card">
+
+            <div class="insight-title">
+                <span>🤖</span>
+                <div>
+                    <h3>AI Resume Insights</h3>
+                    <p>Smart recommendations</p>
+                </div>
+            </div>
+
+
+            <div id="insightsList">
+
+                <div class="empty-insight">
+                    Start filling your resume to receive suggestions.
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TEMPLATE SELECTOR -->
+
+        <div class="template-card">
+
+            <h3>Resume Template</h3>
+
+            <p>Choose your professional style</p>
+
+
+            <div class="template-grid">
+
+                <button
+                    class="template active"
+                    onclick="changeTemplate('modern', this)">
+                    <div class="template-preview modern-preview">
+                        MODERN
+                    </div>
+                    <span>Modern</span>
+                </button>
+
+
+                <button
+                    class="template"
+                    onclick="changeTemplate('classic', this)">
+                    <div class="template-preview classic-preview">
+                        CLASSIC
+                    </div>
+                    <span>Classic</span>
+                </button>
+
+
+                <button
+                    class="template"
+                    onclick="changeTemplate('minimal', this)">
+                    <div class="template-preview minimal-preview">
+                        MINIMAL
+                    </div>
+                    <span>Minimal</span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LIVE PREVIEW -->
+
+        <div class="preview-card">
+
+            <div class="preview-header">
+
+                <div>
+                    <h3>Live Preview</h3>
+                    <p>Your resume updates instantly</p>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="downloadResumePDF()" title="Download PDF directly">
+                        📥
+                    </button>
+                    <button onclick="printResume()" title="Print / Browser Dialog">
+                        🖨
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div
+                id="resumePreview"
+                class="resume-paper modern-template">
+
+                <!-- Generated by JS -->
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</main>
+
+
+<script src="../js/resume-builder.js"></script>
+
+</body>
+</html>

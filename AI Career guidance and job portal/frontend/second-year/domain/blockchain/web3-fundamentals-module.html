@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 03: Web3 Fundamentals | BlockLearn</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="web3_fundamentals_module">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">const provider = new ethers.BrowserProvider(window.ethereum);</span>
+        <span style="top: 25%; right: 12%;">const signer = await provider.getSigner();</span>
+        <span style="top: 52%; left: 16%;">contract.on("Transfer", (from, to, amount) =&gt; { ... })</span>
+        <span style="top: 72%; right: 20%;">window.ethereum.on("accountsChanged", handleAccounts);</span>
+        <span style="top: 86%; left: 30%;">const tx = await contract.deposit({ value: ethers.parseEther("0.1") });</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="blockchain.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 03 • YOUR LEARNING PATH</span>
+                <h1 class="module-page-title">Web3 Fundamentals</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-purple">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Web3 Frontend Integration with Ethers.js</h1>
+                    <p>Connect modern web frontends (React / Next.js) to decentralized smart contracts. Master MetaMask wallet authentication, reading on-chain state, and broadcasting transactions.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Wallet as Identity</strong>
+                    <span>Replace email/passwords with cryptographic public-key signatures (Sign-In with Ethereum - SIWE).</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Providers vs Signers</strong>
+                    <span>Providers read read-only on-chain state; Signers authorize and pay gas to execute write transactions.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Contract ABIs</strong>
+                    <span>Application Binary Interface (ABI) maps human-readable JavaScript function calls to EVM hex bytecode.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Real-Time Event Streams</strong>
+                    <span>Listen to on-chain smart contract events using WebSocket JSON-RPC filters to update UI reactively.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Ethers.js v6 Implementation</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Connecting MetaMask -->
+                <div class="topic-card">
+                    <h3>1. Connecting MetaMask Wallet</h3>
+                    <p>MetaMask injects a global <code>window.ethereum</code> object into the browser conforming to the EIP-1193 standard. Request accounts to authorize dApp access.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">JavaScript • connectWallet.js</div>
+                        <pre><code>import { ethers } from "ethers";
+
+async function connectWallet() {
+  if (typeof window.ethereum !== "undefined") {
+    try {
+      // 1. Wrap browser injected provider
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      
+      // 2. Request user wallet connection
+      const signer = await provider.getSigner();
+      const address = await signer.getAddress();
+      
+      console.log("Connected Address:", address);
+      return { provider, signer, address };
+    } catch (err) {
+      console.error("User rejected wallet connection", err);
+    }
+  } else {
+    alert("Please install MetaMask extension!");
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Reading Contract State -->
+                <div class="topic-card">
+                    <h3>2. Reading On-Chain Contract State</h3>
+                    <p>Reading <code>view</code> and <code>pure</code> functions consumes zero gas. Instantiate a Contract object using its address and JSON ABI.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">JavaScript • readContract.js</div>
+                        <pre><code>const CONTRACT_ADDRESS = "0x71c...49b";
+const CONTRACT_ABI = [
+  "function balances(address) view returns (uint256)",
+  "function owner() view returns (address)"
+];
+
+async function checkUserBalance(userAddress, provider) {
+  // Read-only contract instance (uses provider)
+  const contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+
+  const rawBalance = await contract.balances(userAddress);
+  // Format 18 decimal places into human-readable ETH string
+  const formattedEth = ethers.formatEther(rawBalance);
+  
+  console.log(`User balance: ${formattedEth} ETH`);
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Writing Transactions -->
+                <div class="topic-card">
+                    <h3>3. Broadcasting Transactions (Gas & Signatures)</h3>
+                    <p>To alter blockchain state or transfer cryptocurrency, use the <code>signer</code> instance to prompt a MetaMask transaction confirmation popup.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">JavaScript • writeContract.js</div>
+                        <pre><code>const WRITE_ABI = [
+  "function deposit() payable",
+  "function withdraw(uint256 amount)"
+];
+
+async function depositEth(signer, ethAmount) {
+  const contract = new ethers.Contract(CONTRACT_ADDRESS, WRITE_ABI, signer);
+
+  // Send transaction with payable ETH
+  const tx = await contract.deposit({
+    value: ethers.parseEther(ethAmount)
+  });
+
+  console.log("Transaction Hash:", tx.hash);
+  // Wait for 1 block confirmation
+  const receipt = await tx.wait(1);
+  console.log("Mined in Block:", receipt.blockNumber);
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Listening to Events -->
+                <div class="topic-card">
+                    <h3>4. Listening to On-Chain Events</h3>
+                    <p>Smart contracts emit events when important state updates happen. Ethers.js allows frontends to subscribe to live transaction logs.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">JavaScript • eventListener.js</div>
+                        <pre><code>const EVENT_ABI = [
+  "event Deposit(address indexed sender, uint256 amount)"
+];
+
+function listenForDeposits(contract) {
+  contract.on("Deposit", (sender, amount, event) => {
+    const ethFormatted = ethers.formatEther(amount);
+    console.log(`Deposit detected! Sender: ${sender}, Amount: ${ethFormatted} ETH`);
+    // Trigger toast notification or UI update
+  });
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand EIP-1193 and the window.ethereum Provider</h4>
+                            <p>Handle wallet connection requests, account changes (<code>accountsChanged</code>), and chain switches.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Explain the Difference Between Provider and Signer in Ethers.js</h4>
+                            <p>Know when read-only providers suffice versus when cryptographic signers are needed for state transitions.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Format Units with parseEther and formatEther</h4>
+                            <p>Handle EVM 18 decimal places (Wei) accurately in JavaScript without floating point rounding errors.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Wait for Transaction Confirmations via tx.wait()</h4>
+                            <p>Provide realistic loading spinners and block confirmation badges to users.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What is 1 Ether in terms of Wei?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">1,000,000 Wei</div>
+                        <div class="quiz-opt" data-correct="false">100,000,000 Wei (8 decimals like Bitcoin Satoshi)</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="1 Ether equals 10^18 Wei (1,000,000,000,000,000,000 Wei). Wei is the smallest indivisible unit in the EVM.">1,000,000,000,000,000,000 Wei (10^18)</div>
+                        <div class="quiz-opt" data-correct="false">1,000 Wei</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In Ethers.js v6, what does `const receipt = await tx.wait()` return?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">The private key of the sender</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="tx.wait() returns a TransactionReceipt confirming the block number, gas used, transaction status (1 for success, 0 for failure), and logs.">A TransactionReceipt containing mined block number, gas used, and status</div>
+                        <div class="quiz-opt" data-correct="false">An HTTP 200 OK header string</div>
+                        <div class="quiz-opt" data-correct="false">It cancels the transaction</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Web3 Frontend Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is the Application Binary Interface (ABI)?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The ABI is a JSON specification describing a smart contract's functions, arguments, return types, and events. Because contracts are compiled into raw EVM hex bytecode, client libraries (Ethers.js / Web3.js) need the ABI to encode method calls and decode contract responses.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is Sign-In With Ethereum (SIWE - EIP-4361)?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        SIWE is a standard that allows users to authenticate to traditional web servers using their Ethereum address instead of email/password. The user cryptographically signs a formatted message containing a server-generated nonce, proving private key ownership without spending any gas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How do you handle network/chain mismatches in a dApp?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Use <code>window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xaa36a7' }] })</code>. If the user does not have the network added (error 4902), trigger <code>wallet_addEthereumChain</code> with the RPC URL, chainId, and block explorer URL.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://docs.ethers.org/v6/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-book"></i></div>
+                    <div class="res-info">
+                        <h4>Ethers.js v6 Official Documentation</h4>
+                        <span>Complete provider, signer & contract guides</span>
+                    </div>
+                </a>
+
+                <a href="https://docs.metamask.io/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="res-info">
+                        <h4>MetaMask Developer Docs</h4>
+                        <span>EIP-1193 provider & wallet connect</span>
+                    </div>
+                </a>
+
+                <a href="blockchain-technical-interview.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-user-gear"></i></div>
+                    <div class="res-info">
+                        <h4>Web3 Technical Interview Lab</h4>
+                        <span>Practice frontend & contract integration questions</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="smart-contracts-module.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Smart Contracts</span>
+            </a>
+            <a href="defi-daos-module.html" class="btn-nav-next">
+                <span>Next Module: DeFi & DAOs</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="blockchain-module.js"></script>
+</body>
+</html>

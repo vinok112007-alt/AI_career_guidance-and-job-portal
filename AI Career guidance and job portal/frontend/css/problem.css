@@ -1,0 +1,980 @@
+/* ==========================================
+   AI Career Guidance Coding Platform
+   problem.css
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+
+}
+
+/* ===========================
+   Animated Background
+=========================== */
+
+#particles-js{
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-3;
+
+}
+
+.gradient-bg{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,#2563eb33,transparent 45%),
+    radial-gradient(circle at bottom right,#7c3aed33,transparent 45%),
+    radial-gradient(circle at center,#00d4ff15,transparent 60%);
+
+    z-index:-2;
+
+}
+
+/* ===========================
+   Glass Effect
+=========================== */
+
+.glass{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 10px 40px rgba(0,0,0,.25);
+
+}
+
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 40px;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.logo i{
+
+    font-size:34px;
+
+    color:#38bdf8;
+
+}
+
+.logo h2{
+
+    font-size:24px;
+
+}
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.xp-box,
+.streak-box{
+
+    padding:12px 20px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.back-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    transition:.35s;
+
+}
+
+.back-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+   Main Layout
+=========================== */
+
+.container{
+
+    display:grid;
+
+    grid-template-columns:45% 55%;
+
+    gap:25px;
+
+    padding:25px;
+
+}
+
+/* ===========================
+   Panels
+=========================== */
+
+.left-panel,
+.right-panel{
+
+    border-radius:22px;
+
+    padding:25px;
+
+    min-height:780px;
+
+}
+
+/* ===========================
+   Problem Header
+=========================== */
+
+.problem-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.problem-header h1{
+
+    font-size:34px;
+
+}
+
+#difficultyBadge{
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-weight:700;
+
+    background:#22c55e;
+
+}
+
+/* ===========================
+   Meta
+=========================== */
+
+.problem-meta{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:30px;
+
+}
+
+.problem-meta div{
+
+    background:rgba(255,255,255,.07);
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+}
+
+/* ===========================
+   Tabs
+=========================== */
+
+.tabs{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.tab{
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:#1e293b;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+}
+
+.tab.active{
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+}
+
+.tab:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.tab-content{
+
+    display:none;
+
+    line-height:1.8;
+
+}
+
+.tab-content.active{
+
+    display:block;
+
+    animation:fade .4s;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   Example Box
+=========================== */
+
+.example-box{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    background:#0f172a;
+
+}
+
+.example-box pre{
+
+    margin:12px 0;
+
+    color:#38bdf8;
+
+    overflow:auto;
+
+}
+/* ===========================
+   CODE EDITOR
+=========================== */
+
+.editor-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:15px;
+
+}
+
+.editor-header h3{
+
+    font-size:22px;
+    color:#38bdf8;
+
+}
+
+.editor-buttons{
+
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+
+}
+
+.editor-buttons button{
+
+    border:none;
+    outline:none;
+    cursor:pointer;
+    padding:12px 22px;
+    border-radius:12px;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+#resetCode{
+
+    background:#f59e0b;
+
+}
+
+#runCode{
+
+    background:#2563eb;
+
+}
+
+#submitCode{
+
+    background:#16a34a;
+
+}
+
+.editor-buttons button:hover{
+
+    transform:translateY(-4px);
+    box-shadow:0 0 25px rgba(59,130,246,.45);
+
+}
+
+/* ===========================
+   MONACO EDITOR
+=========================== */
+
+#editor{
+
+    width:100%;
+    height:520px;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    margin-bottom:20px;
+
+}
+
+.fallback-editor{
+    display:block;
+    width:100%;
+    height:520px;
+    resize:vertical;
+    margin-bottom:20px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;
+    outline:none;
+    background:#0b1220;
+    color:#e2e8f0;
+    font:14px/1.6 Consolas,monospace;
+    tab-size:4;
+}
+
+.fallback-editor:focus{
+    border-color:#38bdf8;
+    box-shadow:0 0 0 3px rgba(56,189,248,.14);
+}
+
+.fallback-editor[hidden]{
+    display:none;
+}
+
+.problem-number{
+    display:block;
+    margin-bottom:8px;
+    color:#7dd3fc;
+    font-size:13px;
+    font-weight:700;
+}
+
+#description h3{
+    margin:22px 0 8px;
+    color:#7dd3fc;
+    font-size:16px;
+}
+
+/* ===========================
+   CONSOLE
+=========================== */
+
+.console{
+
+    background:#0f172a;
+    border-radius:18px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.console h3{
+
+    margin-bottom:15px;
+    color:#38bdf8;
+
+}
+
+.console pre{
+
+    white-space:pre-wrap;
+    word-break:break-word;
+    color:#22c55e;
+    font-size:15px;
+    line-height:1.7;
+    max-height:250px;
+    overflow:auto;
+
+}
+
+/* ===========================
+   TEST CASES
+=========================== */
+
+.test-result{
+
+    margin:35px 25px;
+    border-radius:22px;
+    padding:25px;
+
+}
+
+.result-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+
+}
+
+.pending{
+
+    background:#f59e0b;
+    color:white;
+    padding:8px 18px;
+    border-radius:30px;
+
+}
+
+.success{
+
+    background:#16a34a;
+    color:white;
+    padding:8px 18px;
+    border-radius:30px;
+
+}
+
+.failed{
+
+    background:#dc2626;
+    color:white;
+    padding:8px 18px;
+    border-radius:30px;
+
+}
+
+#testCases{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+
+}
+
+.test-case{
+
+    background:rgba(255,255,255,.05);
+    border-radius:18px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.08);
+    transition:.35s;
+
+}
+
+.test-case:hover{
+
+    transform:translateY(-6px);
+    box-shadow:0 0 25px rgba(56,189,248,.35);
+
+}
+
+.test-case h4{
+
+    margin-bottom:12px;
+
+}
+
+.test-case code{
+
+    color:#38bdf8;
+
+}
+
+.waiting{
+
+    display:inline-block;
+    margin-top:15px;
+    color:#fbbf24;
+    font-weight:600;
+
+}
+
+.pass{
+
+    color:#22c55e;
+    font-weight:700;
+
+}
+
+.fail{
+
+    color:#ef4444;
+    font-weight:700;
+
+}
+
+/* ===========================
+   MODAL
+=========================== */
+
+.modal{
+
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+
+}
+
+.modal-content{
+
+    width:420px;
+    max-width:90%;
+    padding:40px;
+    text-align:center;
+    border-radius:22px;
+    animation:popup .35s ease;
+
+}
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+        transform:scale(.7);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+.success-icon{
+
+    font-size:70px;
+    margin-bottom:20px;
+
+}
+
+.reward{
+
+    margin:25px 0;
+    font-size:28px;
+    font-weight:bold;
+    color:#22c55e;
+
+}
+
+.modal button{
+
+    border:none;
+    cursor:pointer;
+    padding:14px 28px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    font-size:16px;
+    transition:.3s;
+
+}
+
+.modal button:hover{
+
+    transform:scale(1.05);
+
+}
+/* ============================
+   CONSOLE
+============================ */
+
+.console-box{
+    margin-top:20px;
+    background:#0b1220;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 0 25px rgba(0,180,255,.15);
+}
+
+.console-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 20px;
+    background:#111827;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.console-header h3{
+    color:#53c8ff;
+    font-size:18px;
+}
+
+.console-status{
+    color:#8bff9b;
+    font-size:14px;
+    font-weight:600;
+}
+
+.console-output{
+    min-height:180px;
+    max-height:250px;
+    overflow:auto;
+    padding:20px;
+    font-size:15px;
+    line-height:28px;
+    color:#e5e7eb;
+    font-family:Consolas, monospace;
+}
+
+.console-output::-webkit-scrollbar{
+    width:8px;
+}
+
+.console-output::-webkit-scrollbar-thumb{
+    background:#3b82f6;
+    border-radius:20px;
+}
+
+
+/* ============================
+   TEST CASES
+============================ */
+
+.testcases{
+    margin-top:30px;
+}
+
+.testcases h2{
+    margin-bottom:20px;
+    color:white;
+}
+
+.test-grid{
+    display:grid;
+    gap:18px;
+}
+
+.test-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:18px;
+    transition:.35s;
+}
+
+.test-card:hover{
+    transform:translateY(-6px);
+    border-color:#3b82f6;
+    box-shadow:0 0 25px rgba(59,130,246,.35);
+}
+
+.test-title{
+    color:#58cfff;
+    margin-bottom:12px;
+    font-weight:700;
+}
+
+.test-box{
+    background:#0d1524;
+    padding:14px;
+    border-radius:10px;
+    color:#ddd;
+    margin-top:8px;
+    font-family:Consolas;
+}
+
+
+/* ============================
+   SUCCESS MODAL
+============================ */
+
+.success-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    backdrop-filter:blur(8px);
+}
+
+.success-card{
+    width:420px;
+    background:#111827;
+    border-radius:24px;
+    padding:40px;
+    text-align:center;
+    animation:popup .45s ease;
+    box-shadow:0 0 40px rgba(59,130,246,.5);
+}
+
+.success-card i{
+    font-size:75px;
+    color:#00ff8c;
+    margin-bottom:18px;
+}
+
+.success-card h1{
+    color:white;
+    margin-bottom:15px;
+}
+
+.success-card p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.success-card button{
+    padding:14px 35px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.success-card button:hover{
+    transform:scale(1.08);
+}
+
+
+/* ============================
+   LOADER
+============================ */
+
+.loader{
+    width:45px;
+    height:45px;
+    border:5px solid rgba(255,255,255,.2);
+    border-top:5px solid #3b82f6;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:auto;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* ============================
+   POPUP
+============================ */
+
+@keyframes popup{
+
+    from{
+        transform:scale(.6);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+
+/* ============================
+   FLOATING GLOW
+============================ */
+
+.glow{
+    position:absolute;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:#2563eb;
+    filter:blur(130px);
+    opacity:.18;
+    animation:floatGlow 8s infinite ease-in-out;
+}
+
+.glow:nth-child(2){
+    background:#00d4ff;
+    right:8%;
+    top:18%;
+}
+
+.glow:nth-child(3){
+    background:#8b5cf6;
+    left:12%;
+    bottom:12%;
+}
+
+@keyframes floatGlow{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-40px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+
+/* ============================
+   RESPONSIVE
+============================ */
+
+@media(max-width:1100px){
+
+.main-container{
+    grid-template-columns:1fr;
+}
+
+.left-panel,
+.right-panel{
+    width:100%;
+}
+
+.editor{
+    height:450px;
+}
+
+}
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    gap:18px;
+}
+
+.action-buttons{
+    flex-wrap:wrap;
+}
+
+.success-card{
+    width:90%;
+}
+
+.problem-tabs{
+    overflow:auto;
+}
+
+}

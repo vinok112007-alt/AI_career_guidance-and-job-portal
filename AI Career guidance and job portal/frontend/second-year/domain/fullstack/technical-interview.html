@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Technical Interview Lab | AI Career Guidance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="technical-interview.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<div class="bg">
+    <span></span>
+    <span></span>
+    <span></span>
+    <div id="particles"></div>
+</div>
+
+<header class="topbar">
+
+    <a class="brand" href="#home">
+        <span class="brand-icon">AI</span>
+        <span>AI Career Guidance</span>
+    </a>
+
+    <nav class="nav">
+        <a href="../../domain-dashboard.html">Domains</a>
+        <a href="#home">Home</a>
+        <a href="#companies">Companies</a>
+        <a href="#practice">Practice</a>
+        <a href="#resources">Resources</a>
+    </nav>
+
+    <button id="themeBtn" class="icon-btn" title="Change theme">☾</button>
+
+</header>
+
+
+<main>
+
+<section id="home" class="hero section">
+
+    <div class="hero-copy">
+
+        <div class="eyebrow">
+            2nd Year → Final Year Placement Preparation
+        </div>
+
+        <h1>
+            Technical Interview <span>Lab</span>
+        </h1>
+
+        <p>
+            Practice company-focused technical questions, coding topics,
+            CS fundamentals, project questions and interview preparation
+            resources in one interactive lab.
+        </p>
+
+        <div class="hero-actions">
+
+            <button class="btn primary" id="quickPracticeBtn">
+                ⚡ Quick Technical Practice
+            </button>
+
+            <button class="btn ghost" id="resumeBtn">
+                ▶ Continue Practice
+            </button>
+
+        </div>
+
+        <div class="hero-pills">
+            <span>18 Companies</span>
+            <span>40 Second-Year Prompts / Company</span>
+            <span>Full-Stack + CS Fundamentals</span>
+            <span>Progress Saved</span>
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="live-dot"></div>
+
+        <span>TECHNICAL INTERVIEW SIMULATOR</span>
+
+        <h3>
+            Company-wise technical preparation
+        </h3>
+
+        <div class="mini-row">
+            <b id="heroCompanyCount">18</b>
+            <small>Company rooms</small>
+        </div>
+
+        <div class="mini-row">
+            <b id="heroPromptCount">720</b>
+            <small>Practice questions</small>
+        </div>
+
+        <div class="mini-row">
+            <b id="heroSolvedCount">0</b>
+            <small>Reviewed by you</small>
+        </div>
+
+        <div class="progress">
+            <i id="heroProgress"></i>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="companies" class="section">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="eyebrow">
+                Choose your target
+            </div>
+
+            <h2>
+                Technical Interview Company Rooms
+            </h2>
+
+            <p>
+                Click any company to open its dedicated technical preparation room.
+            </p>
+            <p class="practice-disclaimer">
+                Practice prompts are designed for preparation; actual interviews vary by role, team and hiring cycle.
+            </p>
+
+        </div>
+
+        <div class="stats">
+
+            <span>
+                <b id="companyCount">18</b> companies
+            </span>
+
+            <span>
+                <b id="overallSolved">0</b> reviewed
+            </span>
+
+            <span>
+                <b id="overallBookmarked">0</b> saved
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="toolbar">
+
+        <input
+            id="companySearch"
+            type="text"
+            placeholder="Search company..."
+        >
+
+        <select id="companyFilter">
+
+            <option value="all">
+                All companies
+            </option>
+
+            <option value="IT Services">
+                IT Services
+            </option>
+
+            <option value="Product / Cloud">
+                Product / Cloud
+            </option>
+
+            <option value="Consulting">
+                Consulting
+            </option>
+
+        </select>
+
+        <button id="resetFilters" class="btn small ghost">
+            Reset
+        </button>
+
+    </div>
+
+
+    <div id="companyGrid" class="company-grid"></div>
+
+</section>
+
+
+<section id="practice" class="section hidden">
+
+    <div class="room-head">
+
+        <div>
+
+            <button id="backToCompanies" class="text-btn">
+                ← All Companies
+            </button>
+
+            <div class="eyebrow">
+                Technical Interview Room
+            </div>
+
+            <h2 id="roomTitle">
+                Company
+            </h2>
+
+            <p id="roomSubtitle"></p>
+
+        </div>
+
+
+        <div class="room-actions">
+
+            <a
+                id="officialCareers"
+                class="btn small ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Official Careers ↗
+            </a>
+
+            <button
+                id="bookmarkBtn"
+                class="icon-btn"
+                title="Save current question"
+            >
+                ☆
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="room-grid">
+
+        <aside class="side-panel">
+
+            <div class="company-logo large" id="roomLogo">
+                C
+            </div>
+
+            <h3 id="sideCompany">
+                Company
+            </h3>
+
+            <p id="sideType">
+                Software / IT
+            </p>
+
+
+            <div class="side-links">
+
+                <button
+                    class="side-tab active"
+                    data-tab="questions"
+                >
+                    💻 Technical Practice
+                </button>
+
+                <button
+                    class="side-tab"
+                    data-tab="about"
+                >
+                    🏢 Company Prep
+                </button>
+
+                <button
+                    class="side-tab"
+                    data-tab="score"
+                >
+                    📊 My Progress
+                </button>
+
+            </div>
+
+
+            <div class="side-tip">
+
+                <b>Technical Tip</b>
+
+                <span id="sideTip">
+                    Explain your approach before coding.
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <div class="room-main">
+
+
+            <!-- QUESTIONS -->
+
+            <div id="tab-questions" class="tab-page active">
+
+                <div class="question-head">
+
+                    <div>
+
+                        <span id="qBadge" class="tag">
+                            DSA
+                        </span>
+
+                        <span id="qNumber" class="qnum">
+                            Question 1 / 20
+                        </span>
+
+                    </div>
+
+                    <div class="room-progress">
+                        <i id="roomProgress"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="question-card">
+
+                    <div class="question-icon">
+                        Q
+                    </div>
+
+                    <h3 id="questionText">
+                        Loading...
+                    </h3>
+
+
+                    <div class="question-meta">
+
+                        <span id="difficultyTag">
+                            Easy
+                        </span>
+
+                        <span id="questionKind">
+                            Technical
+                        </span>
+
+                    </div>
+
+
+                    <div class="answer-area">
+
+                        <label for="answerInput">
+                            Your explanation / answer
+                        </label>
+
+                        <textarea
+                            id="answerInput"
+                            placeholder="Explain your answer as if the interviewer is sitting in front of you..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="question-actions">
+
+                        <button id="hintBtn" class="btn ghost">
+                            💡 Show Hint
+                        </button>
+
+                        <button id="saveQuestionBtn" class="btn ghost">
+                            ☆ Save
+                        </button>
+
+                        <button id="checkBtn" class="btn primary">
+                            ✓ Review Answer
+                        </button>
+
+                    </div>
+
+
+                    <div id="hintBox" class="hint-box hidden"></div>
+
+                    <div id="feedbackBox" class="feedback hidden"></div>
+
+                </div>
+
+
+                <div class="nav-row">
+
+                    <button id="prevQ" class="btn ghost">
+                        ← Previous
+                    </button>
+
+                    <button id="nextQ" class="btn primary">
+                        Next →
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="question-map"
+                    id="questionMap"
+                ></div>
+
+            </div>
+
+
+
+            <!-- ABOUT -->
+
+            <div id="tab-about" class="tab-page">
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+
+                        <span>Core focus</span>
+
+                        <h3 id="focusText"></h3>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span>Interview pattern</span>
+
+                        <h3 id="patternText"></h3>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span>How to prepare</span>
+
+                        <h3 id="prepareText"></h3>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span>Important</span>
+
+                        <h3>
+                            Public interview reports are preparation
+                            evidence, not a guarantee of future questions.
+                            Role, location and hiring cycle can change.
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="resource-links">
+
+                    <a
+                        id="interviewLink"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-btn"
+                    >
+                        📚 Reported Interview Questions ↗
+                    </a>
+
+                    <a
+                        id="codingLink"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-btn"
+                    >
+                        💻 Coding Practice ↗
+                    </a>
+
+                    <a
+                        id="careersLink2"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="resource-btn"
+                    >
+                        🌐 Official Careers ↗
+                    </a>
+
+                </div>
+
+
+                <div class="prep-checklist">
+
+                    <h3>
+                        My technical preparation checklist
+                    </h3>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            data-check="fundamentals"
+                        >
+                        I revised core CS fundamentals
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            data-check="coding"
+                        >
+                        I practiced easy → medium coding problems
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            data-check="project"
+                        >
+                        I can explain every technology in my resume
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            data-check="sql"
+                        >
+                        I can write basic SQL queries
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            data-check="dsa"
+                        >
+                        I can explain time and space complexity
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SCORE -->
+
+            <div id="tab-score" class="tab-page">
+
+                <div class="score-hero">
+
+                    <div>
+
+                        <span>
+                            Company progress
+                        </span>
+
+                        <strong id="scorePercent">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="big-progress">
+                        <i id="scoreProgress"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="score-grid">
+
+                    <div>
+                        <b id="scoreSolved">0</b>
+                        <span>Reviewed</span>
+                    </div>
+
+                    <div>
+                        <b id="scoreSaved">0</b>
+                        <span>Saved</span>
+                    </div>
+
+                    <div>
+                        <b id="scoreHints">0</b>
+                        <span>Hints used</span>
+                    </div>
+
+                    <div>
+                        <b id="scoreStrong">0</b>
+                        <span>Strong answers</span>
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="resetCompanyBtn"
+                    class="btn danger"
+                >
+                    Reset this company progress
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section id="resources" class="section">
+
+    <div class="section-head">
+
+        <div>
+
+            <div class="eyebrow">
+                Study smarter
+            </div>
+
+            <h2>
+                Technical Interview Toolkit
+            </h2>
+
+            <p>
+                Use these patterns before you start company-specific practice.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="resource-grid">
+
+        <article class="resource-card">
+
+            <span>01</span>
+
+            <h3>DSA</h3>
+
+            <p>
+                Arrays, strings, hashing, linked lists, stacks,
+                queues, trees, graphs, recursion, sorting and searching.
+            </p>
+
+            <div class="resource-actions">
+                <a href="https://www.youtube.com/results?search_query=beginner+DSA+arrays+strings+linked+lists+placement+interview" target="_blank" rel="noopener noreferrer">Watch lessons ↗</a>
+                <a href="https://www.google.com/search?q=beginner+DSA+interview+notes+filetype%3Apdf" target="_blank" rel="noopener noreferrer">Find PDF notes ↗</a>
+            </div>
+
+        </article>
+
+
+        <article class="resource-card">
+
+            <span>02</span>
+
+            <h3>Core CS</h3>
+
+            <p>
+                OOP, DBMS, SQL, OS, computer networks,
+                complexity and basic system concepts.
+            </p>
+
+            <div class="resource-actions">
+                <a href="https://www.youtube.com/results?search_query=OOP+DBMS+OS+computer+networks+interview+for+students" target="_blank" rel="noopener noreferrer">Watch lessons ↗</a>
+                <a href="https://www.google.com/search?q=OOP+DBMS+OS+computer+networks+interview+notes+filetype%3Apdf" target="_blank" rel="noopener noreferrer">Find PDF notes ↗</a>
+            </div>
+
+        </article>
+
+
+        <article class="resource-card">
+
+            <span>03</span>
+
+            <h3>Project Deep Dive</h3>
+
+            <p>
+                Know architecture, APIs, database schema,
+                authentication, errors, deployment and your exact contribution.
+            </p>
+
+            <div class="resource-actions">
+                <a href="https://www.youtube.com/results?search_query=how+to+explain+full+stack+project+technical+interview" target="_blank" rel="noopener noreferrer">Watch lessons ↗</a>
+                <a href="https://www.google.com/search?q=full+stack+project+interview+preparation+notes+filetype%3Apdf" target="_blank" rel="noopener noreferrer">Find PDF notes ↗</a>
+            </div>
+
+        </article>
+
+
+        <article class="resource-card">
+
+            <span>04</span>
+
+            <h3>Explain Before Code</h3>
+
+            <p>
+                Clarify input, output and constraints; give brute force;
+                optimize; state complexity; then code and test edge cases.
+            </p>
+
+            <div class="resource-actions">
+                <a href="https://www.youtube.com/results?search_query=how+to+explain+coding+problems+in+technical+interviews" target="_blank" rel="noopener noreferrer">Watch lessons ↗</a>
+                <a href="https://www.google.com/search?q=technical+interview+problem+solving+framework+notes+filetype%3Apdf" target="_blank" rel="noopener noreferrer">Find PDF notes ↗</a>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="technical-interview.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Dev & AR/VR Hub | Immersive Engineering Portal</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="game-dev.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Canvas for Floating Cyber Particles -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <!-- Ambient Glowing Orbs Background (Deep Blue & Purple Atmosphere) -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-indigo"></div>
+        <div class="ambient-orb orb-cyan"></div>
+        <div class="ambient-orb orb-violet"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- TOP LAYOUT: SIDEBAR (LEFT) + MAIN CONTENT (RIGHT) -->
+        <div class="top-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-top">
+                    <!-- Brand -->
+                    <a href="../../domain-dashboard.html" class="sidebar-brand">
+                        <div class="brand-icon-box">
+                            <img src="assets/sidebar_brand_logo.png" alt="Game Dev Logo" class="sidebar-logo-img">
+                        </div>
+                        <div class="brand-info">
+                            <h2>Game Dev &<br>AR/VR</h2>
+                            <span>Learn • Practice • Grow</span>
+                        </div>
+                    </a>
+
+                    <!-- Sidebar Nav Links -->
+                    <nav class="sidebar-nav">
+                        <a href="game-dev.html" class="nav-link active">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                        <a href="game-dev-roadmap.html" class="nav-link">
+                            <i class="fa-solid fa-route"></i>
+                            <span>Learning Roadmap</span>
+                        </a>
+                        <a href="#modulesSection" class="nav-link">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>Modules</span>
+                        </a>
+                        <a href="game-dev-coding-practice.html" class="nav-link">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Coding Practice</span>
+                        </a>
+                        <a href="#resourcesSection" class="nav-link" onclick="openAllNotesModal()">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                            <span>Resources</span>
+                        </a>
+                        <a href="game-dev-weekly-test.html" class="nav-link nav-dropdown-toggle">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Tests</span>
+                            <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                        </a>
+                        <a href="game-dev-arvr-interview.html" class="nav-link nav-dropdown-toggle">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>Career Preparation</span>
+                            <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                        </a>
+                        <!-- Indented Sub-items under Career Preparation -->
+                        <div class="sidebar-subnav">
+                            <a href="../../../roadmaps/resume-builder.html" class="subnav-link">
+                                <i class="fa-regular fa-file-lines"></i>
+                                <span>Resume Builder</span>
+                            </a>
+                            <a href="../../../roadmaps/resume-builder.html" class="subnav-link">
+                                <i class="fa-regular fa-folder"></i>
+                                <span>Portfolio Builder</span>
+                            </a>
+                            <a href="game-dev-arvr-interview.html" class="subnav-link">
+                                <i class="fa-regular fa-comments"></i>
+                                <span>Interview Prep</span>
+                            </a>
+                        </div>
+                        <a href="game-dev-project.html" class="nav-link">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>Projects</span>
+                        </a>
+                        <a href="#community" class="nav-link" onclick="alert('Community Hub: 1,420 Active Game Developers Online!')">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Community</span>
+                        </a>
+                        <a href="#progressSection" class="nav-link" onclick="openProgressModal()">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Progress Tracker</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Sidebar Motivational Card: Dream Big... Build Bigger! -->
+                <div class="sidebar-card dream-big-card">
+                    <div class="dream-big-header">
+                        <i class="fa-solid fa-trophy trophy-gold"></i>
+                        <div>
+                            <h4>Dream Big...<br>Build Bigger!</h4>
+                        </div>
+                    </div>
+                    <div class="dream-controller-wrap">
+                        <img src="assets/sidebar_dream_controller.png" alt="Dream Big 3D Gamepad" class="dream-ctrl-img">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="main-content">
+                <!-- HERO BANNER (MATCHING SCREENSHOT) -->
+                <section class="hero-banner">
+                    <!-- Topbar inside Hero: Search Box on Left, Real Functional Theme Toggle & User Account on Right -->
+                    <div class="hero-topbar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Search modules, concepts, or resources...">
+                        </div>
+
+                        <!-- Real Theme Toggle & Logged-In User Profile -->
+                        <div class="topbar-actions">
+                            <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark / Light Cyber Theme" onclick="toggleTheme()">
+                                <i class="fa-solid fa-moon" id="themeIcon"></i>
+                                <span class="theme-text">Cyber Dark</span>
+                            </button>
+
+                            <div class="user-account-capsule" onclick="window.location.href='../../profile.html?from=game-dev'" style="cursor:pointer;" title="Open & Edit Student Profile">
+                                <div class="user-avatar-badge">V</div>
+                                <div class="user-details-mini">
+                                    <span class="user-name">Vinothini K</span>
+                                    <span class="user-role">2nd Year • Game Dev</span>
+                                </div>
+                                <a href="../../domain-dashboard.html" class="user-switch-btn" title="Switch Domain" onclick="event.stopPropagation()">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Content Body -->
+                    <div class="hero-content-body">
+                        <!-- Left: 3D Glowing Game Controller with neon rings -->
+                        <div class="hero-controller-visual">
+                            <img src="assets/hero_controller_clean.png" alt="3D Neon Game Controller" class="hero-ctrl-img">
+                        </div>
+
+                        <!-- Center: Headline & Category Tags -->
+                        <div class="hero-text-center">
+                            <h1 class="hero-main-title">Game Dev & AR/VR</h1>
+                            <p class="hero-sub-title">Turn Your Ideas Into <span class="text-gradient-pink">Immersive Experiences</span></p>
+                            <div class="hero-tags-row">
+                                <div class="hero-pill-tag tag-learn"><i class="fa-solid fa-gamepad"></i> Learn</div>
+                                <div class="hero-pill-tag tag-code"><i class="fa-solid fa-code"></i> Practice</div>
+                                <div class="hero-pill-tag tag-build"><i class="fa-solid fa-rocket"></i> Build</div>
+                                <div class="hero-pill-tag tag-hire"><i class="fa-solid fa-trophy"></i> Get Hired</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Futuristic VR Headset Girl with Hologram Globe -->
+                        <div class="hero-vr-girl-visual">
+                            <img src="assets/hero_vr_globe_clean.png" alt="VR Girl Touching 3D Holographic Globe" class="hero-vr-img">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: 12 LEARNING MODULES -->
+                <section id="modulesSection" class="modules-section">
+                    <div class="section-header">
+                        <div class="section-title-wrap">
+                            <i class="fa-solid fa-star star-magenta"></i>
+                            <h2>Our Learning Modules</h2>
+                        </div>
+                        <button class="view-all-btn" onclick="document.getElementById('searchInput').value = ''; renderModules();">
+                            <span>View All Modules</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- 12 Modules Container dynamically injected -->
+                    <div class="modules-grid" id="modulesGrid">
+                        <!-- Injected via game-dev.js with assets/thumb_<slug>.png -->
+                    </div>
+                </section>
+
+                <!-- SECTION: MIDDLE ROW CARDS (ROADMAP, CODING, TESTS, CAREER) -->
+                <section class="feature-row-grid">
+                    <!-- Card 1: Learning Roadmap -->
+                    <div class="feature-box roadmap-card" id="learningRoadmap">
+                        <div class="card-top-content">
+                            <div class="feature-badge-title">
+                                <i class="fa-solid fa-route icon-purple" style="color: #ec4899;"></i>
+                                <h3>Learning Roadmap</h3>
+                            </div>
+                            <p>Follow a structured path to become industry-ready!</p>
+                            
+                            <!-- Winding Road Graphic matching screenshot -->
+                            <div class="roadmap-visual-wrap">
+                                <img src="assets/visual_roadmap_path.png" alt="Learning Roadmap Path" class="img-fit-contain">
+                            </div>
+                        </div>
+                        <a href="game-dev-roadmap.html" class="feature-pill-btn">
+                            <span>View Roadmap &rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Coding Practice -->
+                    <div class="feature-box coding-card">
+                        <div class="card-top-content">
+                            <div class="feature-box-header">
+                                <div class="feature-badge-title">
+                                    <i class="fa-solid fa-code icon-cyan" style="color: #00d2ff;"></i>
+                                    <h3>Coding Practice</h3>
+                                </div>
+                                <a href="game-dev-coding-practice.html" class="badge-pill-purple" style="text-decoration: none;">100+ Questions &rarr;</a>
+                            </div>
+                            <p>Sharpen your coding skills with 100+ practice problems!</p>
+                            
+                            <div class="coding-body-row">
+                                <ul class="feature-checklist">
+                                    <li><i class="fa-solid fa-circle-check icon-green"></i> Basic to Advanced Level</li>
+                                    <li><i class="fa-solid fa-circle-check icon-green"></i> Topic-wise Practice</li>
+                                    <li><i class="fa-solid fa-circle-check icon-green"></i> Competitive Style</li>
+                                </ul>
+                                <div class="coding-laptop-wrap">
+                                    <img src="assets/visual_coding_laptop.png" alt="3D Neon Coding Laptop" class="img-fit-contain">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Weekly & Monthly Tests -->
+                    <div class="feature-box tests-card">
+                        <div class="card-top-content">
+                            <div class="feature-badge-title">
+                                <i class="fa-solid fa-calendar-check" style="color: #d946ef;"></i>
+                                <h3>Weekly & Monthly Tests</h3>
+                            </div>
+                            <p>Test your knowledge regularly!</p>
+                            
+                            <div class="tests-body-row">
+                                <div class="tests-pills-col">
+                                    <a href="game-dev-weekly-test.html" class="test-type-pill">
+                                        <i class="fa-solid fa-calendar-week" style="color: #00d2ff;"></i>
+                                        <div>
+                                            <div class="test-pill-title">Weekly Test</div>
+                                            <div class="test-pill-sub">(10 Questions)</div>
+                                        </div>
+                                    </a>
+                                    <a href="game-dev-monthly-test.html" class="test-type-pill">
+                                        <i class="fa-solid fa-calendar-days" style="color: #ec4899;"></i>
+                                        <div>
+                                            <div class="test-pill-title">Monthly Test</div>
+                                            <div class="test-pill-sub">(50 Questions)</div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="tests-target-wrap">
+                                    <img src="assets/visual_tests_target.png" alt="3D Target Board" class="img-fit-contain">
+                                </div>
+                            </div>
+                        </div>
+                        <a href="game-dev-weekly-test.html" class="feature-pill-btn">
+                            <span>Start Test &rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 4: Career Preparation -->
+                    <div class="feature-box career-card">
+                        <div class="card-top-content">
+                            <div class="feature-badge-title">
+                                <i class="fa-solid fa-briefcase" style="color: #f59e0b;"></i>
+                                <h3>Career Preparation</h3>
+                            </div>
+                            <p>Get ready for placements & interviews!</p>
+                            
+                            <div class="career-body-row">
+                                <div class="career-links-grid">
+                                    <a href="../../../roadmaps/resume-builder.html" class="career-link-item">
+                                        <i class="fa-regular fa-file-lines"></i> Resume Builder
+                                    </a>
+                                    <a href="../fullstack/technical-interview.html" class="career-link-item">
+                                        <i class="fa-regular fa-file-code"></i> Technical Interview Q&A
+                                    </a>
+                                    <a href="../../../roadmaps/resume-builder.html" class="career-link-item">
+                                        <i class="fa-regular fa-folder"></i> Portfolio Builder
+                                    </a>
+                                    <a href="game-dev-arvr-interview.html" class="career-link-item">
+                                        <i class="fa-solid fa-vr-cardboard"></i> AR/VR Dev Interview
+                                    </a>
+                                    <a href="../fullstack/aptitude-practice.html" class="career-link-item">
+                                        <i class="fa-regular fa-star"></i> Aptitude Practice
+                                    </a>
+                                    <a href="game-dev-arvr-interview.html" class="career-link-item">
+                                        <i class="fa-regular fa-comments"></i> Mock Interviews
+                                    </a>
+                                    <a href="../fullstack/hr-interview.html" class="career-link-item">
+                                        <i class="fa-regular fa-user"></i> HR Questions
+                                    </a>
+                                </div>
+                                <div class="career-rocket-wrap">
+                                    <img src="assets/visual_career_rocket.png" alt="3D Career Rocket" class="img-fit-contain">
+                                </div>
+                            </div>
+                        </div>
+                        <a href="game-dev-arvr-interview.html" class="feature-pill-btn">
+                            <span>Start Preparing &rarr;</span>
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- SECTION: BOTTOM ROW (FULL WIDTH SPANNING UNDER SIDEBAR AND MAIN) -->
+        <section class="bottom-row-grid">
+            <!-- Bottom 1: Project Ideas (Clicking navigates to real Project page) -->
+            <div class="bottom-card project-ideas-card" id="projectsSection">
+                <div class="card-top-content">
+                    <div class="feature-badge-title">
+                        <i class="fa-regular fa-lightbulb" style="color: #f59e0b;"></i>
+                        <h3>Project Ideas</h3>
+                    </div>
+                    <p>Build Amazing Projects!</p>
+                    <div class="projects-thumbs-row">
+                        <a href="game-dev-project.html?id=1" title="Cyberpunk 3D Roguelike Arena" class="proj-thumb-link">
+                            <img src="assets/proj_thumb_1.png" alt="3D Roguelike" class="proj-thumb-img">
+                        </a>
+                        <a href="game-dev-project.html?id=2" title="VR Physics Puzzle & Escape Room" class="proj-thumb-link">
+                            <img src="assets/proj_thumb_2.png" alt="Cyberpunk City VR" class="proj-thumb-img">
+                        </a>
+                        <a href="game-dev-project.html?id=3" title="Spatial AR Interior Decorator" class="proj-thumb-link">
+                            <img src="assets/proj_thumb_3.png" alt="Spatial AR App" class="proj-thumb-img">
+                        </a>
+                    </div>
+                </div>
+                <a href="game-dev-project.html" class="feature-pill-btn">
+                    <span>Explore Projects &rarr;</span>
+                </a>
+            </div>
+
+            <!-- Bottom 2: Learning Resources -->
+            <div class="bottom-card resources-card" id="resourcesSection">
+                <div class="card-top-content">
+                    <div class="feature-badge-title">
+                        <i class="fa-solid fa-book-open-reader" style="color: #00d2ff;"></i>
+                        <h3>Learning Resources</h3>
+                    </div>
+                    <p>Access the best learning materials.</p>
+                    <div class="resources-buttons-row">
+                        <a href="https://www.youtube.com/results?search_query=brackeys+unity+tutorial" target="_blank" class="resource-tile">
+                            <i class="fa-brands fa-youtube icon-youtube"></i>
+                            <span>YouTube<br>Tutorials</span>
+                        </a>
+                        <button class="resource-tile" onclick="openAllNotesModal()">
+                            <i class="fa-solid fa-file-pdf icon-pdf"></i>
+                            <span>PDF<br>Notes</span>
+                        </button>
+                        <a href="https://docs.unity.com" target="_blank" class="resource-tile">
+                            <i class="fa-solid fa-file-lines icon-docs"></i>
+                            <span>Official<br>Docs</span>
+                        </a>
+                        <a href="https://catlikecoding.com/unity/tutorials/" target="_blank" class="resource-tile">
+                            <i class="fa-solid fa-link icon-links"></i>
+                            <span>Useful<br>Links</span>
+                        </a>
+                    </div>
+                </div>
+                <button class="feature-pill-btn" onclick="openAllNotesModal()">
+                    <span>Explore Resources &rarr;</span>
+                </button>
+            </div>
+
+            <!-- Bottom 3: Progress Tracker -->
+            <div class="bottom-card progress-card" id="progressSection">
+                <div class="card-top-content">
+                    <div class="feature-badge-title">
+                        <i class="fa-solid fa-chart-column" style="color: #a855f7;"></i>
+                        <h3>Progress Tracker</h3>
+                    </div>
+                    <p>Track your learning journey!</p>
+                    <div class="progress-body-row">
+                        <div class="progress-donut-wrap">
+                            <img src="assets/visual_progress_donut.png" alt="65% Progress Donut" class="progress-donut-img">
+                        </div>
+                        <ul class="progress-checklist">
+                            <li><i class="fa-solid fa-circle-check icon-green"></i> Modules Completed: <span id="modulesCompletedStat">7 / 12</span></li>
+                            <li><i class="fa-solid fa-circle-check icon-green"></i> Tests Taken: <span id="testsTakenStat">4 / 6</span></li>
+                            <li><i class="fa-solid fa-circle-check icon-green"></i> Projects Built: <span id="projectsBuiltStat">1 / 3</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="feature-pill-btn" onclick="openProgressModal()">
+                    <span>View Details &rarr;</span>
+                </button>
+            </div>
+
+            <!-- Bottom 4: Level Up Your Skills! -->
+            <div class="bottom-card level-up-card">
+                <div class="level-up-body">
+                    <div class="trophy-wrap">
+                        <img src="assets/visual_level_up_trophy.png" alt="3D Level Up Golden Trophy" class="trophy-img">
+                    </div>
+                    <h3>Level Up Your Skills!</h3>
+                    <p>From a Curious Learner to a Game Dev Pro!</p>
+                    <a href="#modulesSection" class="feature-pill-btn btn-glow-purple">
+                        <span>Start Your Journey &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =====================================================
+         INTERACTIVE GENERAL MODAL (ROADMAP, PROJECTS, NOTES, PROGRESS)
+    ===================================================== -->
+    <div class="module-modal-overlay" id="generalModalOverlay" onclick="if(event.target === this) closeGeneralModal()">
+        <div class="module-modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-icon-badge" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                        <i id="genModalIcon" class="fa-solid fa-route"></i>
+                    </div>
+                    <div>
+                        <h3 id="genModalTitle">Roadmap</h3>
+                        <p id="genModalSubtitle" style="font-size: 13px; color: #94a3b8;">Career Path & Milestones</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeGeneralModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="genModalBody">
+                <!-- Content filled via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Data and Logic Scripts -->
+    <script src="game-dev-data.js"></script>
+    <script src="game-dev-art.js"></script>
+    <script src="game-dev.js"></script>
+
+    <!-- Modal Helper Script -->
+    <script>
+        function openRoadmapModal() {
+            document.getElementById('genModalIcon').className = 'fa-solid fa-route';
+            document.getElementById('genModalTitle').textContent = 'Game Dev & AR/VR Career Roadmap';
+            document.getElementById('genModalSubtitle').textContent = 'Structured 4-Phase Path from Novice to AAA & XR Engineer';
+            document.getElementById('genModalBody').innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,210,255,0.25); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: #00d2ff; margin-bottom: 6px;"><i class="fa-solid fa-1"></i> Phase 1: 3D Math & Scripting Core (Weeks 1 - 12)</h4>
+                        <p style="font-size: 13px; color: #cbd5e1;">Master Vector3 Math, Dot/Cross products, Quaternions, C# scripting in Unity or C++ in Unreal, coordinate spaces, and game loops.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(139,92,246,0.25); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: #8b5cf6; margin-bottom: 6px;"><i class="fa-solid fa-2"></i> Phase 2: Engine Architecture & Physics (Weeks 13 - 26)</h4>
+                        <p style="font-size: 13px; color: #cbd5e1;">Rigidbodies, raycasts, kinematic collision detection, state machines, A* pathfinding, object pooling, and audio spatialization.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(236,72,153,0.25); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: #ec4899; margin-bottom: 6px;"><i class="fa-solid fa-3"></i> Phase 3: Spatial AR/VR & Graphics Shaders (Weeks 27 - 40)</h4>
+                        <p style="font-size: 13px; color: #cbd5e1;">OpenXR, ARCore/ARKit plane detection, 6-DoF hand tracking, HLSL/Shader Graph, post-processing, and 90 FPS VR frame budget optimization.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; padding: 18px;">
+                        <h4 style="color: #10b981; margin-bottom: 6px;"><i class="fa-solid fa-4"></i> Phase 4: Multiplayer, Polishing & Portfolios (Weeks 41 - 52)</h4>
+                        <p style="font-size: 13px; color: #cbd5e1;">Client-server networking (Photon Fusion / Mirror / Unreal GAS), build deployment (Steam / Meta Quest Store), and technical interview readiness.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('generalModalOverlay').classList.add('active');
+        }
+
+        function openProjectsModal() {
+            document.getElementById('genModalIcon').className = 'fa-solid fa-rocket';
+            document.getElementById('genModalTitle').textContent = 'Curated Capstone Projects';
+            document.getElementById('genModalSubtitle').textContent = 'Portfolio-defining projects that land game studio and XR offers';
+            document.getElementById('genModalBody').innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0,210,255,0.25); border-radius: 12px; padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <h4 style="color: #00d2ff;"><i class="fa-solid fa-ghost"></i> 1. Cyberpunk 3D Roguelike Arena</h4>
+                            <span class="badge-pill" style="background: rgba(0,210,255,0.2); color: #00d2ff; padding: 3px 8px; border-radius: 10px; font-size: 11px;">Intermediate</span>
+                        </div>
+                        <p style="font-size: 13px; color: #cbd5e1;">Built in Unity or Unreal with procedural dungeon generation, finite state machine enemies, custom combat VFX shaders, and object pooling.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(236,72,153,0.25); border-radius: 12px; padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <h4 style="color: #ec4899;"><i class="fa-solid fa-headset"></i> 2. VR Physics Puzzle & Escape Room</h4>
+                            <span class="badge-pill" style="background: rgba(236,72,153,0.2); color: #ec4899; padding: 3px 8px; border-radius: 10px; font-size: 11px;">Advanced</span>
+                        </div>
+                        <p style="font-size: 13px; color: #cbd5e1;">XR Interaction Toolkit with dual hand grab physics, telekinesis ray interaction, spatial 3D audio, and target locked at continuous 90 FPS on Meta Quest.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <h4 style="color: #10b981;"><i class="fa-solid fa-mobile-screen"></i> 3. Spatial AR Interior Decorator</h4>
+                            <span class="badge-pill" style="background: rgba(16,185,129,0.2); color: #10b981; padding: 3px 8px; border-radius: 10px; font-size: 11px;">Industry Standard</span>
+                        </div>
+                        <p style="font-size: 13px; color: #cbd5e1;">AR Foundation / ARCore app with horizontal plane detection, real-world shadow rendering, pinch-to-scale gesture transforms, and glTF runtime model loading.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('generalModalOverlay').classList.add('active');
+        }
+
+        function openAllNotesModal() {
+            document.getElementById('genModalIcon').className = 'fa-solid fa-file-pdf';
+            document.getElementById('genModalTitle').textContent = 'Domain Cheatsheets & PDF Notes';
+            document.getElementById('genModalSubtitle').textContent = 'Instant high-yield notes for all 12 modules';
+            let listHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">';
+            if (typeof gameDevModules !== 'undefined') {
+                gameDevModules.forEach(m => {
+                    listHTML += `
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 700; font-size: 13px; color: #fff;">${m.title}</div>
+                                <div style="font-size: 11px; color: #94a3b8;">${m.badge} Module</div>
+                            </div>
+                            <a href="game-dev-module.html?id=${m.id}" style="padding: 6px 12px; border-radius: 6px; background: rgba(0,210,255,0.15); border: 1px solid #00d2ff; color: #00d2ff; font-size: 12px; text-decoration: none; cursor: pointer;">
+                                Notes &rarr;
+                            </a>
+                        </div>
+                    `;
+                });
+            }
+            listHTML += '</div>';
+            document.getElementById('genModalBody').innerHTML = listHTML;
+            document.getElementById('generalModalOverlay').classList.add('active');
+        }
+
+        function openProgressModal() {
+            const p = getProgress();
+            const totalModules = (typeof gameDevModules !== "undefined") ? gameDevModules.length : 12;
+            let solvedCoding = 0;
+            try {
+                const codingStorage = localStorage.getItem("gamedev_coding_solved");
+                if (codingStorage) solvedCoding = JSON.parse(codingStorage).length;
+            } catch(e){}
+
+            document.getElementById('genModalIcon').className = 'fa-solid fa-chart-pie';
+            document.getElementById('genModalTitle').textContent = 'Detailed Learning Progress';
+            document.getElementById('genModalSubtitle').textContent = 'Track completed modules, code solutions, and test scores';
+            document.getElementById('genModalBody').innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                        <div style="background: rgba(0,210,255,0.08); border: 1px solid rgba(0,210,255,0.25); border-radius: 12px; padding: 16px; text-align: center;">
+                            <div style="font-size: 26px; font-weight: 800; color: #00d2ff;">${p.completedModules.length} / ${totalModules}</div>
+                            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Modules Mastered</div>
+                        </div>
+                        <div style="background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.25); border-radius: 12px; padding: 16px; text-align: center;">
+                            <div style="font-size: 26px; font-weight: 800; color: #8b5cf6;">${solvedCoding} / 100</div>
+                            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Coding Challenges Solved</div>
+                        </div>
+                        <div style="background: rgba(236,72,153,0.08); border: 1px solid rgba(236,72,153,0.25); border-radius: 12px; padding: 16px; text-align: center;">
+                            <div style="font-size: 26px; font-weight: 800; color: #ec4899;">${p.testsTaken}</div>
+                            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Tests Completed</div>
+                        </div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                        <h4 style="margin-bottom: 10px; font-size: 14px; color: #fff;">Mastery Checklist:</h4>
+                        ${p.completedModules.length === 0 ? '<p style="color: #64748b; font-size: 13px;">No modules marked as completed yet. Click on any module card to begin learning and track your progress!</p>' : `
+                            <ul style="padding-left: 20px; font-size: 13px; color: #10b981; line-height: 1.8;">
+                                ${p.completedModules.map(id => {
+                                    const m = gameDevModules.find(item => item.id === id);
+                                    return `<li>${m ? m.title : id}</li>`;
+                                }).join('')}
+                            </ul>
+                        `}
+                    </div>
+                </div>
+            `;
+            document.getElementById('generalModalOverlay').classList.add('active');
+        }
+
+        function closeGeneralModal() {
+            document.getElementById('generalModalOverlay').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

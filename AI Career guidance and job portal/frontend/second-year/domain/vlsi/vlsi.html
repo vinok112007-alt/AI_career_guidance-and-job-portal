@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2nd-Year VLSI &amp; Chip Design Portal | CareerGuide AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="vlsi.css?v=20261207" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-theme="cyber">
+  <!-- Floating Silicon Grid & Animated Badges -->
+  <div class="silicon-grid-bg" aria-hidden="true"></div>
+  <div class="floating-vlsi-bg" aria-hidden="true">
+    <span class="float-chip-tag" style="left:6%;animation-delay:0s;animation-duration:19s;">Boolean &amp; K-Maps</span>
+    <span class="float-chip-tag purple" style="left:17%;animation-delay:-4s;animation-duration:23s;">CMOS V²f Power</span>
+    <span class="float-chip-tag emerald" style="left:29%;animation-delay:-9s;animation-duration:21s;">Verilog RTL</span>
+    <span class="float-chip-tag" style="left:41%;animation-delay:-2s;animation-duration:24s;">Flip-Flops &amp; FSM</span>
+    <span class="float-chip-tag purple" style="left:53%;animation-delay:-12s;animation-duration:20s;">Setup &amp; Hold STA</span>
+    <span class="float-chip-tag emerald" style="left:65%;animation-delay:-6s;animation-duration:22s;">4-Bit ALU</span>
+    <span class="float-chip-tag" style="left:77%;animation-delay:-14s;animation-duration:18s;">Vivado FPGA</span>
+    <span class="float-chip-tag purple" style="left:89%;animation-delay:-8s;animation-duration:25s;">Testbenches</span>
+    <span class="float-silicon-orb" style="left:12%;animation-delay:-3s;"></span>
+    <span class="float-silicon-orb" style="left:36%;animation-delay:-10s;"></span>
+    <span class="float-silicon-orb" style="left:60%;animation-delay:-1s;"></span>
+    <span class="float-silicon-orb" style="left:82%;animation-delay:-7s;"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="vlsiSidebar">
+      <div>
+        <a class="brand-box" href="#heroSection">
+          <div class="brand-icon"><i class="fa-solid fa-microchip"></i></div>
+          <div>
+            <div class="brand-title">2nd-Year VLSI Hub</div>
+            <span class="brand-sub">TOP TO BOTTOM PATH</span>
+          </div>
+        </a>
+
+        <ul class="sidebar-menu">
+          <li><a class="side-link active" href="#heroSection"><i class="fa-solid fa-house"></i><span>VLSI Overview</span></a></li>
+          <li><a class="side-link" href="#roadmapSection"><i class="fa-solid fa-map-location-dot"></i><span>Top-to-Bottom Path</span></a></li>
+          <li><a class="side-link" href="#workbenchSection"><i class="fa-solid fa-sliders"></i><span>Interactive Labs</span><span class="side-badge">4 LABS</span></a></li>
+          <li><a class="side-link" href="#modulesSection"><i class="fa-solid fa-layer-group"></i><span>9 Core Modules</span><span class="side-badge" id="sideModsBadge">0/9</span></a></li>
+          <li><a class="side-link" href="#projectsSection"><i class="fa-solid fa-folder-git-2"></i><span>14 Mini Projects</span></a></li>
+          <li><a class="side-link" href="vlsi-career.html"><i class="fa-solid fa-briefcase"></i><span>VLSI Careers</span></a></li>
+          <li><a class="side-link" href="#resourcesCertSection"><i class="fa-solid fa-award"></i><span>Verified Links &amp; Cert</span></a></li>
+          <li><a class="side-link" href="http://127.0.0.1:8001/quizzes.html" target="_blank" rel="noopener"><i class="fa-solid fa-clipboard-check"></i><span>Timed Quizzes</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="promo-card">
+          <i class="fa-solid fa-bolt" style="font-size:1.3rem;color:var(--cyan);"></i>
+          <h4>2nd-Year Silicon Mastery</h4>
+          <p>Digital Logic → CMOS → Verilog → FPGA &amp; Timing</p>
+          <a href="#modulesSection" class="promo-btn" style="display:inline-block;">Start Step 1 →</a>
+        </div>
+        <a class="back-domains-link" href="../../domain-dashboard.html">
+          <i class="fa-solid fa-arrow-left"></i> All Career Domains
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <a class="nav-pill active" href="#heroSection"><i class="fa-solid fa-house"></i> Home</a>
+          <a class="nav-pill" href="#roadmapSection"><i class="fa-solid fa-route"></i> 2nd-Year Path</a>
+          <a class="nav-pill" href="#modulesSection"><i class="fa-solid fa-book-open"></i> Core Modules</a>
+          <a class="nav-pill" href="#workbenchSection"><i class="fa-solid fa-code"></i> Sim Labs</a>
+          <a class="nav-pill" href="vlsi-project.html"><i class="fa-solid fa-folder-open"></i> Projects</a>
+          <a class="nav-pill" href="vlsi-career.html"><i class="fa-solid fa-compass"></i> Career</a>
+        </div>
+
+        <div class="topbar-right">
+          <div class="theme-pills" title="Switch Multicolor Neon Theme">
+            <button class="theme-dot cyber active" data-theme-set="cyber" title="Cyber Cyan-Purple"></button>
+            <button class="theme-dot silicon" data-theme-set="silicon" title="Silicon Emerald-Blue"></button>
+            <button class="theme-dot plasma" data-theme-set="plasma" title="Plasma Amber-Pink"></button>
+          </div>
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="vlsiGlobalSearch" placeholder="Search modules, topics..." />
+          </div>
+          <button class="profile-chip-btn" type="button" onclick="window.location.href='../../profile.html'" title="Open Student Profile">
+            <i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i>
+            <span id="topStudentName">Profile</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <!-- HERO BANNER -->
+        <section class="hero-banner" id="heroSection">
+          <div class="hero-bg-art" style="background-image:url('assets/vlsi-hero-chip.jpg');"></div>
+          <div class="hero-content">
+            <p class="hero-tagline">2ND-YEAR ENGINEERING • TOP TO BOTTOM VLSI GUIDE</p>
+            <h1 class="hero-title"><span class="grad-span">VLSI &amp; Chip Design</span><br />Complete Learning Hub</h1>
+            <p class="hero-sub">
+              Everything a second-year student who chooses VLSI needs to master from bottom to top: Digital Logic, K-Maps, MOSFET/CMOS Physics, Computer Architecture, Verilog HDL, FSM Systems, Testbenches &amp; Timing Closure.
+            </p>
+            <div class="hero-btn-row">
+              <a href="modules/digital-electronics.html" class="btn-glow-primary">
+                <i class="fa-solid fa-play"></i> Start Step 1: Digital Logic
+              </a>
+              <a href="#workbenchSection" class="btn-outline-cyber">
+                <i class="fa-solid fa-wave-square"></i> Try Interactive Simulators
+              </a>
+              <a href="#modulesSection" class="btn-outline-cyber">
+                <i class="fa-solid fa-layer-group"></i> View All 9 Modules
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual-panel">
+            <img src="assets/vlsi-hero-chip.jpg" alt="3D Silicon Microchip Die & Bond Wires" />
+          </div>
+        </section>
+
+        <!-- LIVE PROGRESS KPI STRIP -->
+        <section class="kpi-grid-4" id="kpiStripMount"></section>
+
+        <!-- TOP TO BOTTOM 2ND-YEAR LEARNING PATH + SPOTLIGHT -->
+        <section class="grid-roadmap-spot" id="roadmapSection">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <div class="panel-icon"><i class="fa-solid fa-route"></i></div>
+                <div>
+                  <h3>2nd-Year Top-to-Bottom VLSI Learning Path</h3>
+                  <small style="color:var(--text-muted);">Follow Stages 1 → 6 in order — click any stage to jump right into its module webpage</small>
+                </div>
+              </div>
+            </div>
+            <div class="roadmap-steps" id="roadmapStepsMount"></div>
+            <div id="roadmapDetailBanner" style="margin-top:12px;"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <div class="panel-icon"><i class="fa-solid fa-fire"></i></div>
+                <div>
+                  <h3>Interactive Highlights</h3>
+                  <small style="color:var(--text-muted);">Quick-launch tools</small>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button id="spotPrevBtn" class="pill-dark" style="cursor:pointer;">‹</button>
+                <button id="spotNextBtn" class="pill-dark" style="cursor:pointer;">›</button>
+              </div>
+            </div>
+            <div id="spotlightMount"></div>
+          </div>
+        </section>
+
+        <!-- 9 CORE MODULES RIGHT OUTSIDE BELOW ROADMAP! -->
+        <section class="panel-card" id="modulesSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-cubes"></i></div>
+              <div>
+                <h3>2nd-Year Core VLSI Modules (Step 1 → Step 9)</h3>
+                <small style="color:var(--text-muted);">Click any module card or "Open Module Page" to launch its dedicated interactive webpage</small>
+              </div>
+            </div>
+            <select id="modLevelFilter" class="pill-dark" style="padding:7px 12px;cursor:pointer;">
+              <option value="all">All Difficulty Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+            </select>
+          </div>
+          <div class="modules-grid-vlsi" id="vlsiModulesGrid"></div>
+        </section>
+
+        <!-- ALL 14 FEATURED VLSI MINI PROJECTS (FULL-WIDTH BOX-BOX GRID!) -->
+        <section class="panel-card" id="projectsSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-folder-open"></i></div>
+              <div>
+                <h3>VLSI &amp; RTL Mini Projects (All 14 Boxes Outside)</h3>
+                <small style="color:var(--text-muted);">Click any project box to inspect Verilog RTL source, testbench &amp; verification instructions</small>
+              </div>
+            </div>
+            <a href="vlsi-project.html" class="btn-outline-cyber" style="padding:7px 14px;font-size:0.8rem;">Open Full Projects Lab →</a>
+          </div>
+          <div class="modules-grid-vlsi" id="featuredProjectsGrid"></div>
+        </section>
+
+        <!-- INTERACTIVE SILICON HARDWARE WORKBENCH (4 LIVE TABS) -->
+        <section class="panel-card" id="workbenchSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-sliders"></i></div>
+              <div>
+                <h3>Interactive 2nd-Year VLSI Hardware Workbench</h3>
+                <small style="color:var(--text-muted);">100% live browser simulators + Verilog HDL practice studio</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-tabs">
+            <button class="lab-tab-btn active" data-lab-tab="gates"><i class="fa-solid fa-diagram-project"></i> 1. Logic Gate &amp; Truth Table Sim</button>
+            <button class="lab-tab-btn" data-lab-tab="kmap"><i class="fa-solid fa-binary"></i> 2. 2's Comp &amp; Live K-Map Lab</button>
+            <button class="lab-tab-btn" data-lab-tab="sta"><i class="fa-solid fa-clock"></i> 3. Setup/Hold STA Timing Analyzer</button>
+            <button class="lab-tab-btn" data-lab-tab="verilog"><i class="fa-solid fa-code"></i> 4. Verilog &amp; Live VCD Waveform Lab</button>
+          </div>
+
+          <!-- TAB 1: LOGIC GATES SIMULATOR -->
+          <div id="labTabGates">
+            <div class="gate-sim-grid">
+              <div style="background:rgba(6,11,30,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:16px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button id="toggleABtn" class="signal-toggle-btn">A = 0</button>
+                    <button id="toggleBBtn" class="signal-toggle-btn">B = 0</button>
+                  </div>
+                  <select id="gateSelect" class="pill-dark" style="padding:8px 12px;cursor:pointer;">
+                    <option value="NAND">NAND2 Gate (Universal)</option>
+                    <option value="NOR">NOR2 Gate (Universal)</option>
+                    <option value="XOR">XOR2 Gate</option>
+                    <option value="HALF_ADDER">Half Adder (Sum &amp; Cout)</option>
+                  </select>
+                </div>
+                <div id="liveGateSvgMount" style="text-align:center;"></div>
+              </div>
+
+              <div style="background:rgba(6,11,30,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:16px;">
+                <h4 style="color:var(--cyan);margin-bottom:8px;">Live Highlighted Truth Table</h4>
+                <div id="liveTruthTableMount"></div>
+                <p id="gateEquationNote" style="margin-top:10px;font-size:0.82rem;color:var(--text-muted);"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 2'S COMPLEMENT & INTERACTIVE K-MAP LAB -->
+          <div id="labTabKmap" style="display:none;">
+            <div class="gate-sim-grid">
+              <div style="background:rgba(6,11,30,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:16px;">
+                <h4 style="color:var(--cyan);margin-bottom:8px;">8-Bit Signed 2's Complement Explorer</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Enter any decimal integer (-128 to +127) to inspect hardware sign bits:</p>
+                <input type="number" id="twosInputNum" value="-25" min="-128" max="127" style="width:100%;padding:9px 12px;border-radius:10px;background:#020617;border:1px solid var(--border-subtle);font-family:'JetBrains Mono',monospace;font-size:0.95rem;margin-bottom:12px;" />
+                <div id="twosOutputMount"></div>
+              </div>
+
+              <div style="background:rgba(6,11,30,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:16px;">
+                <h4 style="color:#c4b5fd;margin-bottom:8px;">Interactive 2-Variable K-Map Solver (Click Cells!)</h4>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Click minterm cells `(A, B)` to toggle 0 / 1 and see the minimized Boolean equation:</p>
+                <div id="kmapInteractiveMount"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: STA SETUP/HOLD ANALYZER -->
+          <div id="labTabSta" style="display:none;">
+            <div class="gate-sim-grid">
+              <div style="background:rgba(6,11,30,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:16px;">
+                <div class="sta-slider-group">
+                  <label>Clock Period T<sub>clk</sub>: <strong id="valTclk" style="color:var(--cyan);">2.00 ns</strong></label>
+                  <input type="range" id="slTclk" min="0.8" max="5.0" step="0.05" value="2.0" />
+                </div>
+                <div class="sta-slider-group">
+                  <label>Comb Logic Max Delay t<sub>comb</sub>: <strong id="valTcomb" style="color:var(--cyan);">1.35 ns</strong></label>
+                  <input type="range" id="slTcomb" min="0.1" max="4.0" step="0.05" value="1.35" />
+                </div>
+                <div class="sta-slider-group">
+                  <label>Flip-Flop t<sub>clk&rarr;q</sub>: <strong id="valTcq" style="color:var(--cyan);">0.25 ns</strong></label>
+                  <input type="range" id="slTcq" min="0.05" max="0.8" step="0.05" value="0.25" />
+                </div>
+                <div class="sta-slider-group">
+                  <label>Capture Setup t<sub>su</sub>: <strong id="valTsu" style="color:var(--purple);">0.15 ns</strong></label>
+                  <input type="range" id="slTsu" min="0.05" max="0.6" step="0.05" value="0.15" />
+                </div>
+                <div class="sta-slider-group">
+                  <label>Capture Hold t<sub>h</sub>: <strong id="valTh" style="color:var(--purple);">0.12 ns</strong></label>
+                  <input type="range" id="slTh" min="0.02" max="0.6" step="0.02" value="0.12" />
+                </div>
+                <div class="sta-slider-group">
+                  <label>Clock Skew (T<sub>cap</sub> - T<sub>launch</sub>): <strong id="valSkew" style="color:var(--amber);">0.05 ns</strong></label>
+                  <input type="range" id="slSkew" min="-0.3" max="0.6" step="0.02" value="0.05" />
+                </div>
+              </div>
+
+              <div id="staResultsMount" style="background:rgba(6,11,30,0.85);border:1px solid var(--border-subtle);border-radius:14px;padding:18px;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: VERILOG HDL STUDIO + INTERACTIVE WAVEFORM -->
+          <div id="labTabVerilog" style="display:none;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+              <select id="verilogProbSelect" class="pill-dark" style="padding:8px 14px;font-size:0.84rem;max-width:460px;cursor:pointer;"></select>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="verilogRunBackendBtn" class="btn-outline-cyber" style="padding:7px 14px;font-size:0.8rem;"><i class="fa-solid fa-play"></i> Run Icarus Verilog</button>
+                <button id="verilogWavePreviewBtn" class="btn-outline-cyber" style="padding:7px 14px;font-size:0.8rem;"><i class="fa-solid fa-wave-square"></i> Preview FSM/FF Waveform</button>
+                <button id="verilogMarkSolvedBtn" class="btn-glow-primary" style="padding:7px 14px;font-size:0.8rem;"><i class="fa-solid fa-check"></i> Mark Problem Solved</button>
+                <a href="http://127.0.0.1:8001/coding-practice.html" target="_blank" rel="noopener" class="pill-dark" style="padding:8px 12px;">Full IDE ↗</a>
+              </div>
+            </div>
+            <p id="verilogProbDesc" style="font-size:0.86rem;color:#cbd5e1;margin-bottom:10px;"></p>
+            <div class="gate-sim-grid">
+              <div>
+                <textarea id="vlsiCodeArea" spellcheck="false" style="width:100%;min-height:195px;background:#020512;border:1px solid var(--border-subtle);border-radius:12px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:#a5f3fc;outline:none;"></textarea>
+                <pre id="vlsiSimOut" style="margin-top:10px;background:#020510;border:1px solid rgba(34,211,238,0.22);border-radius:10px;padding:12px;font-size:0.78rem;color:#cbd5e1;white-space:pre-wrap;">Ready. Click "Preview FSM/FF Waveform" or "Run Icarus Verilog".</pre>
+              </div>
+              <div id="vcdWaveformPreviewMount" style="background:#030714;border:1px solid var(--border-subtle);border-radius:12px;padding:14px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAREER PATHWAY (FULL-WIDTH BOX GRID) -->
+        <section class="panel-card" id="careersSection">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <div>
+                <h3>2nd-Year VLSI Career Guidance &amp; Recruiters</h3>
+                <small style="color:var(--text-muted);">Intel • Qualcomm • AMD • NVIDIA • Samsung Semiconductor • TSMC</small>
+              </div>
+            </div>
+            <a href="vlsi-career.html" class="btn-glow-primary" style="padding:7px 14px;font-size:0.78rem;">Explore Careers →</a>
+          </div>
+          <div class="modules-grid-vlsi" id="careerPreviewGrid"></div>
+        </section>
+
+        <!-- VERIFIED ONLINE LEARNING RESOURCES + LOCKABLE DYNAMIC CERTIFICATE -->
+        <section class="grid-resources-cert" id="resourcesCertSection">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <div class="panel-icon"><i class="fa-solid fa-book"></i></div>
+                <div>
+                  <h3>Verified Working Online Resources (HTTP 200 Checked)</h3>
+                  <small style="color:var(--text-muted);">NPTEL • ChipVerify • HDLBits • EDA Playground • Vivado • Neso Academy • GeeksforGeeks</small>
+                </div>
+              </div>
+            </div>
+            <div class="resources-scroll-box" id="vlsiResourcesGrid"></div>
+          </div>
+
+          <div class="panel-card cert-card-compact" id="vlsiCertMount"></div>
+        </section>
+      </main>
+
+      <footer class="portal-footer">
+        <span>2nd-Year VLSI &amp; Chip Design Portal • CareerGuide AI</span>
+        <span>All 9 Modules • Interactive Labs • Verified Resources</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-box" id="vlsiToastBox"></div>
+
+  <script src="vlsi-data.js?v=20261207"></script>
+  <script src="vlsi.js?v=20261207"></script>
+</body>
+</html>

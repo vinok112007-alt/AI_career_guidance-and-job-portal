@@ -1,0 +1,182 @@
+/* Coding Practice & Quiz Interactive Split Layouts */
+.coding-workbench {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.problem-list-panel {
+  max-height: 760px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.problem-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(9, 15, 42, 0.85);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.problem-item-btn:hover,
+.problem-item-btn.active {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.ide-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 16px;
+}
+
+.editor-shell {
+  border-radius: 14px;
+  background: #030714;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-topbar {
+  padding: 10px 14px;
+  background: rgba(15, 24, 58, 0.9);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.code-editor-wrap {
+  position: relative;
+  display: flex;
+  min-height: 360px;
+  background: #030714;
+}
+
+.line-numbers {
+  width: 44px;
+  padding: 14px 8px;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #475569;
+  background: rgba(8, 13, 35, 0.9);
+  border-right: 1px solid rgba(99, 132, 255, 0.15);
+  user-select: none;
+}
+
+.editor-overlay-container {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+}
+
+.code-highlight-pre,
+.code-textarea {
+  margin: 0;
+  padding: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  width: 100%;
+  height: 100%;
+}
+
+.code-highlight-pre {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #e2e8f0;
+}
+
+.code-textarea {
+  position: relative;
+  background: transparent;
+  color: transparent;
+  caret-color: #22d3ee;
+  border: none;
+  outline: none;
+  resize: vertical;
+  min-height: 360px;
+}
+
+.hl-kw { color: #c084fc; font-weight: 600; }
+.hl-type { color: #22d3ee; font-weight: 600; }
+.hl-num { color: #fbbf24; }
+.hl-comment { color: #64748b; font-style: italic; }
+.hl-sys { color: #34d399; }
+
+.sim-console {
+  background: #020510;
+  border-top: 1px solid var(--border-subtle);
+  padding: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: #cbd5e1;
+}
+
+/* Quiz UI */
+.quiz-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(9, 15, 42, 0.86);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.18s ease;
+}
+
+.quiz-option-btn:hover { border-color: var(--cyan); }
+.quiz-option-btn.selected { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); }
+.quiz-option-btn.correct { border-color: var(--emerald); background: rgba(16, 185, 129, 0.18); }
+.quiz-option-btn.wrong { border-color: var(--rose); background: rgba(244, 63, 94, 0.18); }
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.palette-btn {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 24, 58, 0.85);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.palette-btn.answered { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald); color: #6ee7b7; }
+.palette-btn.current { box-shadow: 0 0 0 2px var(--cyan); }
+
+@media (max-width: 1120px) {
+  .coding-workbench,
+  .ide-split {
+    grid-template-columns: 1fr;
+  }
+}
+

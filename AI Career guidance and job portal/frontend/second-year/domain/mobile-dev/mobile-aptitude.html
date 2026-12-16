@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Practice | Mobile App Development Placement Prep</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <meta http-equiv="refresh" content="0; url=../fullstack/aptitude-practice.html">
+    <script>window.location.replace("../fullstack/aptitude-practice.html");</script>
+    <link rel="stylesheet" href="../fullstack/aptitude-practice.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="gradient-orb orb-one"></div>
+        <div class="gradient-orb orb-two"></div>
+        <div class="gradient-orb orb-three"></div>
+        <div id="particles"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div style="display:flex; align-items:center; gap:14px;">
+            <a href="mobile-dev.html" style="display:inline-flex; align-items:center; gap:6px; color:#9aa9c3; text-decoration:none; font-size:0.85rem; font-weight:600; padding:6px 14px; border-radius:20px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04);">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>Mobile Aptitude Practice</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="../../domain-dashboard.html"><i class="fa-solid fa-compass"></i> Domains</a>
+            <a href="mobile-coding-practice.html"><i class="fa-solid fa-laptop-code"></i> Coding Lab</a>
+            <a href="mobile-technical-interview.html"><i class="fa-solid fa-user-gear"></i> Tech Interview</a>
+        </nav>
+
+        <button id="themeBtn" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+            2nd Year Placement Preparation
+        </div>
+
+        <h1>Aptitude <span>Practice Arena</span></h1>
+        <p>Master Quantitative, Logical Reasoning, and Verbal Ability tests used by top software product & IT services firms.</p>
+
+        <div class="hero-actions">
+            <button class="primary-btn" onclick="startRandomPractice()">
+                <i class="fa-solid fa-shuffle"></i> Random Practice
+            </button>
+            <button class="secondary-btn" onclick="startTimedTest()">
+                <i class="fa-solid fa-stopwatch"></i> Timed Test
+            </button>
+        </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="stats-strip">
+        <div class="stat-card">
+            <i class="fa-solid fa-list-check"></i>
+            <div><h3 id="statTotalSolved">0</h3><span>Questions Practiced</span></div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-bullseye"></i>
+            <div><h3 id="statAccuracy">0%</h3><span>Overall Accuracy</span></div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-fire"></i>
+            <div><h3 id="statStreak">0</h3><span>Daily Streak</span></div>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-trophy"></i>
+            <div><h3 id="statRank">Beginner</h3><span>Proficiency Level</span></div>
+        </div>
+    </section>
+
+    <!-- CONTROLS & FILTER -->
+    <section class="controls-section">
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all"><i class="fa-solid fa-border-all"></i> All Topics</button>
+            <button class="tab-btn" data-category="quantitative"><i class="fa-solid fa-calculator"></i> Quantitative</button>
+            <button class="tab-btn" data-category="logical"><i class="fa-solid fa-brain"></i> Logical Reasoning</button>
+            <button class="tab-btn" data-category="verbal"><i class="fa-solid fa-book-bookmark"></i> Verbal Ability</button>
+            <button class="tab-btn" data-category="data-interpretation"><i class="fa-solid fa-chart-pie"></i> Data Interpretation</button>
+        </div>
+
+        <div class="filter-row">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search topic (Percentages, Blood Relations, Syllogisms)...">
+            </div>
+
+            <div class="filter-dropdowns">
+                <select id="difficultyFilter">
+                    <option value="all">All Difficulties</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+
+                <select id="companyFilter">
+                    <option value="all">All Companies</option>
+                    <option value="tcs">TCS NQT</option>
+                    <option value="infosys">Infosys</option>
+                    <option value="wipro">Wipro</option>
+                    <option value="accenture">Accenture</option>
+                    <option value="cognizant">Cognizant</option>
+                    <option value="zoho">Zoho</option>
+                    <option value="amazon">Amazon</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPICS GRID -->
+    <section class="topics-section">
+        <div class="section-title">
+            <h2>Practice by Topic</h2>
+            <p>Pick a topic to start targeted question-by-question practice with step-by-step explanations.</p>
+        </div>
+        <div class="topics-grid" id="topicsGrid"></div>
+    </section>
+
+    <!-- QUESTION MODAL -->
+    <div class="modal" id="practiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-badge" id="modalTopic">Topic</span>
+                    <span class="modal-difficulty" id="modalDifficulty">Easy</span>
+                </div>
+                <div class="modal-header-actions">
+                    <button class="icon-action-btn" id="modalBookmarkBtn" onclick="toggleBookmark()"><i class="fa-regular fa-bookmark"></i></button>
+                    <button class="close-btn" onclick="closePracticeModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="question-tracker">
+                    <span id="questionCounter">Question 1 of 10</span>
+                    <div class="tracker-bar"><div class="tracker-fill" id="trackerFill"></div></div>
+                    <span class="timer-display" id="timerDisplay" style="display:none;"><i class="fa-solid fa-clock"></i> 00:00</span>
+                </div>
+
+                <div class="question-container">
+                    <h3 id="questionText">Question goes here?</h3>
+                    <div class="options-list" id="optionsList"></div>
+                </div>
+
+                <div class="explanation-box" id="explanationBox" style="display:none;">
+                    <h4><i class="fa-solid fa-lightbulb"></i> Step-by-Step Solution</h4>
+                    <p id="explanationText"></p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="secondary-btn" id="hintBtn" onclick="showHint()"><i class="fa-solid fa-wand-magic-sparkles"></i> Hint</button>
+                <div class="nav-buttons">
+                    <button class="secondary-btn" id="prevBtn" onclick="prevQuestion()"><i class="fa-solid fa-arrow-left"></i> Prev</button>
+                    <button class="primary-btn" id="nextBtn" onclick="nextQuestion()">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT MODAL -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content result-modal-content">
+            <div class="result-header">
+                <div class="result-icon-badge" id="resultIcon"><i class="fa-solid fa-trophy"></i></div>
+                <h2 id="resultTitle">Session Complete!</h2>
+                <p id="resultSubtitle">Here is your performance breakdown</p>
+            </div>
+            <div class="result-stats-grid">
+                <div class="result-stat-item"><span class="stat-number" id="resultScore">0/0</span><span class="stat-label">Score</span></div>
+                <div class="result-stat-item"><span class="stat-number" id="resultAccuracy">0%</span><span class="stat-label">Accuracy</span></div>
+                <div class="result-stat-item"><span class="stat-number" id="resultTime">00:00</span><span class="stat-label">Time Taken</span></div>
+            </div>
+            <div class="result-actions">
+                <button class="primary-btn" onclick="retryPractice()"><i class="fa-solid fa-rotate-right"></i> Practice Again</button>
+                <button class="secondary-btn" onclick="closeResultModal()">Continue Practice</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Saved!</span>
+    </div>
+
+    <script src="../fullstack/aptitude-practice.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

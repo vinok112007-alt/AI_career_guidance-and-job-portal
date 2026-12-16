@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLSI Mini Projects | CareerGuide AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="vlsi.css" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-theme="cyber">
+  <div class="silicon-grid-bg" aria-hidden="true"></div>
+  <div class="floating-vlsi-bg" aria-hidden="true">
+    <span class="float-chip-tag" style="left:10%;animation-delay:0s;">UART TX/RX</span>
+    <span class="float-chip-tag purple" style="left:38%;animation-delay:-5s;">Mini RISC CPU</span>
+    <span class="float-chip-tag emerald" style="left:68%;animation-delay:-2s;">Sync FIFO</span>
+    <span class="float-chip-tag" style="left:88%;animation-delay:-8s;">4-Bit ALU</span>
+  </div>
+
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;position:relative;z-index:2;">
+    <header class="topbar" style="border-radius:16px;border:1px solid var(--border-subtle);">
+      <div class="topbar-left">
+        <a href="vlsi.html" class="btn-outline-cyber" style="padding:7px 14px;font-size:0.82rem;"><i class="fa-solid fa-arrow-left"></i> Back to VLSI Hub</a>
+        <span class="pill-dark" id="projCountPill">0 / 14 Completed</span>
+      </div>
+      <div class="topbar-right">
+        <a href="http://127.0.0.1:8001/projects.html" target="_blank" rel="noopener" class="btn-outline-cyber" style="padding:7px 12px;font-size:0.8rem;">Open MySQL Project Portal ↗</a>
+        <button class="profile-chip-btn" type="button" onclick="window.location.href='../../profile.html'">
+          <i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i> Profile
+        </button>
+      </div>
+    </header>
+
+    <section class="panel-card">
+      <div class="panel-header">
+        <div>
+          <span class="pill-dark" style="color:#6ee7b7;">Hands-On Silicon Portfolio</span>
+          <h1 style="margin-top:6px;">14 VLSI Mini Projects (Beginner → Advanced)</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="projDiffFilters">
+          <button class="lab-tab-btn active" data-diff="All">All (14)</button>
+          <button class="lab-tab-btn" data-diff="Beginner">Beginner</button>
+          <button class="lab-tab-btn" data-diff="Intermediate">Intermediate</button>
+          <button class="lab-tab-btn" data-diff="Advanced">Advanced</button>
+        </div>
+      </div>
+      <div class="modules-grid-vlsi" id="projCardsMount"></div>
+    </section>
+
+    <section class="panel-card" id="projViewerCard" style="display:none;"></section>
+  </div>
+
+  <div class="toast-box" id="vlsiToastBox"></div>
+  <script src="vlsi-data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.VLSI_DOMAIN_DATA;
+      const PROJ_KEY = "vlsiDomain.projects.v1";
+      const THEME_KEY = "vlsiDomain.theme.v1";
+      document.body.dataset.theme = localStorage.getItem(THEME_KEY) || "cyber";
+
+      function getDone() {
+        try { return new Set(JSON.parse(localStorage.getItem(PROJ_KEY) || "[]")); }
+        catch { return new Set(); }
+      }
+      function saveDone(s) { localStorage.setItem(PROJ_KEY, JSON.stringify([...s])); }
+      function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+      let activeDiff = "All";
+
+      function renderCards() {
+        const done = getDone();
+        document.getElementById("projCountPill").textContent = `${done.size} / ${DATA.projects.length} Completed`;
+        const list = DATA.projects.filter((p) => activeDiff === "All" || p.difficulty === activeDiff);
+        document.getElementById("projCardsMount").innerHTML = list.map((p) => `
+          <article class="module-tile ${p.difficulty === "Beginner" ? "mod-c4" : p.difficulty === "Intermediate" ? "mod-c6" : "mod-c2"}" style="min-height:175px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                <span class="pill-dark">${esc(p.difficulty)}</span>
+                ${done.has(p.slug) ? `<span class="pill-dark" style="color:#6ee7b7;">✓ Built</span>` : `<span class="pill-dark">${esc(p.category)}</span>`}
+              </div>
+              <h3 style="font-size:1rem;margin-bottom:6px;">${esc(p.title)}</h3>
+              <p style="font-size:0.78rem;color:rgba(241,245,249,0.88);">${esc(p.desc)}</p>
+            </div>
+            <button class="open-module-glow-btn" data-pslug="${esc(p.slug)}">Open RTL &amp; Testbench →</button>
+          </article>
+        `).join("");
+
+        document.querySelectorAll("[data-pslug]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const p = DATA.projects.find((x) => x.slug === b.dataset.pslug);
+            if (p) showProject(p);
+          });
+        });
+      }
+
+      function showProject(p) {
+        const card = document.getElementById("projViewerCard");
+        card.style.display = "block";
+        const isDone = getDone().has(p.slug);
+
+        card.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <span class="pill-dark" style="color:var(--cyan);">${esc(p.difficulty)} • ${esc(p.category)}</span>
+              <h2 style="margin-top:6px;">${esc(p.title)}</h2>
+              <p style="color:var(--text-muted);font-size:0.9rem;"><strong>Objective:</strong> ${esc(p.objective)}</p>
+            </div>
+            <button id="toggleProjDoneBtn" class="btn-glow-primary" style="padding:9px 18px;font-size:0.82rem;">
+              ${isDone ? "✓ Marked Built (Undo)" : "Mark Project Built"}
+            </button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            ${p.concepts.map((c) => `<span class="pill-dark">${esc(c)}</span>`).join("")}
+          </div>
+          <div class="grid-2-balanced">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <h4 style="color:var(--cyan);">Verilog RTL (design.v)</h4>
+                <button id="copyRtl" class="pill-dark" style="cursor:pointer;">Copy RTL</button>
+              </div>
+              <pre style="background:#030714;border:1px solid var(--border-subtle);padding:12px;border-radius:12px;overflow:auto;font-size:0.8rem;color:#a5f3fc;">${esc(p.rtl)}</pre>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <h4 style="color:#c4b5fd;">Testbench (tb.v)</h4>
+                <button id="copyTb" class="pill-dark" style="cursor:pointer;">Copy TB</button>
+              </div>
+              <pre style="background:#030714;border:1px solid var(--border-subtle);padding:12px;border-radius:12px;overflow:auto;font-size:0.8rem;color:#e9d5ff;">${esc(p.tb)}</pre>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);font-size:0.86rem;">
+            <strong style="color:#6ee7b7;">Expected Output:</strong> <code>${esc(p.expected)}</code>
+          </div>
+        `;
+        card.scrollIntoView({ behavior: "smooth" });
+
+        document.getElementById("copyRtl").onclick = () => navigator.clipboard?.writeText(p.rtl);
+        document.getElementById("copyTb").onclick = () => navigator.clipboard?.writeText(p.tb);
+        document.getElementById("toggleProjDoneBtn").onclick = () => {
+          const s = getDone();
+          if (s.has(p.slug)) s.delete(p.slug); else s.add(p.slug);
+          saveDone(s);
+          renderCards();
+          showProject(p);
+        };
+      }
+
+      document.querySelectorAll("[data-diff]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-diff]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeDiff = btn.dataset.diff;
+          renderCards();
+        });
+      });
+
+      renderCards();
+      const slug = new URLSearchParams(window.location.search).get("slug");
+      if (slug) {
+        const found = DATA.projects.find((x) => x.slug === slug);
+        if (found) showProject(found);
+      }
+    })();
+  </script>
+</body>
+</html>
+

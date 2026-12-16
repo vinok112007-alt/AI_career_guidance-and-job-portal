@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics &amp; Automation Careers | 2nd Year Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="robotics.css?v=20261209" />
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <div class="cyber-robotics-grid" aria-hidden="true"></div>
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;position:relative;z-index:2;">
+    <header class="topbar" style="border-radius:16px;border:1px solid rgba(99,102,241,0.35);margin-bottom:18px;">
+      <div class="topbar-left">
+        <a href="robotics.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to Robotics Hub</a>
+        <span class="pill-dark">6 Core Robotics &amp; Automation Career Paths</span>
+      </div>
+      <div class="topbar-right">
+        <a href="robotics-coding-practice.html" class="btn-outline-cyber"><i class="fa-solid fa-code"></i> 100 Practice Lab</a>
+      </div>
+    </header>
+
+    <section class="panel-card">
+      <h1 style="margin-bottom:6px;">Choose Your Robotics &amp; Automation Specialization</h1>
+      <p style="color:#94a3b8;margin-bottom:16px;">Inspect core skills, toolchains, interview questions, and top hiring robotics companies.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" id="careerTabsMount"></div>
+      <div id="careerDetailMount"></div>
+    </section>
+  </div>
+
+  <script src="robotics-data.js?v=20261209"></script>
+  <script>
+    (function () {
+      const DATA = window.ROBOTICS_DOMAIN_DATA;
+      function esc(v) { return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+      const req = new URLSearchParams(window.location.search).get("role");
+      let activeSlug = (req && DATA.careers.find((c) => c.slug === req)?.slug) || DATA.careers[0].slug;
+
+      function renderTabs() {
+        document.getElementById("careerTabsMount").innerHTML = DATA.careers.map((c) => `
+          <button class="lab-tab-btn ${c.slug === activeSlug ? "active" : ""}" data-rslug="${esc(c.slug)}">${esc(c.title)}</button>
+        `).join("");
+        document.querySelectorAll("[data-rslug]").forEach((b) => {
+          b.addEventListener("click", () => { activeSlug = b.dataset.rslug; renderTabs(); renderDetail(); });
+        });
+      }
+
+      function renderDetail() {
+        const c = DATA.careers.find((x) => x.slug === activeSlug);
+        document.getElementById("careerDetailMount").innerHTML = `
+          <div style="padding:18px;border-radius:16px;background:rgba(8,14,40,0.9);border:1px solid rgba(99,102,241,0.35);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+              <div>
+                <span class="pill-dark" style="color:#22d3ee;">${esc(c.companies)}</span>
+                <h2 style="margin-top:8px;">${esc(c.title)}</h2>
+              </div>
+              <span class="pill-dark" style="color:#34d399;">${esc(c.salaryRange)}</span>
+            </div>
+            <p style="color:#e2e8f0;margin-bottom:16px;">${esc(c.summary)}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">
+              <div class="res-card">
+                <h4 style="color:#22d3ee;">Languages &amp; Tools</h4>
+                <p><strong>Languages:</strong> ${esc(c.languages)}</p>
+                <p><strong>Toolchain:</strong> ${esc(c.tools)}</p>
+              </div>
+              <div class="res-card">
+                <h4 style="color:#c4b5fd;">2nd-Year Prep Roadmap</h4>
+                <ol style="padding-left:18px;font-size:12.5px;color:#cbd5e1;">
+                  ${(c.roadmap || []).map((r) => `<li style="margin-bottom:4px;">${esc(r)}</li>`).join("")}
+                </ol>
+              </div>
+              <div class="res-card">
+                <h4 style="color:#fbbf24;">Common Interview Questions</h4>
+                <ul style="padding-left:18px;font-size:12.5px;color:#cbd5e1;">
+                  ${(c.interviewQuestions || []).map((q) => `<li style="margin-bottom:4px;">${esc(q)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      renderTabs();
+      renderDetail();
+    })();
+  </script>
+</body>
+</html>

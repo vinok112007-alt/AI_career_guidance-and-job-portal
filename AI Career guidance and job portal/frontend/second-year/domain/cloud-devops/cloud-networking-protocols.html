@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>11. Networking Mastery: TCP/IP, DNS, HTTP/HTTPS, SSH, Ports & Firewalls | Cloud &amp; DevOps Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Cloud Coding Lab</span>
+            </a>
+            <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="back-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>200 DSA Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>MODULE 11 • 3RD &amp; 4TH YEAR ADVANCED TRACK</span>
+            </div>
+            <h1>11. Networking Mastery: TCP/IP, DNS, HTTP/HTTPS, SSH, Ports & Firewalls</h1>
+            <p>Master the packet-level protocols behind every cloud cluster: TCP/IP & CIDR VPC subnetting, authoritative DNS records, HTTP/HTTPS TLS 1.3 encryption, Ed25519 SSH port forwarding, well-known service ports, and stateful vs stateless firewalls.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>6 Core Lessons</strong>
+                        <span>Topic-Complete Guide</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>TCP/IP • DNS • HTTPS • SSH</strong>
+                        <span>6 Network Pillars</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>CIDR & Port Tool</strong>
+                        <span>Live Subnet Calculator</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>6 Verified Guides</strong>
+                        <span>100% Free Online Links</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Overview & Production Why -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. Why Deep Networking Separates Real Cloud Engineers from Tutorial Watchers</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                When containers fail to talk across Kubernetes namespaces or an AWS EC2 web server times out on port 443, checking CPU isn't enough. Understanding CIDR masks, route tables, DNS TTLs, TLS handshake SNI, listening sockets (ss), and Security Group rules solves outages in minutes.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Relevance:</strong> 'What happens from browser DNS lookup to TLS handshake and backend proxy?' is one of the top 3 interviews questions for Cloud/SRE roles.
+            </div>
+        </section>
+
+        <!-- Section 2: Module-Specific Study Plan -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. 4-Stage Cloud Networking Roadmap</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">STAGE 1 • LAYER 3/4</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">TCP/IP & CIDR Subnetting</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Split /16 VPCs into /24 public and private subnets; master SYN/ACK handshakes.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">STAGE 2 • NAMING</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">DNS Resolution & Records</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Trace A, AAAA, CNAME, TXT, NS lookups using dig and understand TTL propagation.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">STAGE 3 • TRANSPORT</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">HTTP/HTTPS & SSH Tunnels</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Verify TLS certificates via openssl, tunnel private DBs over SSH, and debug 5xx.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">STAGE 4 • PERIMETER</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Ports & Firewall Hardening</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Configure UFW/iptables and stateful AWS Security Groups by least-privilege port.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. All 6 Networking Pillars (TCP/IP • DNS • HTTP/HTTPS • SSH • Ports • Firewalls)</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Expand any of the 6 lessons to study exact packet behavior and copy Linux diagnostics:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item open">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 1. TCP/IP & VPC CIDR Subnetting</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Calculate subnet size cleanly: /24 holds 256 IPs (251 usable in AWS), /20 holds 4,096 IPs, /16 holds 65,536 IPs. Trace routing paths with ip route.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>ip addr show
+ip route show
+# Test TCP 3-way handshake timing with curl
+curl -w 'connect:%{time_connect}s tls:%{time_appconnect}s total:%{time_total}s\n' -o /dev/null -s https://api.github.com</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 2. DNS Resolution & Record Types (A, CNAME, TXT, MX, NS)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Verify recursive vs authoritative DNS resolution paths, Route 53 alias records, and instant DNS propagation checks.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>dig +trace api.github.com
+dig A github.com +short
+dig TXT _dmarc.github.com +short</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 3. HTTP/HTTPS, Status Codes & TLS 1.3 Encryption</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Understand 2xx/3xx/4xx/502/503/504 status codes, SNI virtual hosting, and inspect live SSL cert validity dates cleanly.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>curl -Iv https://kubernetes.io 2>&1 | grep -E 'HTTP/|subject:|expire'
+openssl s_client -connect kubernetes.io:443 -servername kubernetes.io </dev/null 2>/dev/null | openssl x509 -noout -dates</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 4. SSH Authentication, Hardening & Encrypted Port Forwarding</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Use Ed25519 asymmetric keypairs, disable root/password SSH logins in /etc/ssh/sshd_config, and tunnel safely to private RDS databases.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>ssh-keygen -t ed25519 -C 'cloud@devops'
+# Forward local port 5432 safely over SSH bastion to private DB
+ssh -i ~/.ssh/id_ed25519 -L 5432:private-db.internal:5432 ubuntu@bastion-ip -N</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 5. Service Ports & Socket Diagnostics (ss / netstat / lsof)</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Always check BOTH listening port binding (127.0.0.1 vs 0.0.0.0) and process ownership before blaming the cloud firewall.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code># List all active TCP/UDP listening ports + owning process PIDs
+sudo ss -tulnp
+sudo lsof -i :8080</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 6. Firewalls: Linux UFW, iptables & AWS Security Groups vs NACLs</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Compare Stateful Security Groups (allow return traffic automatically, allow-only rules) vs Stateless Network ACLs (subnet-level explicit Allow/Deny).</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp comment 'SSH Bastion'
+sudo ufw allow 443/tcp comment 'HTTPS Public'
+sudo ufw enable && sudo ufw status verbose</code></pre>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Module-Specific Interactive Feature & Lab -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Live CIDR Subnet Calculator & Production Port Diagnostic Lab</span>
+            </div>
+            
+            <div class="lab-card">
+                <span class="lab-badge">WORKING CIDR CALCULATOR + PORT AUDITOR</span>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+                    <div>
+                        <h4 style="color:#00d9ff;margin-bottom:8px;">VPC CIDR Subnet Calculator</h4>
+                        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">Select prefix mask (e.g., /16 VPC to /26 app subnet) to calculate usable cloud IPs:</p>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                            <input type="text" id="cidrIpInput" value="10.0.0.0" style="width:130px;padding:8px 10px;border-radius:8px;background:#030712;border:1px solid rgba(56,189,248,0.35);color:#fff;font-family:'Fira Code',monospace;">
+                            <select id="cidrMaskInput" style="padding:8px 10px;border-radius:8px;background:#030712;border:1px solid rgba(56,189,248,0.35);color:#fff;font-family:'Fira Code',monospace;">
+                                <option value="16">/16 (VPC)</option>
+                                <option value="20">/20 (Cluster)</option>
+                                <option value="24" selected>/24 (Subnet)</option>
+                                <option value="26">/26 (Micro Subnet)</option>
+                                <option value="28">/28 (Point Net)</option>
+                            </select>
+                            <button type="button" class="filter-btn active" onclick="calcCidr()">Calculate</button>
+                        </div>
+                        <pre id="cidrOutput" style="padding:12px;border-radius:10px;background:#030712;border:1px solid rgba(56,189,248,0.25);color:#6ee7b7;font-family:'Fira Code',monospace;font-size:12px;white-space:pre-wrap;"></pre>
+                    </div>
+                    <div>
+                        <h4 style="color:#a855f7;margin-bottom:8px;">Cloud Port &amp; Firewall Rule Checker</h4>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                            <button type="button" class="filter-btn" onclick="inspectPort(22)">22 SSH</button>
+                            <button type="button" class="filter-btn" onclick="inspectPort(53)">53 DNS</button>
+                            <button type="button" class="filter-btn" onclick="inspectPort(80)">80 HTTP</button>
+                            <button type="button" class="filter-btn" onclick="inspectPort(443)">443 HTTPS</button>
+                            <button type="button" class="filter-btn" onclick="inspectPort(5432)">5432 DB</button>
+                            <button type="button" class="filter-btn" onclick="inspectPort(6443)">6443 K8s</button>
+                        </div>
+                        <div id="portDiagResult" style="padding:12px;border-radius:10px;background:#030712;border:1px solid rgba(56,189,248,0.25);font-size:13px;color:#cbd5e1;line-height:1.55;min-height:92px;">
+                            Click a port above to see exact protocol &amp; Security Group guidance.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        </section>
+
+        <!-- Section 5: Verified Documentation & Online Resources -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Networking, DNS, TLS & Firewall Resources</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>MDN Web Docs: HTTP Protocol Guide</h4>
+                <p>Complete reference for HTTP methods, status codes, TLS & headers</p>
+            </div>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>MDN Guide: How DNS & Domain Names Work</h4>
+                <p>Step-by-step DNS resolution, records, and authoritative servers</p>
+            </div>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>AWS VPC & Subnetting User Guide</h4>
+                <p>Official cloud CIDR design, NAT Gateways, Security Groups & NACLs</p>
+            </div>
+            <a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Kubernetes Services & Networking</h4>
+                <p>Pod-to-pod ClusterIP, NodePort, LoadBalancer & Ingress routing</p>
+            </div>
+            <a href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>OpenSSH Official Manual</h4>
+                <p>Authoritative ssh, ssh-keygen, tunneling & sshd_config guide</p>
+            </div>
+            <a href="https://www.openssh.com/manual.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>NGINX Load Balancing & Proxy Docs</h4>
+                <p>Configure reverse proxy upstreams, TLS termination & health checks</p>
+            </div>
+            <a href="https://nginx.org/en/docs/http/load_balancing.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Mission -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Test Your Cloud Networking Knowledge</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                Attempt realistic AWS VPC, DNS, and Linux socket debugging questions inside the DevOps Technical Interview Room.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                                <a href="cloud-devops-terminal.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Practice ss/dig/curl in Terminal</span>
+                </a>
+                <a href="cloud-devops-technical-interview.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-server"></i>
+                    <span>Network Troubleshooting Questions</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Cloud Hub</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+    <script>
+    function copyCodeSnippet(btn) {
+      const pre = btn.parentElement.querySelector("pre code");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent);
+      const orig = btn.innerHTML;
+      btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied";
+      setTimeout(() => btn.innerHTML = orig, 1400);
+    }
+    </script>
+    <script>
+function calcCidr() {
+  const ip = document.getElementById("cidrIpInput").value.trim() || "10.0.0.0";
+  const prefix = parseInt(document.getElementById("cidrMaskInput").value, 10);
+  const total = Math.pow(2, 32 - prefix);
+  const awsUsable = Math.max(0, total - 5);
+  const stdUsable = Math.max(0, total - 2);
+  const maskBits = (0xffffffff << (32 - prefix)) >>> 0;
+  const netmask = [(maskBits>>>24)&255,(maskBits>>>16)&255,(maskBits>>>8)&255,maskBits&255].join(".");
+  document.getElementById("cidrOutput").textContent =
+    "CIDR Block  : " + ip + "/" + prefix + "\n" +
+    "Subnet Mask : " + netmask + "\n" +
+    "Total IPs   : " + total.toLocaleString() + "\n" +
+    "Std Usable  : " + stdUsable.toLocaleString() + " (excl. Net+Broadcast)\n" +
+    "AWS Usable  : " + awsUsable.toLocaleString() + " (AWS reserves 5 IPs)";
+}
+const PORT_INFO = {
+  22: "Port 22 (TCP) — SSH. Restrict strictly to VPN/Bastion CIDR (never 0.0.0.0/0). Prefer AWS SSM Session Manager!",
+  53: "Port 53 (UDP/TCP) — DNS. UDP handles queries <=512B; TCP handles zone transfers & large DNSSEC responses.",
+  80: "Port 80 (TCP) — Plaintext HTTP. Accept at ALB/Nginx ONLY to immediately issue a 301 Redirect to HTTPS :443.",
+  443: "Port 443 (TCP/QUIC) — HTTPS TLS 1.3. Terminate TLS at Load Balancer / CloudFront / Nginx Ingress.",
+  5432: "Port 5432 (TCP) — PostgreSQL. Place in Private Subnet; allow inbound ONLY from Backend App Security Group ID.",
+  6443: "Port 6443 (TCP) — Kubernetes API Server. Restrict access to VPN/DevOps RBAC-authenticated CIDRs."
+};
+function inspectPort(p) { document.getElementById("portDiagResult").innerHTML = "<strong style='color:#00d9ff;'>Port " + p + ":</strong> " + PORT_INFO[p]; }
+document.addEventListener("DOMContentLoaded", () => { calcCidr(); inspectPort(443); });
+</script>
+</body>
+</html>

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>52-Week Assessment Suite | Game Dev & AR/VR Engineering</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="game-dev.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        .test-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px 28px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .test-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 26px;
+            background: rgba(13, 19, 48, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(20px);
+        }
+
+        /* GRID VIEW (52 WEEKS) */
+        .phase-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .phase-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .phase-btn:hover {
+            color: #fff;
+            border-color: var(--neon-cyan);
+        }
+
+        .phase-btn.active {
+            background: rgba(0, 210, 255, 0.18);
+            border-color: var(--neon-blue);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.25);
+        }
+
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 190px;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .week-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), var(--shadow-neon);
+        }
+
+        .week-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .week-num-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--neon-cyan);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+
+        .week-score-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--neon-green);
+        }
+
+        .week-card h3 {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .week-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* TEST ARENA VIEW */
+        #testArenaView {
+            display: none;
+        }
+
+        .test-arena-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 950px) {
+            .test-arena-layout { grid-template-columns: 1fr; }
+        }
+
+        .arena-main-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 480px;
+        }
+
+        .q-header-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .q-text {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #f8fafc;
+            margin-bottom: 24px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .option-item:hover {
+            background: rgba(0, 210, 255, 0.08);
+            border-color: var(--neon-cyan);
+            color: #fff;
+        }
+
+        .option-item.selected {
+            background: rgba(0, 210, 255, 0.18);
+            border-color: var(--neon-blue);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.25);
+            font-weight: 700;
+        }
+
+        .opt-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .opt-letter {
+            background: var(--neon-blue);
+            color: #000;
+        }
+
+        .arena-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Sidebar Palette */
+        .arena-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-card-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: var(--font-code);
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--neon-gold);
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-md);
+            padding: 12px;
+        }
+
+        .q-palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .q-palette-btn {
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .q-palette-btn:hover {
+            border-color: var(--neon-cyan);
+            color: #fff;
+        }
+
+        .q-palette-btn.current {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
+            color: #fff;
+        }
+
+        .q-palette-btn.answered {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        /* RESULTS & REVIEW VIEW */
+        #resultsView {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+        }
+
+        .results-summary {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .review-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+            margin-bottom: 14px;
+        }
+
+        .review-item.is-correct {
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .review-item.is-wrong {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Canvas for Floating Cyber Particles & Click Burst -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+    </div>
+
+    <div class="test-wrapper">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="test-header-bar">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <a href="game-dev.html" class="nav-back-btn" style="text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Hub</span>
+                </a>
+                <a href="game-dev-roadmap.html" class="nav-back-btn" style="text-decoration: none; border-color: rgba(139, 92, 246, 0.4); color: #c084fc;">
+                    <i class="fa-solid fa-route"></i>
+                    <span>Roadmap</span>
+                </a>
+                <div>
+                    <h1 style="font-family: var(--font-heading); font-size: 18px; font-weight: 800;">52-Week Assessment Suite</h1>
+                    <span style="font-size: 11.5px; color: var(--neon-cyan);">20 Unique Questions per Week • Zero Repetitions Guaranteed</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <div class="streak-capsule">
+                    <i class="fa-solid fa-trophy" style="color: var(--neon-gold);"></i>
+                    <span id="testsPassedStat">0 Tests Completed</span>
+                </div>
+                <a href="game-dev-monthly-test.html" class="btn-interview-link">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Monthly Tests (30 Qs)</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- VIEW 1: WEEKS SELECTION GRID -->
+        <section id="selectionView">
+            <div class="phase-tabs">
+                <button class="phase-btn active" data-phase="all">All 52 Weeks</button>
+                <button class="phase-btn" data-phase="p1">Phase 1: Math & C# / C++ (W1-12)</button>
+                <button class="phase-btn" data-phase="p2">Phase 2: Physics & Architecture (W13-26)</button>
+                <button class="phase-btn" data-phase="p3">Phase 3: Spatial AR/VR & Shaders (W27-40)</button>
+                <button class="phase-btn" data-phase="p4">Phase 4: Multiplayer & Polish (W41-52)</button>
+            </div>
+
+            <div class="weeks-grid" id="weeksGridContainer">
+                <!-- Injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- VIEW 2: TEST ARENA -->
+        <section id="testArenaView">
+            <div class="test-arena-layout">
+                <div class="arena-main-card">
+                    <div>
+                        <div class="q-header-meta">
+                            <div>
+                                <span class="week-num-badge" id="arenaWeekBadge">Week 1</span>
+                                <span style="font-size: 13px; font-weight: 700; color: #fff; margin-left: 10px;" id="arenaWeekTopic">Vector Math</span>
+                            </div>
+                            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;" id="qCounterText">
+                                Question 1 of 20
+                            </div>
+                        </div>
+
+                        <div class="q-text" id="arenaQuestionText">
+                            Question prompt goes here...
+                        </div>
+
+                        <div class="options-list" id="arenaOptionsList">
+                            <!-- Injected options -->
+                        </div>
+                    </div>
+
+                    <div class="arena-controls">
+                        <button class="btn-test-nav btn-test-prev" onclick="prevQuestion()" id="prevQBtn">
+                            <i class="fa-solid fa-arrow-left"></i> <span>Previous</span>
+                        </button>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <button class="btn-test-clear" onclick="clearAnswer()"><i class="fa-regular fa-trash-can"></i> Clear</button>
+                            <button class="btn-test-nav btn-test-next" onclick="nextQuestion()" id="nextQBtn">
+                                <span>Next</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="btn-test-nav btn-test-submit" onclick="submitTest()" id="submitTestBtn" style="display: none;">
+                                <i class="fa-solid fa-check"></i> <span>Submit Test</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arena Sidebar -->
+                <aside class="arena-sidebar">
+                    <div class="sidebar-card-box">
+                        <div style="font-size: 12px; color: var(--text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 8px; text-align: center;">Time Remaining</div>
+                        <div class="timer-box" id="timerDisplay">25:00</div>
+                    </div>
+
+                    <div class="sidebar-card-box">
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #cbd5e1;">
+                            <span>Questions Palette</span>
+                            <span id="answeredCountText">0 / 20 Answered</span>
+                        </div>
+                        <div class="q-palette-grid" id="paletteContainer">
+                            <!-- 20 question pills -->
+                        </div>
+                    </div>
+
+                    <button class="btn-tool" onclick="exitToSelection()" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-door-open"></i> Exit Test
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS & EXPLANATION REVIEW -->
+        <section id="resultsView">
+            <div class="results-summary">
+                <div style="font-size: 48px; color: var(--neon-green); margin-bottom: 8px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 900; margin-bottom: 6px;">Assessment Complete!</h2>
+                <p id="resultsScoreHeadline" style="font-size: 16px; color: #cbd5e1; margin-bottom: 18px;">You scored 18 out of 20 (90%)</p>
+                <button class="btn-complete-module" onclick="exitToSelection()" style="margin: 0 auto;">
+                    <i class="fa-solid fa-arrow-left"></i> Return to Week Selection
+                </button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800;">Detailed Question Analysis</h3>
+                <span style="font-size: 13px; color: var(--neon-cyan);">Explanations & Key Formulas</span>
+            </div>
+
+            <div id="reviewContainer">
+                <!-- 20 review cards -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Load weekly test questions & controller -->
+    <script src="game-dev-weekly-test-data.js"></script>
+    <script>
+        const WEEKLY_STORAGE_KEY = "gamedev_weekly_scores";
+
+        let currentWeekData = null;
+        let currentQIndex = 0;
+        let userAnswers = {};
+        let timerInterval = null;
+        let remainingSeconds = 25 * 60;
+        let currentFilterPhase = "all";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderWeeksGrid();
+            updatePassedStat();
+
+            // Phase filters
+            document.querySelectorAll(".phase-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".phase-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentFilterPhase = btn.dataset.phase;
+                    renderWeeksGrid();
+                });
+            });
+        });
+
+        function getSavedScores() {
+            try {
+                return JSON.parse(localStorage.getItem(WEEKLY_STORAGE_KEY) || "{}");
+            } catch(e) {
+                return {};
+            }
+        }
+
+        function saveWeekScore(weekNum, score, total) {
+            const scores = getSavedScores();
+            scores[weekNum] = { score, total, date: new Date().toLocaleDateString() };
+            localStorage.setItem(WEEKLY_STORAGE_KEY, JSON.stringify(scores));
+
+            // Also update total tests taken in main dashboard progress
+            try {
+                const dashProg = JSON.parse(localStorage.getItem("gamedev_progress") || '{"completedModules":[],"solvedCoding":0,"testsTaken":0,"projectsBuilt":0}');
+                dashProg.testsTaken = Object.keys(scores).length;
+                localStorage.setItem("gamedev_progress", JSON.stringify(dashProg));
+            } catch(e){}
+
+            updatePassedStat();
+        }
+
+        function updatePassedStat() {
+            const scores = getSavedScores();
+            const count = Object.keys(scores).length;
+            const el = document.getElementById("testsPassedStat");
+            if (el) el.textContent = `${count} / 52 Weeks Completed`;
+        }
+
+        function renderWeeksGrid() {
+            const container = document.getElementById("weeksGridContainer");
+            if (!container || typeof gameDevWeeklyTests === "undefined") return;
+
+            container.innerHTML = "";
+            const scores = getSavedScores();
+            const allWeeks = Array.isArray(gameDevWeeklyTests) ? gameDevWeeklyTests : Object.values(gameDevWeeklyTests);
+
+            allWeeks.forEach(week => {
+                // Filter by phase
+                if (currentFilterPhase === "p1" && !(week.week >= 1 && week.week <= 12)) return;
+                if (currentFilterPhase === "p2" && !(week.week >= 13 && week.week <= 26)) return;
+                if (currentFilterPhase === "p3" && !(week.week >= 27 && week.week <= 40)) return;
+                if (currentFilterPhase === "p4" && !(week.week >= 41 && week.week <= 52)) return;
+
+                const scoreObj = scores[week.week];
+                const card = document.createElement("div");
+                card.className = "week-card";
+                card.onclick = () => startWeekTest(week.week);
+
+                const topicTitle = week.topic || week.title || `Week ${week.week} Practice`;
+                const focusDesc = week.focus || "20 Unique Domain Assessment Questions • Linear Algebra, Engines & Shaders";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="week-card-top">
+                            <span class="week-num-badge">Week ${week.week}</span>
+                            ${scoreObj ? `<span class="week-score-badge"><i class="fa-solid fa-circle-check"></i> ${scoreObj.score} / ${scoreObj.total} (${Math.round(scoreObj.score/scoreObj.total*100)}%)</span>` : `<span style="font-size: 11px; color: var(--text-dim);">20 Questions</span>`}
+                        </div>
+                        <h3>${topicTitle}</h3>
+                        <p>${focusDesc}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
+                        <span style="font-size: 12px; font-weight: 700; color: var(--neon-cyan);">${scoreObj ? 'Retake Test' : 'Start Test'} &rarr;</span>
+                        <div class="module-action-btn" style="width: 28px; height: 28px;">
+                            <i class="fa-solid fa-play" style="font-size: 10px;"></i>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function startWeekTest(weekNum) {
+            const week = (gameDevWeeklyTests && gameDevWeeklyTests[weekNum]) 
+                ? gameDevWeeklyTests[weekNum] 
+                : (Array.isArray(gameDevWeeklyTests) ? gameDevWeeklyTests.find(w => w.week === weekNum) : Object.values(gameDevWeeklyTests).find(w => w.week === weekNum));
+            if (!week) return;
+
+            currentWeekData = week;
+            currentQIndex = 0;
+            userAnswers = {};
+            remainingSeconds = 25 * 60;
+
+            document.getElementById("selectionView").style.display = "none";
+            document.getElementById("resultsView").style.display = "none";
+            document.getElementById("testArenaView").style.display = "block";
+
+            document.getElementById("arenaWeekBadge").textContent = `Week ${week.week}`;
+            document.getElementById("arenaWeekTopic").textContent = week.topic || week.title || `Week ${week.week}`;
+
+            renderQuestion();
+            renderPalette();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up! Submitting your answers now.");
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = remainingSeconds % 60;
+            document.getElementById("timerDisplay").textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function renderQuestion() {
+            if (!currentWeekData) return;
+            const q = currentWeekData.questions[currentQIndex];
+
+            document.getElementById("qCounterText").textContent = `Question ${currentQIndex + 1} of ${currentWeekData.questions.length}`;
+            document.getElementById("arenaQuestionText").textContent = q.question || q.q;
+
+            const optsContainer = document.getElementById("arenaOptionsList");
+            optsContainer.innerHTML = "";
+
+            // Smooth question transition animation
+            const mainCard = document.querySelector(".arena-main-card");
+            if (mainCard) {
+                mainCard.classList.remove("question-anim-wrap");
+                void mainCard.offsetWidth; // trigger reflow
+                mainCard.classList.add("question-anim-wrap");
+            }
+
+            q.options.forEach((optText, optIdx) => {
+                const optItem = document.createElement("div");
+                const isSelected = userAnswers[currentQIndex] === optIdx;
+                optItem.className = `option-item ${isSelected ? 'selected' : ''}`;
+                optItem.onclick = () => selectOption(optIdx);
+
+                optItem.innerHTML = `
+                    <div class="opt-letter">${String.fromCharCode(65 + optIdx)}</div>
+                    <div>${optText}</div>
+                `;
+                optsContainer.appendChild(optItem);
+            });
+
+            // Button visibility
+            document.getElementById("prevQBtn").disabled = currentQIndex === 0;
+            const isLast = currentQIndex === currentWeekData.questions.length - 1;
+            document.getElementById("nextQBtn").style.display = isLast ? "none" : "flex";
+            document.getElementById("submitTestBtn").style.display = isLast ? "flex" : "none";
+
+            renderPalette();
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentQIndex] = optIdx;
+            renderQuestion();
+        }
+
+        function clearAnswer() {
+            delete userAnswers[currentQIndex];
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < currentWeekData.questions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentQIndex = idx;
+            renderQuestion();
+        }
+
+        function renderPalette() {
+            const container = document.getElementById("paletteContainer");
+            if (!container || !currentWeekData) return;
+            container.innerHTML = "";
+
+            let answeredCount = 0;
+            currentWeekData.questions.forEach((q, idx) => {
+                const isAnswered = userAnswers[idx] !== undefined;
+                if (isAnswered) answeredCount++;
+                const isCurrent = currentQIndex === idx;
+
+                const btn = document.createElement("button");
+                btn.className = `q-palette-btn ${isAnswered ? 'answered' : ''} ${isCurrent ? 'current' : ''}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+
+                container.appendChild(btn);
+            });
+
+            document.getElementById("answeredCountText").textContent = `${answeredCount} / ${currentWeekData.questions.length} Answered`;
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            if (!currentWeekData) return;
+
+            let score = 0;
+            const total = currentWeekData.questions.length;
+
+            currentWeekData.questions.forEach((q, idx) => {
+                const correctAns = q.correct !== undefined ? q.correct : q.ans;
+                if (userAnswers[idx] === correctAns) {
+                    score++;
+                }
+            });
+
+            saveWeekScore(currentWeekData.week, score, total);
+
+            // Show results
+            document.getElementById("testArenaView").style.display = "none";
+            document.getElementById("resultsView").style.display = "block";
+
+            const percent = Math.round((score / total) * 100);
+            const topicTitle = currentWeekData.topic || currentWeekData.title || `Week ${currentWeekData.week}`;
+            document.getElementById("resultsScoreHeadline").textContent = 
+                `Week ${currentWeekData.week}: ${topicTitle} — You scored ${score} out of ${total} (${percent}%)`;
+
+            if (percent >= 70 && typeof confetti === "function") {
+                confetti({ particleCount: 80, spread: 80, origin: { y: 0.5 } });
+            }
+
+            // Render detailed review
+            const reviewContainer = document.getElementById("reviewContainer");
+            reviewContainer.innerHTML = "";
+
+            currentWeekData.questions.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                const correctAns = q.correct !== undefined ? q.correct : q.ans;
+                const isCorrect = userChoice === correctAns;
+
+                const card = document.createElement("div");
+                card.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: #fff; font-size: 14px;">Q${idx + 1}: ${q.question || q.q}</strong>
+                        <span style="font-size: 12px; font-weight: 700; color: ${isCorrect ? 'var(--neon-green)' : '#ef4444'};">
+                            ${isCorrect ? '<i class="fa-solid fa-check"></i> Correct' : '<i class="fa-solid fa-xmark"></i> Incorrect'}
+                        </span>
+                    </div>
+                    <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 6px;">
+                        <strong>Your Answer:</strong> ${userChoice !== undefined ? `<strong>${String.fromCharCode(65 + userChoice)}.</strong> ${q.options[userChoice]}` : '<span style="color: #f87171;">Skipped</span>'}
+                    </div>
+                    <div style="font-size: 13px; color: var(--neon-green); margin-bottom: 8px;">
+                        <strong>Correct Answer:</strong> <strong>${String.fromCharCode(65 + correctAns)}.</strong> ${q.options[correctAns]}
+                    </div>
+                    <div style="font-size: 12px; color: var(--neon-cyan); background: rgba(0, 210, 255, 0.05); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(0, 210, 255, 0.15);">
+                        <i class="fa-solid fa-circle-info"></i> <strong>Explanation:</strong> ${q.explanation || q.exp}
+                    </div>
+                `;
+
+                reviewContainer.appendChild(card);
+            });
+        }
+
+        function exitToSelection() {
+            clearInterval(timerInterval);
+            document.getElementById("testArenaView").style.display = "none";
+            document.getElementById("resultsView").style.display = "none";
+            document.getElementById("selectionView").style.display = "block";
+            renderWeeksGrid();
+        }
+    </script>
+    <script src="game-dev-particles.js"></script>
+</body>
+</html>

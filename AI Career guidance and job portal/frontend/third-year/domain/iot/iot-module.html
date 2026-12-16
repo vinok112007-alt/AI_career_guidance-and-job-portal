@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050819">
+    <title>IoT Module Study Lab — 3rd Year | CareerGuide AI</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../../../second-year/domain/iot/iot.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="cosmic-grid" aria-hidden="true"></div>
+    <div class="ambient-aura" aria-hidden="true"><div class="aura-orb aura-1"></div><div class="aura-orb aura-2"></div><div class="aura-orb aura-3"></div></div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand-box" href="iot.html">
+                <div class="brand-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div><div class="brand-title">IoT Study Lab</div><span class="brand-sub">3RD YEAR MODULES</span></div>
+            </a>
+            <ul class="sidebar-menu" id="moduleSidebarMenu"></ul>
+            <div class="sidebar-promo">
+                <a class="back-domains-link" href="iot.html"><i class="fa-solid fa-arrow-left"></i> Back to 3rd Yr IoT Hub</a>
+            </div>
+        </aside>
+
+        <div class="main-workspace">
+            <header class="module-page-topbar">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <a class="btn-pill btn-outline-glow" href="iot.html"><i class="fa-solid fa-arrow-left"></i> IoT Dashboard</a>
+                    <span id="moduleCrumb" style="font-size:0.84rem;color:var(--cyan);font-weight:600;">MODULE 01</span>
+                </div>
+                <nav class="module-jump-nav">
+                    <a class="nav-pill" href="#chaptersSection">Concepts</a>
+                    <a class="nav-pill" href="#specSection">Reference</a>
+                    <a class="nav-pill" href="#moduleCLabSection">C Lab</a>
+                    <a class="nav-pill" href="#practicalLabSection">Practical</a>
+                    <a class="nav-pill" href="#moduleQuizSection">Quiz</a>
+                    <a class="nav-pill active" href="#moduleResourcesSection">Online Resources</a>
+                    <div class="theme-switcher">
+                        <button class="theme-swatch swatch-cyber active" type="button" data-theme-btn="cyber"></button>
+                        <button class="theme-swatch swatch-aurora" type="button" data-theme-btn="aurora"></button>
+                        <button class="theme-swatch swatch-solar" type="button" data-theme-btn="solar"></button>
+                        <button class="theme-swatch swatch-synthwave" type="button" data-theme-btn="synthwave"></button>
+                        <button class="theme-swatch swatch-prism" type="button" data-theme-btn="prism"></button>
+                    </div>
+                </nav>
+            </header>
+
+            <main class="content-wrapper">
+                <section class="glass-panel module-hero-card section-block" id="moduleHero">
+                    <div>
+                        <span class="quick-stat-chip" id="moduleBadge" style="margin-bottom:8px;">3RD YEAR · MODULE 01</span>
+                        <h1 id="moduleTitle">Loading Module...</h1>
+                        <p id="moduleSubtitle" style="color:var(--cyan);font-weight:600;margin-bottom:10px;"></p>
+                        <p id="moduleDescription" style="color:var(--text-muted);font-size:0.94rem;margin-bottom:18px;"></p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button class="btn-pill btn-emerald-grad hero-btn-lg" type="button" id="markCompleteBtn"><i class="fa-solid fa-check"></i> Mark Module Complete</button>
+                            <a class="btn-pill btn-primary-grad hero-btn-lg" href="#moduleResourcesSection"><i class="fa-solid fa-book-open"></i> Verified Online Resources</a>
+                        </div>
+                    </div>
+                    <div class="module-meta-grid" id="moduleStatsGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="chaptersSection">
+                    <div class="section-header"><div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-book-open-reader"></i></div><div><h2>Core Concepts &amp; Engineering Chapters</h2></div></div></div>
+                    <div class="chapters-grid" id="chaptersGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="specSection">
+                    <div class="section-header"><div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-table"></i></div><div><h2 id="specTableTitle">Technical Reference</h2></div></div></div>
+                    <div class="spec-table-wrap"><table class="spec-table" id="specTable"></table></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="pitfallsSection">
+                    <div class="section-header"><div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div><h2>Engineering Pitfalls &amp; Fixes</h2></div></div></div>
+                    <div class="pitfalls-grid" id="pitfallsGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="moduleCLabSection">
+                    <div class="section-header">
+                        <div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-terminal"></i></div><div><h2>Live Embedded C Module Snippet</h2></div></div>
+                        <button class="btn-pill btn-emerald-grad" type="button" id="runModuleCBtn"><i class="fa-solid fa-play"></i> Compile &amp; Run C</button>
+                    </div>
+                    <div class="c-workbench-grid">
+                        <textarea class="c-editor-textarea" id="moduleCInput" spellcheck="false"></textarea>
+                        <pre class="c-console-out" id="moduleCOutput">Click "Compile & Run C" to test this snippet.</pre>
+                    </div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="practicalLabSection">
+                    <div class="section-header">
+                        <div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-flask"></i></div><div><h2>Hands-On Practical Lab</h2></div></div>
+                        <span class="quick-stat-chip" id="labProgressChip">0 / 3 Done</span>
+                    </div>
+                    <div class="lab-checklist-grid" id="practicalStepsGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="moduleQuizSection">
+                    <div class="section-header">
+                        <div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-circle-question"></i></div><div><h2>Knowledge Check</h2></div></div>
+                        <button class="btn-pill btn-primary-grad" type="button" id="checkModuleQuizBtn">Check Answer</button>
+                    </div>
+                    <div class="modal-body-stack" id="moduleQuizContainer"></div>
+                </section>
+
+                <section class="glass-panel panel-pad section-block" id="moduleResourcesSection">
+                    <div class="section-header"><div class="section-title-group"><div class="section-icon"><i class="fa-solid fa-globe"></i></div><div><h2>Verified Online Resources</h2></div></div></div>
+                    <div class="resources-list-grid" id="moduleResourcesGrid"></div>
+                </section>
+
+                <section class="glass-panel panel-pad module-switcher-bar section-block">
+                    <a class="btn-pill btn-outline-glow" id="prevModuleLink" href="iot.html">&larr; Previous</a>
+                    <a class="btn-pill btn-outline-glow" href="iot.html">All Modules</a>
+                    <a class="btn-pill btn-primary-grad" id="nextModuleLink" href="iot.html">Next &rarr;</a>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../../js/iot-advanced-data.js?v=20261214"></script>
+    <script src="../../../js/iot-advanced.js?v=20261214"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.initIotAdvModulePage) window.initIotAdvModulePage({ yearMode: "3rd" });
+      });
+    </script>
+</body>
+
+</html>

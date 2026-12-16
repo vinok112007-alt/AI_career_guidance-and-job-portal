@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BlockLearn - Blockchain & Web3 Learning Hub. Learn Solidity, Smart Contracts, Ethereum, DeFi, NFTs and build decentralized dApps.">
+    <title>BlockLearn | Blockchain & Web3 Learning Hub</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="blockchain.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Glowing ambient backdrop lights -->
+    <div class="ambient-glow glow-blue" aria-hidden="true"></div>
+    <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+    <div class="ambient-glow glow-purple" aria-hidden="true"></div>
+    
+    <!-- Floating particles canvas for interactive futuristic effect -->
+    <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+    ====================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="blockchain.html" class="nav-brand">
+                <div class="brand-cube">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Block<span class="brand-highlight">Learn</span></span>
+                    <span class="brand-motto">Learn • Build • Own</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#what-is-web3" class="nav-link">Learn</a>
+                <a href="#learning-path" class="nav-link">Roadmap</a>
+                <a href="#second-year-roadmap" class="nav-link">2nd Year Guide</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="blockchain-practice.html" class="nav-link">100 Coding Lab</a>
+                <a href="#career-prep" class="nav-link">Career Prep</a>
+                <a href="#resources" class="nav-link">Resources</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="nav-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search topics, courses, tools...">
+                </div>
+
+                <a href="../../domain-dashboard.html" class="btn-domain-back" title="Back to Domain Dashboard">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Domains</span>
+                </a>
+
+                <button class="btn-theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <a href="../../profile.html?from=blockchain" class="btn-theme-toggle" title="Open & Edit Student Profile">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+
+                <button class="btn-connect-wallet" id="connectWalletBtn">
+                    <i class="fa-brands fa-ethereum"></i>
+                    <span>Connect Wallet</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+
+        <!-- =====================================================
+             HERO SECTION
+        ====================================================== -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <!-- Left: Hero Text & Actions -->
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-link"></i>
+                        <span>Blockchain & Web3 Learning Hub</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Explore the Future with
+                        <span class="gradient-text">Blockchain & Web3</span>
+                    </h1>
+
+                    <p class="hero-desc">
+                        Learn how blockchain technology and Web3 are changing the world.
+                        Build real projects, develop in-demand skills, and become part of a
+                        new decentralized future.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#learning-path" class="btn-primary-pulse">
+                            <span>Start Learning</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button class="btn-secondary-glass" id="watchIntroBtn">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>Watch Intro</span>
+                        </button>
+                    </div>
+
+                    <!-- 3 Core Feature Items -->
+                    <div class="hero-feature-pills">
+                        <div class="feat-pill">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <strong>Learn at your pace</strong>
+                                <span>Beginner to Advanced</span>
+                            </div>
+                        </div>
+                        <div class="feat-pill">
+                            <i class="fa-solid fa-hammer"></i>
+                            <div>
+                                <strong>Build real projects</strong>
+                                <span>Get hands-on experience</span>
+                            </div>
+                        </div>
+                        <div class="feat-pill">
+                            <i class="fa-solid fa-users"></i>
+                            <div>
+                                <strong>Join a community</strong>
+                                <span>Learn & grow together</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: 3D Hexagonal Interconnected Network Mesh -->
+                <div class="hero-visual">
+                    <div class="hex-mesh-wrapper">
+                        <!-- Handwritten Glowing Tagline -->
+                        <div class="handwritten-tag">
+                            <span>Decentralized</span>
+                            <span>Today</span>
+                            <span>Empowered</span>
+                            <span>Tomorrow</span>
+                            <svg class="handwritten-curve" width="45" height="55" viewBox="0 0 45 55" fill="none">
+                                <path d="M5 5 C 25 25, 30 40, 15 50" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <path d="M12 44 L 15 51 L 22 46" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- Central Hexagon: Ethereum Core -->
+                        <div class="hex-node hex-center">
+                            <div class="hex-inner eth-inner">
+                                <svg class="eth-svg" viewBox="0 0 784.37 1277.39" width="48" height="78">
+                                    <path fill="#ffffff" d="M392.07 0L383.5 29.11V874.74L392.07 883.33L784.13 651.54L392.07 0Z"/>
+                                    <path fill="#e0e7ff" d="M392.07 0L0 651.54L392.07 883.33V472.33V0Z"/>
+                                    <path fill="#a5b4fc" d="M392.07 956.52L387.24 962.41V1263.28L392.07 1277.38L784.37 724.89L392.07 956.52Z"/>
+                                    <path fill="#c7d2fe" d="M392.07 1277.38V956.52L0 724.89L392.07 1277.38Z"/>
+                                    <path fill="#818cf8" d="M392.07 883.33L784.13 651.54L392.07 472.33V883.33Z"/>
+                                    <path fill="#6366f1" d="M0 651.54L392.07 883.33V472.33L0 651.54Z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Satellite Hexagons -->
+                        <!-- 1. Bitcoin Node -->
+                        <div class="hex-node hex-top-right" title="Bitcoin & Consensus">
+                            <div class="hex-inner">
+                                <i class="fa-brands fa-bitcoin btc-color"></i>
+                            </div>
+                        </div>
+
+                        <!-- 2. Cryptography Node -->
+                        <div class="hex-node hex-top-left" title="Cryptography & Hashes">
+                            <div class="hex-inner">
+                                <i class="fa-solid fa-atom atom-color"></i>
+                            </div>
+                        </div>
+
+                        <!-- 3. Smart Contracts Node -->
+                        <div class="hex-node hex-mid-left" title="Smart Contracts">
+                            <div class="hex-inner">
+                                <span class="hex-code-sym">&lt;/&gt;</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Blockchain Links Node -->
+                        <div class="hex-node hex-mid-right" title="Distributed Ledger">
+                            <div class="hex-inner">
+                                <i class="fa-solid fa-link link-color"></i>
+                            </div>
+                        </div>
+
+                        <!-- 5. NFT Node -->
+                        <div class="hex-node hex-bot-left" title="NFTs & Digital Assets">
+                            <div class="hex-inner">
+                                <span class="hex-nft-sym">NFT</span>
+                            </div>
+                        </div>
+
+                        <!-- 6. Web3 Wallet Node -->
+                        <div class="hex-node hex-bot-right" title="Web3 Wallets">
+                            <div class="hex-inner">
+                                <i class="fa-solid fa-wallet wallet-color"></i>
+                            </div>
+                        </div>
+
+                        <!-- Connecting Neon SVGs -->
+                        <svg class="hex-connections" viewBox="0 0 460 460" fill="none">
+                            <line x1="230" y1="230" x2="340" y2="120" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="120" y2="120" stroke="rgba(139, 92, 246, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="90" y2="230" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="370" y2="230" stroke="rgba(16, 185, 129, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="130" y2="340" stroke="rgba(236, 72, 153, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="330" y2="340" stroke="rgba(245, 158, 11, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                        </svg>
+
+                        <!-- Floating Tech Tags Bar below mesh -->
+                        <div class="floating-tech-bar">
+                            <div class="tech-pill"><span class="dot dot-btc"></span> Bitcoin</div>
+                            <div class="tech-pill"><span class="dot dot-eth"></span> Ethereum</div>
+                            <div class="tech-pill"><span class="dot dot-sc"></span> Smart Contracts</div>
+                            <div class="tech-pill"><span class="dot dot-nft"></span> NFTs</div>
+                            <div class="tech-pill"><span class="dot dot-defi"></span> DeFi</div>
+                            <div class="tech-pill"><span class="dot dot-web3"></span> Web3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 1: WHAT IS BLOCKCHAIN & WEB3?
+        ====================================================== -->
+        <section class="what-is-section" id="what-is-web3">
+            <div class="what-is-grid">
+                <!-- Left Overview Card -->
+                <div class="what-is-intro-card">
+                    <div class="intro-header">
+                        <div class="cube-icon-box">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                        </div>
+                        <h2>What is <span class="gradient-text">Blockchain & Web3?</span></h2>
+                    </div>
+                    <p>
+                        Blockchain is a decentralized, transparent and secure way to record information.
+                        Web3 is the next generation of the internet — giving users more control over their
+                        data, identity and digital assets.
+                    </p>
+                    <a href="#learning-path" class="btn-learn-more">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Right 4 Core Pillar Cards -->
+                <div class="pillars-grid">
+                    <!-- Pillar 1 -->
+                    <div class="pillar-card">
+                        <div class="pillar-icon icon-cyan">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3>Decentralization</h3>
+                        <p>No single authority controls the network.</p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="pillar-card">
+                        <div class="pillar-icon icon-blue">
+                            <i class="fa-regular fa-eye"></i>
+                        </div>
+                        <h3>Transparency</h3>
+                        <p>Data is open and verifiable.</p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="pillar-card">
+                        <div class="pillar-icon icon-purple">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3>Security</h3>
+                        <p>Powered by cryptography.</p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="pillar-card">
+                        <div class="pillar-icon icon-pink">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                        <h3>User Ownership</h3>
+                        <p>You own your data, identity and assets.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 2: YOUR LEARNING PATH (6 CORE MODULES)
+        ====================================================== -->
+        <section class="learning-path-section" id="learning-path">
+            <div class="section-header-row">
+                <div class="header-left">
+                    <div class="section-icon-badge">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-heading">Your Learning Path</h2>
+                        <p class="section-subtext">Step-by-step guided courses to help you master Blockchain & Web3 as a 2nd year student.</p>
+                    </div>
+                </div>
+                <a href="#career-prep" class="btn-view-roadmap">
+                    <span>View Full Career Roadmap</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- 6 Module Sequential Flow -->
+            <div class="modules-flow-container">
+                <!-- Module 1: Blockchain Basics -->
+                <a href="blockchain-basics-module.html" class="module-flow-card">
+                    <div class="module-card-top">
+                        <div class="module-number-badge num-blue">1</div>
+                        <div class="module-icon-wrap icon-cyan">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                    </div>
+                    <h3 class="module-name">Blockchain Basics</h3>
+                    <ul class="module-bullets">
+                        <li>• What is Blockchain?</li>
+                        <li>• How it works (Blocks & Hashes)</li>
+                        <li>• Types of Blockchains</li>
+                    </ul>
+                    <div class="module-badge-tag tag-green">Beginner</div>
+                </a>
+
+                <!-- Module 2: Smart Contracts -->
+                <a href="smart-contracts-module.html" class="module-flow-card">
+                    <div class="module-card-top">
+                        <div class="module-number-badge num-cyan">2</div>
+                        <div class="module-icon-wrap icon-blue">
+                            <span class="icon-code-sym">&lt;/&gt;</span>
+                        </div>
+                    </div>
+                    <h3 class="module-name">Smart Contracts</h3>
+                    <ul class="module-bullets">
+                        <li>• Solidity Basics</li>
+                        <li>• Deploying on Testnet</li>
+                        <li>• Interacting with Contracts</li>
+                    </ul>
+                    <div class="module-badge-tag tag-cyan">Beginner → Intermediate</div>
+                </a>
+
+                <!-- Module 3: Web3 Fundamentals -->
+                <a href="web3-fundamentals-module.html" class="module-flow-card">
+                    <div class="module-card-top">
+                        <div class="module-number-badge num-purple">3</div>
+                        <div class="module-icon-wrap icon-purple">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                    </div>
+                    <h3 class="module-name">Web3 Fundamentals</h3>
+                    <ul class="module-bullets">
+                        <li>• Wallets & MetaMask</li>
+                        <li>• dApps & Frontend</li>
+                        <li>• Web3.js / Ethers.js</li>
+                    </ul>
+                    <div class="module-badge-tag tag-purple">Intermediate</div>
+                </a>
+
+                <!-- Module 4: DeFi & DAOs -->
+                <a href="defi-daos-module.html" class="module-flow-card">
+                    <div class="module-card-top">
+                        <div class="module-number-badge num-pink">4</div>
+                        <div class="module-icon-wrap icon-pink">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                    </div>
+                    <h3 class="module-name">DeFi & DAOs</h3>
+                    <ul class="module-bullets">
+                        <li>• Decentralized Finance</li>
+                        <li>• Yield Farming & Liquidity</li>
+                        <li>• DAO Governance</li>
+                    </ul>
+                    <div class="module-badge-tag tag-pink">Intermediate → Advanced</div>
+                </a>
+
+                <!-- Module 5: NFTs & Digital Assets -->
+                <a href="nfts-digital-assets-module.html" class="module-flow-card">
+                    <div class="module-card-top">
+                        <div class="module-number-badge num-amber">5</div>
+                        <div class="module-icon-wrap icon-amber">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                    </div>
+                    <h3 class="module-name">NFTs & Digital Assets</h3>
+                    <ul class="module-bullets">
+                        <li>• NFT Standards (ERC-721)</li>
+                        <li>• Minting & Marketplaces</li>
+                        <li>• Tokenomics</li>
+                    </ul>
+                    <div class="module-badge-tag tag-amber">Intermediate → Advanced</div>
+                </a>
+
+                <!-- Module 6: Build & Deploy -->
+                <a href="build-deploy-module.html" class="module-flow-card">
+                    <div class="module-card-top">
+                        <div class="module-number-badge num-emerald">6</div>
+                        <div class="module-icon-wrap icon-emerald">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                    </div>
+                    <h3 class="module-name">Build & Deploy</h3>
+                    <ul class="module-bullets">
+                        <li>• Full Stack dApps</li>
+                        <li>• IPFS & Storage</li>
+                        <li>• Deploy to Mainnet</li>
+                    </ul>
+                    <div class="module-badge-tag tag-emerald">Advanced</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3: HANDS-ON PROJECTS
+        ====================================================== -->
+        <section class="projects-section" id="projects">
+            <div class="section-header-row">
+                <div class="header-left">
+                    <div class="section-icon-badge">
+                        <span class="badge-code-sym">&lt;/&gt;</span>
+                    </div>
+                    <div>
+                        <h2 class="section-heading">Hands-on Projects</h2>
+                        <p class="section-subtext">Build real-world decentralized projects and showcase them in your Web3 developer portfolio.</p>
+                    </div>
+                </div>
+                <a href="build-deploy-module.html" class="btn-view-roadmap">
+                    <span>View All Projects</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: NFT Marketplace -->
+                <div class="project-card">
+                    <div class="project-banner banner-nft">
+                        <div class="banner-badge">ERC-721</div>
+                        <div class="banner-preview">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>NFT Gallery</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3>NFT Marketplace</h3>
+                        <span class="project-stack">Web3 • Solidity • React</span>
+                        <p>Build a simple NFT marketplace with MetaMask integration, IPFS image uploading, and floor price trading.</p>
+                        <a href="nfts-digital-assets-module.html" class="btn-start-project">
+                            <span>Start Project</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: DeFi Lending Platform -->
+                <div class="project-card">
+                    <div class="project-banner banner-defi">
+                        <div class="banner-badge">DeFi</div>
+                        <div class="banner-preview">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Borrow & Lend</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3>DeFi Lending Platform</h3>
+                        <span class="project-stack">Solidity • React • Moralis</span>
+                        <p>Create a lending dApp with interest rates, collateral deposits, and on-chain liquidation logic.</p>
+                        <a href="defi-daos-module.html" class="btn-start-project">
+                            <span>Start Project</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Decentralized Social Media -->
+                <div class="project-card">
+                    <div class="project-banner banner-social">
+                        <div class="banner-badge">IPFS</div>
+                        <div class="banner-preview">
+                            <i class="fa-solid fa-user-group"></i>
+                            <span>On-Chain Social</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3>Decentralized Social Media</h3>
+                        <span class="project-stack">React • Web3.js • IPFS</span>
+                        <p>Build a Web3 social app with wallet login, decentralized identity (ENS), and tip creators via crypto.</p>
+                        <a href="web3-fundamentals-module.html" class="btn-start-project">
+                            <span>Start Project</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Web3 Portfolio Tracker -->
+                <div class="project-card">
+                    <div class="project-banner banner-tracker">
+                        <div class="banner-badge">Ethers.js</div>
+                        <div class="banner-preview">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            <span>Portfolio Wave</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3>Web3 Portfolio Tracker</h3>
+                        <span class="project-stack">React • Ethers.js • CoinGecko API</span>
+                        <p>Track crypto assets, token balances, and wallet net worth across multiple EVM chains in real time.</p>
+                        <a href="build-deploy-module.html" class="btn-start-project">
+                            <span>Start Project</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4: CAREER PREPARATION (DEDICATED SECTION)
+        ====================================================== -->
+        <section class="career-section" id="career-prep">
+            <div class="section-header-row">
+                <div class="header-left">
+                    <div class="section-icon-badge">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-heading">Career Preparation</h2>
+                        <p class="section-subtext">Comprehensive placement and internship suite for 2nd year students targeting Web3 & tech firms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Preparation Hub Cards -->
+            <div class="career-prep-grid">
+                <!-- 1. Technical Interview Lab -->
+                <div class="career-hub-card card-glow-cyan">
+                    <div class="card-top-icon">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-eyebrow">720 QUESTIONS • 18 PROTOCOLS & FIRMS</span>
+                        <h3>Web3 Technical Interview Lab</h3>
+                        <p>Practice authentic technical interview questions across Ethereum, ConsenSys, Polygon, Chainlink, and top 18 tech companies.</p>
+                        <ul class="career-features">
+                            <li>• Solidity Gas Optimization & EVM Storage</li>
+                            <li>• Reentrancy, Flash Loans & Security Audits</li>
+                            <li>• Web3 Frontend, Ethers.js & Cryptography DSA</li>
+                        </ul>
+                        <a href="blockchain-technical-interview.html" class="btn-career-launch">
+                            <span>Launch Technical Lab</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. 100 Solidity & Web3 Coding Practice Lab -->
+                <div class="career-hub-card card-glow-blue highlighted-lab-card">
+                    <div class="card-top-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-eyebrow blinking-eyebrow">100 CODING PROBLEMS • FULL IDE</span>
+                        <h3>100 Solidity Coding Lab</h3>
+                        <p>Interactive browser-based smart contract coding lab with compiler simulator, unit tests, and verified solutions.</p>
+                        <ul class="career-features">
+                            <li>• ERC-20, ERC-721 NFTs & Staking Pools</li>
+                            <li>• AMM Constant Product Math & DEX Swaps</li>
+                            <li>• Merkle Proofs & Signature Verification</li>
+                        </ul>
+                        <a href="blockchain-practice.html" class="btn-career-launch btn-highlight-pulse">
+                            <span>Open 100 Coding Lab</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. HR Interview Lab -->
+                <div class="career-hub-card card-glow-purple">
+                    <div class="card-top-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-eyebrow">BEHAVIORAL & WEB3 CULTURE</span>
+                        <h3>HR Interview Preparation</h3>
+                        <p>Prepare for company culture rounds, remote Web3 startup interviews, STAR methodology responses, and salary negotiation.</p>
+                        <ul class="career-features">
+                            <li>• 360 Questions Across 18 Software Companies</li>
+                            <li>• Open Source Contribution & Remote Ownership</li>
+                            <li>• Clear Communication of Complex Tech Ideas</li>
+                        </ul>
+                        <a href="../fullstack/hr-interview.html" class="btn-career-launch">
+                            <span>Open HR Lab</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Aptitude Practice Arena -->
+                <div class="career-hub-card card-glow-emerald">
+                    <div class="card-top-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-eyebrow">QUANTITATIVE • LOGICAL • VERBAL</span>
+                        <h3>Aptitude Practice Arena</h3>
+                        <p>Solve campus placement aptitude questions with instant step-by-step solutions, timed tests, and company-specific filters.</p>
+                        <ul class="career-features">
+                            <li>• TCS NQT, Infosys, Zoho & Amazon Patterns</li>
+                            <li>• Speed Math, Permutations, Probability & Graphs</li>
+                            <li>• Timed Exam Mode with Detailed Analytics</li>
+                        </ul>
+                        <a href="../fullstack/aptitude-practice.html" class="btn-career-launch">
+                            <span>Open Aptitude Arena</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. Resume & On-Chain Portfolio -->
+                <div class="career-hub-card card-glow-amber">
+                    <div class="card-top-icon">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-eyebrow">ATS RESUME & ETHERSCAN SHOWCASE</span>
+                        <h3>Web3 Resume & Portfolio</h3>
+                        <p>Build an ATS-optimized software resume highlighting smart contract deployments, GitHub repositories, and hackathon projects.</p>
+                        <ul class="career-features">
+                            <li>• Verified Etherscan / Sepolia Contract Links</li>
+                            <li>• Web3 Developer Action Verbs & Metrics</li>
+                            <li>• Downloadable PDF & One-Click Builder</li>
+                        </ul>
+                        <a href="../../../roadmaps/resume-builder.html" class="btn-career-launch">
+                            <span>Build Your Resume</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4-B: 2ND YEAR STUDENT ROADMAP & MILESTONES
+        ====================================================== -->
+        <section class="second-year-roadmap-section" id="second-year-roadmap">
+            <div class="section-header-row">
+                <div class="header-left">
+                    <div class="section-icon-badge">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="eyebrow-chip">
+                            <span class="pulse-dot"></span> 2ND YEAR STUDENT PLACEMENT & INTERNSHIP ROADMAP
+                        </div>
+                        <h2 class="section-heading">What to Learn by the End of 2nd Year</h2>
+                        <p class="section-subtext">Step-by-step semester milestones, prerequisite mapping, hackathon calendar, and portfolio deliverables to become an internship-ready Web3 & Blockchain Engineer before 3rd year.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Timeline Phases + Checklist Grid -->
+            <div class="year-roadmap-grid">
+                <!-- Semester 3 Card -->
+                <div class="timeline-step-card step-sem3">
+                    <div class="timeline-step-badge">Semester 3</div>
+                    <div class="step-icon-wrap icon-cyan">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3>Cryptography & EVM Foundations</h3>
+                    <p class="step-summary">Master prerequisite computer science fundamentals and write your first decentralized smart contracts.</p>
+                    
+                    <div class="step-topics">
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> SHA-256 & Keccak Hashes</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Public / Private Keys (ECDSA)</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Merkle Trees & State Roots</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Solidity: Modifiers, Storage vs Memory</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Remix IDE & Sepolia Faucet</div>
+                    </div>
+
+                    <div class="step-milestone-box">
+                        <strong>Target Deliverable:</strong>
+                        <span>Deploy your own custom ERC-20 token and multi-signature wallet to Sepolia Testnet with verified code on Etherscan.</span>
+                    </div>
+                </div>
+
+                <!-- Semester 4 Card -->
+                <div class="timeline-step-card step-sem4">
+                    <div class="timeline-step-badge">Semester 4</div>
+                    <div class="step-icon-wrap icon-blue">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3>Hardhat, Foundry & Full-Stack dApps</h3>
+                    <p class="step-summary">Transition to professional command-line tooling, automated smart contract unit testing, and connecting frontends.</p>
+                    
+                    <div class="step-topics">
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Hardhat & Foundry (Forge/Cast)</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> 100% Automated Testing (Mocha/Chai)</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> OpenZeppelin ERC-721 / ERC-1155</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> React + Ethers.js v6 / Wagmi</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> IPFS Media Storage (Pinata SDK)</div>
+                    </div>
+
+                    <div class="step-milestone-box">
+                        <strong>Target Deliverable:</strong>
+                        <span>Build and deploy a full-stack NFT Marketplace or DeFi Staking dApp with MetaMask wallet connection and IPFS metadata.</span>
+                    </div>
+                </div>
+
+                <!-- Summer Break: Hackathons & Security -->
+                <div class="timeline-step-card step-summer">
+                    <div class="timeline-step-badge">Summer Break</div>
+                    <div class="step-icon-wrap icon-purple">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Security Audits & Global Hackathons</h3>
+                    <p class="step-summary">Master smart contract security invariants, audit frameworks, and compete in Web3 hackathons for bounties.</p>
+                    
+                    <div class="step-topics">
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Reentrancy & CEI Pattern</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Slither Static Analysis Tooling</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Gas Optimization & Struct Packing</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> ETHIndia & ETHGlobal Hackathons</div>
+                        <div class="topic-pill"><i class="fa-solid fa-check"></i> Open Source PRs to Web3 Repos</div>
+                    </div>
+
+                    <div class="step-milestone-box">
+                        <strong>Target Deliverable:</strong>
+                        <span>Submit a verified project to a national or international Web3 hackathon (ETHIndia/Devfolio) and add to GitHub portfolio.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2nd Year Portfolio Checklist Banner -->
+            <div class="portfolio-checklist-banner">
+                <div class="checklist-header">
+                    <div class="check-trophy">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3>2nd Year Web3 Engineer Checklist (Must Have Before 3rd Year)</h3>
+                        <p>Complete these 5 tangible checkpoints to qualify for high-paying remote Web3 internships and campus placements.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-items-row">
+                    <div class="check-box-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>3+ Deployed Testnet dApps</strong>
+                            <span>Live contracts on Sepolia or Arbitrum with verified green badges on Etherscan.</span>
+                        </div>
+                    </div>
+                    <div class="check-box-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>100% Tested GitHub Repos</strong>
+                            <span>Hardhat/Foundry test suites covering reentrancy, reverts, and edge cases.</span>
+                        </div>
+                    </div>
+                    <div class="check-box-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>50+ Interview Questions Solved</strong>
+                            <span>Practiced in our Web3 Technical Interview Lab across top protocols.</span>
+                        </div>
+                    </div>
+                    <div class="check-box-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Web3 Hackathon Project</strong>
+                            <span>Participated in ETHIndia, Devfolio Web3 track, or Alchemy hackathons.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 5: LEARNING RESOURCES & COMMUNITY
+        ====================================================== -->
+        <section class="resources-community-section" id="resources">
+            <div class="res-comm-grid">
+                <!-- Learning Resources -->
+                <div class="resources-panel">
+                    <div class="panel-title-wrap">
+                        <div class="panel-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div>
+                            <h3>Learning Resources</h3>
+                            <p>Guides, docs, tools and tutorials to help you learn faster.</p>
+                        </div>
+                    </div>
+
+                    <div class="resources-2x2-grid">
+                        <!-- 1. Documentation -->
+                        <a href="https://ethereum.org/en/developers/docs/" target="_blank" rel="noopener" class="res-item-box">
+                            <div class="res-item-icon icon-amber"><i class="fa-regular fa-file-lines"></i></div>
+                            <div class="res-item-info">
+                                <h4>Documentation</h4>
+                                <span>Official docs & guides (Ethereum, Solidity)</span>
+                            </div>
+                        </a>
+
+                        <!-- 2. Video Tutorials -->
+                        <a href="https://www.youtube.com/@PatrickAlphaC" target="_blank" rel="noopener" class="res-item-box">
+                            <div class="res-item-icon icon-emerald"><i class="fa-regular fa-circle-play"></i></div>
+                            <div class="res-item-info">
+                                <h4>Video Tutorials</h4>
+                                <span>Step-by-step videos (Patrick Collins, FreeCodeCamp)</span>
+                            </div>
+                        </a>
+
+                        <!-- 3. Cheat Sheets -->
+                        <a href="https://wizard.openzeppelin.com/" target="_blank" rel="noopener" class="res-item-box">
+                            <div class="res-item-icon icon-purple"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <div class="res-item-info">
+                                <h4>Cheat Sheets</h4>
+                                <span>Quick reference (EVM Opcodes, OpenZeppelin)</span>
+                            </div>
+                        </a>
+
+                        <!-- 4. Tools & Platforms -->
+                        <a href="https://remix.ethereum.org/" target="_blank" rel="noopener" class="res-item-box">
+                            <div class="res-item-icon icon-blue"><i class="fa-solid fa-code"></i></div>
+                            <div class="res-item-info">
+                                <h4>Tools & Platforms</h4>
+                                <span>Remix, MetaMask, Alchemy, Hardhat, Foundry</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Join Our Community -->
+                <div class="community-panel" id="community">
+                    <div class="panel-title-wrap">
+                        <div class="panel-icon"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <h3>Join Our Community</h3>
+                            <p>Connect with learners, get help and grow together.</p>
+                        </div>
+                    </div>
+
+                    <div class="community-links-list">
+                        <a href="https://discord.com" target="_blank" rel="noopener" class="comm-link-row">
+                            <div class="comm-icon icon-discord"><i class="fa-brands fa-discord"></i></div>
+                            <div class="comm-details">
+                                <h4>Discord</h4>
+                                <span>Live discussions & support</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right comm-arrow"></i>
+                        </a>
+
+                        <a href="https://t.me" target="_blank" rel="noopener" class="comm-link-row">
+                            <div class="comm-icon icon-telegram"><i class="fa-brands fa-telegram"></i></div>
+                            <div class="comm-details">
+                                <h4>Telegram</h4>
+                                <span>Quick updates & resources</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right comm-arrow"></i>
+                        </a>
+
+                        <a href="https://x.com" target="_blank" rel="noopener" class="comm-link-row">
+                            <div class="comm-icon icon-twitter"><i class="fa-brands fa-x-twitter"></i></div>
+                            <div class="comm-details">
+                                <h4>Twitter (X)</h4>
+                                <span>News & latest Web3 trends</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right comm-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Call to Action Banner -->
+                <div class="cta-future-card">
+                    <div class="cta-card-content">
+                        <h3>Ready to Build Your Web3 Future?</h3>
+                        <p>Learn. Build. Grow. Be part of the next generation of the internet.</p>
+                        <a href="#learning-path" class="btn-cta-start">
+                            <span>Get Started</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="cta-card-visual" aria-hidden="true">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="brand-cube small">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <div>
+                        <span class="footer-brand-title">Block<span class="brand-highlight">Learn</span></span>
+                        <p class="footer-tagline">Blockchain & Web3 Learning Platform • Learn • Build • Own</p>
+                    </div>
+                </div>
+
+                <div class="footer-nav">
+                    <a href="#hero">Home</a>
+                    <a href="#learning-path">Courses</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#resources">Resources</a>
+                    <a href="#community">Community</a>
+                    <a href="#what-is-web3">About</a>
+                </div>
+
+                <div class="footer-socials">
+                    <a href="https://discord.com" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="https://x.com" target="_blank" rel="noopener" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+
+                <div class="footer-cheer">
+                    <span>Decentralized</span>
+                    <span>is the new</span>
+                    <span>normal</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 BlockLearn. All rights reserved.</p>
+                <p>Made with <span style="color:#f43f5e;">❤️</span> for the Web3 Community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         WATCH INTRO MODAL
+    ====================================================== -->
+    <div class="modal-overlay" id="introModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i class="fa-solid fa-circle-play"></i>
+                    <h3>Welcome to Blockchain & Web3!</h3>
+                </div>
+                <button class="modal-close-btn" id="closeIntroBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="intro-preview-banner">
+                    <div class="preview-device">
+                        <i class="fa-brands fa-ethereum"></i>
+                    </div>
+                    <div>
+                        <h4>Your 2nd Year Web3 Mastery Roadmap</h4>
+                        <p>From zero knowledge to deploying audited Solidity smart contracts and full-stack dApps.</p>
+                    </div>
+                </div>
+
+                <div class="intro-milestones">
+                    <div class="milestone-box">
+                        <span class="milestone-num">01</span>
+                        <h5>Cryptography & EVM Mechanics</h5>
+                        <p>Learn SHA-256 hashes, digital signatures, gas limits, and how Ethereum Virtual Machine (EVM) processes transactions.</p>
+                    </div>
+                    <div class="milestone-box">
+                        <span class="milestone-num">02</span>
+                        <h5>Smart Contracts & Hardhat</h5>
+                        <p>Write robust Solidity contracts (ERC-20, ERC-721), run automated test suites, and deploy to Sepolia testnet.</p>
+                    </div>
+                    <div class="milestone-box">
+                        <span class="milestone-num">03</span>
+                        <h5>Frontend dApp & Ethers.js</h5>
+                        <p>Connect React/Next.js frontends to MetaMask wallets and read/write on-chain contract state.</p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="blockchain-basics-module.html" class="btn-modal-primary">
+                        <i class="fa-solid fa-cube"></i>
+                        <span>Start Module 01: Blockchain Basics</span>
+                    </a>
+                    <a href="blockchain-technical-interview.html" class="btn-modal-secondary">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Explore Web3 Interview Lab</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="blockchain.js"></script>
+</body>
+</html>

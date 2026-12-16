@@ -1,0 +1,443 @@
+/* ==========================================================================
+   CLOUD & DEVOPS ADVANCED (3RD & 4TH YEAR) STYLESHEET
+   Preserves exact #060b18 Cyber-Cloud Glassmorphism + Cyan/Sky/Purple Neon
+   ========================================================================== */
+
+.cd-adv-section {
+  background: rgba(10, 19, 44, 0.84);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 22px;
+  padding: 26px;
+  margin-top: 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.cd-adv-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00d9ff, #00f5a0, #8b5cf6, #ec4899, #f59e0b);
+  opacity: 0.72;
+}
+
+.cd-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.cd-head-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cd-head-badge-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(0, 217, 255, 0.14);
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #00d9ff;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.2);
+}
+
+.cd-section-head h2,
+.cd-section-head h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.cd-section-sub {
+  font-size: 13.5px;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cd-count-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #67e8f9;
+  background: rgba(0, 217, 255, 0.12);
+  border: 1px solid rgba(0, 217, 255, 0.32);
+  white-space: nowrap;
+}
+
+.cd-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.cd-filter-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cd-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 18px;
+}
+
+.cd-glass-card {
+  background: linear-gradient(155deg, rgba(14, 25, 54, 0.88), rgba(8, 15, 36, 0.94));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cd-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 217, 255, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 217, 255, 0.16);
+}
+
+.cd-glass-card h4 {
+  font-family: "Outfit", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.cd-glass-card p {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.cd-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cd-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  color: #bae6fd;
+}
+
+.cd-chip.emerald {
+  background: rgba(0, 245, 160, 0.12);
+  border-color: rgba(0, 245, 160, 0.3);
+  color: #6ee7b7;
+}
+
+.cd-chip.purple {
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.36);
+  color: #ddd6fe;
+}
+
+.cd-chip.amber {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+
+.cd-chip.pink {
+  background: rgba(236, 72, 153, 0.15);
+  border-color: rgba(236, 72, 153, 0.36);
+  color: #fbcfe8;
+}
+
+.cd-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cd-card-actions button,
+.cd-card-actions a {
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Inline Cloud & DSA Coding Runner inside Hub */
+.cd-runner-wrap {
+  margin-top: 20px;
+  background: rgba(4, 9, 22, 0.88);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.cd-runner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+@media (max-width: 920px) {
+  .cd-runner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cd-prob-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cd-prob-item {
+  text-align: left;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-code-textarea {
+  width: 100%;
+  min-height: 195px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #030712;
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-family: "Fira Code", monospace;
+  font-size: 12.8px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+.cd-code-output {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(10, 19, 44, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-family: "Fira Code", monospace;
+  font-size: 12px;
+  color: #cbd5e1;
+  min-height: 54px;
+  white-space: pre-wrap;
+}
+
+/* DSA Lab + 52W Launch Split */
+.cd-dsa-launch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.cd-dsa-launch-card {
+  background: linear-gradient(135deg, rgba(14, 28, 62, 0.9), rgba(18, 16, 48, 0.92));
+  border: 1.5px solid rgba(0, 217, 255, 0.38);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cd-dsa-launch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 217, 255, 0.22);
+}
+
+/* 4th Year Placement Prep Checklist + Company Referrals */
+.cd-prep-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.cd-prep-step {
+  background: rgba(6, 13, 32, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.cd-prep-step.checked {
+  border-color: #00f5a0;
+  background: rgba(0, 245, 160, 0.08);
+}
+
+.cd-prep-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(56, 189, 248, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #060b18;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cd-prep-step.checked .cd-prep-check {
+  background: #00f5a0;
+  border-color: #00f5a0;
+}
+
+.cd-ref-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cd-ref-search {
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(4, 9, 22, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+/* Modal for Internships, Projects & Company Referrals */
+.cd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.cd-modal-backdrop.open {
+  display: flex;
+}
+
+.cd-modal-box {
+  width: min(720px, 96vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #0b132b, #060b18);
+  border: 1.5px solid rgba(0, 217, 255, 0.42);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  color: #e2e8f0;
+}
+
+.cd-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cd-modal-top h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.cd-close-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cd-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+
+.cd-jump-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

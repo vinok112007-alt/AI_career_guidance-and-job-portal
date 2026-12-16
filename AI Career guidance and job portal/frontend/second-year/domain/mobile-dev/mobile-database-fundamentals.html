@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Database Fundamentals | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="mobile-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mobile_database_fundamentals">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">@Entity(tableName = "users")</span>
+        <span style="top: 28%; right: 12%;">@Dao interface UserDao</span>
+        <span style="top: 50%; left: 16%;">FirebaseFirestore.getInstance()</span>
+        <span style="top: 70%; right: 20%;">Flow&lt;List&lt;Note&gt;&gt; getAllNotes()</span>
+        <span style="top: 88%; left: 30%;">SQLiteOpenHelper vs Room</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 05 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Mobile Database Fundamentals</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-indigo">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Local Storage, SQLite, Room & Firebase</h1>
+                    <p>Build offline-first mobile apps that cache network data locally, survive offline mode, and sync automatically with cloud databases.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Room Persistence Library</strong>
+                    <span>Google's official SQLite abstraction layer with compile-time SQL query validation and Flow observation.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>DAO Architecture</strong>
+                    <span>Separate raw SQL commands into clean Data Access Object (DAO) methods returning reactive streams.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Firebase Firestore</strong>
+                    <span>NoSQL cloud database providing automatic real-time listeners and multi-device synchronization.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>DataStore / Key-Value</strong>
+                    <span>Modern, asynchronous replacement for legacy SharedPreferences to store user preferences and auth tokens.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <h2 class="section-title">Database Storage Patterns</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Room Entity & DAO -->
+                <div class="topic-card">
+                    <h3>1. Room Database (Entity & DAO)</h3>
+                    <p>Room provides compile-time verification of SQL queries so syntax errors are caught before runtime. Entities map directly to SQLite tables.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • NoteEntity.kt & NoteDao.kt</div>
+                        <pre><code>import androidx.room.*
+import kotlinx.coroutines.flow.Flow
+
+@Entity(tableName = "notes")
+data class Note(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val title: String,
+    val content: String,
+    val timestamp: Long = System.currentTimeMillis()
+)
+
+@Dao
+interface NoteDao {
+    @Query("SELECT * FROM notes ORDER BY timestamp DESC")
+    fun getAllNotes(): Flow&lt;List&lt;Note&gt;&gt;
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertNote(note: Note): Long
+
+    @Delete
+    suspend fun deleteNote(note: Note)
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Database Setup & Migrations -->
+                <div class="topic-card">
+                    <h3>2. Room Database Class & Singleton</h3>
+                    <p>Creating multiple database instances consumes excessive memory. Build a thread-safe singleton database instance with migration support.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • AppDatabase.kt</div>
+                        <pre><code>@Database(entities = [Note::class], version = 1, exportSchema = false)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun noteDao(): NoteDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: AppDatabase? = null
+
+        fun getDatabase(context: Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDatabase::class.java,
+                    "app_database"
+                ).build()
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Firebase Cloud Firestore -->
+                <div class="topic-card">
+                    <h3>3. Cloud Firestore & Realtime Sync</h3>
+                    <p>Firestore stores data in documents grouped into collections. Listeners automatically stream data updates to your mobile UI in real time.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Dart / Flutter • FirestoreService.dart</div>
+                        <pre><code>import 'package:cloud_firestore/cloud_firestore.dart';
+
+class TaskService {
+  final CollectionReference _tasks =
+      FirebaseFirestore.instance.collection('tasks');
+
+  // Real-time Stream of tasks
+  Stream&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; getTasksStream() {
+    return _tasks.orderBy('createdAt', descending: true).snapshots().map(
+      (snapshot) => snapshot.docs.map(
+        (doc) => {'id': doc.id, ...doc.data() as Map&lt;String, dynamic&gt;}
+      ).toList()
+    );
+  }
+
+  Future&lt;void&gt; addTask(String title) async {
+    await _tasks.add({'title': title, 'createdAt': Timestamp.now()});
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Offline-First Caching Strategy -->
+                <div class="topic-card">
+                    <h3>4. Offline-First Repository Pattern</h3>
+                    <p>Serve the UI immediately from local database cache, fetch the latest data from the remote REST API in the background, and update the local DB.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • OfflineRepository.kt</div>
+                        <pre><code>class ArticlesRepository(
+    private val localDao: ArticleDao,
+    private val remoteApi: ApiService
+) {
+    // 1. Single source of truth: Flow from local database
+    val articles: Flow&lt;List&lt;Article&gt;&gt; = localDao.getAll()
+
+    // 2. Network sync: runs in background and updates local DB
+    suspend fun refreshArticles() {
+        try {
+            val networkArticles = remoteApi.getTopStories()
+            localDao.insertAll(networkArticles)
+        } catch (e: Exception) {
+            // Offline: App continues rendering cached DB data smoothly
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Create Room Entities, DAOs, and Database Singletons</h4>
+                            <p>Understand annotations: <code>@Entity</code>, <code>@PrimaryKey</code>, <code>@Dao</code>, <code>@Query</code>, and <code>@Insert</code>.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Handle SQLite Database Migrations</h4>
+                            <p>Safely upgrade database schema versions without losing existing user records.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Implement Offline-First Caching in Repositories</h4>
+                            <p>Display cached SQLite / Room records immediately while network requests complete in background.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Connect Firebase Cloud Firestore with Real-Time Listeners</h4>
+                            <p>Synchronize cross-device state using reactive snapshots.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Why does Room throw an exception if you attempt to query a database on the Android Main thread?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Main thread has no access to SQLite files</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Disk I/O operations can take variable amounts of time, which freezes the UI and triggers the dreaded Application Not Responding (ANR) dialog.">Disk I/O blocks the UI thread, causing dropped frames and Application Not Responding (ANR) crashes</div>
+                        <div class="quiz-opt" data-correct="false">Room requires root permissions</div>
+                        <div class="quiz-opt" data-correct="false">SQLite only supports TCP socket connections</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In Android Jetpack Room, what return type allows the UI to automatically react whenever data inside a table changes?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">ArrayList&lt;T&gt;</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Room integrates with Kotlin Coroutines Flow (or LiveData) to emit fresh query results automatically whenever the underlying database table is modified.">Flow&lt;List&lt;T&gt;&gt; or LiveData&lt;List&lt;T&gt;&gt;</div>
+                        <div class="quiz-opt" data-correct="false">Cursor</div>
+                        <div class="quiz-opt" data-correct="false">JSONObject</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Database Mobile Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What are Room TypeConverters and when are they needed?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        SQLite natively only stores primitive data types (null, integer, real, text, blob). When an entity contains complex custom objects (such as a <code>Date</code>, <code>List&lt;String&gt;</code>, or custom class), a <code>@TypeConverter</code> instructs Room how to serialize the object into a storable format (like a timestamp Long or JSON string) and deserialize it back.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: Explain the Single Source of Truth (SSOT) pattern in mobile apps.</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        SSOT ensures that the UI observes only one data source (the local database). Network calls do not feed the UI directly; instead, they update the database, which in turn emits the new data to the UI via a reactive stream (Flow/LiveData). This ensures offline capability, consistency across multiple screens, and elimination of race conditions.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: What is the difference between SharedPreferences and DataStore?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <code>SharedPreferences</code> uses synchronous disk writes on the UI thread which can cause UI stuttering and ANRs, and does not provide type safety or transactional consistency. Android <code>Preferences DataStore</code> uses Kotlin Coroutines and Flow to store data asynchronously and safely on background threads.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Android Room Guide</h4>
+                        <span>Official Google documentation for SQLite & Room</span>
+                    </div>
+                </a>
+
+                <a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="res-info">
+                        <h4>Firebase Cloud Firestore</h4>
+                        <span>NoSQL cloud database setup & real-time sync</span>
+                    </div>
+                </a>
+
+                <a href="mobile-coding-practice.html?category=android-room" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>25 Database & Room Practice Questions</h4>
+                        <span>Practice in 100 Coding Practice Lab</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="android-studio-fundamentals.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Android Studio</span>
+            </a>
+            <a href="mobile-api-networking.html" class="btn-nav-next">
+                <span>Next Module: APIs & Networking</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="mobile-module.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

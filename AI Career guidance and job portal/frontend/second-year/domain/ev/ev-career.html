@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Power &amp; Electronics Careers | Deep Specialization Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="ev.css?v=20261211">
+  <style>
+    .career-hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .career-stat-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .career-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .career-three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .skill-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 3px 4px 3px 0;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+    }
+    .skill-pill.hw { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.35); color: #d1fae5; }
+    .skill-pill.proto { background: rgba(168, 85, 247, 0.18); border-color: rgba(192, 132, 252, 0.38); color: #f3e8ff; }
+    .qa-item {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .qa-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+    }
+    .qa-item summary::-webkit-details-marker { display: none; }
+    .qa-item[open] summary { color: #38bdf8; margin-bottom: 8px; }
+    .qa-answer {
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 8px;
+    }
+    .company-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .company-card:hover {
+      transform: translateY(-2px);
+      border-color: #34d399;
+    }
+    .list-check {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    body.theme-light .career-stat-box,
+    body.theme-light .qa-item,
+    body.theme-light .company-card {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body.theme-light .qa-item summary { color: #0f172a; }
+    body.theme-light .qa-answer,
+    body.theme-light .list-check { color: #334155; }
+    body.theme-light .skill-pill { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+    body.theme-light .skill-pill.hw { color: #047857; background: #d1fae5; border-color: #6ee7b7; }
+    body.theme-light .skill-pill.proto { color: #6d28d9; background: #ede9fe; border-color: #c4b5fd; }
+    @media (max-width: 960px) {
+      .career-hero-grid, .career-two-col, .career-three-col { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <div class="content-wrapper" style="max-width:1280px;margin:0 auto;padding:18px;">
+    <header class="topbar" style="border-radius:16px;margin-bottom:16px;border:1px solid rgba(56,189,248,0.35);">
+      <div class="topbar-left">
+        <a href="ev.html" class="btn-outline-cyber"><i class="fa-solid fa-arrow-left"></i> Back to EV Hub</a>
+        <span class="pill-dark" id="careerCountPill">6 Core EV Engineering Career Paths</span>
+      </div>
+      <div class="topbar-right">
+        <a href="ev-project.html" class="btn-outline-cyber"><i class="fa-solid fa-diagram-project"></i> 12 EV Projects</a>
+        <a href="ev-coding-practice.html" class="btn-glow-cyan"><i class="fa-solid fa-flask"></i> 100 Practice Lab</a>
+      </div>
+    </header>
+
+    <section class="panel-card" style="margin-bottom:16px;">
+      <div class="panel-header-row">
+        <div>
+          <h1 style="margin:0 0 4px;">EV &amp; Power Electronics Specializations</h1>
+          <p class="panel-sub" style="margin:0;">Select any career track below for salary benchmarks, daily engineering responsibilities, hardware/software skill matrices, 2nd–4th year semester roadmap, portfolio blueprints, and real technical interview Q&amp;As.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;" id="tabs"></div>
+    </section>
+
+    <div id="detail"></div>
+  </div>
+
+  <script src="ev-data.js?v=20261211"></script>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("evDomain.theme.v1");
+      if (savedTheme === "eco" || savedTheme === "light" || savedTheme === "cyber") {
+        document.body.className = "theme-" + savedTheme;
+      }
+    })();
+
+    const D = window.EV_DOMAIN_DATA;
+    const careers = (D && Array.isArray(D.careers)) ? D.careers : [];
+    document.getElementById("careerCountPill").textContent = careers.length + " Core EV Engineering Career Paths";
+
+    const urlRole = new URLSearchParams(location.search).get("role");
+    let active = (careers.find(x => x.slug === urlRole) || careers[0] || {}).slug || "";
+
+    function esc(v) {
+      return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function selectRole(slug) {
+      active = slug;
+      const u = new URL(location.href);
+      u.searchParams.set("role", slug);
+      history.replaceState({}, "", u.toString());
+      render();
+    }
+
+    function render() {
+      document.getElementById("tabs").innerHTML = careers.map(c =>
+        `<button class="lab-tab-btn ${c.slug === active ? "active" : ""}" onclick="selectRole('${esc(c.slug)}')">
+          <i class="fa-solid ${esc(c.icon || "fa-bolt")}" style="margin-right:6px;"></i>${esc(c.title)}
+        </button>`
+      ).join("");
+
+      const c = careers.find(x => x.slug === active) || careers[0];
+      if (!c) {
+        document.getElementById("detail").innerHTML = "<div class='panel-card'><p>No career data found.</p></div>";
+        return;
+      }
+
+      const tech = c.techSkills || { hardware: [], software: [], protocols: [] };
+      const dailyWork = Array.isArray(c.dailyWork) ? c.dailyWork : [];
+      const roadmap = Array.isArray(c.semesterRoadmap) ? c.semesterRoadmap : [];
+      const portfolio = Array.isArray(c.portfolioBlueprint) ? c.portfolioBlueprint : [];
+      const qa = Array.isArray(c.interviewQA) ? c.interviewQA : [];
+      const topCos = Array.isArray(c.topCompanies) ? c.topCompanies : [];
+
+      document.getElementById("detail").innerHTML = `
+        <section class="panel-card" style="margin-bottom:16px;">
+          <div class="career-hero-grid">
+            <div>
+              <span class="pill-dark" style="margin-bottom:8px;display:inline-flex;align-items:center;gap:6px;">
+                <i class="fa-solid ${esc(c.icon || "fa-bolt")}"></i> ${esc(c.subtitle || "EV Specialization")}
+              </span>
+              <h2 style="margin:6px 0 8px;font-size:1.55rem;">${esc(c.title)}</h2>
+              <p class="panel-sub" style="font-size:0.95rem;line-height:1.6;margin:0 0 12px;">${esc(c.summary)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <span class="pill-dark"><i class="fa-solid fa-code"></i> ${esc(c.languages)}</span>
+                <span class="pill-dark"><i class="fa-solid fa-toolbox"></i> ${esc(c.tools)}</span>
+              </div>
+            </div>
+            <div style="display:grid;gap:10px;">
+              <div class="career-stat-box">
+                <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;font-weight:700;">Compensation — India</div>
+                <div style="font-size:0.95rem;font-weight:700;margin-top:4px;">${esc(c.salaryIndia || c.salary)}</div>
+              </div>
+              <div class="career-stat-box">
+                <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#34d399;font-weight:700;">Compensation — Global (US / EU)</div>
+                <div style="font-size:0.95rem;font-weight:700;margin-top:4px;">${esc(c.salaryGlobal || "Global OEM Benchmarks")}</div>
+              </div>
+              <div class="career-stat-box">
+                <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#a78bfa;font-weight:700;">Key Hiring Organizations</div>
+                <div style="font-size:0.86rem;margin-top:4px;line-height:1.45;">${esc(c.companies)}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="career-two-col">
+          <section class="panel-card">
+            <h3 style="margin:0 0 10px;"><i class="fa-solid fa-briefcase" style="color:#38bdf8;margin-right:8px;"></i>Day-to-Day Engineering Work</h3>
+            <ul class="list-check">
+              ${dailyWork.map(item => `<li>${esc(item)}</li>`).join("")}
+            </ul>
+          </section>
+
+          <section class="panel-card">
+            <h3 style="margin:0 0 10px;"><i class="fa-solid fa-route" style="color:#34d399;margin-right:8px;"></i>2nd–4th Year Semester Roadmap</h3>
+            <ul class="list-check">
+              ${roadmap.map(step => `<li>${esc(step)}</li>`).join("")}
+            </ul>
+          </section>
+        </div>
+
+        <section class="panel-card" style="margin-bottom:16px;">
+          <h3 style="margin:0 0 12px;"><i class="fa-solid fa-microchip" style="color:#a78bfa;margin-right:8px;"></i>Technical Skills Matrix</h3>
+          <div class="career-three-col">
+            <div class="career-stat-box">
+              <div style="font-size:0.82rem;font-weight:700;color:#34d399;margin-bottom:8px;"><i class="fa-solid fa-screwdriver-wrench"></i> Hardware &amp; Power Lab</div>
+              <div>${(tech.hardware || []).map(s => `<span class="skill-pill hw">${esc(s)}</span>`).join("")}</div>
+            </div>
+            <div class="career-stat-box">
+              <div style="font-size:0.82rem;font-weight:700;color:#38bdf8;margin-bottom:8px;"><i class="fa-solid fa-laptop-code"></i> Firmware &amp; Simulation Tools</div>
+              <div>${(tech.software || []).map(s => `<span class="skill-pill">${esc(s)}</span>`).join("")}</div>
+            </div>
+            <div class="career-stat-box">
+              <div style="font-size:0.82rem;font-weight:700;color:#c084fc;margin-bottom:8px;"><i class="fa-solid fa-shield-halved"></i> Automotive Protocols &amp; Standards</div>
+              <div>${(tech.protocols || []).map(s => `<span class="skill-pill proto">${esc(s)}</span>`).join("")}</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="career-two-col">
+          <section class="panel-card">
+            <h3 style="margin:0 0 10px;"><i class="fa-brands fa-github" style="color:#facc15;margin-right:8px;"></i>High-Impact GitHub Portfolio Blueprint</h3>
+            <p class="panel-sub" style="margin:0 0 10px;font-size:0.84rem;">Build and document these deliverables with schematics, waveforms, and README benchmarks to stand out to EV recruiters:</p>
+            <ul class="list-check">
+              ${portfolio.map(p => `<li>${esc(p)}</li>`).join("")}
+            </ul>
+            <div style="margin-top:12px;">
+              <a href="ev-project.html" class="btn-outline-cyber"><i class="fa-solid fa-diagram-project"></i> Open Matching EV Build Guides (12 Projects)</a>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h3 style="margin:0 0 10px;"><i class="fa-solid fa-building" style="color:#38bdf8;margin-right:8px;"></i>Verified Top Hiring Companies &amp; Teams</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+              ${topCos.map(co => `
+                <a class="company-card" href="${esc(co.url)}" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <div style="font-weight:700;font-size:0.96rem;display:flex;justify-content:space-between;align-items:center;">
+                      <span>${esc(co.name)}</span>
+                      <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.76rem;color:#38bdf8;"></i>
+                    </div>
+                    <p style="margin:6px 0 0;font-size:0.82rem;color:#94a3b8;line-height:1.45;">${esc(co.role)}</p>
+                  </div>
+                  <span style="font-size:0.75rem;color:#34d399;font-weight:600;">Visit Official Site &rarr;</span>
+                </a>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+
+        <section class="panel-card">
+          <h3 style="margin:0 0 10px;"><i class="fa-solid fa-comments" style="color:#34d399;margin-right:8px;"></i>Real Technical Interview Questions &amp; Model Answers</h3>
+          <p class="panel-sub" style="margin:0 0 12px;font-size:0.84rem;">Click any question to expand the engineering reasoning interviewers test for internships and graduate roles:</p>
+          ${qa.map((item, idx) => `
+            <details class="qa-item" ${idx === 0 ? "open" : ""}>
+              <summary>
+                <span>Q${idx + 1}. ${esc(item.q)}</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:0.8rem;color:#38bdf8;"></i>
+              </summary>
+              <div class="qa-answer">${esc(item.a)}</div>
+            </details>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>

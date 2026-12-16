@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLSI LearnHub | Learn • Design • Practice • Innovate</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="home">
+  <header id="navbarMount"></header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <i data-lucide="cpu" width="16" height="16"></i>
+            <span>Learn • Design • Practice • Innovate — Built for 2nd-Year Engineers</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="gradient-text">VLSI &amp; Chip Design</span><br />
+            Learning Hub
+          </h1>
+          <p class="hero-desc">
+            Master Digital Electronics, CMOS Semiconductor Physics, Verilog HDL, SystemVerilog,
+            EDA Flows, Physical Design, and DFT from scratch. Prepare early for core semiconductor
+            roles at Intel, Qualcomm, AMD, NVIDIA, Samsung Semiconductor, and TSMC.
+          </p>
+          <div class="hero-cta-row">
+            <a href="/modules.html" class="btn btn-neon">
+              <i data-lucide="rocket" width="18" height="18"></i>
+              Start Learning
+            </a>
+            <a href="/roadmap.html" class="btn btn-outline">
+              <i data-lucide="map" width="18" height="18"></i>
+              Explore Roadmap
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <span><i data-lucide="check-circle-2" width="16" height="16" style="color:var(--cyan);"></i> 9 Core Silicon Modules</span>
+            <span><i data-lucide="terminal" width="16" height="16" style="color:var(--purple);"></i> Icarus Verilog Lab</span>
+            <span><i data-lucide="award" width="16" height="16" style="color:var(--emerald);"></i> Real MySQL Progress Tracking</span>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <img src="/assets/chip-hero.svg" alt="VLSI System-on-Chip Die Architecture Illustration" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEARNING PROGRESS -->
+    <section class="section-block" style="padding-top: 24px;">
+      <div class="container">
+        <div class="glass-card" id="homeProgressSection">
+          <div class="state-box" style="border:none;padding:16px;">Loading learning progress...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEARNING ROADMAP -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge-blue">Semester 3 → Semester 8</span>
+            <h2>Structured VLSI Learning Roadmap</h2>
+            <p>Step-by-step progression taking you from 2nd-year Boolean fundamentals to silicon tape-out interviews.</p>
+          </div>
+          <a href="/roadmap.html" class="btn btn-outline btn-sm">View Full Roadmap <i data-lucide="arrow-right" width="15" height="15"></i></a>
+        </div>
+        <div id="homeRoadmapGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. CORE MODULES -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge-cyan">Complete Curriculum</span>
+            <h2>9 Core VLSI Modules</h2>
+            <p>Dedicated lessons with circuit diagrams, real chip examples, practice problems, and instant MCQ checks.</p>
+          </div>
+          <a href="/modules.html" class="btn btn-neon btn-sm">Browse All Modules <i data-lucide="book-open" width="15" height="15"></i></a>
+        </div>
+        <div id="homeModulesGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 6. CODING PRACTICE -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge-purple">Verilog HDL Workbench</span>
+            <h2>Interactive Coding Practice</h2>
+            <p>Write synthesizable Verilog modules, test against real testbenches, and simulate with Icarus Verilog.</p>
+          </div>
+          <a href="/coding-practice.html" class="btn btn-outline btn-sm">Open Verilog IDE <i data-lucide="code-2" width="15" height="15"></i></a>
+        </div>
+        <div id="homeCodingGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 7. POPULAR PROJECTS -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge-emerald">Hands-On Portfolio</span>
+            <h2>Popular VLSI Mini Projects</h2>
+            <p>Build 4-bit ALUs, UART controllers, Sequence Detectors, Sync FIFOs, and Mini RISC CPUs with testbenches.</p>
+          </div>
+          <a href="/projects.html" class="btn btn-outline btn-sm">Explore All 14 Projects <i data-lucide="folder-git-2" width="15" height="15"></i></a>
+        </div>
+        <div id="homeProjectsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 8. RECOMMENDED RESOURCES & 9. CAREER OPPORTUNITIES -->
+    <section class="section-block">
+      <div class="container grid-2">
+        <div class="glass-card">
+          <div class="section-head" style="margin-bottom: 18px;">
+            <div>
+              <span class="badge badge-amber">Verified Curated Links</span>
+              <h2 style="font-size:1.45rem;">Recommended Resources</h2>
+            </div>
+            <a href="/resources.html" class="btn btn-ghost btn-sm">All Resources</a>
+          </div>
+          <div id="homeResourcesList"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="section-head" style="margin-bottom: 18px;">
+            <div>
+              <span class="badge badge-cyan">Semiconductor Roles</span>
+              <h2 style="font-size:1.45rem;">Career Opportunities</h2>
+            </div>
+            <a href="/career.html" class="btn btn-ghost btn-sm">Career Guide</a>
+          </div>
+          <div id="homeCareerList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ABOUT & STUDENT TESTIMONIALS -->
+    <section class="section-block" id="about">
+      <div class="container">
+        <div class="glass-card" style="margin-bottom: 28px;">
+          <span class="badge badge-purple">About VLSI LearnHub</span>
+          <h2 style="margin:10px 0 8px;">Why We Built VLSI LearnHub for Second-Year Students</h2>
+          <p style="color:var(--text-muted);">
+            Most second-year ECE and EEE students struggle to connect classroom Boolean gates with real semiconductor engineering workflows.
+            VLSI LearnHub unifies CMOS fundamentals, synthesizable Verilog coding, Icarus Verilog HDL simulation, timed assessments,
+            and structured project building inside one MySQL-backed portal—completely free and runnable locally without paid APIs.
+          </p>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <span class="badge badge-blue">Learner Stories</span>
+            <h2>Student Testimonials</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="glass-card">
+            <p style="color:#e2e8f0;font-style:italic;">"Starting Verilog practice and FSM projects right in Semester 4 helped me crack my summer RTL internship interview easily."</p>
+            <div style="margin-top:14px;display:flex;align-items:center;gap:10px;">
+              <span class="badge badge-cyan">Sem 6 ECE</span>
+              <div><strong>Ananya Nair</strong><br /><small style="color:var(--text-muted);">Aspiring RTL Design Engineer</small></div>
+            </div>
+          </article>
+          <article class="glass-card">
+            <p style="color:#e2e8f0;font-style:italic;">"The Setup vs. Hold STA lessons and SystemVerilog assertion quizzes made verification &amp; timing concepts crystal clear before placements."</p>
+            <div style="margin-top:14px;display:flex;align-items:center;gap:10px;">
+              <span class="badge badge-purple">Sem 7 VLSI</span>
+              <div><strong>Karthik Subramanian</strong><br /><small style="color:var(--text-muted);">Design Verification Track</small></div>
+            </div>
+          </article>
+          <article class="glass-card">
+            <p style="color:#e2e8f0;font-style:italic;">"Having real self-checking testbenches for Half Adder, FIFO, and Traffic FSM saved me weeks of setup confusion."</p>
+            <div style="margin-top:14px;display:flex;align-items:center;gap:10px;">
+              <span class="badge badge-emerald">Sem 4 EEE</span>
+              <div><strong>Rohan Deshmukh</strong><br /><small style="color:var(--text-muted);">FPGA &amp; Digital Systems</small></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. WEBSITE STATISTICS (Dynamic MySQL Counts) -->
+    <section class="section-block" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge badge-cyan">Live Platform Inventory</span>
+            <h2>VLSI LearnHub Statistics</h2>
+            <p>Live counts queried directly from the <code>vlsi_learnhub</code> MySQL database.</p>
+          </div>
+        </div>
+        <div id="homePlatformStats" class="grid-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footerMount"></footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>
+

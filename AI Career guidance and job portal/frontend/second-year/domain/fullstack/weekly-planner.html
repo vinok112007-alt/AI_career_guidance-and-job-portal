@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Weekly Planner | AI Career Guidance</title>
+
+    <link rel="stylesheet" href="weekly-planner.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- FLOATING BACKGROUND -->
+    <div class="floating-bg">
+
+        <span class="float-icon icon1">
+            <i class="fab fa-react"></i>
+        </span>
+
+        <span class="float-icon icon2">
+            <i class="fab fa-js"></i>
+        </span>
+
+        <span class="float-icon icon3">
+            <i class="fab fa-node-js"></i>
+        </span>
+
+        <span class="float-icon icon4">
+            <i class="fab fa-html5"></i>
+        </span>
+
+        <span class="float-icon icon5">
+            <i class="fab fa-css3-alt"></i>
+        </span>
+
+        <span class="float-icon icon6">
+            <i class="fas fa-database"></i>
+        </span>
+
+        <span class="float-icon icon7">
+            <i class="fab fa-github"></i>
+        </span>
+
+        <span class="float-icon icon8">
+            <i class="fas fa-code"></i>
+        </span>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>AI Career Guidance</span>
+        </div>
+
+        <nav>
+            <a href="../../../index.html">
+                <i class="fas fa-home"></i> Home
+            </a>
+
+            <a href="fullstack-roadmap.html">
+                <i class="fas fa-road"></i> Roadmap
+            </a>
+
+            <a href="#" class="active">
+                <i class="fas fa-calendar-week"></i> Weekly Planner
+            </a>
+
+            <a href="#">
+                <i class="fas fa-circle-info"></i> About
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            <i class="fas fa-laptop-code"></i>
+            2nd Year • Full Stack Development
+        </div>
+
+        <h1>
+            <span>52 Weeks</span>
+            Full Stack Journey
+        </h1>
+
+        <p>
+            Build your Full Stack Development skills step-by-step
+            through coding, projects, APIs, databases and deployment.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="btn primary" id="startLearningBtn">
+                <i class="fas fa-play"></i>
+                Start Learning
+            </button>
+
+            <button class="btn secondary" id="viewProgressBtn">
+                <i class="fas fa-chart-line"></i>
+                View Progress
+            </button>
+
+        </div>
+
+        <div class="tech-stack">
+
+            <span><i class="fab fa-html5"></i> HTML</span>
+            <span><i class="fab fa-css3-alt"></i> CSS</span>
+            <span><i class="fab fa-js"></i> JavaScript</span>
+            <span><i class="fab fa-react"></i> React</span>
+            <span><i class="fab fa-node-js"></i> Node.js</span>
+            <span><i class="fas fa-database"></i> MongoDB</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+        <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                id="searchWeek"
+                placeholder="Search week, technology or topic...">
+
+            <button id="clearSearch">
+                <i class="fas fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="filter-buttons">
+
+            <button class="filter active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter" data-filter="frontend">
+                Frontend
+            </button>
+
+            <button class="filter" data-filter="backend">
+                Backend
+            </button>
+
+            <button class="filter" data-filter="database">
+                Database
+            </button>
+
+            <button class="filter" data-filter="project">
+                Projects
+            </button>
+
+            <button class="filter" data-filter="placement">
+                Placement
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+
+    <section class="progress-section" id="progressSection">
+
+        <div class="progress-card">
+
+            <div class="progress-header">
+
+                <div>
+                    <span class="section-label">
+                        YOUR JOURNEY
+                    </span>
+
+                    <h2>
+                        Full Stack Progress
+                    </h2>
+                </div>
+
+                <div class="progress-percentage">
+                    <span id="progressText">0%</span>
+                    <small>Completed</small>
+                </div>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="overallProgress">
+                </div>
+
+            </div>
+
+            <div class="progress-stats">
+
+                <div>
+                    <strong id="completedCount">0</strong>
+                    <span>Weeks Completed</span>
+                </div>
+
+                <div>
+                    <strong>52</strong>
+                    <span>Total Weeks</span>
+                </div>
+
+                <div>
+                    <strong id="remainingCount">52</strong>
+                    <span>Remaining</span>
+                </div>
+
+                <div>
+                    <strong id="xpCount">0</strong>
+                    <span>XP Earned</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROADMAP OVERVIEW -->
+
+    <section class="overview">
+
+        <div class="section-heading">
+
+            <span>LEARNING ROADMAP</span>
+
+            <h2>
+                Your Full Stack Path
+            </h2>
+
+            <p>
+                From frontend fundamentals to deploying complete applications.
+            </p>
+
+        </div>
+
+        <div class="roadmap-line">
+
+            <div class="roadmap-step">
+                <div class="step-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <strong>Frontend</strong>
+                <small>Weeks 1–13</small>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="step-icon">
+                    <i class="fab fa-react"></i>
+                </div>
+                <strong>React</strong>
+                <small>Weeks 14–22</small>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="step-icon">
+                    <i class="fab fa-node-js"></i>
+                </div>
+                <strong>Backend</strong>
+                <small>Weeks 23–31</small>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="step-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <strong>Database</strong>
+                <small>Weeks 32–36</small>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="step-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <strong>Projects</strong>
+                <small>Weeks 37–46</small>
+            </div>
+
+            <div class="roadmap-step">
+                <div class="step-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <strong>Placement</strong>
+                <small>Weeks 47–52</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEEKS -->
+
+    <section class="weeks" id="weeksSection">
+
+        <div class="section-heading">
+
+            <span>WEEK BY WEEK</span>
+
+            <h2>
+                <i class="fas fa-code"></i>
+                52 Weeks Learning Journey
+            </h2>
+
+            <p>
+                Select a week to explore topics, tasks and assessments.
+            </p>
+
+        </div>
+
+        <div
+            class="weeks-grid"
+            id="weeksGrid">
+        </div>
+
+        <div
+            class="no-results"
+            id="noResults">
+
+            <i class="fas fa-folder-open"></i>
+
+            <h3>No weeks found</h3>
+
+            <p>
+                Try another technology or week name.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI FEEDBACK -->
+
+    <section class="feedback">
+
+        <div class="section-heading">
+
+            <span>SMART LEARNING</span>
+
+            <h2>
+                <i class="fas fa-robot"></i>
+                AI Learning Feedback
+            </h2>
+
+        </div>
+
+        <div class="feedback-card">
+
+            <div class="ai-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+
+            <div>
+
+                <h3 id="feedbackTitle">
+                    Start Your Full Stack Journey
+                </h3>
+
+                <p id="feedbackMessage">
+                    Complete your weekly tests and learning activities.
+                    Your performance feedback will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="achievements">
+
+        <div class="section-heading">
+
+            <span>LEVEL UP</span>
+
+            <h2>
+                <i class="fas fa-trophy"></i>
+                Achievements
+            </h2>
+
+        </div>
+
+        <div class="achievement-grid">
+
+            <div class="achievement-card">
+
+                <div class="achievement-icon">
+                    <i class="fas fa-play"></i>
+                </div>
+
+                <h3>Getting Started</h3>
+
+                <p>
+                    Complete your first week
+                </p>
+
+                <span id="badge1">
+                    Locked
+                </span>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <div class="achievement-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+
+                <h3>Code Explorer</h3>
+
+                <p>
+                    Complete 10 weeks
+                </p>
+
+                <span id="badge2">
+                    Locked
+                </span>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <div class="achievement-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+
+                <h3>Consistency</h3>
+
+                <p>
+                    Complete 20 weeks
+                </p>
+
+                <span id="badge3">
+                    Locked
+                </span>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <div class="achievement-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+
+                <h3>Full Stack Builder</h3>
+
+                <p>
+                    Complete 40 weeks
+                </p>
+
+                <span id="badge4">
+                    Locked
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            <i class="fas fa-graduation-cap"></i>
+            AI Career Guidance
+        </div>
+
+        <p>
+            Build. Code. Deploy. Grow.
+        </p>
+
+        <small>
+            © 2026 AI Career Guidance Portal | Full Stack Weekly Planner
+        </small>
+
+    </footer>
+
+
+    <!-- JS -->
+
+    <script src="weekly-planner.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Second Year Career Roadmap | AI Career</title>
+
+    <!-- Existing icon library -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Your second year theme -->
+    <link rel="stylesheet"
+          href="../css/second-year.css">
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Floating Background -->
+    <div class="floating-bg">
+
+        <span class="float-icon">💻</span>
+        <span class="float-icon">⚙️</span>
+        <span class="float-icon">🚀</span>
+        <span class="float-icon">🧠</span>
+        <span class="float-icon">📚</span>
+        <span class="float-icon">🔐</span>
+        <span class="float-icon">☁️</span>
+        <span class="float-icon">🤖</span>
+
+    </div>
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="brand-text">
+                <span>AI</span>
+                Career
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="../dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="second-year.html"
+               class="active">
+
+                <i class="fa-solid fa-compass"></i>
+                <span>Career Roadmap</span>
+
+            </a>
+
+            <a href="academic.html">
+
+                <i class="fa-solid fa-book-open"></i>
+                <span>Academic Subjects</span>
+
+            </a>
+
+            <a href="domain-dashboard.html">
+
+                <i class="fa-solid fa-code"></i>
+                <span>My Domain</span>
+
+            </a>
+
+            <a href="#software">
+
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Software Domains</span>
+
+            </a>
+
+            <a href="#hardware">
+
+                <i class="fa-solid fa-microchip"></i>
+                <span>Hardware Domains</span>
+
+            </a>
+
+            <a href="mini-projects.html">
+
+                <i class="fa-solid fa-rocket"></i>
+                <span>Mini Projects</span>
+
+            </a>
+
+            <a href="company-preparation.html">
+
+                <i class="fa-solid fa-building"></i>
+                <span>Company Preparation</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- Sidebar Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <div class="mentor-mini">
+
+                <div class="mentor-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div>
+                    <strong>AI Mentor</strong>
+                    <small>Need guidance?</small>
+                </div>
+
+                <button onclick="openMentor()">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- Header -->
+
+        <header class="top-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    SECOND YEAR • CAREER DEVELOPMENT
+                </span>
+
+                <h1>
+                    <span class="gradient-text">
+                        Choose Your Career Domain
+                    </span>
+                </h1>
+
+                <p>
+                    Explore software and hardware domains,
+                    choose your interest and build your skills
+                    step by step.
+                </p>
+
+            </div>
+
+
+            <button class="continue-btn"
+                    onclick="continueDomain()">
+
+                Continue Learning
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </header>
+
+
+
+        <!-- ================= PROGRESS ================= -->
+
+        <section class="progress-card">
+
+            <div class="progress-info">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR SECOND YEAR PROGRESS
+                    </span>
+
+                    <h2>
+                        Build skills before choosing
+                        your specialization
+                    </h2>
+
+                </div>
+
+                <div class="progress-percent"
+                     id="overallProgress">
+
+                    0%
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div class="progress-fill"
+                     id="progressFill">
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-meta">
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Foundation
+                </span>
+
+                <span>
+                    Domain Selection
+                </span>
+
+                <span>
+                    Skill Building
+                </span>
+
+                <span>
+                    Projects
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SOFTWARE ================= -->
+
+        <section class="domain-section"
+                 id="software">
+
+            <div class="section-heading">
+
+                <div class="heading-icon software-icon">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        SOFTWARE PATH
+                    </span>
+
+                    <h2>
+                        Software Domains
+                    </h2>
+
+                    <p>
+                        Coding, applications, data,
+                        cloud and digital technologies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="domain-grid">
+
+
+                <!-- Full Stack -->
+
+                <article class="domain-card software-card"
+                         data-domain="full-stack"
+                         onclick="selectDomain('full-stack')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            01
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Full Stack Development
+                    </h3>
+
+                    <p>
+                        Build complete web applications
+                        using frontend, backend and databases.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>React</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- AI ML -->
+
+                <article class="domain-card software-card"
+                         data-domain="ai-ml"
+                         onclick="selectDomain('ai-ml')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            02
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        AI & Machine Learning
+                    </h3>
+
+                    <p>
+                        Learn Python, mathematics,
+                        machine learning and intelligent systems.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Python</span>
+                        <span>ML</span>
+                        <span>NumPy</span>
+                        <span>TensorFlow</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Data Science -->
+
+                <article class="domain-card software-card"
+                         data-domain="data-science"
+                         onclick="selectDomain('data-science')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            03
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Data Science & Analytics
+                    </h3>
+
+                    <p>
+                        Transform raw data into useful
+                        insights using statistics and programming.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Python</span>
+                        <span>SQL</span>
+                        <span>Pandas</span>
+                        <span>Power BI</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Cloud -->
+
+                <article class="domain-card software-card"
+                         data-domain="cloud-devops"
+                         onclick="selectDomain('cloud-devops')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            04
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Cloud & DevOps
+                    </h3>
+
+                    <p>
+                        Learn cloud infrastructure,
+                        CI/CD, containers and automation.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>AWS</span>
+                        <span>Docker</span>
+                        <span>Linux</span>
+                        <span>Git</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Cybersecurity -->
+
+                <article class="domain-card software-card"
+                         data-domain="cybersecurity"
+                         onclick="selectDomain('cybersecurity')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            05
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Cybersecurity
+                    </h3>
+
+                    <p>
+                        Learn networking, security concepts,
+                        secure systems and ethical security testing.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Linux</span>
+                        <span>Networks</span>
+                        <span>Security</span>
+                        <span>Python</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Mobile -->
+
+                <article class="domain-card software-card"
+                         data-domain="mobile"
+                         onclick="selectDomain('mobile')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            06
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Mobile App Development
+                    </h3>
+
+                    <p>
+                        Design and develop Android,
+                        iOS and cross-platform applications.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Java</span>
+                        <span>Kotlin</span>
+                        <span>Flutter</span>
+                        <span>React Native</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- UI UX -->
+
+                <article class="domain-card software-card"
+                         data-domain="uiux"
+                         onclick="selectDomain('uiux')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            07
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        UI / UX Design
+                    </h3>
+
+                    <p>
+                        Learn user research, wireframing,
+                        prototyping and interface design.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Figma</span>
+                        <span>UX</span>
+                        <span>UI</span>
+                        <span>Prototyping</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= HARDWARE ================= -->
+
+        <section class="domain-section"
+                 id="hardware">
+
+            <div class="section-heading">
+
+                <div class="heading-icon hardware-icon">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        HARDWARE PATH
+                    </span>
+
+                    <h2>
+                        Hardware Domains
+                    </h2>
+
+                    <p>
+                        Electronics, embedded systems,
+                        IoT, chips, robotics and infrastructure.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="domain-grid">
+
+
+                <!-- Embedded -->
+
+                <article class="domain-card hardware-card"
+                         onclick="selectDomain('embedded')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            01
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Embedded Systems
+                    </h3>
+
+                    <p>
+                        Learn microcontrollers, firmware,
+                        sensors and real-time systems.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>C</span>
+                        <span>ARM</span>
+                        <span>STM32</span>
+                        <span>RTOS</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- IoT -->
+
+                <article class="domain-card hardware-card"
+                         onclick="selectDomain('iot')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            02
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        IoT Engineering
+                    </h3>
+
+                    <p>
+                        Connect sensors and devices
+                        with networks and cloud platforms.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Arduino</span>
+                        <span>ESP32</span>
+                        <span>MQTT</span>
+                        <span>Cloud</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- VLSI -->
+
+                <article class="domain-card hardware-card"
+                         onclick="selectDomain('vlsi')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-memory"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            03
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        VLSI Design
+                    </h3>
+
+                    <p>
+                        Learn digital design, HDL,
+                        verification and semiconductor concepts.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>Verilog</span>
+                        <span>VHDL</span>
+                        <span>RTL</span>
+                        <span>FPGA</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Robotics -->
+
+                <article class="domain-card hardware-card"
+                         onclick="selectDomain('robotics')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            04
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Robotics & Automation
+                    </h3>
+
+                    <p>
+                        Combine sensors, controllers,
+                        programming and automation.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>C++</span>
+                        <span>ROS</span>
+                        <span>Arduino</span>
+                        <span>Sensors</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PCB -->
+
+                <article class="domain-card hardware-card"
+                         onclick="selectDomain('pcb')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            05
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        PCB Design
+                    </h3>
+
+                    <p>
+                        Learn schematics, PCB layout,
+                        simulation and hardware testing.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>KiCad</span>
+                        <span>Altium</span>
+                        <span>PCB</span>
+                        <span>Testing</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- Networking -->
+
+                <article class="domain-card hardware-card"
+                         onclick="selectDomain('networking')">
+
+                    <div class="card-top">
+
+                        <div class="domain-icon">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+
+                        <span class="domain-number">
+                            06
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        Networking & Infrastructure
+                    </h3>
+
+                    <p>
+                        Learn computer networks,
+                        routing, servers and infrastructure.
+                    </p>
+
+                    <div class="skill-tags">
+
+                        <span>CCNA</span>
+                        <span>Linux</span>
+                        <span>TCP/IP</span>
+                        <span>Servers</span>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <span>
+                            Beginner → Advanced
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ACADEMIC ================= -->
+
+        <section class="academic-section">
+
+            <div class="academic-content">
+
+                <div class="academic-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        UNIVERSITY LEARNING
+                    </span>
+
+                    <h2>
+                        Academic Subjects
+                    </h2>
+
+                    <p>
+                        Your career domain and university
+                        syllabus are tracked separately.
+                        Study your department subjects,
+                        notes, assignments and tests here.
+                    </p>
+
+                </div>
+
+                <button onclick="openAcademic()">
+
+                    Study Subjects
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="page-footer">
+
+            <span>
+                AI Career Guidance
+            </span>
+
+            <span>
+                Learn → Practice → Build → Get Certified → Get Placed
+            </span>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- JS -->
+
+    <script src="../js/second-year.js"></script>
+
+</body>
+
+</html>

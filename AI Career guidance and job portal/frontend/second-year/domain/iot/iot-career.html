@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050819">
+    <title>IoT &amp; Smart Systems Career Path | CareerGuide AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="iot.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+    <div class="cosmic-grid" aria-hidden="true"></div>
+    <div class="ambient-aura" aria-hidden="true">
+        <div class="aura-orb aura-1"></div>
+        <div class="aura-orb aura-2"></div>
+        <div class="aura-orb aura-3"></div>
+    </div>
+    <div class="floating-iot-bg" aria-hidden="true">
+        <span class="float-chip-bg" style="left:6%;animation-delay:0s;animation-duration:19s;">ESP32</span>
+        <span class="float-chip-bg purple" style="left:18%;animation-delay:-4s;animation-duration:23s;">MQTT v5</span>
+        <span class="float-chip-bg emerald" style="left:30%;animation-delay:-8s;animation-duration:21s;">FreeRTOS</span>
+        <span class="float-chip-bg" style="left:44%;animation-delay:-2s;animation-duration:24s;">AWS IoT</span>
+        <span class="float-chip-bg purple" style="left:58%;animation-delay:-11s;animation-duration:20s;">AZ-220</span>
+        <span class="float-chip-bg emerald" style="left:72%;animation-delay:-6s;animation-duration:22s;">X.509 TLS</span>
+        <span class="float-chip-bg" style="left:84%;animation-delay:-14s;animation-duration:18s;">TinyML</span>
+        <span class="float-chip-bg purple" style="left:92%;animation-delay:-9s;animation-duration:25s;">OTA</span>
+        <span class="float-orb-particle" style="left:11%;animation-delay:-3s;animation-duration:15s;"></span>
+        <span class="float-orb-particle p2" style="left:36%;animation-delay:-9s;animation-duration:17s;"></span>
+        <span class="float-orb-particle" style="left:61%;animation-delay:-1s;animation-duration:14s;"></span>
+        <span class="float-orb-particle p2" style="left:80%;animation-delay:-7s;animation-duration:16s;"></span>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="IoT Career Navigation">
+            <a class="brand-box" href="iot.html">
+                <div class="brand-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <div>
+                    <div class="brand-title">IoT Career Hub</div>
+                    <span class="brand-sub">ROLES · SKILLS · INTERVIEW</span>
+                </div>
+            </a>
+
+            <ul class="sidebar-menu">
+                <li><a class="side-link" href="iot.html"><i class="fa-solid fa-house"></i><span>IoT Dashboard</span></a></li>
+                <li><a class="side-link active" href="#rolesSection"><i class="fa-solid fa-users-gear"></i><span>Job Roles</span></a></li>
+                <li><a class="side-link" href="#skillsSection"><i class="fa-solid fa-chart-simple"></i><span>Skills Matrix</span></a></li>
+                <li><a class="side-link" href="#certsSection"><i class="fa-solid fa-award"></i><span>Certifications</span></a></li>
+                <li><a class="side-link" href="#resumeSection"><i class="fa-solid fa-file-lines"></i><span>Resume Builder</span></a></li>
+                <li><a class="side-link" href="#interviewSection"><i class="fa-solid fa-comments"></i><span>Interview Simulator</span></a></li>
+                <li><a class="side-link" href="../../../coding-practice/coding-dashboard.html?language=c"><i class="fa-solid fa-code"></i><span>100 C Practice</span></a></li>
+            </ul>
+
+            <div class="sidebar-promo">
+                <a class="btn-pill btn-primary-grad" style="width:100%;justify-content:center;margin-bottom:10px;" href="iot-module.html?id=embedded-systems">
+                    <i class="fa-solid fa-microchip"></i> Study IoT Modules
+                </a>
+                <a class="back-domains-link" href="iot.html">
+                    <i class="fa-solid fa-arrow-left"></i> Back to IoT Hub
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-workspace">
+            <header class="module-page-topbar">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <a class="btn-pill btn-outline-glow" href="iot.html">
+                        <i class="fa-solid fa-arrow-left"></i> IoT Dashboard
+                    </a>
+                    <span style="font-size:0.84rem;color:var(--cyan);font-weight:700;">CAREER ACCELERATION PATH</span>
+                </div>
+
+                <nav class="module-jump-nav" aria-label="Career sections">
+                    <a class="nav-pill active" href="#rolesSection">Roles</a>
+                    <a class="nav-pill" href="#skillsSection">Skills</a>
+                    <a class="nav-pill" href="#certsSection">Certifications</a>
+                    <a class="nav-pill" href="#resumeSection">Resume Builder</a>
+                    <a class="nav-pill" href="#interviewSection">Interview Prep</a>
+                    <div class="theme-switcher" role="group" aria-label="Multicolor theme switcher">
+                        <span class="theme-switcher-label"><i class="fa-solid fa-palette"></i></span>
+                        <button class="theme-swatch swatch-cyber active" type="button" data-theme-btn="cyber" title="Cyber Neon"></button>
+                        <button class="theme-swatch swatch-aurora" type="button" data-theme-btn="aurora" title="Aurora Emerald"></button>
+                        <button class="theme-swatch swatch-solar" type="button" data-theme-btn="solar" title="Solar Amber & Rose"></button>
+                        <button class="theme-swatch swatch-synthwave" type="button" data-theme-btn="synthwave" title="Synthwave Magenta"></button>
+                        <button class="theme-swatch swatch-prism" type="button" data-theme-btn="prism" title="Live Multicolor Prism"></button>
+                    </div>
+                    <a class="profile-chip" href="../../profile.html?from=iot" title="Open & Edit Student Profile"><i class="fa-solid fa-user"></i></a>
+                </nav>
+            </header>
+
+            <main class="content-wrapper">
+                <!-- CAREER HERO -->
+                <section class="glass-panel module-hero-card section-block">
+                    <div>
+                        <span class="quick-stat-chip" style="margin-bottom:8px;">HARDWARE + FIRMWARE + CLOUD CAREERS</span>
+                        <h1>IoT &amp; Smart Systems <span style="color:var(--cyan);">Career Path</span></h1>
+                        <p style="color:var(--text-muted);font-size:0.94rem;margin-bottom:16px;">
+                            Explore real embedded &amp; IoT engineering roles, track your live readiness across Embedded C, modules, and hardware skills, generate recruiter-ready resume bullets, and practice live interview problems.
+                        </p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <a class="btn-pill btn-primary-grad hero-btn-lg" href="#resumeSection">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Build IoT Resume Bullets
+                            </a>
+                            <a class="btn-pill btn-emerald-grad hero-btn-lg" href="#interviewSection">
+                                <i class="fa-solid fa-terminal"></i> Practice Interview + GCC
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="module-meta-grid">
+                        <div class="module-stat-box">
+                            <span>Career Readiness</span>
+                            <strong id="careerReadinessPct">0%</strong>
+                        </div>
+                        <div class="module-stat-box">
+                            <span>Target Role</span>
+                            <strong id="targetRoleLabel">Not Selected</strong>
+                        </div>
+                        <div class="module-stat-box">
+                            <span>Embedded C Labs</span>
+                            <strong id="careerCSolved">0 / 100</strong>
+                        </div>
+                        <div class="module-stat-box">
+                            <span>Modules &amp; Projects</span>
+                            <strong id="careerModProj">0 / 11</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1. JOB ROLES -->
+                <section class="glass-panel panel-pad section-block" id="rolesSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon"><i class="fa-solid fa-users-gear"></i></div>
+                            <div>
+                                <h2>IoT &amp; Embedded Job Roles</h2>
+                                <p>Pick your target career track to tailor your resume builder and skill checklist.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="career-roles-grid" id="careerRolesGrid"></div>
+                </section>
+
+                <!-- 2. SKILLS MATRIX -->
+                <section class="glass-panel panel-pad section-block" id="skillsSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:var(--emerald);background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);">
+                                <i class="fa-solid fa-chart-simple"></i>
+                            </div>
+                            <div>
+                                <h2>Interactive Skills Readiness Checklist</h2>
+                                <p>Check off skills you can explain and build cleanly — synced automatically with your live readiness score.</p>
+                            </div>
+                        </div>
+                        <span class="quick-stat-chip" id="skillCountChip">0 / 16 Mastered</span>
+                    </div>
+                    <div class="skill-groups-grid" id="skillGroupsGrid"></div>
+                </section>
+
+                <!-- 3. OFFICIAL CERTIFICATIONS -->
+                <section class="glass-panel panel-pad section-block" id="certsSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:#fde047;background:rgba(250,204,21,0.16);border-color:rgba(250,204,21,0.35);">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h2>Verified Industry &amp; Portal Certifications</h2>
+                                <p>Click any external certification path to open its official study portal in a new tab.</p>
+                            </div>
+                        </div>
+                        <a class="btn-pill btn-amber-grad" href="../../../roadmaps/certificates.html?course=iot">
+                            Claim VP Career Certificate &rarr;
+                        </a>
+                    </div>
+                    <div class="resources-list-grid" id="careerCertsGrid"></div>
+                </section>
+
+                <!-- 4. WORKING RESUME BULLET BUILDER -->
+                <section class="glass-panel panel-pad section-block" id="resumeSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon"><i class="fa-solid fa-file-lines"></i></div>
+                            <div>
+                                <h2>Interactive IoT Resume Bullet &amp; Project Pitch Builder</h2>
+                                <p>Select your role, hardware build, and telemetry stack to generate clean engineering bullets ready for your resume.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-builder-grid">
+                        <div class="resume-form-stack">
+                            <div>
+                                <label for="resumeRoleSelect" style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">Target Job Role</label>
+                                <select class="resume-input" id="resumeRoleSelect"></select>
+                            </div>
+                            <div>
+                                <label for="resumeProjectSelect" style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">Hardware / IoT Project</label>
+                                <select class="resume-input" id="resumeProjectSelect"></select>
+                            </div>
+                            <div>
+                                <label for="resumeBoardInput" style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">MCU Board &amp; Sensors Used</label>
+                                <input class="resume-input" id="resumeBoardInput" type="text" value="ESP32-WROOM-32, BME280 (I2C), Capacitive Soil Sensor, Opto Relay">
+                            </div>
+                            <div>
+                                <label for="resumeCloudInput" style="font-size:0.78rem;color:var(--text-muted);display:block;margin-bottom:4px;">Protocol / Cloud Platform</label>
+                                <input class="resume-input" id="resumeCloudInput" type="text" value="MQTT (Eclipse Mosquitto), ThingsBoard, Open-Meteo REST API">
+                            </div>
+                            <button class="btn-pill btn-primary-grad" type="button" id="generateResumeBtn" style="justify-content:center;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Resume Bullets &amp; Interview Pitch
+                            </button>
+                        </div>
+
+                        <div class="resume-output-box">
+                            <div>
+                                <h4 style="color:var(--cyan);font-size:0.9rem;margin-bottom:8px;">Generated Resume Bullets &amp; 60s Pitch</h4>
+                                <pre class="mqtt-log" id="resumeOutputText" style="min-height:175px;color:#e2e8f0;"></pre>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <span id="copyConfirmText" style="font-size:0.78rem;color:var(--emerald);"></span>
+                                <button class="btn-pill btn-emerald-grad" type="button" id="copyResumeBtn">
+                                    <i class="fa-solid fa-copy"></i> Copy to Clipboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. TECHNICAL INTERVIEW SIMULATOR + LIVE C WARMUP -->
+                <section class="glass-panel panel-pad section-block" id="interviewSection">
+                    <div class="section-header">
+                        <div class="section-title-group">
+                            <div class="section-icon" style="color:#e879f9;background:rgba(217,70,239,0.16);border-color:rgba(217,70,239,0.35);">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <h2>Technical Interview Simulator &amp; Live C Coding Warmup</h2>
+                                <p>Practice real IoT &amp; Embedded C interview questions with revealable answers and live GCC execution.</p>
+                            </div>
+                        </div>
+                        <select class="level-select" id="interviewFilterSelect" aria-label="Filter interview questions">
+                            <option value="all">All Interview Topics</option>
+                            <option value="Embedded C">Embedded C &amp; Memory</option>
+                            <option value="Hardware">Hardware &amp; Power Safety</option>
+                            <option value="Protocols">Protocols, MQTT &amp; Cloud</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-body-stack" id="interviewCardsGrid" style="margin-bottom:18px;"></div>
+
+                    <div class="modal-box">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+                            <h4 style="margin:0;"><i class="fa-solid fa-terminal"></i> Live C Interview Coding Check (GCC C11)</h4>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button class="btn-pill btn-emerald-grad" type="button" id="runCareerCBtn">
+                                    <i class="fa-solid fa-play"></i> Run Interview C Code
+                                </button>
+                                <a class="btn-pill btn-primary-grad" href="../../../coding-practice/coding-dashboard.html?language=c">
+                                    All 100 C Challenges &rarr;
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-workbench-grid">
+                            <textarea class="c-editor-textarea" id="careerCInput" spellcheck="false" aria-label="Interview C Code Editor"></textarea>
+                            <div style="display:flex;flex-direction:column;gap:8px;">
+                                <textarea class="c-stdin-textarea" id="careerCStdin" spellcheck="false" aria-label="Interview stdin"></textarea>
+                                <pre class="c-console-out" id="careerCOutput">Test bitmasking, ring buffers, endianness, or pointer questions here with real MinGW GCC.</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="portal-footer">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <i class="fa-solid fa-microchip" style="color:var(--cyan);"></i>
+                    <strong>IoT &amp; Smart Systems · Career Hub</strong>
+                </div>
+                <span class="footer-motto">Innovate Today... Build a Smarter Tomorrow...</span>
+                <a class="btn-pill btn-outline-glow" href="iot.html">Back to IoT Hub &rarr;</a>
+            </footer>
+        </div>
+    </div>
+
+    <script src="iot-data.js"></script>
+    <script src="iot-career.js"></script>
+</body>
+
+</html>
+

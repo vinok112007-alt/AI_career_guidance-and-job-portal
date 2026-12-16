@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BlockLearn Final Year Placement Hub - Industry Ready Blockchain Research, ZK Proofs, ERC-4337, Hyperledger Fabric, RWA DAOs, Professional Auditing, DevOps, 16 Company Referrals & 100 Mock Questions.">
+    <link rel="icon" href="data:,">
+    <title>BlockLearn | Final Year Blockchain &amp; Web3 Career Hub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../../../second-year/domain/blockchain/blockchain.css">
+    <link rel="stylesheet" href="../../../css/blockchain-advanced.css?v=20261214">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Glowing ambient backdrop lights -->
+    <div class="ambient-glow glow-blue" aria-hidden="true"></div>
+    <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+    <div class="ambient-glow glow-purple" aria-hidden="true"></div>
+
+    <!-- Floating particles canvas -->
+    <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- =====================================================
+         NAVIGATION BAR
+    ====================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="blockchain.html" class="nav-brand">
+                <div class="brand-cube">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Block<span class="brand-highlight">Learn</span></span>
+                    <span class="brand-motto">Final Year • Industry Ready Track</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#bcAdvPathSection" class="nav-link">Final Yr Modules</a>
+                <a href="#bcAdvProjectsSection" class="nav-link">14 Projects</a>
+                <a href="#bcInternshipsSection" class="nav-link">10 Internships</a>
+                <a href="#bcReferralsSection" class="nav-link">Referrals</a>
+                <a href="#bcMock100Section" class="nav-link">100 Mock Qs</a>
+                <a href="../../../coding-practice/mock-interview-weekly.html?domain=blockchain&year=4th" class="nav-link">Mock Interview (12W)</a>
+                <a href="../../../second-year/domain/blockchain/blockchain-practice.html?year=4" class="nav-link">100 Coding Lab</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="nav-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search ZK, ERC-4337, Fabric, Audit...">
+                </div>
+
+                <a href="../../domain-dashboard.html" class="btn-domain-back" title="Back to Final Year Domain Dashboard">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Domains</span>
+                </a>
+
+                <button class="btn-theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <a href="../../../second-year/profile.html?from=blockchain" class="btn-theme-toggle" title="Open & Edit Student Profile">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+
+                <button class="btn-connect-wallet" id="connectWalletBtn">
+                    <i class="fa-brands fa-ethereum"></i>
+                    <span>Connect Wallet</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+
+        <!-- =====================================================
+             HERO SECTION
+        ====================================================== -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Final Year Track • Industry Ready • Advanced / Professional</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Blockchain &amp; Web3
+                        <span class="gradient-text">Final Year Career Hub</span>
+                    </h1>
+
+                    <p class="hero-desc">
+                        Gain advanced specialization across Zero-Knowledge Proofs, ERC-4337 Account Abstraction,
+                        Hyperledger Fabric Enterprise networks, Institutional RWA DAOs, Formal Security Auditing,
+                        Web3 CI/CD DevOps, 16 Company Referrals, and 100 Mock Interview Questions.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#bcAdvPathSection" class="btn-primary-pulse">
+                            <span>Start Final Year Path</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#bcReferralsSection" class="btn-secondary-glass">
+                            <i class="fa-solid fa-building"></i>
+                            <span>16 Company Referrals</span>
+                        </a>
+                        <a href="#bcMock100Section" class="btn-secondary-glass">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>100 Mock Questions</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-feature-pills">
+                        <div class="feat-pill">
+                            <i class="fa-solid fa-atom"></i>
+                            <div>
+                                <strong>6 Industry Modules</strong>
+                                <span>ZKP, Fabric, RWA &amp; DevOps</span>
+                            </div>
+                        </div>
+                        <div class="feat-pill">
+                            <i class="fa-solid fa-rocket"></i>
+                            <div>
+                                <strong>14 Capstone Projects</strong>
+                                <span>More builds than 3rd Year</span>
+                            </div>
+                        </div>
+                        <div class="feat-pill">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <div>
+                                <strong>16 Referrals &amp; 100 Qs</strong>
+                                <span>Placement &amp; Interview Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: 3D Hexagonal Interconnected Network Mesh -->
+                <div class="hero-visual">
+                    <div class="hex-mesh-wrapper">
+                        <div class="handwritten-tag">
+                            <span>Industry</span>
+                            <span>Ready</span>
+                            <span>Web3</span>
+                            <span>Placement</span>
+                            <svg class="handwritten-curve" width="45" height="55" viewBox="0 0 45 55" fill="none">
+                                <path d="M5 5 C 25 25, 30 40, 15 50" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <path d="M12 44 L 15 51 L 22 46" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="hex-node hex-center">
+                            <div class="hex-inner eth-inner">
+                                <svg class="eth-svg" viewBox="0 0 784.37 1277.39" width="48" height="78">
+                                    <path fill="#ffffff" d="M392.07 0L383.5 29.11V874.74L392.07 883.33L784.13 651.54L392.07 0Z"/>
+                                    <path fill="#e0e7ff" d="M392.07 0L0 651.54L392.07 883.33V472.33V0Z"/>
+                                    <path fill="#a5b4fc" d="M392.07 956.52L387.24 962.41V1263.28L392.07 1277.38L784.37 724.89L392.07 956.52Z"/>
+                                    <path fill="#c7d2fe" d="M392.07 1277.38V956.52L0 724.89L392.07 1277.38Z"/>
+                                    <path fill="#818cf8" d="M392.07 883.33L784.13 651.54L392.07 472.33V883.33Z"/>
+                                    <path fill="#6366f1" d="M0 651.54L392.07 883.33V472.33L0 651.54Z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="hex-node hex-top-right" title="Zero-Knowledge Proofs"><div class="hex-inner"><i class="fa-solid fa-atom btc-color"></i></div></div>
+                        <div class="hex-node hex-top-left" title="Formal Verification & Audits"><div class="hex-inner"><i class="fa-solid fa-bug-slash atom-color"></i></div></div>
+                        <div class="hex-node hex-mid-left" title="Hyperledger Fabric Enterprise"><div class="hex-inner"><span class="hex-code-sym">BFT</span></div></div>
+                        <div class="hex-node hex-mid-right" title="Web3 DevOps & Nodes"><div class="hex-inner"><i class="fa-solid fa-server link-color"></i></div></div>
+                        <div class="hex-node hex-bot-left" title="RWA & DAO Governance"><div class="hex-inner"><span class="hex-nft-sym">DAO</span></div></div>
+                        <div class="hex-node hex-bot-right" title="Account Abstraction ERC-4337"><div class="hex-inner"><i class="fa-solid fa-wallet wallet-color"></i></div></div>
+
+                        <svg class="hex-connections" viewBox="0 0 460 460" fill="none">
+                            <line x1="230" y1="230" x2="340" y2="120" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="120" y2="120" stroke="rgba(139, 92, 246, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="90" y2="230" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="370" y2="230" stroke="rgba(16, 185, 129, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="130" y2="340" stroke="rgba(236, 72, 153, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <line x1="230" y1="230" x2="330" y2="340" stroke="rgba(245, 158, 11, 0.4)" stroke-width="2" stroke-dasharray="4 4"/>
+                        </svg>
+
+                        <div class="floating-tech-bar">
+                            <div class="tech-pill"><span class="dot dot-eth"></span> zk-SNARKs</div>
+                            <div class="tech-pill"><span class="dot dot-sc"></span> ERC-4337</div>
+                            <div class="tech-pill"><span class="dot dot-defi"></span> Fabric DLT</div>
+                            <div class="tech-pill"><span class="dot dot-web3"></span> RWA &amp; DAO</div>
+                            <div class="tech-pill"><span class="dot dot-btc"></span> Formal Spec</div>
+                            <div class="tech-pill"><span class="dot dot-nft"></span> Web3 DevOps</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 1: FINAL YEAR LEARNING PATH (6 INDUSTRY MODULES)
+        ====================================================== -->
+        <section class="bc-adv-section" id="bcAdvPathSection">
+            <div class="bc-sec-head">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-crown"></i></div>
+                    <div>
+                        <h2>Blockchain &amp; Web3 – Final Year Learning Path</h2>
+                        <p class="bc-sec-sub">Industry Ready • Advanced / Professional — Specialization across ZK Protocols, Proxy Patterns, Hyperledger Enterprise, RWA/DAOs, Professional Auditing &amp; Web3 DevOps.</p>
+                    </div>
+                </div>
+                <span class="bc-count-pill">6 Industry Modules</span>
+            </div>
+
+            <div class="bc-grid" id="bcAdvModulesGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 2: 3RD YEAR REVISION QUICK ACCESS
+        ====================================================== -->
+        <section class="bc-adv-section">
+            <div class="bc-sec-head" style="margin-bottom:10px;">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div>
+                        <h2>3rd Year Core &amp; Intermediate Quick Revision</h2>
+                        <p class="bc-sec-sub">Jump directly into EVM Architecture, Foundry Testing, CPAMM DeFi, Full Stack The Graph, Slither Auditing, or Layer 2 Bridges anytime before interviews.</p>
+                    </div>
+                </div>
+                <div class="bc-actions">
+                    <a href="../../../second-year/domain/blockchain/blockchain-advanced-module.html?year=3&mod=1" class="btn-secondary-glass">M1: Architecture</a>
+                    <a href="../../../second-year/domain/blockchain/blockchain-advanced-module.html?year=3&mod=2" class="btn-secondary-glass">M2: Foundry/Solidity</a>
+                    <a href="../../../second-year/domain/blockchain/blockchain-advanced-module.html?year=3&mod=3" class="btn-secondary-glass">M3: DeFi AMMs</a>
+                    <a href="../../../second-year/domain/blockchain/blockchain-advanced-module.html?year=3&mod=5" class="btn-secondary-glass">M5: Security</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 3: LIVE EVM & WEB3 LOGIC RUNNER + 100 SOLIDITY LAB
+        ====================================================== -->
+        <section class="bc-adv-section" id="bcRunnerSection">
+            <div class="bc-sec-head">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <div>
+                        <h2>Web3 Protocol &amp; Cryptography Coding Sandbox</h2>
+                        <p class="bc-sec-sub">Verify BFT quorums, EIP-1559 fee burns, replay nonces &amp; AMM invariant math live with FastAPI, or solve all 100 Solidity Coding Lab problems.</p>
+                    </div>
+                </div>
+                <a href="../../../second-year/domain/blockchain/blockchain-practice.html?year=4" class="btn-primary-pulse" style="text-decoration:none;padding:10px 18px;">
+                    <span>Launch 100 Solidity Lab</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="bc-runner-wrap">
+                <div id="bcRunnerProbList"></div>
+                <div>
+                    <h3 id="bcRunnerTitle" style="margin:0 0 6px;color:#fff;font-size:18px;font-weight:800;">Loading...</h3>
+                    <p id="bcRunnerStmt" style="margin:0 0 12px;color:#cbd5e1;font-size:13.5px;line-height:1.55;"></p>
+                    <textarea id="bcRunnerEditor" class="bc-editor-area" spellcheck="false"></textarea>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+                        <button type="button" id="bcRunnerRunBtn" class="btn-secondary-glass" style="padding:9px 16px;cursor:pointer;">
+                            <i class="fa-solid fa-play"></i> Run Code
+                        </button>
+                        <button type="button" id="bcRunnerSubmitBtn" class="btn-primary-pulse" style="padding:9px 18px;cursor:pointer;">
+                            <i class="fa-solid fa-check-double"></i> Submit &amp; Verify Tests
+                        </button>
+                    </div>
+                    <div id="bcRunnerOutput" class="bc-output-box">Click Run Code or Submit to test your Web3 logic...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 4: 14 HANDS-ON & CAPSTONE INDUSTRY PROJECTS
+        ====================================================== -->
+        <section class="bc-adv-section" id="bcAdvProjectsSection">
+            <div class="bc-sec-head">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div>
+                        <h2>Final Year Hands-On &amp; Industry Capstone Projects</h2>
+                        <p class="bc-sec-sub">14 full-featured builds including Final-Year ZK Voting, ERC-4337 Passkey Paymaster, Hyperledger Cold-Chain, and KYC-Gated RWA Treasury capstones.</p>
+                    </div>
+                </div>
+                <span class="bc-count-pill" id="bcProjCountBadge">14 Hands-On Builds</span>
+            </div>
+
+            <div class="bc-filter-row" id="bcProjFilters">
+                <button type="button" class="bc-filter-btn active" data-cat="all">All (14)</button>
+                <button type="button" class="bc-filter-btn" data-cat="protocol">4th Yr ZK &amp; AA</button>
+                <button type="button" class="bc-filter-btn" data-cat="enterprise">Enterprise Fabric</button>
+                <button type="button" class="bc-filter-btn" data-cat="defi">DeFi &amp; RWA</button>
+                <button type="button" class="bc-filter-btn" data-cat="fullstack">Full Stack Web3</button>
+                <button type="button" class="bc-filter-btn" data-cat="security">Security &amp; Audits</button>
+                <button type="button" class="bc-filter-btn" data-cat="l2">Layer 2 &amp; Bridges</button>
+            </div>
+
+            <div class="bc-grid" id="bcAdvProjectsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 5: 10 FINAL YEAR INTERNSHIPS, FELLOWSHIPS & PPOs
+        ====================================================== -->
+        <section class="bc-adv-section" id="bcInternshipsSection">
+            <div class="bc-sec-head">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div>
+                        <h2>Final Year Web3 Internships, Fellowships &amp; PPO Roles</h2>
+                        <p class="bc-sec-sub">Expanded final-year opportunities including Polygon Labs, Chainlink Labs, LFX Hyperledger Mentorship, ConsenSys &amp; Immunefi Security.</p>
+                    </div>
+                </div>
+                <span class="bc-count-pill" id="bcInternCountBadge">10 Internships &amp; Grants</span>
+            </div>
+
+            <div class="bc-filter-row" id="bcInternFilters">
+                <button type="button" class="bc-filter-btn active" data-cat="all">All Roles (10)</button>
+                <button type="button" class="bc-filter-btn" data-cat="l2">L2 &amp; ZK</button>
+                <button type="button" class="bc-filter-btn" data-cat="defi">DeFi &amp; Oracles</button>
+                <button type="button" class="bc-filter-btn" data-cat="enterprise">Enterprise Fabric</button>
+                <button type="button" class="bc-filter-btn" data-cat="security">Security &amp; PPO</button>
+                <button type="button" class="bc-filter-btn" data-cat="contracts">Smart Contracts</button>
+                <button type="button" class="bc-filter-btn" data-cat="fullstack">Full Stack Web3</button>
+            </div>
+
+            <div class="bc-grid" id="bcInternshipsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 6: FINAL YEAR COMPANY REFERRALS & PLACEMENT HUB
+        ====================================================== -->
+        <section class="bc-adv-section" id="bcReferralsSection">
+            <div class="bc-sec-head">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-building"></i></div>
+                    <div>
+                        <h2>Final Year Company Referrals &amp; Placement Hub</h2>
+                        <p class="bc-sec-sub">Direct referral DM templates, DSA/Protocol hiring bars, compensation bands &amp; verified career portals across 16 top Web3 &amp; Enterprise Blockchain companies.</p>
+                    </div>
+                </div>
+                <span class="bc-count-pill">16 Top Companies</span>
+            </div>
+
+            <div class="bc-filter-row" id="bcRefFilters" style="justify-content:space-between;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="bc-filter-btn active" data-tier="all">All Companies (16)</button>
+                    <button type="button" class="bc-filter-btn" data-tier="Protocol & Infra">Protocol &amp; Infra</button>
+                    <button type="button" class="bc-filter-btn" data-tier="DeFi & Security">DeFi &amp; Security Audits</button>
+                    <button type="button" class="bc-filter-btn" data-tier="Enterprise & MNC">Enterprise &amp; MNC</button>
+                </div>
+                <input type="text" id="bcRefSearch" class="bc-search-input" placeholder="Search company, Solidity, ZK, Fabric...">
+            </div>
+
+            <div class="bc-grid" id="bcReferralsGrid"></div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 7: 100 BLOCKCHAIN & WEB3 MOCK INTERVIEW QUESTIONS
+        ====================================================== -->
+        <section class="bc-adv-section" id="bcMock100Section">
+            <div class="bc-sec-head">
+                <div class="bc-sec-left">
+                    <div class="bc-sec-icon"><i class="fa-solid fa-comments"></i></div>
+                    <div>
+                        <h2>100 Blockchain &amp; Web3 Mock Interview Questions</h2>
+                        <p class="bc-sec-sub">100 distinct placement questions covering EVM, Solidity Gas, DeFi AMMs, Security Audits, L2s, ZKPs/ERC-4337, Hyperledger Fabric &amp; Web3 DevOps.</p>
+                    </div>
+                </div>
+                <span class="bc-count-pill" id="bcMockMasteredBadge">0 / 100 Mastered</span>
+            </div>
+
+            <div class="bc-filter-row" style="justify-content:space-between;">
+                <div id="bcMockCatFilters" style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="bc-filter-btn active" data-cat="all">All (100)</button>
+                    <button type="button" class="bc-filter-btn" data-cat="EVM & Architecture">EVM &amp; Consensus</button>
+                    <button type="button" class="bc-filter-btn" data-cat="Solidity & Gas">Solidity &amp; Gas</button>
+                    <button type="button" class="bc-filter-btn" data-cat="DeFi & AMMs">DeFi &amp; DAOs</button>
+                    <button type="button" class="bc-filter-btn" data-cat="Security & Auditing">Security &amp; Audits</button>
+                    <button type="button" class="bc-filter-btn" data-cat="L2 & Cross-Chain">L2 &amp; Bridges</button>
+                    <button type="button" class="bc-filter-btn" data-cat="ZKP & Protocols">ZKP &amp; ERC-4337</button>
+                    <button type="button" class="bc-filter-btn" data-cat="Enterprise & Fabric">Enterprise Fabric</button>
+                    <button type="button" class="bc-filter-btn" data-cat="Web3 Full Stack & DevOps">Web3 DevOps</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <input type="text" id="bcMockSearch" class="bc-search-input" placeholder="Search 100 questions...">
+                    <button type="button" id="bcMockRandom10Btn" class="btn-primary-pulse" style="padding:8px 13px;border-radius:10px;font-size:12px;cursor:pointer;">
+                        <i class="fa-solid fa-shuffle"></i> Simulate 10-Q Round
+                    </button>
+                    <button type="button" id="bcMockShowAllBtn" class="btn-secondary-glass" style="padding:8px 13px;border-radius:10px;font-size:12px;cursor:pointer;">
+                        Show All 100
+                    </button>
+                </div>
+            </div>
+
+            <div class="bc-grid-2" id="bcMock100List"></div>
+        </section>
+
+        <!-- =====================================================
+             SECTION 8: CAREER & PLACEMENT TOOLS GRID
+        ====================================================== -->
+        <section class="career-section" id="career-prep">
+            <div class="career-prep-grid">
+                <div class="career-hub-card card-glow-blue highlighted-lab-card">
+                    <div class="card-top-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <div class="card-content">
+                        <span class="card-eyebrow blinking-eyebrow">12 WEEKS • 240 UNIQUE QUESTIONS</span>
+                        <h3>Blockchain &amp; Web3 Mock Interview Test</h3>
+                        <p>20 weekly non-repeating questions covering Blockchain Basics, Smart Contracts, Web3, Crypto &amp; dApps.</p>
+                        <a href="../../../coding-practice/mock-interview-weekly.html?domain=blockchain&year=4th" class="btn-career-launch btn-highlight-pulse">
+                            <span>Start Mock Interview (12W)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="career-hub-card card-glow-blue highlighted-lab-card">
+                    <div class="card-top-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="card-content">
+                        <span class="card-eyebrow blinking-eyebrow">100 SOLIDITY PROBLEMS • VERIFIER IDE</span>
+                        <h3>100 Solidity &amp; Web3 Coding Lab</h3>
+                        <p>Solve all 100 smart contract, ERC token, DeFi AMM &amp; security optimization problems cleanly.</p>
+                        <a href="../../../second-year/domain/blockchain/blockchain-practice.html?year=4" class="btn-career-launch btn-highlight-pulse">
+                            <span>Open 100 Coding Lab</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="career-hub-card card-glow-cyan">
+                    <div class="card-top-icon"><i class="fa-solid fa-user-gear"></i></div>
+                    <div class="card-content">
+                        <span class="card-eyebrow">720 QUESTIONS • 18 FIRMS</span>
+                        <h3>Web3 Technical Interview Lab</h3>
+                        <p>Company-wise Web3 &amp; systems technical prep across 18 global engineering firms.</p>
+                        <a href="../../../second-year/domain/blockchain/blockchain-technical-interview.html" class="btn-career-launch">
+                            <span>Launch Technical Lab</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="career-hub-card card-glow-amber">
+                    <div class="card-top-icon"><i class="fa-solid fa-file-contract"></i></div>
+                    <div class="card-content">
+                        <span class="card-eyebrow">ATS RESUME &amp; FINAL YEAR PORTFOLIO</span>
+                        <h3>Web3 Placement Resume Builder</h3>
+                        <p>Highlight ZK Capstones, Foundry Invariants, Audit PoCs &amp; Hyperledger deployments cleanly.</p>
+                        <a href="../../../roadmaps/resume-builder.html" class="btn-career-launch">
+                            <span>Build Your Resume</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="brand-cube small"><i class="fa-solid fa-cubes"></i></div>
+                    <div>
+                        <span class="footer-brand-title">Block<span class="brand-highlight">Learn</span></span>
+                        <p class="footer-tagline">Final Year Blockchain &amp; Web3 Placement Hub • Industry Ready</p>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <a href="#hero">Home</a>
+                    <a href="#bcAdvPathSection">Modules</a>
+                    <a href="#bcAdvProjectsSection">14 Projects</a>
+                    <a href="#bcInternshipsSection">10 Internships</a>
+                    <a href="#bcReferralsSection">16 Referrals</a>
+                    <a href="#bcMock100Section">100 Mock Qs</a>
+                </div>
+                <div class="footer-cheer">
+                    <span>Audit</span>
+                    <span>Deploy</span>
+                    <span>Get Hired</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BlockLearn Final Year Track. All rights reserved.</p>
+                <p>Built for Final Year Blockchain Protocol, Security &amp; Enterprise Engineers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WATCH INTRO MODAL -->
+    <div class="modal-overlay" id="introModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i class="fa-solid fa-circle-play"></i>
+                    <h3>Final Year Blockchain &amp; Web3 Placement Track</h3>
+                </div>
+                <button class="modal-close-btn" id="closeIntroBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="intro-preview-banner">
+                    <div class="preview-device"><i class="fa-brands fa-ethereum"></i></div>
+                    <div>
+                        <h4>Industry-Ready Protocol, Enterprise &amp; Security Specialization</h4>
+                        <p>Complete Modules 1-6, ship ZK/ERC-4337/Fabric Capstones, practice 100 Mock Interview Questions, and apply through 16 Company Referrals.</p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="../../../second-year/domain/blockchain/blockchain-advanced-module.html?year=4&mod=1" class="btn-modal-primary">
+                        <i class="fa-solid fa-atom"></i>
+                        <span>Start Final Yr Module 01</span>
+                    </a>
+                    <a href="#bcReferralsSection" class="btn-modal-secondary" onclick="document.getElementById('introModal').classList.remove('open')">
+                        <i class="fa-solid fa-building"></i>
+                        <span>Open 16 Referrals</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../../second-year/domain/blockchain/blockchain.js"></script>
+    <script src="../../../js/blockchain-advanced-data.js?v=20261214"></script>
+    <script src="../../../js/blockchain-100-mock-questions.js?v=20261214"></script>
+    <script src="../../../js/blockchain-advanced.js?v=20261214"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.initAdvancedBlockchainHub) {
+          window.initAdvancedBlockchainHub({ yearMode: "4th" });
+        }
+      });
+    </script>
+</body>
+</html>

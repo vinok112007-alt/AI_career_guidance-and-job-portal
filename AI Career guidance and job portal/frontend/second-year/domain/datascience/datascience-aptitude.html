@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Aptitude Arena | Data Science &amp; Analytics</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <meta http-equiv="refresh" content="0; url=../fullstack/aptitude-practice.html">
+    <script>
+        window.location.replace('../fullstack/aptitude-practice.html');
+    </script>
+    <link rel="stylesheet" href="datascience.css">
+    <style>
+        .aptitude-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--border-radius-card);
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .aptitude-card:hover {
+            border-color: rgba(0, 217, 255, 0.4);
+        }
+
+        .apt-solution-box {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(5, 10, 22, 0.8);
+            border-left: 4px solid var(--emerald);
+        }
+
+        .formula-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(0, 217, 255, 0.12);
+            color: var(--cyan);
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-emerald"></div>
+    </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header" onclick="window.location.href='datascience.html'">
+                <div class="portal-logo-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="portal-brand-text">
+                    <h2>Data Science</h2>
+                    <span>&amp; Data Analytics</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item" onclick="window.location.href='datascience.html'">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-sql-practice.html'">
+                        <i class="fa-solid fa-database"></i>
+                        <span>SQL Query Solver</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-resources.html'">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Study Materials</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-weekly-test.html'">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Weekly Tests (52)</span>
+                    </li>
+                    <li class="nav-item active" onclick="window.location.href='datascience-aptitude.html'">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Aptitude Arena</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../fullstack/technical-interview.html'">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Technical Interview (720 Qs)</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../fullstack/hr-interview.html'">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>HR Interview (18 Cos)</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-interview.html'">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Data Science Interview</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='datascience-projects.html'">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Portfolio Projects</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../../domain-dashboard.html'">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Domain Dashboard</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb-trail">
+                        <a href="datascience.html">Data Science</a>
+                        <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                        <span class="current">Placement Aptitude Arena</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="streak-pill">
+                        <i class="fa-solid fa-brain" style="color: #fbbf24;"></i>
+                        <span>Data &amp; Placement Round 1</span>
+                    </div>
+                    <button class="action-btn-primary" onclick="openFormulaModal()">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Formula Cheatsheet</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <section class="domain-hero-banner" style="padding: 28px 32px; margin-bottom: 24px;">
+                    <div class="hero-tagline">
+                        <span class="pulse-dot"></span>
+                        <span>Campus Placement Preparation</span>
+                    </div>
+                    <h1>Placement Aptitude <span>Arena</span></h1>
+                    <p>
+                        Solve Quantitative Aptitude, Logical Reasoning, and specialized Data Interpretation (DI tables, charts, conversion ratios)
+                        questions asked in top campus hiring drives (TCS Digital, Cognizant GenC, Infosys DSE, Mu Sigma, Fractal, Tiger Analytics).
+                    </p>
+                </section>
+
+                <!-- Filter Controls -->
+                <div class="resource-filter-bar">
+                    <div class="filter-tab-pills">
+                        <button class="resource-tab-btn active" data-cat="all" onclick="filterAptitude(this, 'all')">All Questions</button>
+                        <button class="resource-tab-btn" data-cat="Data Interpretation" onclick="filterAptitude(this, 'Data Interpretation')">Data Interpretation</button>
+                        <button class="resource-tab-btn" data-cat="Quantitative Aptitude" onclick="filterAptitude(this, 'Quantitative Aptitude')">Quantitative</button>
+                        <button class="resource-tab-btn" data-cat="Logical Reasoning" onclick="filterAptitude(this, 'Logical Reasoning')">Logical Reasoning</button>
+                        <button class="resource-tab-btn" data-cat="Probability &amp; Combinatorics" onclick="filterAptitude(this, 'Probability &amp; Combinatorics')">Probability</button>
+                    </div>
+
+                    <div class="search-box-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="aptitudeSearchInput" placeholder="Search question..." oninput="searchAptitude()">
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="aptitudeQuestionsList">
+                    <!-- Populated dynamically -->
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Formula Cheatsheet Modal -->
+    <div class="modal-overlay" id="formulaModalOverlay" onclick="closeModalOnBackdrop(event, 'formulaModalOverlay')">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-square-root-variable" style="color: var(--cyan);"></i> Placement Aptitude Formulas</h2>
+                <button class="modal-close-btn" onclick="closeModal('formulaModalOverlay')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-content-scroll">
+                <h3 style="color: var(--emerald); margin-bottom: 8px;">1. Percentage &amp; Growth</h3>
+                <p><code>Percentage Change = ((New Value - Old Value) / Old Value) * 100</code></p>
+                <p><code>Compounded Annual Growth Rate (CAGR) = (End Value / Start Value)^(1 / Years) - 1</code></p>
+
+                <h3 style="color: var(--emerald); margin-top: 20px; margin-bottom: 8px;">2. E-Commerce &amp; Data Metrics</h3>
+                <p><code>Cart Abandonment Rate = ((Carts Created - Purchases) / Carts Created) * 100</code></p>
+                <p><code>Conversion Rate = (Conversions / Total Visitors) * 100</code></p>
+                <p><code>Churn Rate = (Lost Customers during Period / Customers at Start of Period) * 100</code></p>
+
+                <h3 style="color: var(--emerald); margin-top: 20px; margin-bottom: 8px;">3. Probability &amp; Sets</h3>
+                <p><code>P(A U B) = P(A) + P(B) - P(A ∩ B)</code></p>
+                <p><code>P(A | B) = (P(B | A) * P(A)) / P(B) (Bayes' Theorem)</code></p>
+                <p><code>Combinations: nCr = n! / (r! * (n - r)!)</code></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-notice" id="toastNotice">
+        <i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i>
+        <span id="toastNoticeMsg">Success</span>
+    </div>
+
+    <script src="datascience-data.js"></script>
+    <script src="datascience-aptitude.js"></script>
+
+</body>
+</html>

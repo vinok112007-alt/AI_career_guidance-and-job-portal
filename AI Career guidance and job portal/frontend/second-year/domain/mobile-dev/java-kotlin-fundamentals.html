@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java & Kotlin Fundamentals | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="mobile-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="java_kotlin_fundamentals">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">val name: String = "Kotlin"</span>
+        <span style="top: 25%; right: 12%;">suspend fun fetchData()</span>
+        <span style="top: 55%; left: 15%;">data class User(val id: Int)</span>
+        <span style="top: 75%; right: 20%;">viewModelScope.launch { }</span>
+        <span style="top: 85%; left: 35%;">findViewById&lt;TextView&gt;(R.id.txt)</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 01 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Java & Kotlin Fundamentals</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-green">
+                    <i class="fa-brands fa-android"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Java & Kotlin for Android Development</h1>
+                    <p>Master Google's preferred language for Android. Learn concise syntax, complete null-safety, coroutines, and clean modern architecture.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>100% Null Safety</strong>
+                    <span>Eliminate NullPointerExceptions with nullable types (?) and Elvis operator (?:).</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Coroutines & Concurrency</strong>
+                    <span>Run network requests and database queries asynchronously without blocking the UI thread.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Interoperability</strong>
+                    <span>Seamlessly call existing Java libraries directly from Kotlin and vice versa.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Data Classes & Extensions</strong>
+                    <span>Write clean boilerplate-free code with built-in equals, hashCode, and extension functions.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Syntax & Modern Features</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Variables & Null Safety -->
+                <div class="topic-card">
+                    <h3>1. Variables (val vs var) & Null Safety</h3>
+                    <p>In Kotlin, variables are non-nullable by default. Immutability (<code>val</code>) is strongly encouraged over mutable (<code>var</code>) variables.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • NullSafety.kt</div>
+                        <pre><code>// Immutable vs Mutable
+val appName: String = "Tracker" // Cannot be reassigned
+var downloadsCount: Int = 100    // Reassignable
+
+// Nullable Types & Safe Call
+var userEmail: String? = null // Allowed
+val length: Int = userEmail?.length ?: 0 // Elvis operator fallback
+
+// Safe Casting
+val viewText = (view as? TextView)?.text ?: "Empty"</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: Data Classes & Extension Functions -->
+                <div class="topic-card">
+                    <h3>2. Data Classes & Extension Functions</h3>
+                    <p>Kotlin replaces hundreds of lines of Java getters, setters, and builder patterns with single-line data classes and powerful extension functions.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • DataModels.kt</div>
+                        <pre><code>// 1-line Data Class with auto-generated equals, toString, copy
+data class Developer(
+    val id: String,
+    val name: String,
+    val primarySkill: String = "Kotlin"
+)
+
+// Extension function on View class
+fun View.show() {
+    this.visibility = View.VISIBLE
+}
+
+fun View.hide() {
+    this.visibility = View.GONE
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Kotlin Coroutines for Mobile -->
+                <div class="topic-card">
+                    <h3>3. Asynchronous Android with Coroutines</h3>
+                    <p>Coroutines provide lightweight background execution. Never execute API calls or disk I/O on the Android Main (UI) thread.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • Coroutines.kt</div>
+                        <pre><code>import kotlinx.coroutines.*
+
+class UserProfileViewModel : ViewModel() {
+    fun loadUserProfile(userId: String) {
+        viewModelScope.launch {
+            // Switches to background IO thread
+            val profile = withContext(Dispatchers.IO) {
+                apiService.fetchUser(userId)
+            }
+            // Automatically resumes on Main UI thread
+            _userLiveData.value = profile
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Java vs Kotlin Comparison -->
+                <div class="topic-card">
+                    <h3>4. Java vs Kotlin Interoperability</h3>
+                    <p>Kotlin compiles to JVM bytecode just like Java. You can call standard Java SDKs, Android support classes, and legacy frameworks with zero overhead.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Comparison • Java vs Kotlin</div>
+                        <pre><code>// Java (Traditional):
+public class User {
+    private String name;
+    public User(String name) { this.name = name; }
+    public String getName() { return name; }
+}
+
+// Kotlin (Modern equivalent):
+class User(val name: String)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Understand Difference Between val and var</h4>
+                            <p>Explain how immutable variables prevent race conditions and make code easier to reason about.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Master Null Safety & The Elvis Operator (?:)</h4>
+                            <p>Prevent NullPointerException crashes in production Android applications.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Create and Use Data Classes & Sealed Classes</h4>
+                            <p>Represent UI states (Loading, Success, Error) safely in modern MVVM architecture.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Launch Background Tasks Using Coroutines & Dispatchers.IO</h4>
+                            <p>Offload network requests and database queries to avoid Application Not Responding (ANR) errors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What is the output of: <code>val text: String? = null; print(text?.length ?: 5)</code>?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">NullPointerException</div>
+                        <div class="quiz-opt" data-correct="false">0</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Because text is null, the safe call evaluates to null, triggering the Elvis operator fallback value of 5.">5</div>
+                        <div class="quiz-opt" data-correct="false">null</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Which coroutine dispatcher should be used for reading/writing local files and calling REST APIs?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Dispatchers.Main</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="Dispatchers.IO is optimized for disk I/O and blocking network operations off the main thread.">Dispatchers.IO</div>
+                        <div class="quiz-opt" data-correct="false">Dispatchers.Default</div>
+                        <div class="quiz-opt" data-correct="false">Dispatchers.Unconfined</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top Mobile Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: What is the difference between `val` and `const val` in Kotlin?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <code>val</code> is a read-only variable whose value can be assigned at runtime (e.g. <code>val time = System.currentTimeMillis()</code>). On the other hand, <code>const val</code> represents a compile-time constant known beforehand, which can only be primitive types or String and must be defined at the top-level or inside an object/companion object.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: Why are Sealed Classes preferred for UI State management?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Sealed classes restrict class hierarchies. When using a <code>when</code> expression on a sealed class representing UI state (<code>Loading</code>, <code>Success(val data)</code>, <code>Error(val message)</code>), the compiler enforces exhaustive branching without needing an <code>else</code> branch, preventing unhandled states.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How does Kotlin prevent NullPointerException?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The Kotlin type system distinguishes between nullable references (types with <code>?</code> like <code>String?</code>) and non-nullable references (like <code>String</code>). The compiler forces developers to handle nullable variables explicitly via safe calls (<code>?.</code>), safe casts (<code>as?</code>), or null checks before accessing their methods.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://kotlinlang.org/docs/home.html" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-book"></i></div>
+                    <div class="res-info">
+                        <h4>Kotlin Official Documentation</h4>
+                        <span>Official Kotlin language tour & docs</span>
+                    </div>
+                </a>
+
+                <a href="https://developer.android.com/kotlin" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Android Kotlin Guides</h4>
+                        <span>Google Android developer best practices</span>
+                    </div>
+                </a>
+
+                <a href="mobile-coding-practice.html?category=kotlin-java" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>25 Kotlin Coding Exercises</h4>
+                        <span>Practice in 100 Coding Practice Lab</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="mobile-dev.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+            <a href="dart-flutter-fundamentals.html" class="btn-nav-next">
+                <span>Next Module: Dart & Flutter</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="mobile-module.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

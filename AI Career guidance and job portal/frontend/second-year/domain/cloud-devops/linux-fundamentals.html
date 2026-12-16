@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux System Administration & Shell Automation | Cloud &amp; DevOps Engineering</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn" style="border-color:rgba(0,217,255,0.4); color:var(--cyan); background:rgba(0,217,255,0.08);">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Coding Practice Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero Section -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-brands fa-linux"></i>
+                <span>MODULE 01 • 2ND YEAR INDUSTRY TRACK</span>
+            </div>
+            <h1>Linux System Administration & Shell Automation</h1>
+            <p>Master the Linux Filesystem Hierarchy (FHS), permissions (chmod/chown), process inspection (ps, top, kill, systemctl), networking sockets (ss, netstat, curl), and production Bash shell automation scripts with error trapping (set -euo pipefail).</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Deep Dive Curriculum</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>15+ Commands</strong>
+                        <span>Production Tooling</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>1 Hands-on Lab</strong>
+                        <span>Portfolio Mission</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>100% Free</strong>
+                        <span>Verified Resources</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: What is it & Why Learn It? -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. What is Linux & Bash Automation &amp; Why is it Critical?</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                Every single Docker container, AWS EC2 instance, and Kubernetes worker node runs a Linux distribution (Ubuntu, Alpine, Amazon Linux, Debian, or RHEL). Cloud & DevOps engineers who understand the Linux kernel, memory management, and terminal tooling can troubleshoot production outages 10x faster than those who rely on web consoles.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Demand:</strong> Over 85% of Cloud, DevOps, and SRE campus placement technical interview rounds directly evaluate this domain skill.
+            </div>
+        </section>
+
+        <!-- Section 2: How to Study (4-Phase Roadmap) -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. How to Master this Module: 4-Phase Study Plan</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">PHASE 1: CONCEPTS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Fundamentals &amp; Architecture</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Understand core theory, underlying kernel/platform architecture, and terminology.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">PHASE 2: HANDS-ON</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">CLI &amp; Local Labs</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Execute terminal commands, write configs/manifests, and debug error codes locally.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">PHASE 3: CODING LAB</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Solve 100 Coding Problems</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Solve practical scripting and automation challenges in the 100 Coding Practice Lab.</p>
+                </div>
+                <div style="background: rgba(4,9,22,0.7); border: 1px solid rgba(56,189,248,0.2); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">PHASE 4: PLACEMENT</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Weekly Tests &amp; Interviews</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Test your knowledge in weekly sprint assessments and practice technical interview questions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons & Commands -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Deep Dive Lessons &amp; Production Tooling</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Click any lesson below to inspect in-depth explanations and copy production-ready command syntax:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 1: Linux Filesystem Hierarchy & Permissions</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Understand /etc (system configuration), /var/log (daemon logging), /proc (virtual kernel process filesystem), and /home. Master octal permission arithmetic (4=read, 2=write, 1=execute) such as chmod 755 (rwxr-xr-x) and chmod 644 (rw-r--r--). Learn the Principle of Least Privilege (PoLP) and why services must never run as root.</p>
+                <div class="code-box"><pre><code>ls -la /var/log
+chmod 750 /opt/secure-service
+chown -R devops:devops /opt/app
+sudo cat /proc/meminfo | grep MemAvailable</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 2: Process Management & Systemd Daemon Services</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Learn how the Linux kernel schedules processes (PID 1 systemd). Monitor running workloads with 'ps aux' and 'top/htop'. Manage background services with systemctl (start, stop, restart, status, enable, disable), and analyze daemon boot logs with journalctl -u <service> -f.</p>
+                <div class="code-box"><pre><code>ps aux | grep nginx
+systemctl status docker
+sudo systemctl restart sshd
+journalctl -u nginx.service -f -n 50</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 3: Production Bash Scripting & Automation</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Write bulletproof automation scripts. Always declare 'set -euo pipefail' at the top to halt on errors and catch unset variables. Utilize loops, conditionals, regex grep/sed/awk stream editors, and crontab for scheduled execution.</p>
+                <div class="code-box"><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+BACKUP_DIR="/var/backups/$(date +%Y%m%d)"
+mkdir -p "$BACKUP_DIR"
+tar -czf "$BACKUP_DIR/app.tar.gz" /var/www/app
+echo "Backup completed successfully."</code></pre></div>
+            </div>
+        </div>
+        
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> Lesson 4: Networking, Socket Inspection & DNS Troubleshooting</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Inspect open listening ports and socket connections with 'ss -tulpn'. Test HTTP endpoints and header latency using 'curl -Iv'. Diagnose DNS resolution with 'dig' and 'nslookup', and verify network routes using 'traceroute' and 'ip route'.</p>
+                <div class="code-box"><pre><code>sudo ss -tulpn | grep :443
+curl -Iv https://api.production.internal/healthz
+dig +short api.github.com A
+ip addr show eth0</code></pre></div>
+            </div>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 4: Hands-on Lab Challenge -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Hands-on Portfolio Lab Mission</span>
+            </div>
+            <div class="lab-card">
+                <span class="lab-badge">PORTFOLIO LAB CHALLENGE</span>
+                <h3 style="font-size: 18px; color: #fff; margin-bottom: 10px;">Production Engineering Challenge</h3>
+                <p style="font-size: 14px; color: #e2e8f0; line-height: 1.7; margin-bottom: 16px;">
+                    Write a production Bash healthcheck script that runs every 5 minutes via cron. It must check free disk space on root (/), query the /healthz endpoint of a local web service, and append a timestamped log to /var/log/sys_monitor.log. If disk usage exceeds 85%, send an alert email or terminal warning.
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="cloud-devops-terminal.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18;">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Open Interactive Terminal Lab</span>
+                    </a>
+                    <a href="cloud-devops-coding-practice.html" class="resource-link-btn">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Solve in 100 Coding Lab</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Documentation & Free Guides -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Documentation &amp; Free Guides</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>Linux Foundation Official Training</h4>
+                <p>Free introduction to Linux open source fundamentals</p>
+            </div>
+            <a href="https://www.linuxfoundation.org/resources/open-source-guides" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Ubuntu Server Guide</h4>
+                <p>Official administration manual for production Ubuntu servers</p>
+            </div>
+            <a href="https://ubuntu.com/server/docs" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Bash Reference Manual (GNU)</h4>
+                <p>The definitive guide to shell scripting syntax and traps</p>
+            </div>
+            <a href="https://www.gnu.org/software/bash/manual/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+        <div class="resource-card">
+            <div>
+                <h4>Red Hat Enterprise Linux Docs</h4>
+                <p>Enterprise sysadmin documentation on systemd and SELinux</p>
+            </div>
+            <a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>View Official Guide</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+        
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Actions -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Ready to Test Your Knowledge?</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Jump directly into the 100 Coding Practice Lab to write and run code, or take the 52-Week sprint assessment to record your verified XP.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                <a href="cloud-devops-coding-practice.html" class="resource-link-btn" style="background: var(--cyan); color: #060b18; padding: 10px 22px; font-size: 13.5px;">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Practice in 100 Coding Lab</span>
+                </a>
+                <a href="cloud-devops-weekly-test.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span>Take Weekly Test</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

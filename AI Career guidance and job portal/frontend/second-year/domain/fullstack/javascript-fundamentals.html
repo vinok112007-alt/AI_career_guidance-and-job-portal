@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="JavaScript Fundamentals learning module for second-year students"
+    >
+
+    <title>
+        JavaScript Fundamentals | AI Career Guidance
+    </title>
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="javascript-fundamentals.css"
+    >
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FLOATING JAVASCRIPT ELEMENTS
+         ===================================================== -->
+
+    <div class="floating-elements">
+
+        <span>const student = {}</span>
+
+        <span>let score = 90</span>
+
+        <span>function greet()</span>
+
+        <span>if (score &gt; 50)</span>
+
+        <span>for (let i = 0)</span>
+
+        <span>array.map()</span>
+
+        <span>addEventListener()</span>
+
+        <span>document.querySelector()</span>
+
+        <span>async / await</span>
+
+        <span>localStorage</span>
+
+        <span>JSON.parse()</span>
+
+        <span>console.log()</span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+         ===================================================== -->
+
+    <header class="topbar">
+
+        <a
+            href="css-fundamentals.html"
+            class="back-btn"
+        >
+            ← Back to CSS Fundamentals
+        </a>
+
+
+        <div class="page-title">
+
+            <span class="eyebrow">
+                FRONTEND DEVELOPMENT • MODULE 03
+            </span>
+
+            <h1>
+                JavaScript Fundamentals
+            </h1>
+
+            <p>
+                Learn how to add logic, behaviour and
+                real interactivity to modern web pages.
+            </p>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <span>
+                MODULE PROGRESS
+            </span>
+
+            <strong id="moduleProgress">
+                0%
+            </strong>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-bar"
+                    id="moduleProgressBar"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+             ================================================= -->
+
+        <section class="hero-section">
+
+
+            <div class="hero-content">
+
+
+                <div class="status-badge">
+
+                    <span class="status-dot"></span>
+
+                    Beginner → Intermediate
+
+                </div>
+
+
+                <h2>
+
+                    Turn static pages into
+                    <span>
+                        interactive experiences.
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    HTML creates structure.
+                    CSS creates appearance.
+                    JavaScript adds behaviour.
+
+                    In this module, you will learn
+                    variables, data types, functions,
+                    conditions, loops, arrays, objects,
+                    DOM manipulation, events and more.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="startLearningBtn"
+                    >
+                        Start Learning →
+                    </button>
+
+
+                    <button
+                        class="secondary-btn"
+                        id="continueBtn"
+                    >
+                        Continue Learning
+                    </button>
+
+                </div>
+
+
+                <div class="hero-stats">
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            08
+                        </strong>
+
+                        <span>
+                            CORE TOPICS
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            03
+                        </strong>
+
+                        <span>
+                            PRACTICE TASKS
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            01
+                        </strong>
+
+                        <span>
+                            MINI PROJECT
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-stat">
+
+                        <strong>
+                            10
+                        </strong>
+
+                        <span>
+                            TEST QUESTIONS
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 JAVASCRIPT CODE WINDOW
+                 ============================================= -->
+
+            <div class="code-window">
+
+
+                <div class="window-header">
+
+                    <div class="window-dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+
+                    <span class="file-name">
+                        app.js
+                    </span>
+
+                </div>
+
+
+                <div class="code-content">
+
+<pre><code><span class="keyword">const</span>
+student = {
+
+    <span class="property">name</span>:
+        <span class="string">"Vinothini"</span>,
+
+    <span class="property">year</span>:
+        <span class="string">2</span>,
+
+    <span class="property">domain</span>:
+        <span class="string">"Frontend"</span>
+
+};
+
+<span class="keyword">function</span>
+<span class="function">startLearning</span>() {
+
+    <span class="function">console.log</span>(
+        <span class="string">
+        "Keep building!"
+        </span>
+    );
+
+}</code></pre>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             JAVASCRIPT TOPICS
+             ================================================= -->
+
+        <section
+            class="section"
+            id="topics"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        LEARNING PATH
+                    </span>
+
+                    <h2>
+                        Master JavaScript step by step
+                    </h2>
+
+                    <p>
+                        Don't memorize syntax blindly.
+                        Understand the logic behind every concept.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topic-grid">
+
+
+                <!-- TOPIC 01 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        01
+                    </span>
+
+                    <div class="topic-icon">
+                        🧱
+                    </div>
+
+                    <span class="topic-level">
+                        FOUNDATION
+                    </span>
+
+                    <h3>
+                        Variables & Data Types
+                    </h3>
+
+                    <p>
+
+                        Learn how JavaScript stores
+                        and works with different types
+                        of data.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            let
+                        </span>
+
+                        <span>
+                            const
+                        </span>
+
+                        <span>
+                            string
+                        </span>
+
+                        <span>
+                            number
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="1"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 02 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        02
+                    </span>
+
+                    <div class="topic-icon">
+                        ➕
+                    </div>
+
+                    <span class="topic-level">
+                        FOUNDATION
+                    </span>
+
+                    <h3>
+                        Operators & Conditions
+                    </h3>
+
+                    <p>
+
+                        Make decisions in your programs
+                        using operators and conditional
+                        statements.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Operators
+                        </span>
+
+                        <span>
+                            if
+                        </span>
+
+                        <span>
+                            else
+                        </span>
+
+                        <span>
+                            switch
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="2"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 03 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        03
+                    </span>
+
+                    <div class="topic-icon">
+                        🔁
+                    </div>
+
+                    <span class="topic-level">
+                        LOGIC
+                    </span>
+
+                    <h3>
+                        Loops
+                    </h3>
+
+                    <p>
+
+                        Repeat tasks efficiently using
+                        JavaScript loops and iteration.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            for
+                        </span>
+
+                        <span>
+                            while
+                        </span>
+
+                        <span>
+                            do...while
+                        </span>
+
+                        <span>
+                            for...of
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="3"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 04 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        04
+                    </span>
+
+                    <div class="topic-icon">
+                        ⚙️
+                    </div>
+
+                    <span class="topic-level">
+                        LOGIC
+                    </span>
+
+                    <h3>
+                        Functions
+                    </h3>
+
+                    <p>
+
+                        Create reusable blocks of code
+                        using functions, parameters
+                        and return values.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Functions
+                        </span>
+
+                        <span>
+                            Parameters
+                        </span>
+
+                        <span>
+                            return
+                        </span>
+
+                        <span>
+                            Arrow Functions
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="4"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 05 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        05
+                    </span>
+
+                    <div class="topic-icon">
+                        📚
+                    </div>
+
+                    <span class="topic-level">
+                        DATA
+                    </span>
+
+                    <h3>
+                        Arrays & Objects
+                    </h3>
+
+                    <p>
+
+                        Store collections of information
+                        and work with structured data.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Arrays
+                        </span>
+
+                        <span>
+                            Objects
+                        </span>
+
+                        <span>
+                            map()
+                        </span>
+
+                        <span>
+                            filter()
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="5"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 06 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        06
+                    </span>
+
+                    <div class="topic-icon">
+                        🖱️
+                    </div>
+
+                    <span class="topic-level">
+                        INTERACTION
+                    </span>
+
+                    <h3>
+                        DOM & Events
+                    </h3>
+
+                    <p>
+
+                        Connect JavaScript with HTML
+                        and respond to user actions.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            DOM
+                        </span>
+
+                        <span>
+                            querySelector
+                        </span>
+
+                        <span>
+                            Events
+                        </span>
+
+                        <span>
+                            click
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="6"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 07 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        07
+                    </span>
+
+                    <div class="topic-icon">
+                        🌐
+                    </div>
+
+                    <span class="topic-level">
+                        MODERN JS
+                    </span>
+
+                    <h3>
+                        ES6+ & Modern JavaScript
+                    </h3>
+
+                    <p>
+
+                        Learn modern syntax that is
+                        widely used in professional
+                        JavaScript development.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Destructuring
+                        </span>
+
+                        <span>
+                            Spread
+                        </span>
+
+                        <span>
+                            Template Literals
+                        </span>
+
+                        <span>
+                            Modules
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="7"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+
+                <!-- TOPIC 08 -->
+
+                <article class="topic-card">
+
+                    <span class="topic-number">
+                        08
+                    </span>
+
+                    <div class="topic-icon">
+                        🚀
+                    </div>
+
+                    <span class="topic-level">
+                        ADVANCED
+                    </span>
+
+                    <h3>
+                        Async JavaScript
+                    </h3>
+
+                    <p>
+
+                        Understand asynchronous behaviour,
+                        APIs, promises and async/await.
+
+                    </p>
+
+
+                    <div class="topic-tags">
+
+                        <span>
+                            Promises
+                        </span>
+
+                        <span>
+                            fetch()
+                        </span>
+
+                        <span>
+                            async
+                        </span>
+
+                        <span>
+                            await
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="topic-btn"
+                        data-topic-id="8"
+                    >
+                        Learn Topic →
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LEARNING CHECKLIST
+             ================================================= -->
+
+        <section class="section">
+
+
+            <div class="learning-panel">
+
+
+                <div class="learning-content">
+
+                    <span class="section-label">
+                        WHAT YOU WILL BUILD
+                    </span>
+
+                    <h2>
+                        From static HTML
+                        to interactive applications.
+                    </h2>
+
+                    <p>
+
+                        By the end of this module,
+                        you should be able to write
+                        JavaScript logic, manipulate
+                        webpage elements and respond
+                        to user actions.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="knowledge-list">
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Write JavaScript logic
+                            </strong>
+
+                            <p>
+                                Use variables, operators,
+                                conditions and loops.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Create reusable functions
+                            </strong>
+
+                            <p>
+                                Break problems into smaller
+                                reusable pieces of code.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Work with arrays and objects
+                            </strong>
+
+                            <p>
+                                Store, transform and manage
+                                application data.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Manipulate the DOM
+                            </strong>
+
+                            <p>
+                                Dynamically change HTML
+                                and CSS using JavaScript.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="knowledge-item">
+
+                        <span>✓</span>
+
+                        <div>
+
+                            <strong>
+                                Handle user interactions
+                            </strong>
+
+                            <p>
+                                Respond to clicks, forms,
+                                keyboard and other events.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRACTICE
+             ================================================= -->
+
+        <section
+            class="section"
+            id="practice"
+        >
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        HANDS-ON PRACTICE
+                    </span>
+
+                    <h2>
+                        Stop watching. Start coding.
+                    </h2>
+
+                    <p>
+                        JavaScript becomes a skill only
+                        when you solve problems yourself.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="practice-grid">
+
+
+                <!-- PRACTICE 01 -->
+
+                <article class="practice-card">
+
+                    <div class="practice-icon">
+                        🧮
+                    </div>
+
+                    <span class="practice-label">
+                        PRACTICE 01
+                    </span>
+
+                    <h3>
+                        Student Grade Calculator
+                    </h3>
+
+                    <p>
+
+                        Create a program that accepts
+                        marks and calculates the student's
+                        total, average and grade.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Variables
+                        </li>
+
+                        <li>
+                            Operators
+                        </li>
+
+                        <li>
+                            Conditions
+                        </li>
+
+                        <li>
+                            Functions
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="practice-btn"
+                        data-practice="1"
+                    >
+                        Start Practice →
+                    </button>
+
+                </article>
+
+
+
+                <!-- PRACTICE 02 -->
+
+                <article class="practice-card">
+
+                    <div class="practice-icon">
+                        📝
+                    </div>
+
+                    <span class="practice-label">
+                        PRACTICE 02
+                    </span>
+
+                    <h3>
+                        Interactive To-Do List
+                    </h3>
+
+                    <p>
+
+                        Build a to-do application where
+                        users can add, complete and delete
+                        tasks dynamically.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            DOM
+                        </li>
+
+                        <li>
+                            Events
+                        </li>
+
+                        <li>
+                            Arrays
+                        </li>
+
+                        <li>
+                            Functions
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="practice-btn"
+                        data-practice="2"
+                    >
+                        Start Practice →
+                    </button>
+
+                </article>
+
+
+
+                <!-- PRACTICE 03 -->
+
+                <article class="practice-card">
+
+                    <div class="practice-icon">
+                        🔍
+                    </div>
+
+                    <span class="practice-label">
+                        PRACTICE 03
+                    </span>
+
+                    <h3>
+                        Search & Filter Students
+                    </h3>
+
+                    <p>
+
+                        Store student information in an
+                        array of objects and implement
+                        search and filtering.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Arrays
+                        </li>
+
+                        <li>
+                            Objects
+                        </li>
+
+                        <li>
+                            filter()
+                        </li>
+
+                        <li>
+                            DOM
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="practice-btn"
+                        data-practice="3"
+                    >
+                        Start Practice →
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MINI PROJECT
+             ================================================= -->
+
+        <section class="section">
+
+
+            <div class="assignment-panel">
+
+
+                <div class="assignment-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            MINI PROJECT
+                        </span>
+
+                        <h2>
+                            Interactive Student Dashboard
+                        </h2>
+
+                    </div>
+
+                    <span class="difficulty">
+                        LEVEL • INTERMEDIATE
+                    </span>
+
+                </div>
+
+
+                <p class="assignment-description">
+
+                    Build an interactive dashboard for
+                    a second-year IT student.
+
+                    The dashboard should allow the student
+                    to track subjects, study tasks, scores,
+                    completed topics and learning progress.
+
+                    Use JavaScript to make the interface
+                    dynamic instead of hardcoding every
+                    result.
+
+                </p>
+
+
+
+                <div class="requirements">
+
+
+                    <div>
+
+                        <strong>
+                            01
+                        </strong>
+
+                        <span>
+                            Dynamic Dashboard
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            02
+                        </strong>
+
+                        <span>
+                            Add Study Tasks
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            03
+                        </strong>
+
+                        <span>
+                            Track Progress
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            04
+                        </strong>
+
+                        <span>
+                            Search & Filter
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            05
+                        </strong>
+
+                        <span>
+                            Local Storage
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            06
+                        </strong>
+
+                        <span>
+                            Interactive UI
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="assignment-footer">
+
+
+                    <div>
+
+                        <span>
+                            EXPECTED TIME
+                        </span>
+
+                        <strong>
+                            4–6 Hours
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            SKILLS TESTED
+                        </span>
+
+                        <strong>
+                            JS • DOM • Events • Arrays
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        class="primary-btn"
+                        id="assignmentBtn"
+                    >
+                        Start Assignment →
+                    </button>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TEST
+             ================================================= -->
+
+        <section class="section">
+
+
+            <div class="test-panel">
+
+
+                <div class="test-info">
+
+                    <span class="section-label">
+                        KNOWLEDGE CHECK
+                    </span>
+
+                    <h2>
+                        Can you actually use JavaScript?
+                    </h2>
+
+                    <p>
+
+                        10 questions covering variables,
+                        conditions, loops, functions,
+                        arrays, DOM, events and modern JS.
+
+                    </p>
+
+
+                    <button
+                        class="primary-btn"
+                        id="startTestBtn"
+                    >
+                        Start JavaScript Test 🧠
+                    </button>
+
+                </div>
+
+
+
+                <div class="test-preview">
+
+                    <span class="question-number">
+                        QUESTION 01
+                    </span>
+
+                    <h3>
+                        Which keyword is used to declare
+                        a variable that cannot be reassigned?
+                    </h3>
+
+
+                    <div class="preview-option">
+                        A. let
+                    </div>
+
+                    <div class="preview-option correct">
+                        B. const
+                    </div>
+
+                    <div class="preview-option">
+                        C. var
+                    </div>
+
+                    <div class="preview-option">
+                        D. static
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CAREER CONNECTION
+             ================================================= -->
+
+        <section class="section">
+
+
+            <div class="career-card">
+
+
+                <div class="career-icon">
+                    💼
+                </div>
+
+
+                <div>
+
+                    <span class="section-label">
+                        CAREER CONNECTION
+                    </span>
+
+                    <h2>
+                        Why JavaScript matters for a Frontend Developer
+                    </h2>
+
+
+                    <p>
+
+                        HTML and CSS can create a beautiful
+                        interface, but JavaScript is what
+                        makes that interface behave like
+                        an application.
+
+                        Frontend developers use JavaScript
+                        for forms, validation, API calls,
+                        dashboards, authentication flows,
+                        dynamic components and application
+                        logic.
+
+                        Frameworks such as React, Vue and
+                        Angular are built around JavaScript
+                        concepts.
+
+                    </p>
+
+
+                    <div class="career-points">
+
+                        <span>
+                            DOM Manipulation
+                        </span>
+
+                        <span>
+                            Interactive UI
+                        </span>
+
+                        <span>
+                            API Integration
+                        </span>
+
+                        <span>
+                            React Development
+                        </span>
+
+                        <span>
+                            Web Applications
+                        </span>
+
+                        <span>
+                            Frontend Interviews
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             NEXT MODULE
+             ================================================= -->
+
+        <section class="section">
+
+
+            <div class="next-section">
+
+
+                <div>
+
+                    <span class="section-label">
+                        NEXT MODULE
+                    </span>
+
+                    <h2>
+                        React Fundamentals
+                    </h2>
+
+                    <p>
+                        Move from vanilla JavaScript to
+                        component-based frontend development.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="next-btn"
+                    id="nextModuleBtn"
+                >
+                    Continue to React →
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         TOPIC MODAL
+         ===================================================== -->
+
+    <div
+        class="modal"
+        id="topicModal"
+    >
+
+
+        <div class="modal-card">
+
+
+            <button
+                class="close-modal"
+                id="closeModal"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <span
+                class="section-label"
+                id="modalLabel"
+            >
+                TOPIC 01
+            </span>
+
+
+            <h2 id="modalTitle">
+                Variables & Data Types
+            </h2>
+
+
+            <p id="modalDescription">
+                Learn JavaScript fundamentals.
+            </p>
+
+
+
+            <div class="modal-content-grid">
+
+
+                <div>
+
+                    <h3>
+                        What you will learn
+                    </h3>
+
+                    <ul id="modalTopics">
+                    </ul>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Practical Task
+                    </h3>
+
+                    <p id="modalTask">
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="completeTopicBtn"
+            >
+                Mark Topic Complete ✓
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TEST MODAL
+         ===================================================== -->
+
+    <div
+        class="modal"
+        id="testModal"
+    >
+
+
+        <div class="modal-card test-modal-card">
+
+
+            <button
+                class="close-modal"
+                id="closeTestModal"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <div class="test-top">
+
+                <span
+                    class="question-number"
+                    id="testQuestionNumber"
+                >
+                    QUESTION 01 / 10
+                </span>
+
+
+                <span id="testScore">
+                    Score: 0
+                </span>
+
+            </div>
+
+
+            <h2 id="testQuestion">
+                Question goes here
+            </h2>
+
+
+            <div
+                class="test-options"
+                id="testOptions"
+            >
+            </div>
+
+
+            <div class="test-footer">
+
+                <span id="testFeedback">
+                    Select an answer
+                </span>
+
+
+                <button
+                    class="primary-btn"
+                    id="nextQuestionBtn"
+                >
+                    Next →
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+         ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        Progress updated ✓
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script
+        src="javascript-fundamentals.js"
+    ></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>06. Mobile App Security & Biometrics | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_06_security">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">JWT Refresh Rotation</span>
+        <span style="top:30%; right:14%;">BiometricPrompt</span>
+        <span style="top:48%; left:18%;">HTTPS Cert Pinning</span>
+        <span style="top:66%; right:22%;">OWASP Mobile Top 10</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 06 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Mobile App Security & Biometrics</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-magenta">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Mobile App Security: JWT, Biometrics, Encryption & OWASP Top 10</h1>
+                    <p>Harden Android and Flutter apps against token theft, reverse engineering, insecure storage, and MITM sniffing using hardware Keystore encryption, BiometricPrompt/local_auth, and OWASP Mobile security controls.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Secure Token Storage</strong>
+                    <span>Save JWTs inside Android Keystore / iOS Keychain—never plaintext SharedPreferences.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Biometric Authentication</strong>
+                    <span>Add Fingerprint & Face ID gates using Android BiometricPrompt & Flutter local_auth.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Secure API Communication</strong>
+                    <span>Enforce HTTPS TLS 1.3 and SSL Certificate Pinning for fintech/auth calls.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>OWASP Mobile Top 10</strong>
+                    <span>Mitigate hardcoded API keys, insecure backups, & debuggable release builds.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Biometric Fingerprint & Face ID Gate (Flutter local_auth)</h3>
+                    <p>Always verify device biometric capability cleanly and fall back safely to device PIN/Passcode when hardware is unavailable.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • biometric_guard.dart</div>
+                        <pre><code>final auth = LocalAuthentication();
+Future<bool> verifyIdentity() async {
+  final canCheck = await auth.canCheckBiometrics;
+  if (!canCheck) return false;
+  return await auth.authenticate(
+    localizedReason: 'Scan fingerprint or Face ID to unlock Vault',
+    options: const AuthenticationOptions(biometricOnly: false, stickyAuth: true),
+  );
+}</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Encrypted Storage + Automatic JWT Refresh Interceptor</h3>
+                    <p>Read encrypted tokens securely from Keychain/Keystore and refresh expired access tokens atomically on HTTP 401.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • secure_storage.dart</div>
+                        <pre><code>const storage = FlutterSecureStorage();
+await storage.write(key: 'access_jwt', value: token);
+final saved = await storage.read(key: 'access_jwt');</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Secure Login & Biometric Vault App</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Build a protected login flow storing JWTs inside flutter_secure_storage / EncryptedSharedPreferences, gating screen re-entry behind Biometric authentication, and obfuscating release builds.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Move Tokens to Encrypted Secure Storage</h4>
+                            <p>Eliminate plaintext token saves in SharedPreferences or Hive.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Implement Biometric Unlock Gate</h4>
+                            <p>Require Fingerprint/Face ID before revealing sensitive account screens.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Enable Release ProGuard / Dart Obfuscation</h4>
+                            <p>Build release APK/AAB with --obfuscate and strip debug logs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. Where should sensitive JWT refresh tokens be stored on a mobile device?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Plaintext SharedPreferences</div><div class="quiz-opt" data-correct="true" data-reason="Keychain and Keystore encrypt secrets using hardware-backed cryptographic keys.">Android Keystore / iOS Keychain via FlutterSecureStorage</div><div class="quiz-opt" data-correct="false">Hardcoded const String in main.dart</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. What attack does SSL Certificate Pinning prevent on public Wi-Fi?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="true" data-reason="Pinning ensures the app only trusts your exact server certificate hash, blocking rogue proxy CAs.">Man-in-the-Middle (MITM) proxy interception</div><div class="quiz-opt" data-correct="false">SQLite corruption</div><div class="quiz-opt" data-correct="false">Screen orientation rotation crashes</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (Mobile Security)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: Why should you NEVER hardcode secret API keys in Android/Flutter client code?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Anyone can download your APK, unpack it with apktool/jadx, and extract embedded strings. Keep third-party secret keys on your backend server and fetch temporary tokens instead.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is OWASP Mobile Top 10 M1 / M9?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Improper Credential Usage (hardcoded secrets) and Insecure Data Storage (sensitive PII saved unencrypted on device storage or backup files).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How do R8/ProGuard and Dart --obfuscate help security?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">They shrink unused code and rename readable class/method names into short meaningless symbols, slowing reverse engineering.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://owasp.org/www-project-mobile-top-10/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="res-info">
+                        <h4>OWASP Mobile Top 10 Security</h4>
+                        <span>Industry-standard mobile vulnerability categories & fixes</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/topic/security/best-practices" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="res-info">
+                        <h4>Android App Security Best Practices</h4>
+                        <span>Network security config, Keystore & permission hygiene</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/training/sign-in/biometric-auth" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                    <div class="res-info">
+                        <h4>Android Biometric Auth Guide</h4>
+                        <span>BiometricPrompt CryptoObject & strong auth flows</span>
+                    </div>
+                </a>
+                <a href="https://pub.dev/packages/flutter_secure_storage" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-lock"></i></div>
+                    <div class="res-info">
+                        <h4>flutter_secure_storage Package</h4>
+                        <span>Keychain & EncryptedSharedPreferences plugin for Flutter</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="05-local-storage-offline.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Offline & Local DB</span>
+            </a>
+            <a href="07-advanced-mobile-features.html" class="btn-nav-next">
+                <span>Next: Advanced Features</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

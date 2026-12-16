@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verilog Coding Practice | VLSI LearnHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/coding.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-page="coding">
+  <header id="navbarMount"></header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="badge badge-purple">Interactive HDL Workbench</span>
+      <h1>Verilog HDL Coding Practice</h1>
+      <p>Solve 13 real RTL problems from Logic Gates and Full Adders to Counters, Shift Registers, Moore FSMs, and 4-bit ALUs.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-top:20px;">
+    <!-- Honest Icarus Verilog Simulator Status Banner -->
+    <div id="simulatorBannerMount"></div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <button class="filter-pill active" data-diff="All">All Difficulties</button>
+      <button class="filter-pill" data-diff="Easy">Easy</button>
+      <button class="filter-pill" data-diff="Medium">Medium</button>
+      <button class="filter-pill" data-diff="Hard">Hard</button>
+      <select id="codingTopicSelect" class="form-control" style="width:auto;min-width:210px;padding:7px 12px;">
+        <option value="All">All Coding Topics</option>
+      </select>
+    </div>
+
+    <!-- IDE Workbench -->
+    <div class="coding-workbench">
+      <aside class="glass-card problem-list-panel" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h4>Problems</h4>
+          <span id="solvedCountBadge" class="badge badge-emerald">0 Solved</span>
+        </div>
+        <div id="problemListMount">
+          <div class="state-box">Loading Verilog challenges...</div>
+        </div>
+      </aside>
+
+      <section class="ide-split">
+        <!-- Problem Statement -->
+        <article class="glass-card" id="problemDescMount" style="padding:20px;">
+          <div class="state-box">Select a problem to begin.</div>
+        </article>
+
+        <!-- Syntax Highlighted Editor & Simulator Console -->
+        <article class="editor-shell">
+          <div class="editor-topbar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge badge-cyan">Verilog-2001 / SV</span>
+              <span id="activeFileName" class="mono" style="font-size:0.8rem;color:var(--text-muted);">design.v</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="resetCodeBtn" class="btn btn-ghost btn-sm" title="Reset starter code">
+                <i data-lucide="rotate-ccw" width="14" height="14"></i> Reset
+              </button>
+              <button id="runCodeBtn" class="btn btn-outline btn-sm">
+                <i data-lucide="play" width="14" height="14"></i> Run Code
+              </button>
+              <button id="submitCodeBtn" class="btn btn-neon btn-sm">
+                <i data-lucide="check" width="14" height="14"></i> Submit Code
+              </button>
+            </div>
+          </div>
+
+          <div class="code-editor-wrap">
+            <div id="lineNumbersMount" class="line-numbers">1</div>
+            <div class="editor-overlay-container">
+              <pre id="codeHighlightPre" class="code-highlight-pre" aria-hidden="true"></pre>
+              <textarea id="verilogCodeTextarea" class="code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            </div>
+          </div>
+
+          <div id="simConsoleMount" class="sim-console">Simulation console ready. Click "Run Code" or "Submit Code" to compile &amp; run via backend Icarus Verilog.</div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footerMount"></footer>
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/coding.js"></script>
+</body>
+</html>
+

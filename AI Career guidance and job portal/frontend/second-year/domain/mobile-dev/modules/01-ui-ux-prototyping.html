@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>01. UI/UX Design & Prototyping | Mobile App Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="../mobile-module.css">
+    <link rel="stylesheet" href="../../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mod_01_ui_ux">
+
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top:12%; left:10%;">Figma Auto Layout</span>
+        <span style="top:30%; right:14%;">Material Design 3</span>
+        <span style="top:48%; left:18%;">Semantic Labels (a11y)</span>
+        <span style="top:66%; right:22%;">Responsive Breakpoints</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="../mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 01 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">UI/UX Design & Prototyping</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-cyan">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>UI/UX Design, Material Design 3 & Mobile Prototyping</h1>
+                    <p>Master Mobile UI design principles, Figma wireframing & clickable prototyping, responsive screen layouts across phone/tablet breakpoints, Material Design 3 dynamic color tokens, and mobile accessibility.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Mobile UI Principles</strong>
+                    <span>48dp minimum touch targets, thumb-zone ergonomics, and crisp typographic hierarchy.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Figma Prototyping</strong>
+                    <span>Components, Variants, Auto Layout constraints, and interactive screen transitions.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Material Design 3</strong>
+                    <span>Dynamic ColorScheme tokens, NavigationBar, FilledButton, and Cards.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Accessibility (a11y)</strong>
+                    <span>WCAG 4.5:1 contrast, Semantics labels, TalkBack / VoiceOver navigation.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Concepts & Code -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="section-title">Core Topics &amp; Code Blueprints</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <div class="topic-card">
+                    <h3>1. Material Design 3 & Dynamic Theme Setup</h3>
+                    <p>Enable useMaterial3: true and derive consistent color roles (primary, secondaryContainer, surface) from a single seed color.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • theme_m3.dart</div>
+                        <pre><code>ThemeData appTheme = ThemeData(
+  useMaterial3: true,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: const Color(0xFF38BDF8),
+    brightness: Brightness.dark,
+  ),
+  filledButtonTheme: FilledButtonThemeData(
+    style: FilledButton.styleFrom(minimumSize: const Size(88, 48)),
+  ),
+);</code></pre>
+                    </div>
+                </div>
+                <div class="topic-card">
+                    <h3>2. Responsive Layouts & Accessibility Semantics</h3>
+                    <p>Use LayoutBuilder breakpoints to switch cleanly from single-column phones to two-pane tablets while wrapping controls with Semantics.</p>
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • responsive_a11y.dart</div>
+                        <pre><code>LayoutBuilder(
+  builder: (context, constraints) {
+    final isTablet = constraints.maxWidth >= 600;
+    return Semantics(
+      button: true,
+      label: 'Proceed to checkout',
+      child: GridView.count(crossAxisCount: isTablet ? 3 : 1, children: cards),
+    );
+  },
+);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Practical Mission & Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-hammer"></i>
+                </div>
+                <h2 class="section-title">Practical: Design a Mobile App Prototype</h2>
+            </div>
+
+            <div class="quiz-card" style="padding:20px 24px;">
+                <p style="font-size:14px;color:#cbd5e1;margin-bottom:16px;line-height:1.65;">
+                    <strong style="color:#38bdf8;">Practical Goal:</strong> Create low-fidelity wireframes and a clickable 5-screen Material Design 3 Figma prototype (Onboarding -> Home -> Details -> Search -> Profile) with 48dp touch targets and responsive constraints.
+                </p>
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Build Reusable Figma Component Library</h4>
+                            <p>Configure buttons, input fields, and bottom navigation bar using Auto Layout.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Wire Interactive Screen Transitions</h4>
+                            <p>Connect tap triggers with smart-animate flows across 5 mobile frames.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Verify Contrast & Touch Accessibility</h4>
+                            <p>Test >= 4.5:1 text contrast and >= 48x48dp interactive hit zones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Self-Check Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What is the minimum recommended interactive touch target size in Material Design 3?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">24 x 24 dp</div><div class="quiz-opt" data-correct="true" data-reason="48x48dp guarantees comfortable thumb/finger accuracy and complies with Material & Android accessibility guidelines.">48 x 48 dp</div><div class="quiz-opt" data-correct="false">16 x 16 dp</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. Which Figma feature lets a button expand cleanly when its label text changes length?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">Slice Tool</div><div class="quiz-opt" data-correct="true" data-reason="Figma Auto Layout dynamically resizes parent frames and spacing based on child content.">Auto Layout</div><div class="quiz-opt" data-correct="false">Drop Shadow</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Interview Questions (UI/UX Prototyping)</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: Difference between Wireframing and High-Fidelity Prototyping?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Wireframes focus purely on information hierarchy, navigation flows, and layout skeleton in grayscale. Interactive prototypes simulate real color palettes, typography, micro-animations, and tap transitions for usability testing.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: How does Flutter implement responsive UI across phones and tablets?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Combine LayoutBuilder, MediaQuery.sizeOf(context), Expanded/Flexible widgets, and adaptive navigation (NavigationBar on compact width vs NavigationRail on wide screens).</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: What must you check for mobile accessibility (TalkBack / VoiceOver)?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Ensure meaningful Semantics/contentDescription labels on icon buttons, WCAG AA contrast (>= 4.5:1), dynamic font scaling support without clipping, and 48dp touch targets.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Verified Online Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Online Resources &amp; Docs</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://m3.material.io/" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="res-info">
+                        <h4>Material Design 3 Guidelines</h4>
+                        <span>Official Google M3 components, color system & tokens</span>
+                    </div>
+                </a>
+                <a href="https://help.figma.com/hc/en-us/categories/360002051613" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-brands fa-figma"></i></div>
+                    <div class="res-info">
+                        <h4>Figma Learn: Design & Prototyping</h4>
+                        <span>Auto Layout, components, wireframing & interactive prototypes</span>
+                    </div>
+                </a>
+                <a href="https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-universal-access"></i></div>
+                    <div class="res-info">
+                        <h4>Flutter Accessibility Guide</h4>
+                        <span>Semantics widgets, contrast & screen reader support</span>
+                    </div>
+                </a>
+                <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/support-different-display-sizes" target="_blank" rel="noopener noreferrer" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="res-info">
+                        <h4>Android Responsive & Adaptive UI</h4>
+                        <span>Window size classes and Jetpack Compose breakpoints</span>
+                    </div>
+                </a>
+                <a href="../mobile-coding-practice.html" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div class="res-info">
+                        <h4>100 Mobile Coding Practice Lab</h4>
+                        <span>Interactive Kotlin, Java, Dart &amp; DSA exercises</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="../mobile-dev.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Mobile Hub</span>
+            </a>
+            <a href="02-advanced-flutter-state.html" class="btn-nav-next">
+                <span>Next: Advanced Flutter & State</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <script src="../mobile-year-nav.js"></script>
+    <script src="../mobile-module.js"></script>
+</body>
+</html>

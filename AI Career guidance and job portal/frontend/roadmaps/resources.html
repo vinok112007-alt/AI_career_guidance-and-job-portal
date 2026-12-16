@@ -1,0 +1,4109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Career - Learning Resources</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+:root{
+    --bg:#050b18;
+    --card:rgba(18,31,61,.78);
+    --card2:rgba(25,42,78,.72);
+    --text:#f5f7ff;
+    --muted:#91a0ba;
+    --blue:#6578ff;
+    --cyan:#56e7ff;
+    --purple:#a276ff;
+    --green:#5ee5ae;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(92,113,255,.20),
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(0,220,255,.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(135,76,255,.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #040914,
+            #08162e 50%,
+            #050b18
+        );
+
+    overflow-x:hidden;
+}
+
+
+/* =========================================
+   ANIMATED BACKGROUND
+========================================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.grid{
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size:55px 55px;
+
+    opacity:.3;
+}
+
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(5px);
+    opacity:.12;
+    animation:floatOrb 10s ease-in-out infinite;
+}
+
+.orb1{
+    width:190px;
+    height:190px;
+    background:#6376ff;
+    top:12%;
+    left:8%;
+}
+
+.orb2{
+    width:140px;
+    height:140px;
+    background:#00dfff;
+    right:7%;
+    top:32%;
+    animation-delay:2s;
+}
+
+.orb3{
+    width:120px;
+    height:120px;
+    background:#a76dff;
+    left:45%;
+    bottom:4%;
+    animation-delay:4s;
+}
+
+@keyframes floatOrb{
+
+    0%,100%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(25px,-35px);
+    }
+
+}
+
+
+/* floating code elements */
+
+.float-code{
+    position:absolute;
+    color:#9aabff;
+    opacity:.07;
+    font-weight:800;
+    font-size:42px;
+    animation:floatCode 12s ease-in-out infinite;
+}
+
+.code1{
+    top:18%;
+    left:27%;
+}
+
+.code2{
+    top:10%;
+    right:25%;
+    animation-delay:2s;
+}
+
+.code3{
+    bottom:17%;
+    left:8%;
+    animation-delay:4s;
+}
+
+.code4{
+    bottom:10%;
+    right:17%;
+    animation-delay:6s;
+}
+
+@keyframes floatCode{
+
+    0%,100%{
+        transform:translateY(0) rotate(0);
+    }
+
+    50%{
+        transform:translateY(-35px) rotate(8deg);
+    }
+
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar{
+    height:72px;
+
+    padding:0 34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    position:relative;
+    z-index:5;
+
+    background:rgba(4,11,25,.75);
+
+    border-bottom:
+        1px solid
+        rgba(130,150,255,.12);
+
+    backdrop-filter:blur(20px);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-size:21px;
+    font-weight:800;
+}
+
+.logo-icon{
+
+    width:43px;
+    height:43px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6175ff,
+            #00d8ff
+        );
+
+    box-shadow:
+        0 0 30px
+        rgba(75,130,255,.35);
+}
+
+.logo span{
+
+    background:
+        linear-gradient(
+            90deg,
+            #93a4ff,
+            #5eeaff
+        );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.student{
+
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    padding:7px 13px;
+
+    border-radius:25px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+
+    color:#b5c0d5;
+
+    font-size:12px;
+}
+
+.avatar{
+
+    width:31px;
+    height:31px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7e62ff,
+            #00ceff
+        );
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.main{
+
+    position:relative;
+    z-index:2;
+
+    max-width:1280px;
+
+    margin:auto;
+
+    padding:
+        38px
+        24px
+        80px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+
+    gap:25px;
+
+    margin-bottom:28px;
+}
+
+.hero-left{
+
+    max-width:720px;
+}
+
+.badge{
+
+    display:inline-flex;
+
+    padding:7px 13px;
+
+    border-radius:20px;
+
+    background:
+        rgba(96,119,255,.12);
+
+    border:
+        1px solid
+        rgba(105,130,255,.20);
+
+    color:#9eafff;
+
+    font-size:11px;
+
+    margin-bottom:13px;
+}
+
+.hero h1{
+
+    font-size:
+        clamp(32px,5vw,48px);
+
+    line-height:1.1;
+
+    margin-bottom:10px;
+}
+
+.gradient{
+
+    background:
+        linear-gradient(
+            90deg,
+            #899aff,
+            #5eeaff
+        );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+}
+
+.hero p{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+.progress-card{
+
+    min-width:230px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:
+        rgba(19,34,66,.72);
+
+    border:
+        1px solid
+        rgba(120,145,255,.12);
+
+    backdrop-filter:blur(15px);
+}
+
+.progress-top{
+
+    display:flex;
+    justify-content:space-between;
+
+    font-size:11px;
+
+    color:#8d9ab2;
+
+    margin-bottom:9px;
+}
+
+.progress-top strong{
+
+    color:#8da0ff;
+
+    font-size:15px;
+}
+
+.progress-track{
+
+    width:100%;
+
+    height:7px;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.06);
+}
+
+.progress-fill{
+
+    height:100%;
+
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6477ff,
+            #58eaff
+        );
+
+    transition:.5s;
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-area{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:18px;
+}
+
+.search{
+
+    flex:1;
+
+    padding:14px 17px;
+
+    border-radius:15px;
+
+    outline:none;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+        rgba(6,14,29,.65);
+
+    color:white;
+
+    font-size:13px;
+
+    backdrop-filter:blur(10px);
+}
+
+.search::placeholder{
+    color:#66748e;
+}
+
+.bookmark-filter{
+
+    padding:
+        0 18px;
+
+    border-radius:15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    background:
+        rgba(255,255,255,.045);
+
+    color:#aab7cd;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.bookmark-filter:hover{
+
+    background:
+        rgba(96,116,255,.12);
+
+    color:white;
+}
+
+.bookmark-filter.active{
+
+    background:
+        rgba(96,116,255,.18);
+
+    border-color:
+        rgba(105,130,255,.3);
+
+    color:white;
+}
+
+
+/* =========================================
+   CATEGORY FILTER
+========================================= */
+
+.categories{
+
+    display:flex;
+
+    gap:8px;
+
+    overflow-x:auto;
+
+    padding-bottom:7px;
+
+    margin-bottom:24px;
+}
+
+.category{
+
+    flex:none;
+
+    padding:
+        9px
+        14px;
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    color:#8f9cb4;
+
+    font-size:11px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.category:hover{
+
+    color:white;
+
+    transform:translateY(-2px);
+}
+
+.category.active{
+
+    color:white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(96,116,255,.25),
+            rgba(0,210,255,.10)
+        );
+
+    border-color:
+        rgba(105,130,255,.32);
+}
+
+
+/* =========================================
+   FEATURED
+========================================= */
+
+.section-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:14px;
+}
+
+.section-title h2{
+
+    font-size:18px;
+}
+
+.section-title span{
+
+    color:#68758d;
+
+    font-size:11px;
+}
+
+.featured{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:16px;
+
+    margin-bottom:30px;
+}
+
+.feature-card{
+
+    position:relative;
+
+    padding:20px;
+
+    min-height:175px;
+
+    border-radius:21px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37,54,105,.82),
+            rgba(15,29,58,.82)
+        );
+
+    border:
+        1px solid
+        rgba(111,137,255,.14);
+
+    transition:.35s;
+
+    cursor:pointer;
+}
+
+.feature-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:130px;
+    height:130px;
+
+    right:-45px;
+    top:-50px;
+
+    border-radius:50%;
+
+    background:
+        rgba(80,110,255,.12);
+}
+
+.feature-card:hover{
+
+    transform:
+        translateY(-7px)
+        scale(1.01);
+
+    border-color:
+        rgba(110,140,255,.35);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.25);
+}
+
+.feature-icon{
+
+    width:46px;
+    height:46px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:14px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    font-size:21px;
+
+    margin-bottom:15px;
+}
+
+.feature-card h3{
+
+    font-size:16px;
+
+    margin-bottom:7px;
+}
+
+.feature-card p{
+
+    color:#8d9bb4;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+    max-width:280px;
+}
+
+.feature-link{
+
+    position:absolute;
+
+    bottom:16px;
+
+    right:18px;
+
+    color:#8295ff;
+
+    font-size:11px;
+}
+
+
+/* =========================================
+   RESOURCE GRID
+========================================= */
+
+.resources-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:16px;
+}
+
+
+/* =========================================
+   RESOURCE CARD
+========================================= */
+
+.resource-card{
+
+    position:relative;
+
+    padding:19px;
+
+    border-radius:19px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid
+        rgba(120,145,255,.10);
+
+    backdrop-filter:blur(16px);
+
+    transition:.3s;
+
+    animation:cardIn .45s ease both;
+}
+
+@keyframes cardIn{
+
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.resource-card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:
+        rgba(110,140,255,.28);
+
+    box-shadow:
+        0 16px 45px
+        rgba(0,0,0,.18);
+}
+
+.resource-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:12px;
+}
+
+.resource-icon{
+
+    width:45px;
+    height:45px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+
+    background:
+        rgba(255,255,255,.055);
+
+    font-size:20px;
+}
+
+.bookmark{
+
+    width:32px;
+    height:32px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:10px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border:none;
+
+    color:#74829c;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.bookmark:hover{
+
+    color:white;
+
+    background:
+        rgba(99,120,255,.12);
+}
+
+.bookmark.saved{
+
+    color:#6de8bd;
+
+    background:
+        rgba(72,220,164,.10);
+}
+
+.resource-card h3{
+
+    margin-top:15px;
+
+    font-size:15px;
+}
+
+.resource-card .provider{
+
+    color:#71809a;
+
+    font-size:10px;
+
+    margin-top:4px;
+}
+
+.resource-card p{
+
+    color:#8f9cb3;
+
+    font-size:11px;
+
+    line-height:1.6;
+
+    margin-top:10px;
+
+    min-height:52px;
+}
+
+.tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    margin:
+        13px
+        0;
+}
+
+.tag{
+
+    padding:
+        4px
+        7px;
+
+    border-radius:7px;
+
+    background:
+        rgba(255,255,255,.045);
+
+    color:#8997af;
+
+    font-size:9px;
+}
+
+.resource-bottom{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:8px;
+}
+
+.type{
+
+    color:#67758d;
+
+    font-size:9px;
+}
+
+.actions{
+
+    display:flex;
+
+    gap:6px;
+}
+
+.btn{
+
+    border:none;
+
+    padding:
+        8px
+        11px;
+
+    border-radius:9px;
+
+    cursor:pointer;
+
+    font-size:10px;
+
+    transition:.25s;
+}
+
+.view-btn{
+
+    color:#a9b7d1;
+
+    background:
+        rgba(255,255,255,.05);
+}
+
+.view-btn:hover{
+
+    background:
+        rgba(255,255,255,.10);
+
+    color:white;
+}
+
+.open-btn{
+
+    color:white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6074ff,
+            #00cfe8
+        );
+}
+
+.open-btn:hover{
+
+    transform:translateY(-1px);
+
+    box-shadow:
+        0 7px 20px
+        rgba(80,130,255,.25);
+}
+
+
+/* =========================================
+   EMPTY
+========================================= */
+
+.empty{
+
+    display:none;
+
+    text-align:center;
+
+    padding:60px 20px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border:
+        1px dashed
+        rgba(255,255,255,.10);
+
+    color:#7f8ca5;
+}
+
+.empty-icon{
+
+    font-size:38px;
+
+    margin-bottom:12px;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:none;
+
+    place-items:center;
+
+    padding:20px;
+
+    background:
+        rgba(0,0,0,.65);
+
+    backdrop-filter:blur(12px);
+}
+
+.modal.show{
+
+    display:grid;
+}
+
+.modal-box{
+
+    width:min(620px,100%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    padding:26px;
+
+    border-radius:24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #14264b,
+            #0b1730
+        );
+
+    border:
+        1px solid
+        rgba(120,145,255,.18);
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.5);
+
+    animation:modalIn .3s ease;
+}
+
+@keyframes modalIn{
+
+    from{
+        opacity:0;
+        transform:scale(.94) translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+
+}
+
+.modal-head{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    align-items:flex-start;
+}
+
+.modal-head h2{
+
+    font-size:22px;
+}
+
+.close{
+
+    width:35px;
+    height:35px;
+
+    border-radius:10px;
+
+    border:none;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color:#aab6ca;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+.modal-provider{
+
+    color:#7e8da8;
+
+    font-size:11px;
+
+    margin-top:5px;
+}
+
+.modal-description{
+
+    color:#9ba8bd;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    margin:
+        20px
+        0;
+}
+
+.modal-info{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:10px;
+
+    margin-bottom:18px;
+}
+
+.info{
+
+    padding:13px;
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.035);
+}
+
+.info span{
+
+    display:block;
+
+    color:#6e7c95;
+
+    font-size:9px;
+
+    margin-bottom:4px;
+}
+
+.info strong{
+
+    font-size:12px;
+}
+
+.modal-open{
+
+    width:100%;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:12px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6074ff,
+            #00cfe8
+        );
+
+    cursor:pointer;
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+.toast{
+
+    position:fixed;
+
+    bottom:25px;
+
+    right:25px;
+
+    z-index:200;
+
+    padding:
+        12px
+        17px;
+
+    border-radius:12px;
+
+    background:
+        rgba(20,35,67,.95);
+
+    border:
+        1px solid
+        rgba(110,140,255,.20);
+
+    color:#d8e0ee;
+
+    font-size:11px;
+
+    transform:
+        translateY(20px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.3s;
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1000px){
+
+    .featured,
+    .resources-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .navbar{
+
+        padding:0 15px;
+    }
+
+    .student span{
+
+        display:none;
+    }
+
+    .main{
+
+        padding:
+            28px
+            14px
+            60px;
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .progress-card{
+
+        width:100%;
+    }
+
+    .featured,
+    .resources-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .search-area{
+
+        flex-direction:column;
+    }
+
+    .bookmark-filter{
+
+        padding:12px;
+    }
+
+    .modal-info{
+
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND
+========================================= -->
+
+<div class="background">
+
+    <div class="grid"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="float-code code1">
+        &lt;/&gt;
+    </div>
+
+    <div class="float-code code2">
+        { }
+    </div>
+
+    <div class="float-code code3">
+        SQL
+    </div>
+
+    <div class="float-code code4">
+        AI
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🤖
+        </div>
+
+        <span>
+            AI Career
+        </span>
+
+    </div>
+
+
+    <div class="student">
+
+        <div class="avatar">
+            👩‍💻
+        </div>
+
+        <span>
+            1st Year Student
+        </span>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <div class="badge">
+                📚 Smart Learning Resource Hub
+            </div>
+
+            <h1>
+                Learn.
+                <span class="gradient">
+                    Practice.
+                </span>
+                Grow.
+            </h1>
+
+            <p>
+                Discover trusted learning resources for programming,
+                computer science, web development, aptitude,
+                coding practice and career preparation.
+            </p>
+
+        </div>
+
+
+        <div class="progress-card">
+
+            <div class="progress-top">
+
+                <span>
+                    Learning Progress
+                </span>
+
+                <strong id="progressPercent">
+                    0%
+                </strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-area">
+
+        <input
+            type="text"
+            id="search"
+            class="search"
+            placeholder="🔍 Search programming, DSA, SQL, GitHub, aptitude..."
+            oninput="renderResources()"
+        >
+
+        <button
+            class="bookmark-filter"
+            id="bookmarkFilter"
+            onclick="toggleBookmarks()"
+        >
+            🔖 Saved
+        </button>
+
+    </div>
+
+
+    <!-- CATEGORIES -->
+
+    <div class="categories">
+
+        <button
+            class="category active"
+            onclick="setCategory('All',this)"
+        >
+            ✨ All
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('Programming',this)"
+        >
+            💻 Programming
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('DSA',this)"
+        >
+            🧠 DSA
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('Web',this)"
+        >
+            🌐 Web
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('CS Core',this)"
+        >
+            🖥️ CS Core
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('Database',this)"
+        >
+            🗄️ Database
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('Git',this)"
+        >
+            🔀 Git
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('AI',this)"
+        >
+            🤖 AI
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('Coding',this)"
+        >
+            🧩 Coding
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('Career',this)"
+        >
+            💼 Career
+        </button>
+
+    </div>
+
+
+    <!-- FEATURED -->
+
+    <div class="section-title">
+
+        <h2>
+            ⭐ Recommended for You
+        </h2>
+
+        <span>
+            Beginner friendly
+        </span>
+
+    </div>
+
+
+    <section class="featured">
+
+
+        <div
+            class="feature-card"
+            onclick="openResource(1)"
+        >
+
+            <div class="feature-icon">
+                🌐
+            </div>
+
+            <h3>
+                MDN Web Development
+            </h3>
+
+            <p>
+                Structured beginner-to-core learning
+                for HTML, CSS, JavaScript and modern web development.
+            </p>
+
+            <span class="feature-link">
+                Explore →
+            </span>
+
+        </div>
+
+
+        <div
+            class="feature-card"
+            onclick="openResource(2)"
+        >
+
+            <div class="feature-icon">
+                🧠
+            </div>
+
+            <h3>
+                NPTEL Programming & DSA
+            </h3>
+
+            <p>
+                IIT/academic learning resources covering
+                programming, data structures and algorithms.
+            </p>
+
+            <span class="feature-link">
+                Explore →
+            </span>
+
+        </div>
+
+
+        <div
+            class="feature-card"
+            onclick="openResource(3)"
+        >
+
+            <div class="feature-icon">
+                🔀
+            </div>
+
+            <h3>
+                GitHub Skills
+            </h3>
+
+            <p>
+                Interactive Git and GitHub courses
+                designed to learn by doing.
+            </p>
+
+            <span class="feature-link">
+                Explore →
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ALL RESOURCES -->
+
+    <div class="section-title">
+
+        <h2>
+            📚 All Learning Resources
+        </h2>
+
+        <span id="resourceCount">
+            0 resources
+        </span>
+
+    </div>
+
+
+    <section
+        class="resources-grid"
+        id="resourcesGrid"
+    ></section>
+
+
+    <div
+        class="empty"
+        id="empty"
+    >
+
+        <div class="empty-icon">
+            🔎
+        </div>
+
+        <h3>
+            No resources found
+        </h3>
+
+        <p>
+            Try another keyword or category.
+        </p>
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================================
+     MODAL
+========================================= -->
+
+<div
+    class="modal"
+    id="modal"
+    onclick="closeOutside(event)"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <div>
+
+                <h2 id="modalTitle">
+                    Resource
+                </h2>
+
+                <div
+                    class="modal-provider"
+                    id="modalProvider"
+                ></div>
+
+            </div>
+
+            <button
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <p
+            class="modal-description"
+            id="modalDescription"
+        ></p>
+
+
+        <div class="modal-info">
+
+            <div class="info">
+
+                <span>
+                    CATEGORY
+                </span>
+
+                <strong id="modalCategory">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info">
+
+                <span>
+                    LEVEL
+                </span>
+
+                <strong id="modalLevel">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info">
+
+                <span>
+                    FORMAT
+                </span>
+
+                <strong id="modalType">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info">
+
+                <span>
+                    ACCESS
+                </span>
+
+                <strong id="modalAccess">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="modal-open"
+            id="modalOpen"
+        >
+            🚀 Open Resource
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+
+/* =========================================================
+   RESOURCE DATABASE
+========================================================= */
+
+const resources = [
+
+/* ================= PROGRAMMING ================= */
+
+{
+    id:10,
+    title:"NPTEL - Programming, Data Structures and Algorithms using C",
+    provider:"NPTEL / IIT Madras",
+    category:"Programming",
+    level:"Beginner → Intermediate",
+    type:"Video Course",
+    access:"Free learning",
+    icon:"💻",
+
+    description:
+    "A structured programming and data structures course covering programming constructs, arrays, pointers, strings, functions, complexity, searching, sorting, linked lists, stacks, queues, trees, graphs and algorithms.",
+
+    tags:["C","Programming","DSA","Algorithms"],
+
+    url:"https://www.nptel.ac.in/courses/106106127"
+},
+
+
+{
+    id:11,
+    title:"NPTEL - Programming, Data Structures and Algorithms using Python",
+    provider:"NPTEL / Chennai Mathematical Institute",
+    category:"Programming",
+    level:"Beginner → Intermediate",
+    type:"Video Course",
+    access:"Free learning",
+    icon:"🐍",
+
+    description:
+    "Python-focused programming and algorithm course covering programming, data structures, recursion, searching, sorting and algorithmic techniques.",
+
+    tags:["Python","DSA","Programming"],
+
+    url:"https://www.nptel.ac.in/courses/106106145"
+},
+
+
+/* ================= DSA ================= */
+
+{
+    id:12,
+    title:"NPTEL - Data Structures and Algorithms",
+    provider:"NPTEL / IIT Delhi",
+    category:"DSA",
+    level:"Intermediate",
+    type:"Video Course",
+    access:"Free learning",
+    icon:"🧠",
+
+    description:
+    "Study stacks, queues, linked lists, hashing, trees, heaps, graphs, sorting, searching and graph algorithms.",
+
+    tags:["DSA","Trees","Graphs","Algorithms"],
+
+    url:"https://www.nptel.ac.in/courses/106102064"
+},
+
+
+{
+    id:13,
+    title:"HackerRank - Problem Solving",
+    provider:"HackerRank",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Practice",
+    access:"Free + optional paid features",
+    icon:"🧩",
+
+    description:
+    "Practice algorithmic problem solving with structured skill levels. HackerRank's problem-solving tracks include data structures, algorithms and complexity topics.",
+
+    tags:["Coding","Algorithms","Practice"],
+
+    url:"https://www.hackerrank.com/skills-directory"
+},
+
+
+/* ================= WEB ================= */
+
+{
+    id:1,
+    title:"MDN Learn Web Development",
+    provider:"MDN Web Docs / Mozilla",
+    category:"Web",
+    level:"Beginner → Intermediate",
+    type:"Tutorials + Practice",
+    access:"Free",
+    icon:"🌐",
+
+    description:
+    "A structured web-development learning path covering beginner setup, HTML, CSS, JavaScript, accessibility, responsive design, web standards and more.",
+
+    tags:["HTML","CSS","JavaScript","Web"],
+
+    url:"https://developer.mozilla.org/en-US/docs/Learn_web_development"
+},
+
+
+{
+    id:14,
+    title:"MDN - Getting Started with Web Development",
+    provider:"MDN Web Docs",
+    category:"Web",
+    level:"Beginner",
+    type:"Tutorial",
+    access:"Free",
+    icon:"🚀",
+
+    description:
+    "Designed for complete beginners. Learn environment setup, your first website, web standards and essential web concepts.",
+
+    tags:["HTML","Beginner","Web"],
+
+    url:"https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
+},
+
+
+{
+    id:15,
+    title:"MDN - JavaScript Guide",
+    provider:"MDN Web Docs",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Documentation",
+    access:"Free",
+    icon:"⚡",
+
+    description:
+    "Reference and learning material for JavaScript language concepts, syntax and web programming.",
+
+    tags:["JavaScript","Frontend","Programming"],
+
+    url:"https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+},
+
+
+/* ================= CS CORE ================= */
+
+{
+    id:16,
+    title:"NPTEL - Introduction to Operating Systems",
+    provider:"NPTEL / IIT Madras",
+    category:"CS Core",
+    level:"Beginner → Intermediate",
+    type:"Video Course",
+    access:"Free learning",
+    icon:"🖥️",
+
+    description:
+    "Academic learning resource for understanding operating system fundamentals and core concepts.",
+
+    tags:["OS","Processes","Memory"],
+
+    url:"https://nptel.ac.in/courses"
+},
+
+
+{
+    id:17,
+    title:"NPTEL - Computer Networks",
+    provider:"NPTEL",
+    category:"CS Core",
+    level:"Beginner → Intermediate",
+    type:"Video Course",
+    access:"Free learning",
+    icon:"🌐",
+
+    description:
+    "NPTEL provides Computer Networks courses covering networking fundamentals and related concepts.",
+
+    tags:["Networks","TCP/IP","OSI"],
+
+    url:"https://nptel.ac.in/courses"
+},
+
+
+/* ================= DATABASE ================= */
+
+{
+    id:18,
+    title:"SQLBolt - Interactive SQL Lessons",
+    provider:"SQLBolt",
+    category:"Database",
+    level:"Beginner",
+    type:"Interactive Practice",
+    access:"Free",
+    icon:"🗄️",
+
+    description:
+    "Interactive SQL lessons and exercises for learning SELECT queries, filtering, sorting, joins and other SQL fundamentals.",
+
+    tags:["SQL","Database","Practice"],
+
+    url:"https://sqlbolt.com/"
+},
+
+
+{
+    id:19,
+    title:"PostgreSQL Documentation",
+    provider:"PostgreSQL",
+    category:"Database",
+    level:"Intermediate",
+    type:"Documentation",
+    access:"Free",
+    icon:"🐘",
+
+    description:
+    "Official PostgreSQL documentation for database concepts, SQL, administration and development.",
+
+    tags:["PostgreSQL","SQL","Database"],
+
+    url:"https://www.postgresql.org/docs/"
+},
+
+
+/* ================= GIT ================= */
+
+{
+    id:3,
+    title:"GitHub Skills",
+    provider:"GitHub",
+    category:"Git",
+    level:"Beginner → Advanced",
+    type:"Interactive Course",
+    access:"Free",
+    icon:"🔀",
+
+    description:
+    "Interactive GitHub learning courses including Introduction to GitHub, Markdown, GitHub Pages, pull requests, merge conflicts and workflows.",
+
+    tags:["Git","GitHub","Version Control"],
+
+    url:"https://skills.github.com/"
+},
+
+
+{
+    id:20,
+    title:"Git Documentation",
+    provider:"Git SCM",
+    category:"Git",
+    level:"Beginner → Advanced",
+    type:"Documentation",
+    access:"Free",
+    icon:"🔧",
+
+    description:
+    "Official Git documentation, reference material and learning resources for version control.",
+
+    tags:["Git","CLI","Version Control"],
+
+    url:"https://git-scm.com/doc"
+},
+
+
+/* ================= AI ================= */
+
+{
+    id:21,
+    title:"Microsoft Learn - AI Learning",
+    provider:"Microsoft Learn",
+    category:"AI",
+    level:"Beginner → Advanced",
+    type:"Learning Paths",
+    access:"Free",
+    icon:"🤖",
+
+    description:
+    "Microsoft Learn provides guided training and hands-on resources across AI, data, cloud and developer technologies.",
+
+    tags:["AI","Azure","Machine Learning"],
+
+    url:"https://learn.microsoft.com/training/"
+},
+
+
+{
+    id:22,
+    title:"Microsoft Learn Student Hub",
+    provider:"Microsoft",
+    category:"AI",
+    level:"Student",
+    type:"Student Resources",
+    access:"Free",
+    icon:"🎓",
+
+    description:
+    "Student-focused Microsoft learning, AI resources, Azure learning, developer tools and student opportunities.",
+
+    tags:["Students","AI","Cloud","Azure"],
+
+    url:"https://learn.microsoft.com/en-us/training/student-hub/"
+},
+
+
+/* ================= CLOUD ================= */
+
+{
+    id:23,
+    title:"Microsoft Learn - Azure Fundamentals",
+    provider:"Microsoft Learn",
+    category:"Career",
+    level:"Beginner",
+    type:"Learning",
+    access:"Free",
+    icon:"☁️",
+
+    description:
+    "Beginner-friendly Microsoft learning resources for cloud and Azure fundamentals.",
+
+    tags:["Cloud","Azure","Beginner"],
+
+    url:"https://learn.microsoft.com/training/azure/"
+},
+
+
+/* ================= CODING ================= */
+
+{
+    id:24,
+    title:"HackerRank Skills Directory",
+    provider:"HackerRank",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Practice",
+    access:"Free + optional paid features",
+    icon:"💻",
+
+    description:
+    "Practice programming and technical skills across problem solving, Python, React and many other areas.",
+
+    tags:["Coding","Python","Problem Solving"],
+
+    url:"https://www.hackerrank.com/skills-directory"
+},
+
+
+{
+    id:25,
+    title:"LeetCode",
+    provider:"LeetCode",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Coding Practice",
+    access:"Free + premium",
+    icon:"🧠",
+
+    description:
+    "Practice coding and algorithm problems across arrays, strings, trees, graphs, dynamic programming and more.",
+
+    tags:["DSA","Coding","Algorithms"],
+
+    url:"https://leetcode.com/"
+},
+
+
+/* ================= CAREER ================= */
+
+{
+    id:26,
+    title:"roadmap.sh",
+    provider:"roadmap.sh",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Roadmaps",
+    access:"Free",
+    icon:"🗺️",
+
+    description:
+    "Developer roadmaps covering frontend, backend, DevOps, AI, computer science and other technical career paths.",
+
+    tags:["Roadmap","Career","Development"],
+
+    url:"https://roadmap.sh/"
+},
+
+
+{
+    id:27,
+    title:"GitHub Student Developer Resources",
+    provider:"GitHub",
+    category:"Career",
+    level:"Student",
+    type:"Student Resources",
+    access:"Eligibility dependent",
+    icon:"🎓",
+
+    description:
+    "Student-focused GitHub resources and developer opportunities. Availability and eligibility may vary.",
+
+    tags:["GitHub","Students","Career"],
+
+    url:"https://education.github.com/"
+},
+
+
+/* ================= SOFT SKILLS ================= */
+
+{
+    id:28,
+    title:"MDN Soft Skills for Developers",
+    provider:"MDN Web Docs",
+    category:"Career",
+    level:"Beginner",
+    type:"Learning Guide",
+    access:"Free",
+    icon:"🗣️",
+
+    description:
+    "MDN's learning curriculum includes soft skills around learning, research, collaboration and preparing for employment.",
+
+    tags:["Communication","Soft Skills","Career"],
+
+    url:"https://developer.mozilla.org/en-US/docs/Learn_web_development"
+},
+
+
+/* ================= NPTEL ================= */
+
+{
+    id:29,
+    title:"NPTEL Course Catalog",
+    provider:"NPTEL",
+    category:"Career",
+    level:"All Levels",
+    type:"Course Catalog",
+    access:"Free learning",
+    icon:"🎓",
+
+    description:
+    "Browse NPTEL courses across Computer Science, programming, algorithms, networks, operating systems, AI and many other areas.",
+
+    tags:["NPTEL","Courses","IIT"],
+
+    url:"https://nptel.ac.in/courses"
+},
+/* =========================================================
+   MORE REAL RESOURCES
+   Add these inside the existing resources array
+========================================================= */
+
+
+/* ================= COMPUTER SCIENCE ================= */
+
+{
+    id:30,
+    title:"Harvard CS50x - Introduction to Computer Science",
+    provider:"Harvard University",
+    category:"Programming",
+    level:"Beginner → Advanced",
+    type:"Full Course",
+    access:"Free",
+    icon:"🎓",
+
+    description:
+    "A complete introduction to computer science covering C, algorithms, data structures, Python, SQL, artificial intelligence, HTML, CSS, JavaScript and web programming.",
+
+    tags:["C","Python","Algorithms","SQL","Web"],
+
+    url:"https://cs50.harvard.edu/x/"
+},
+
+
+{
+    id:31,
+    title:"Harvard CS50P - Introduction to Programming with Python",
+    provider:"Harvard University",
+    category:"Programming",
+    level:"Beginner",
+    type:"Full Course",
+    access:"Free",
+    icon:"🐍",
+
+    description:
+    "Learn programming fundamentals using Python through lectures, problem sets and a final project.",
+
+    tags:["Python","Programming","Problem Solving"],
+
+    url:"https://cs50.harvard.edu/python/"
+},
+
+
+{
+    id:32,
+    title:"Harvard CS50 SQL",
+    provider:"Harvard University",
+    category:"Database",
+    level:"Beginner → Intermediate",
+    type:"Full Course",
+    access:"Free",
+    icon:"🗄️",
+
+    description:
+    "Learn SQL, relational databases, tables, relationships, normalization, joins, indexes and database design.",
+
+    tags:["SQL","Database","MySQL","PostgreSQL"],
+
+    url:"https://cs50.harvard.edu/sql/"
+},
+
+
+{
+    id:33,
+    title:"MIT OpenCourseWare - Electrical Engineering and Computer Science",
+    provider:"MIT OpenCourseWare",
+    category:"CS Core",
+    level:"Beginner → Advanced",
+    type:"University Courses",
+    access:"Free",
+    icon:"🏫",
+
+    description:
+    "Access MIT computer science course materials including algorithms, programming, mathematics, systems and artificial intelligence.",
+
+    tags:["MIT","Computer Science","Algorithms"],
+
+    url:"https://ocw.mit.edu/search/?d=Electrical%20Engineering%20and%20Computer%20Science"
+},
+
+
+/* ================= C PROGRAMMING ================= */
+
+{
+    id:34,
+    title:"Programiz - C Programming",
+    provider:"Programiz",
+    category:"Programming",
+    level:"Beginner",
+    type:"Tutorial + Examples",
+    access:"Free",
+    icon:"🔵",
+
+    description:
+    "Beginner-friendly C programming tutorials covering syntax, variables, operators, control flow, functions, arrays, pointers and structures.",
+
+    tags:["C","Programming","Beginner"],
+
+    url:"https://www.programiz.com/c-programming"
+},
+
+
+{
+    id:35,
+    title:"Programiz - C++ Programming",
+    provider:"Programiz",
+    category:"Programming",
+    level:"Beginner → Intermediate",
+    type:"Tutorial",
+    access:"Free",
+    icon:"⚙️",
+
+    description:
+    "Learn C++ fundamentals, object-oriented programming, STL concepts and programming techniques.",
+
+    tags:["C++","OOP","STL"],
+
+    url:"https://www.programiz.com/cpp-programming"
+},
+
+
+/* ================= PYTHON ================= */
+
+{
+    id:36,
+    title:"Python Official Tutorial",
+    provider:"Python.org",
+    category:"Programming",
+    level:"Beginner → Intermediate",
+    type:"Official Documentation",
+    access:"Free",
+    icon:"🐍",
+
+    description:
+    "Official Python documentation and tutorial covering Python syntax, data structures, modules, exceptions and programming concepts.",
+
+    tags:["Python","Programming","Documentation"],
+
+    url:"https://docs.python.org/3/tutorial/"
+},
+
+
+{
+    id:37,
+    title:"Python Exercises - W3Schools",
+    provider:"W3Schools",
+    category:"Coding",
+    level:"Beginner",
+    type:"Practice",
+    access:"Free",
+    icon:"🐍",
+
+    description:
+    "Practice Python concepts with examples and exercises covering basic programming topics.",
+
+    tags:["Python","Exercises","Practice"],
+
+    url:"https://www.w3schools.com/python/"
+},
+
+
+/* ================= JAVA ================= */
+
+{
+    id:38,
+    title:"Java Tutorials",
+    provider:"Oracle",
+    category:"Programming",
+    level:"Beginner → Advanced",
+    type:"Official Tutorials",
+    access:"Free",
+    icon:"☕",
+
+    description:
+    "Official Java learning resources covering Java language fundamentals, classes, objects, interfaces, collections and more.",
+
+    tags:["Java","OOP","Programming"],
+
+    url:"https://dev.java/learn/"
+},
+
+
+{
+    id:39,
+    title:"Java Programming - W3Schools",
+    provider:"W3Schools",
+    category:"Programming",
+    level:"Beginner",
+    type:"Tutorial + Examples",
+    access:"Free",
+    icon:"☕",
+
+    description:
+    "Beginner-friendly Java tutorials with syntax examples and programming exercises.",
+
+    tags:["Java","OOP","Beginner"],
+
+    url:"https://www.w3schools.com/java/"
+},
+
+
+/* ================= DSA ================= */
+
+{
+    id:40,
+    title:"GeeksforGeeks - Data Structures",
+    provider:"GeeksforGeeks",
+    category:"DSA",
+    level:"Beginner → Advanced",
+    type:"Tutorial + Practice",
+    access:"Free + optional paid",
+    icon:"🌳",
+
+    description:
+    "Learn arrays, linked lists, stacks, queues, trees, graphs, hashing and other data structures with examples and problems.",
+
+    tags:["DSA","Trees","Graphs","Arrays"],
+
+    url:"https://www.geeksforgeeks.org/data-structures/"
+},
+
+
+{
+    id:41,
+    title:"GeeksforGeeks - Algorithms",
+    provider:"GeeksforGeeks",
+    category:"DSA",
+    level:"Beginner → Advanced",
+    type:"Tutorial + Problems",
+    access:"Free + optional paid",
+    icon:"🧠",
+
+    description:
+    "Study searching, sorting, greedy algorithms, dynamic programming, graph algorithms and other problem-solving techniques.",
+
+    tags:["Algorithms","Sorting","DP","Graphs"],
+
+    url:"https://www.geeksforgeeks.org/fundamentals-of-algorithms/"
+},
+
+
+{
+    id:42,
+    title:"VisuAlgo - Algorithm Visualizations",
+    provider:"VisuAlgo",
+    category:"DSA",
+    level:"Beginner → Intermediate",
+    type:"Interactive Visualization",
+    access:"Free",
+    icon:"📊",
+
+    description:
+    "Interactive visualizations for data structures and algorithms including sorting, trees, graphs and more.",
+
+    tags:["DSA","Visualization","Algorithms"],
+
+    url:"https://visualgo.net/en"
+},
+
+
+{
+    id:43,
+    title:"NeetCode",
+    provider:"NeetCode",
+    category:"Coding",
+    level:"Intermediate → Advanced",
+    type:"Coding Practice",
+    access:"Free + optional paid",
+    icon:"🧩",
+
+    description:
+    "Structured coding interview preparation with problem patterns, explanations and curated practice.",
+
+    tags:["DSA","LeetCode","Interview"],
+
+    url:"https://neetcode.io/"
+},
+
+
+/* ================= WEB DEVELOPMENT ================= */
+
+{
+    id:44,
+    title:"freeCodeCamp - Responsive Web Design",
+    provider:"freeCodeCamp",
+    category:"Web",
+    level:"Beginner",
+    type:"Interactive Certification",
+    access:"Free",
+    icon:"🌐",
+
+    description:
+    "Learn HTML and CSS through interactive challenges and projects while building responsive websites.",
+
+    tags:["HTML","CSS","Responsive"],
+
+    url:"https://www.freecodecamp.org/learn/2022/responsive-web-design/"
+},
+
+
+{
+    id:45,
+    title:"freeCodeCamp - JavaScript Algorithms and Data Structures",
+    provider:"freeCodeCamp",
+    category:"Web",
+    level:"Beginner → Intermediate",
+    type:"Interactive Course",
+    access:"Free",
+    icon:"⚡",
+
+    description:
+    "Learn JavaScript fundamentals, ES6, arrays, objects, functions, algorithms and data structures through coding challenges.",
+
+    tags:["JavaScript","DSA","ES6"],
+
+    url:"https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/"
+},
+
+
+{
+    id:46,
+    title:"web.dev - Learn Web Development",
+    provider:"Google",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Courses + Guides",
+    access:"Free",
+    icon:"🌍",
+
+    description:
+    "Google's web development learning resources covering HTML, CSS, JavaScript, accessibility, performance and modern web development.",
+
+    tags:["Web","HTML","CSS","JavaScript"],
+
+    url:"https://web.dev/learn/"
+},
+
+
+{
+    id:47,
+    title:"React Official Learn",
+    provider:"React",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Official Documentation",
+    access:"Free",
+    icon:"⚛️",
+
+    description:
+    "Official React learning material covering components, JSX, state, events, hooks and modern React development.",
+
+    tags:["React","JavaScript","Frontend"],
+
+    url:"https://react.dev/learn"
+},
+
+
+{
+    id:48,
+    title:"Node.js Learn",
+    provider:"Node.js",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Official Documentation",
+    access:"Free",
+    icon:"🟢",
+
+    description:
+    "Official Node.js learning resources covering runtime fundamentals, HTTP, asynchronous programming, modules and APIs.",
+
+    tags:["Node.js","JavaScript","Backend"],
+
+    url:"https://nodejs.org/en/learn"
+},
+
+
+/* ================= CSS ================= */
+
+{
+    id:49,
+    title:"CSS Tricks - Almanac",
+    provider:"CSS-Tricks",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Reference",
+    access:"Free",
+    icon:"🎨",
+
+    description:
+    "CSS reference and practical articles covering layouts, Flexbox, Grid, responsive design and modern CSS techniques.",
+
+    tags:["CSS","Flexbox","Grid"],
+
+    url:"https://css-tricks.com/almanac/"
+},
+
+
+/* ================= DATABASE ================= */
+
+{
+    id:50,
+    title:"MySQL Official Documentation",
+    provider:"MySQL",
+    category:"Database",
+    level:"Beginner → Advanced",
+    type:"Documentation",
+    access:"Free",
+    icon:"🐬",
+
+    description:
+    "Official MySQL documentation for SQL syntax, database administration, queries and database development.",
+
+    tags:["MySQL","SQL","Database"],
+
+    url:"https://dev.mysql.com/doc/"
+},
+
+
+{
+    id:51,
+    title:"MongoDB University",
+    provider:"MongoDB",
+    category:"Database",
+    level:"Beginner → Advanced",
+    type:"Courses",
+    access:"Free courses available",
+    icon:"🍃",
+
+    description:
+    "MongoDB learning resources and courses covering MongoDB fundamentals, application development and database concepts.",
+
+    tags:["MongoDB","NoSQL","Database"],
+
+    url:"https://learn.mongodb.com/"
+},
+
+
+/* ================= OPERATING SYSTEM ================= */
+
+{
+    id:52,
+    title:"GeeksforGeeks - Operating Systems",
+    provider:"GeeksforGeeks",
+    category:"CS Core",
+    level:"Beginner → Intermediate",
+    type:"Tutorial + Questions",
+    access:"Free + optional paid",
+    icon:"🖥️",
+
+    description:
+    "Study processes, threads, CPU scheduling, synchronization, deadlocks, memory management, paging, file systems and OS concepts.",
+
+    tags:["OS","Processes","Memory","Deadlock"],
+
+    url:"https://www.geeksforgeeks.org/operating-systems/"
+},
+
+
+{
+    id:53,
+    title:"Operating Systems - NPTEL",
+    provider:"NPTEL",
+    category:"CS Core",
+    level:"Intermediate",
+    type:"Video Courses",
+    access:"Free learning",
+    icon:"💻",
+
+    description:
+    "NPTEL operating systems courses for academic and technical understanding of operating system concepts.",
+
+    tags:["OS","NPTEL","Systems"],
+
+    url:"https://nptel.ac.in/courses"
+},
+
+
+/* ================= COMPUTER NETWORKS ================= */
+
+{
+    id:54,
+    title:"Cisco Networking Academy",
+    provider:"Cisco",
+    category:"CS Core",
+    level:"Beginner → Advanced",
+    type:"Courses + Labs",
+    access:"Free courses available",
+    icon:"🌐",
+
+    description:
+    "Cisco Networking Academy provides networking, cybersecurity, Python and other technology learning resources.",
+
+    tags:["Networking","Cisco","Cybersecurity"],
+
+    url:"https://www.netacad.com/"
+},
+
+
+{
+    id:55,
+    title:"GeeksforGeeks - Computer Networks",
+    provider:"GeeksforGeeks",
+    category:"CS Core",
+    level:"Beginner → Intermediate",
+    type:"Tutorial + Questions",
+    access:"Free + optional paid",
+    icon:"📡",
+
+    description:
+    "Learn OSI model, TCP/IP, routing, switching, protocols, network security and networking fundamentals.",
+
+    tags:["Networks","TCP/IP","OSI"],
+
+    url:"https://www.geeksforgeeks.org/computer-network-tutorials/"
+},
+
+
+/* ================= CYBERSECURITY ================= */
+
+{
+    id:56,
+    title:"Cisco Cybersecurity",
+    provider:"Cisco Networking Academy",
+    category:"Career",
+    level:"Beginner",
+    type:"Courses",
+    access:"Free courses available",
+    icon:"🔐",
+
+    description:
+    "Beginner-friendly cybersecurity learning resources covering security fundamentals and cyber awareness.",
+
+    tags:["Cybersecurity","Security","Networking"],
+
+    url:"https://www.netacad.com/courses/cybersecurity"
+},
+
+
+{
+    id:57,
+    title:"IBM SkillsBuild - Cybersecurity",
+    provider:"IBM",
+    category:"Career",
+    level:"Beginner → Intermediate",
+    type:"Courses + Learning Paths",
+    access:"Free",
+    icon:"🛡️",
+
+    description:
+    "IBM SkillsBuild provides free cybersecurity and technology learning resources designed for students and career development.",
+
+    tags:["Cybersecurity","IBM","Security"],
+
+    url:"https://skillsbuild.org/"
+},
+
+
+/* ================= AI ================= */
+
+{
+    id:58,
+    title:"Google Machine Learning Crash Course",
+    provider:"Google",
+    category:"AI",
+    level:"Beginner → Intermediate",
+    type:"Interactive Course",
+    access:"Free",
+    icon:"🤖",
+
+    description:
+    "Practical introduction to machine learning with interactive visualizations, videos and hands-on exercises.",
+
+    tags:["ML","AI","Python"],
+
+    url:"https://developers.google.com/machine-learning/crash-course"
+},
+
+
+{
+    id:59,
+    title:"Google AI for Developers",
+    provider:"Google",
+    category:"AI",
+    level:"Beginner → Advanced",
+    type:"Developer Resources",
+    access:"Free resources",
+    icon:"🧠",
+
+    description:
+    "Google developer resources for AI, machine learning, generative AI and building AI-powered applications.",
+
+    tags:["AI","ML","GenAI"],
+
+    url:"https://ai.google.dev/"
+},
+
+
+{
+    id:60,
+    title:"IBM SkillsBuild - Artificial Intelligence",
+    provider:"IBM",
+    category:"AI",
+    level:"Beginner → Intermediate",
+    type:"Courses + Credentials",
+    access:"Free",
+    icon:"🤖",
+
+    description:
+    "Free AI learning resources including AI literacy, generative AI, chatbots, responsible AI and career-oriented learning.",
+
+    tags:["AI","Generative AI","IBM"],
+
+    url:"https://skillsbuild.org/"
+},
+
+
+/* ================= CLOUD ================= */
+
+{
+    id:61,
+    title:"AWS Educate",
+    provider:"Amazon Web Services",
+    category:"Career",
+    level:"Beginner",
+    type:"Interactive Cloud Learning",
+    access:"Free",
+    icon:"☁️",
+
+    description:
+    "Free cloud learning for beginners with hands-on experiences covering compute, storage, databases, AI and cloud fundamentals.",
+
+    tags:["AWS","Cloud","Hands-on"],
+
+    url:"https://aws.amazon.com/education/awseducate/"
+},
+
+
+{
+    id:62,
+    title:"AWS Skill Builder",
+    provider:"Amazon Web Services",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Courses + Labs",
+    access:"Free resources + paid options",
+    icon:"☁️",
+
+    description:
+    "AWS training platform with a large collection of digital learning resources covering cloud, AI, security, networking and certification preparation.",
+
+    tags:["AWS","Cloud","Certification"],
+
+    url:"https://skillbuilder.aws/"
+},
+
+
+{
+    id:63,
+    title:"Microsoft Learn",
+    provider:"Microsoft",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Learning Paths",
+    access:"Free",
+    icon:"🪟",
+
+    description:
+    "Microsoft's official learning platform covering Azure, AI, data, .NET, security, Power Platform and developer technologies.",
+
+    tags:["Azure","Microsoft","Cloud","AI"],
+
+    url:"https://learn.microsoft.com/training/"
+},
+
+
+{
+    id:64,
+    title:"Microsoft Learn Student Hub",
+    provider:"Microsoft",
+    category:"Career",
+    level:"Student",
+    type:"Student Learning",
+    access:"Free",
+    icon:"🎓",
+
+    description:
+    "Student-focused technology learning and resources for Azure, AI, cloud and developer skills.",
+
+    tags:["Students","Azure","AI"],
+
+    url:"https://learn.microsoft.com/en-us/training/student-hub/"
+},
+
+
+/* ================= GIT / GITHUB ================= */
+
+{
+    id:65,
+    title:"GitHub Docs",
+    provider:"GitHub",
+    category:"Git",
+    level:"Beginner → Advanced",
+    type:"Official Documentation",
+    access:"Free",
+    icon:"🐙",
+
+    description:
+    "Official GitHub documentation covering repositories, commits, branches, pull requests, issues, GitHub Actions and collaboration.",
+
+    tags:["GitHub","Git","Repositories"],
+
+    url:"https://docs.github.com/"
+},
+
+
+{
+    id:66,
+    title:"GitHub Skills - Introduction to GitHub",
+    provider:"GitHub",
+    category:"Git",
+    level:"Beginner",
+    type:"Interactive Course",
+    access:"Free",
+    icon:"🚀",
+
+    description:
+    "Hands-on GitHub learning through exercises involving repositories, branches, commits and pull requests.",
+
+    tags:["GitHub","Git","Practice"],
+
+    url:"https://skills.github.com/"
+},
+
+
+/* ================= CODING PRACTICE ================= */
+
+{
+    id:67,
+    title:"CodeChef",
+    provider:"CodeChef",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Competitive Programming",
+    access:"Free + optional paid",
+    icon:"🍳",
+
+    description:
+    "Practice programming problems, contests and competitive programming topics across multiple difficulty levels.",
+
+    tags:["Coding","Contest","Algorithms"],
+
+    url:"https://www.codechef.com/"
+},
+
+
+{
+    id:68,
+    title:"HackerEarth",
+    provider:"HackerEarth",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Coding Practice",
+    access:"Free + optional paid",
+    icon:"💡",
+
+    description:
+    "Programming practice, coding challenges and developer assessments for improving problem-solving skills.",
+
+    tags:["Coding","Problems","Practice"],
+
+    url:"https://www.hackerearth.com/"
+},
+
+
+{
+    id:69,
+    title:"Exercism",
+    provider:"Exercism",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Practice + Mentoring",
+    access:"Free",
+    icon:"🧑‍💻",
+
+    description:
+    "Practice programming through language-specific exercises and community mentoring.",
+
+    tags:["Programming","Practice","Mentoring"],
+
+    url:"https://exercism.org/"
+},
+
+
+{
+    id:70,
+    title:"Codewars",
+    provider:"Codewars",
+    category:"Coding",
+    level:"Beginner → Advanced",
+    type:"Coding Challenges",
+    access:"Free",
+    icon:"⚔️",
+
+    description:
+    "Solve coding challenges called kata and improve programming skills through progressively difficult problems.",
+
+    tags:["Coding","Challenges","Programming"],
+
+    url:"https://www.codewars.com/"
+},
+
+
+/* ================= APTITUDE ================= */
+
+{
+    id:71,
+    title:"IndiaBIX - Quantitative Aptitude",
+    provider:"IndiaBIX",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Practice Questions",
+    access:"Free",
+    icon:"🧮",
+
+    description:
+    "Practice quantitative aptitude topics such as percentages, profit and loss, time and work, ratios, averages and probability.",
+
+    tags:["Aptitude","Quantitative","Placement"],
+
+    url:"https://www.indiabix.com/aptitude/questions-and-answers/"
+},
+
+
+{
+    id:72,
+    title:"IndiaBIX - Logical Reasoning",
+    provider:"IndiaBIX",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Practice Questions",
+    access:"Free",
+    icon:"🧩",
+
+    description:
+    "Practice logical reasoning topics commonly used in aptitude and placement assessments.",
+
+    tags:["Reasoning","Aptitude","Placement"],
+
+    url:"https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+},
+
+
+{
+    id:73,
+    title:"IndiaBIX - Verbal Ability",
+    provider:"IndiaBIX",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Practice Questions",
+    access:"Free",
+    icon:"📖",
+
+    description:
+    "Practice grammar, vocabulary, sentence correction, comprehension and verbal ability questions.",
+
+    tags:["English","Verbal","Placement"],
+
+    url:"https://www.indiabix.com/verbal-ability/questions-and-answers/"
+},
+
+
+/* ================= ENGLISH / COMMUNICATION ================= */
+
+{
+    id:74,
+    title:"British Council LearnEnglish",
+    provider:"British Council",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"English Learning",
+    access:"Free resources",
+    icon:"🗣️",
+
+    description:
+    "English learning resources covering grammar, vocabulary, listening, reading, speaking and workplace English.",
+
+    tags:["English","Communication","Speaking"],
+
+    url:"https://learnenglish.britishcouncil.org/"
+},
+
+
+{
+    id:75,
+    title:"Purdue OWL - Professional Writing",
+    provider:"Purdue University",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Writing Guide",
+    access:"Free",
+    icon:"✍️",
+
+    description:
+    "Writing resources useful for resumes, professional communication, academic writing, grammar and workplace writing.",
+
+    tags:["Writing","Communication","Resume"],
+
+    url:"https://owl.purdue.edu/"
+},
+
+
+/* ================= RESUME ================= */
+
+{
+    id:76,
+    title:"Google Resume Tips",
+    provider:"Google Careers",
+    category:"Career",
+    level:"Beginner",
+    type:"Career Guidance",
+    access:"Free",
+    icon:"📄",
+
+    description:
+    "Career and job application resources useful for understanding professional preparation and presenting your skills.",
+
+    tags:["Resume","Career","Jobs"],
+
+    url:"https://careers.google.com/"
+},
+
+
+/* ================= CAREER ROADMAP ================= */
+
+{
+    id:77,
+    title:"roadmap.sh - Computer Science",
+    provider:"roadmap.sh",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Interactive Roadmap",
+    access:"Free",
+    icon:"🗺️",
+
+    description:
+    "Explore structured developer and computer science roadmaps to understand what technologies and concepts to learn next.",
+
+    tags:["Roadmap","Career","Computer Science"],
+
+    url:"https://roadmap.sh/computer-science"
+},
+
+
+{
+    id:78,
+    title:"roadmap.sh - Frontend Developer",
+    provider:"roadmap.sh",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Interactive Roadmap",
+    access:"Free",
+    icon:"🎨",
+
+    description:
+    "Frontend development roadmap covering web fundamentals, HTML, CSS, JavaScript, frameworks and related tools.",
+
+    tags:["Frontend","React","JavaScript"],
+
+    url:"https://roadmap.sh/frontend"
+},
+
+
+{
+    id:79,
+    title:"roadmap.sh - Backend Developer",
+    provider:"roadmap.sh",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Interactive Roadmap",
+    access:"Free",
+    icon:"⚙️",
+
+    description:
+    "Backend development roadmap covering APIs, databases, authentication, servers, deployment and backend technologies.",
+
+    tags:["Backend","Node.js","API","Database"],
+
+    url:"https://roadmap.sh/backend"
+},
+
+
+/* ================= DATA / AI ================= */
+
+{
+    id:80,
+    title:"Kaggle Learn",
+    provider:"Kaggle",
+    category:"AI",
+    level:"Beginner → Intermediate",
+    type:"Micro Courses",
+    access:"Free",
+    icon:"📊",
+
+    description:
+    "Short practical courses covering Python, pandas, data visualization, machine learning, SQL and other data skills.",
+
+    tags:["Python","Data","ML","SQL"],
+
+    url:"https://www.kaggle.com/learn"
+},
+
+
+{
+    id:81,
+    title:"Google Colab",
+    provider:"Google",
+    category:"AI",
+    level:"Beginner → Advanced",
+    type:"Online Coding Environment",
+    access:"Free tier available",
+    icon:"📓",
+
+    description:
+    "Browser-based notebook environment useful for Python, data science and machine learning experimentation.",
+
+    tags:["Python","AI","ML","Jupyter"],
+
+    url:"https://colab.research.google.com/"
+},
+
+
+/* ================= DATA SCIENCE ================= */
+
+{
+    id:82,
+    title:"Kaggle Datasets",
+    provider:"Kaggle",
+    category:"AI",
+    level:"Beginner → Advanced",
+    type:"Datasets",
+    access:"Free",
+    icon:"📈",
+
+    description:
+    "Explore public datasets for data analysis, machine learning projects and portfolio development.",
+
+    tags:["Datasets","Data Science","ML"],
+
+    url:"https://www.kaggle.com/datasets"
+},
+
+
+/* ================= PROJECTS ================= */
+
+{
+    id:83,
+    title:"GitHub Explore",
+    provider:"GitHub",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Open Source Projects",
+    access:"Free",
+    icon:"🐙",
+
+    description:
+    "Discover open-source repositories, technologies and projects that can help you learn from real codebases.",
+
+    tags:["GitHub","Projects","Open Source"],
+
+    url:"https://github.com/explore"
+},
+
+
+{
+    id:84,
+    title:"Public APIs",
+    provider:"Public APIs Community",
+    category:"Web",
+    level:"Beginner → Intermediate",
+    type:"API Directory",
+    access:"Free resources",
+    icon:"🔌",
+
+    description:
+    "A community-maintained collection of public APIs that can be useful for learning API integration and building student projects.",
+
+    tags:["API","Projects","JavaScript"],
+
+    url:"https://github.com/public-apis/public-apis"
+},
+
+
+/* ================= DOCUMENTATION ================= */
+
+{
+    id:85,
+    title:"MDN Web Docs",
+    provider:"Mozilla",
+    category:"Web",
+    level:"Beginner → Advanced",
+    type:"Documentation",
+    access:"Free",
+    icon:"📚",
+
+    description:
+    "A comprehensive reference for HTML, CSS, JavaScript, Web APIs, HTTP and modern web technologies.",
+
+    tags:["HTML","CSS","JavaScript","Web API"],
+
+    url:"https://developer.mozilla.org/"
+},
+
+
+{
+    id:86,
+    title:"W3Schools",
+    provider:"W3Schools",
+    category:"Web",
+    level:"Beginner",
+    type:"Tutorial + Examples",
+    access:"Free",
+    icon:"🌐",
+
+    description:
+    "Beginner-friendly tutorials and examples for HTML, CSS, JavaScript, Python, SQL, Java, React and other technologies.",
+
+    tags:["HTML","CSS","JS","Python","SQL"],
+
+    url:"https://www.w3schools.com/"
+},
+
+
+/* ================= SOFTWARE ENGINEERING ================= */
+
+{
+    id:87,
+    title:"Atlassian Agile Tutorials",
+    provider:"Atlassian",
+    category:"Career",
+    level:"Beginner → Intermediate",
+    type:"Guides",
+    access:"Free",
+    icon:"🔄",
+
+    description:
+    "Learn Agile, Scrum, Kanban, project management and software development collaboration practices.",
+
+    tags:["Agile","Scrum","Software"],
+
+    url:"https://www.atlassian.com/agile"
+},
+
+
+/* ================= CERTIFICATIONS ================= */
+
+{
+    id:88,
+    title:"IBM SkillsBuild",
+    provider:"IBM",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Courses + Credentials",
+    access:"Free",
+    icon:"🏆",
+
+    description:
+    "Free technology learning covering AI, cybersecurity, data, cloud and career skills, with credentials available for eligible learning activities.",
+
+    tags:["AI","Cybersecurity","Data","Career"],
+
+    url:"https://skillsbuild.org/"
+},
+
+
+{
+    id:89,
+    title:"Microsoft Learn Certifications",
+    provider:"Microsoft",
+    category:"Career",
+    level:"Beginner → Advanced",
+    type:"Learning + Certification",
+    access:"Free learning",
+    icon:"🏆",
+
+    description:
+    "Microsoft's official learning platform for preparing for Azure, AI, data, security and developer-related certifications.",
+
+    tags:["Microsoft","Azure","Certification"],
+
+    url:"https://learn.microsoft.com/credentials/"
+},
+
+
+/* ================= FINAL YEAR / PROJECT ================= */
+
+{
+    id:90,
+    title:"GitHub Student Developer Resources",
+    provider:"GitHub Education",
+    category:"Career",
+    level:"Student",
+    type:"Student Resources",
+    access:"Eligibility dependent",
+    icon:"🎓",
+
+    description:
+    "Student-focused GitHub Education resources and developer opportunities. Eligibility and available benefits may vary.",
+
+    tags:["Students","GitHub","Projects"],
+
+    url:"https://education.github.com/"
+}
+
+
+];
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentCategory = "All";
+
+let showBookmarks = false;
+
+let bookmarks =
+    JSON.parse(
+        localStorage.getItem(
+            "aiCareerBookmarks"
+        ) || "[]"
+    );
+
+let completed =
+    JSON.parse(
+        localStorage.getItem(
+            "aiCareerCompleted"
+        ) || "[]"
+    );
+
+let selectedResource = null;
+
+
+/* =========================================================
+   SET CATEGORY
+========================================================= */
+
+function setCategory(category,button){
+
+    currentCategory = category;
+
+    document
+        .querySelectorAll(".category")
+        .forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+    button.classList.add("active");
+
+    renderResources();
+
+}
+
+
+/* =========================================================
+   TOGGLE BOOKMARKS
+========================================================= */
+
+function toggleBookmarks(){
+
+    showBookmarks =
+        !showBookmarks;
+
+    document
+        .getElementById("bookmarkFilter")
+        .classList.toggle(
+            "active",
+            showBookmarks
+        );
+
+    renderResources();
+
+}
+
+
+/* =========================================================
+   RENDER RESOURCES
+========================================================= */
+
+function renderResources(){
+
+    const grid =
+        document.getElementById(
+            "resourcesGrid"
+        );
+
+    const search =
+        document
+            .getElementById("search")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    let filtered =
+        resources.filter(resource => {
+
+            const matchesCategory =
+                currentCategory === "All" ||
+                resource.category ===
+                currentCategory;
+
+            const matchesSearch =
+                (
+                    resource.title +
+                    " " +
+                    resource.provider +
+                    " " +
+                    resource.category +
+                    " " +
+                    resource.tags.join(" ")
+                )
+                .toLowerCase()
+                .includes(search);
+
+            const matchesBookmark =
+                !showBookmarks ||
+                bookmarks.includes(resource.id);
+
+            return (
+                matchesCategory &&
+                matchesSearch &&
+                matchesBookmark
+            );
+
+        });
+
+
+    grid.innerHTML = "";
+
+
+    document.getElementById(
+        "resourceCount"
+    ).textContent =
+        `${filtered.length} resources`;
+
+
+    if(filtered.length === 0){
+
+        document.getElementById(
+            "empty"
+        ).style.display =
+            "block";
+
+        updateProgress();
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "empty"
+    ).style.display =
+        "none";
+
+
+    filtered.forEach((resource,index) => {
+
+        const card =
+            document.createElement("article");
+
+        card.className =
+            "resource-card";
+
+        card.style.animationDelay =
+            `${index * .04}s`;
+
+
+        const saved =
+            bookmarks.includes(
+                resource.id
+            );
+
+
+        const isCompleted =
+            completed.includes(
+                resource.id
+            );
+
+
+        card.innerHTML = `
+
+            <div class="resource-top">
+
+                <div class="resource-icon">
+                    ${resource.icon}
+                </div>
+
+                <button
+                    class="bookmark
+                    ${saved ? "saved" : ""}"
+                    onclick="event.stopPropagation();
+                    toggleBookmark(${resource.id})"
+                    title="Save resource"
+                >
+                    ${saved ? "🔖" : "♡"}
+                </button>
+
+            </div>
+
+
+            <h3>
+                ${resource.title}
+            </h3>
+
+
+            <div class="provider">
+                ${resource.provider}
+            </div>
+
+
+            <p>
+                ${resource.description}
+            </p>
+
+
+            <div class="tags">
+
+                ${resource.tags
+                    .map(tag =>
+                        `<span class="tag">
+                            ${tag}
+                        </span>`
+                    )
+                    .join("")}
+
+            </div>
+
+
+            <div class="resource-bottom">
+
+                <span class="type">
+                    ${resource.type}
+                </span>
+
+                <div class="actions">
+
+                    <button
+                        class="btn view-btn"
+                        onclick="openResource(${resource.id})"
+                    >
+                        View
+                    </button>
+
+                    <button
+                        class="btn open-btn"
+                        onclick="openLink(${resource.id})"
+                    >
+                        Open →
+                    </button>
+
+                </div>
+
+            </div>
+
+            ${
+                isCompleted
+                ?
+                `
+                <div
+                    style="
+                    margin-top:12px;
+                    color:#67e5b3;
+                    font-size:10px;
+                    "
+                >
+                    ✓ Completed
+                </div>
+                `
+                :
+                ""
+            }
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+
+    updateProgress();
+
+}
+
+
+/* =========================================================
+   BOOKMARK
+========================================================= */
+
+function toggleBookmark(id){
+
+    if(
+        bookmarks.includes(id)
+    ){
+
+        bookmarks =
+            bookmarks.filter(
+                item => item !== id
+            );
+
+        showToast(
+            "Removed from saved resources"
+        );
+
+    }else{
+
+        bookmarks.push(id);
+
+        showToast(
+            "🔖 Resource saved"
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "aiCareerBookmarks",
+        JSON.stringify(bookmarks)
+    );
+
+
+    renderResources();
+
+}
+
+
+/* =========================================================
+   OPEN RESOURCE MODAL
+========================================================= */
+
+function openResource(id){
+
+    const resource =
+        resources.find(
+            item => item.id === id
+        );
+
+    if(!resource) return;
+
+
+    selectedResource =
+        resource;
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        resource.title;
+
+
+    document.getElementById(
+        "modalProvider"
+    ).textContent =
+        resource.provider;
+
+
+    document.getElementById(
+        "modalDescription"
+    ).textContent =
+        resource.description;
+
+
+    document.getElementById(
+        "modalCategory"
+    ).textContent =
+        resource.category;
+
+
+    document.getElementById(
+        "modalLevel"
+    ).textContent =
+        resource.level;
+
+
+    document.getElementById(
+        "modalType"
+    ).textContent =
+        resource.type;
+
+
+    document.getElementById(
+        "modalAccess"
+    ).textContent =
+        resource.access;
+
+
+    document.getElementById(
+        "modalOpen"
+    ).onclick =
+        () => {
+
+            openLink(
+                resource.id
+            );
+
+        };
+
+
+    document.getElementById(
+        "modal"
+    ).classList.add("show");
+
+}
+
+
+/* =========================================================
+   CLOSE MODAL
+========================================================= */
+
+function closeModal(){
+
+    document.getElementById(
+        "modal"
+    ).classList.remove("show");
+
+}
+
+
+function closeOutside(event){
+
+    if(
+        event.target.id === "modal"
+    ){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* =========================================================
+   OPEN LINK
+========================================================= */
+
+function openLink(id){
+
+    const resource =
+        resources.find(
+            item => item.id === id
+        );
+
+    if(!resource) return;
+
+
+    window.open(
+        resource.url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+
+    /*
+       Mark resource as completed
+       only when user actually opens it.
+    */
+
+    if(
+        !completed.includes(id)
+    ){
+
+        completed.push(id);
+
+        localStorage.setItem(
+            "aiCareerCompleted",
+            JSON.stringify(completed)
+        );
+
+        showToast(
+            "🚀 Resource opened • Progress updated"
+        );
+
+    }
+
+
+    updateProgress();
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+function updateProgress(){
+
+    const percentage =
+        Math.round(
+            (
+                completed.length /
+                resources.length
+            ) * 100
+        );
+
+
+    document.getElementById(
+        "progressPercent"
+    ).textContent =
+        percentage + "%";
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        percentage + "%";
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },2200);
+
+}
+
+
+/* =========================================================
+   ESCAPE MODAL
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if(event.key === "Escape"){
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INITIAL LOAD
+========================================================= */
+
+renderResources();
+
+updateProgress();
+
+
+</script>
+
+</body>
+</html>

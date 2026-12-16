@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR/VR & Game Dev Technical Interview Mastery | XR Studio Questions</title>
+    <!-- Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="game-dev.css">
+    <style>
+        .interview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .interview-hero {
+            background: linear-gradient(135deg, rgba(8, 14, 42, 0.95), rgba(30, 15, 60, 0.95));
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            border-radius: var(--radius-xl);
+            padding: 36px 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 25px rgba(236, 72, 153, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: rgba(13, 19, 48, 0.7);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-tab-btn {
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-tab-btn:hover {
+            color: #fff;
+            border-color: var(--neon-cyan);
+        }
+
+        .cat-tab-btn.active {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: var(--neon-magenta);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Q&A Accordion Items */
+        .qa-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .qa-card {
+            background: rgba(13, 19, 48, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.25s;
+        }
+
+        .qa-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .qa-card.open {
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .qa-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            cursor: pointer;
+            user-select: none;
+            gap: 16px;
+        }
+
+        .qa-title-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .qa-q-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-cyan);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .qa-title-text {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.4;
+        }
+
+        .qa-badges {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exp-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+        }
+
+        .exp-Junior { background: rgba(16, 185, 129, 0.2); color: var(--neon-green); border: 1px solid rgba(16, 185, 129, 0.4); }
+        .exp-Mid { background: rgba(0, 210, 255, 0.2); color: var(--neon-cyan); border: 1px solid rgba(0, 210, 255, 0.4); }
+        .exp-Senior { background: rgba(236, 72, 153, 0.2); color: var(--neon-magenta); border: 1px solid rgba(236, 72, 153, 0.4); }
+
+        .qa-toggle-icon {
+            font-size: 14px;
+            color: var(--text-dim);
+            transition: transform 0.3s;
+        }
+
+        .qa-card.open .qa-toggle-icon {
+            transform: rotate(180deg);
+            color: var(--neon-cyan);
+        }
+
+        .qa-body {
+            display: none;
+            padding: 0 24px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            line-height: 1.7;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .qa-card.open .qa-body {
+            display: block;
+        }
+
+        .qa-answer-block {
+            margin-top: 16px;
+        }
+
+        .qa-key-points {
+            background: rgba(0, 210, 255, 0.05);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .qa-key-points strong {
+            color: var(--neon-cyan);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .qa-key-points ul {
+            padding-left: 20px;
+        }
+
+        .qa-key-points li {
+            margin-bottom: 4px;
+        }
+
+        .qa-followup {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            font-size: 13px;
+            color: #fef08a;
+        }
+
+        .btn-bookmark-qa {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .btn-bookmark-qa.bookmarked {
+            color: var(--neon-gold);
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="bg-ambient">
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-pink"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="topbar" style="margin: 16px 24px; position: sticky; top: 16px; z-index: 100;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <a href="game-dev.html" class="nav-back-btn" style="text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Hub</span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-vr-cardboard" style="font-size: 24px; color: var(--neon-magenta); filter: drop-shadow(0 0 10px var(--neon-magenta));"></i>
+                <h1 style="font-size: 18px; font-family: var(--font-heading); font-weight: 800;">AR/VR Technical Interview Prep</h1>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+            <div class="xp-capsule" style="background: rgba(255,255,255,0.05);">
+                <i class="fa-solid fa-bookmark" style="color: var(--neon-gold);"></i>
+                <span id="masteredCount">0 Mastered</span>
+            </div>
+            <a href="game-dev-coding-practice.html" class="btn-interview-link">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Coding Lab</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="interview-container">
+        <!-- HERO -->
+        <section class="interview-hero">
+            <div>
+                <span class="badge-pill" style="margin-bottom: 10px; display: inline-block;">Industry Recruiter Question Bank</span>
+                <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 900; margin-bottom: 8px; background: linear-gradient(135deg, #fff, var(--neon-magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Top AR/VR & Game Engine Interview Questions
+                </h2>
+                <p style="font-size: 15px; color: #cbd5e1; max-width: 700px;">
+                    Hand-crafted questions asked by Meta Reality Labs, Apple Vision Pro, Unity, Unreal Engine, Sony PlayStation, and Niantic recruiters.
+                </p>
+            </div>
+            <div style="font-size: 60px; color: var(--neon-magenta); opacity: 0.85; filter: drop-shadow(0 0 20px var(--neon-magenta));">
+                <i class="fa-solid fa-headset-vr"></i>
+            </div>
+        </section>
+
+        <!-- SEARCH & CATEGORY FILTER -->
+        <div class="filter-bar">
+            <div class="category-tabs">
+                <button class="cat-tab-btn active" data-cat="all">All Topics (20)</button>
+                <button class="cat-tab-btn" data-cat="Spatial Tracking & 6-DoF">Spatial Tracking & 6-DoF</button>
+                <button class="cat-tab-btn" data-cat="Latency & 90FPS VR Budget">Latency & 90 FPS Budget</button>
+                <button class="cat-tab-btn" data-cat="Rendering & Shaders">Rendering & Shaders</button>
+                <button class="cat-tab-btn" data-cat="AR Foundation & Vision">AR Foundation & Vision</button>
+                <button class="cat-tab-btn" data-cat="Physics & Interactions">Physics & Interactions</button>
+                <button class="cat-tab-btn" data-cat="Engine Architecture">Engine Architecture</button>
+            </div>
+            <div class="search-box" style="width: 280px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="interviewSearch" placeholder="Search interview questions...">
+            </div>
+        </div>
+
+        <!-- ACCORDION QUESTION LIST -->
+        <div class="qa-list" id="qaListContainer">
+            <!-- Populated via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Interview Questions Data & Script -->
+    <script>
+        const arvrQuestions = [
+            {
+                id: 1,
+                category: "Spatial Tracking & 6-DoF",
+                level: "Senior",
+                title: "How does 6-DoF Inside-Out Optical Tracking work in standalone VR headsets like Meta Quest 3, and how is IMU drift handled?",
+                answer: `Inside-out optical tracking utilizes wide-angle monochrome cameras on the headset combined with high-frequency Inertial Measurement Units (IMUs: accelerometers and gyroscopes). The IMU runs at high polling rates (1000 Hz) to provide low-latency relative position and rotation. However, double integrating accelerometer data causes quadratic drift over time.
+                To eliminate drift, the vision pipeline executes Visual-Inertial Odometry (VIO) / SLAM (Simultaneous Localization and Mapping) at 30-60 Hz:
+                1. Feature point extraction (FAST/ORB keypoints) across stereo frames.
+                2. Triangulation to form a sparse 3D point cloud map of the room.
+                3. Extended Kalman Filter (EKF) or Factor Graph optimization fuses the visual observations with IMU poses, correcting the drift continuously.`,
+                keyPoints: [
+                    "IMU provides low-latency high-frequency poses (1000 Hz) but suffers from dead reckoning drift.",
+                    "Cameras provide visual feature anchors to anchor world coordinates.",
+                    "Sensor fusion via Extended Kalman Filter (EKF) or Pose Graph Optimization corrects drift in real-time."
+                ],
+                followUp: "How does tracking behave in low-light conditions, and what fallback strategies are used?"
+            },
+            {
+                id: 2,
+                category: "Latency & 90FPS VR Budget",
+                level: "Senior",
+                title: "What is the Motion-to-Photon latency requirement in Virtual Reality, and how do Asynchronous TimeWarp (ATW) and SpaceWarp (ASW) solve dropped frames?",
+                answer: `Motion-to-Photon (M2P) latency is the time elapsed between physical head movement and the updated photons reaching the user's retinas. For VR comfort and preventing vestibular-ocular conflict (motion sickness), M2P latency must be under 20 milliseconds, and frame rates must maintain 72, 90, or 120 FPS (meaning 11.1ms frame budget at 90 FPS for dual eye rendering).
+                When a frame takes too long to render:
+                - Asynchronous TimeWarp (ATW): A dedicated hardware compositor thread reads the latest IMU head orientation just before V-Sync (Late Latching) and re-projects / shifts the previously rendered frame onto the new orientation before scanout.
+                - Asynchronous SpaceWarp (ASW): Extends ATW by analyzing optical motion vectors to extrapolate positional head movement and animated in-game objects when the engine drops to 45 FPS, synthesizing every alternating frame to maintain smooth 90 FPS.`,
+                keyPoints: [
+                    "Target M2P latency is < 20ms; 90 FPS equates to an 11.1ms total GPU + CPU budget.",
+                    "ATW reprojects the frame orientation on a high-priority compositor thread right before scanout.",
+                    "ASW uses motion vectors to interpolate both rotational and positional translation."
+                ],
+                followUp: "What visual artifacts does ASW produce around fast-moving HUD elements, and how can they be mitigated?"
+            },
+            {
+                id: 3,
+                category: "Rendering & Shaders",
+                level: "Mid",
+                title: "Explain the difference between Multi-Pass, Single-Pass, and Single-Pass Instanced (Stereo Multiview) VR rendering in Unity/Unreal.",
+                answer: `Rendering for VR requires two viewports (left and right eye). The evolution of stereo rendering architectures:
+                1. Multi-Pass: The scene graph is traversed, culled, and rendered twice from start to finish. CPU overhead and draw calls are doubled.
+                2. Single-Pass: Scene traversal and culling happen once. The draw calls are submitted for both eyes to a double-wide texture render target, but CPU still issues separate state changes.
+                3. Single-Pass Instanced (Stereo Multiview / Texture Arrays): Uses GPU Hardware Instancing. Each draw call renders two instances simultaneously. The vertex shader determines which eye viewport/layer it belongs to using 'unity_StereoEyeIndex' or 'gl_ViewID_OVR'. Draw calls are halved and CPU overhead drops drastically.`,
+                keyPoints: [
+                    "Multi-Pass = 2x Culling, 2x Draw Calls (worst CPU bottleneck).",
+                    "Single-Pass Instanced = 1x Culling, 1x Draw Call using Texture2DArray and hardware instanced geometry.",
+                    "Essential for hitting 90 FPS on mobile XR chipsets (Qualcomm Snapdragon XR2)."
+                ],
+                followUp: "How must custom vertex shaders be adapted to support Single-Pass Instancing?"
+            },
+            {
+                id: 4,
+                category: "Rendering & Shaders",
+                level: "Senior",
+                title: "What is Foveated Rendering, and how do Fixed Foveated Rendering (FFR) and Eye-Tracked Foveated Rendering (ETFR) differ?",
+                answer: `Human visual acuity is concentrated in the central 2 degrees of the visual field (the fovea). The peripheral vision has drastically fewer cone photoreceptors and cannot perceive high-frequency detail.
+                Foveated Rendering exploits this by rendering the center of the gaze at full native resolution and downsampling peripheral regions:
+                - Fixed Foveated Rendering (FFR): Assumes the user looks straight ahead. The edges of the display lenses are rendered at 1/2 or 1/4 resolution using hardware Variable Rate Shading (VRS).
+                - Eye-Tracked Foveated Rendering (ETFR): Infrared eye-tracking cameras dynamically track the pupil position in real-time. The high-resolution rendering hotspot follows the user's actual gaze. This yields up to a 40-60% reduction in pixel shader fill rate on high-resolution displays (like Apple Vision Pro and PS VR2).`,
+                keyPoints: [
+                    "Saves 30% - 60% GPU fragment shading time.",
+                    "Fixed FFR uses fixed outer concentric rings; ETFR dynamically repositions the foveation cone.",
+                    "Hardware implementation relies on Variable Rate Shading (VRS) or multi-resolution shading."
+                ],
+                followUp: "What is the maximum permissible eye-tracking latency before the user notices peripheral blur?"
+            },
+            {
+                id: 5,
+                category: "AR Foundation & Vision",
+                level: "Mid",
+                title: "How does ARCore / ARKit horizontal and vertical plane detection work under the hood?",
+                answer: `Plane detection operates on the sparse point cloud generated by visual SLAM:
+                1. Point Cloud Clustering: As the user pans the camera, feature points with stable depth parallax are identified.
+                2. RANSAC (Random Sample Consensus): The algorithm iteratively selects 3 random feature points, fits a mathematical plane equation (Ax + By + Cz + D = 0), and counts how many other points lie within an epsilon distance of the plane.
+                3. Normal Classification: If the plane normal points primarily upward (dot product with gravity vector close to 1), it is classified as a Horizontal Floor/Table. If perpendicular to gravity, it is a Vertical Wall.
+                4. Convex Hull / Polygon Boundary: The 2D boundary of the plane expands as the user walks around the room.`,
+                keyPoints: [
+                    "Uses feature point parallax and RANSAC plane fitting.",
+                    "Classifies orientation by computing dot product with the device gravity vector.",
+                    "AR Foundation triggers 'planesChanged' events with added, updated, and removed plane polygons."
+                ],
+                followUp: "How do you cast a ray against detected planes versus virtual 3D collider geometry?"
+            },
+            {
+                id: 6,
+                category: "Physics & Interactions",
+                level: "Mid",
+                title: "Why does standard Kinematic vs Dynamic Rigidbody grabbing cause penetration and jitter in VR physics hands, and how is it solved?",
+                answer: `When a VR controller tracks physical hands, the tracked controller pose is non-physical—it can penetrate solid virtual tables if the user moves their real arm.
+                If you simply parent the grabbed object to the controller transform or set 'transform.position = controller.position', it ignores colliders, passes through walls, and produces violent physics blowups when unparented.
+                Professional Solution:
+                1. Separation of Tracked Pose and Physics Hand: Maintain a ghost tracked hand and a physical Rigidbody hand.
+                2. PID Controller / Velocity Matching: In 'FixedUpdate', apply physics forces or set 'rigidbody.velocity = (targetPos - currentPos) / Time.fixedDeltaTime' and calculate angular velocity via Quaternion delta.
+                3. ConfigurableJoint: Attach the held object to the physical hand via a ConfigurableJoint with high spring/damper parameters so heavy objects feel weighted and stop against walls instead of glitching.`,
+                keyPoints: [
+                    "Never directly mutate Transform position of grabbed physics objects in VR.",
+                    "Use velocity-based tracking ('rigidbody.velocity = delta / dt') or ConfigurableJoints.",
+                    "Use Continuous Speculative Collision Detection on VR physics colliders to stop fast swings."
+                ],
+                followUp: "How do you calculate throw velocity and angular release trajectory when the user lets go of an object?"
+            },
+            {
+                id: 7,
+                category: "Engine Architecture",
+                level: "Senior",
+                title: "Why must Garbage Collection allocations be strictly zero (0 bytes alloc per frame) in a VR game loop?",
+                answer: `C# on Unity uses a non-generational or incremental Boehm garbage collector. When the managed heap runs out of memory, the GC pauses execution to scan root references and collect unreferenced memory ('Stop-The-World' spike).
+                In standard desktop games at 60 FPS, a 15ms GC hitch causes a minor stutter. In VR at 90 FPS, a 15ms GC freeze causes an immediate missed V-Sync, triggers ATW black border warps, and causes acute vestibular motion sickness for the player.
+                Zero-Alloc Best Practices:
+                - Pre-allocate object pools for bullets, particles, and enemies.
+                - Cache Linq queries and avoid lambda delegates inside 'Update()' / 'FixedUpdate()'.
+                - Use 'NonAlloc' physics APIs: 'Physics.RaycastNonAlloc(ray, hitResultsBuffer)'.
+                - Favor structs, NativeArray<T>, and the Unity C# Job System / DOTS.`,
+                keyPoints: [
+                    "GC spikes directly violate the 11.1ms frame budget and cause motion sickness.",
+                    "Always use 'NonAlloc' physics arrays (e.g. Physics.OverlapSphereNonAlloc).",
+                    "Audit with the Unity Memory Profiler and look for GC.Alloc = 0B in Update calls."
+                ],
+                followUp: "Explain how string concatenation creates hidden heap allocations in C#."
+            },
+            {
+                id: 8,
+                category: "Spatial Tracking & 6-DoF",
+                level: "Junior",
+                title: "What is the difference between 3-DoF (Degrees of Freedom) and 6-DoF, and why is 3-DoF no longer used for modern VR?",
+                answer: `Degrees of Freedom denote the axes along which an object can move in 3D space:
+                - 3-DoF (Rotational only): Pitch (nodding up/down), Yaw (turning left/right), and Roll (tilting side to side). Position is locked at the origin.
+                - 6-DoF (Rotational + Translational): Adds X (Surge: moving forward/backward), Y (Heave: moving up/down), and Z (Sway: moving left/right).
+                Why 3-DoF is unsuitable for modern VR:
+                In 3-DoF (e.g. Google Cardboard, Oculus Go), when the user bends their knees, leans forward to look at a clue, or takes a physical step, the virtual world moves WITH them rather than staying fixed in space. This severe sensory mismatch between the inner ear's vestibular system and visual input induces nausea within minutes.`,
+                keyPoints: [
+                    "3-DoF = Pitch, Yaw, Roll (orientation only).",
+                    "6-DoF = Pitch, Yaw, Roll + Translation (X, Y, Z coordinates in the room).",
+                    "6-DoF allows real-world room-scale physical locomotion."
+                ],
+                followUp: "How does OpenXR standardize 6-DoF input actions across diverse hardware?"
+            },
+            {
+                id: 9,
+                category: "Rendering & Shaders",
+                level: "Senior",
+                title: "Why is Forward+ rendering typically favored over classic Deferred Rendering for Mobile XR headsets?",
+                answer: `Deferred rendering renders geometry attributes (albedo, normals, roughness, depth) into fat G-Buffer textures, and evaluates lights in a secondary screen-space pass.
+                Why Deferred fails on Mobile XR (Adreno / Mali GPUs):
+                1. G-Buffer Bandwidth: Mobile GPUs use Tile-Based Deferred Rendering (TBDR). Fat G-Buffers exceed the on-chip tile SRAM (typically 1-2 MB), forcing expensive round-trips to off-chip LPDDR memory, which destroys battery life and overheats the headset.
+                2. Hardware MSAA: Multisample Anti-Aliasing (critical in VR to eliminate high-frequency aliasing shimmer on lens fresnel ridges) is extremely cheap in forward TBDR on-chip tile buffers, but notoriously memory-prohibitive in deferred rendering.
+                Forward+ Rendering Solution:
+                Forward+ renders depth pre-pass, tiles lights into screen-space compute grids, and executes a single forward pass per object where each fragment only calculates lights that affect its tile. It maintains MSAA and tile SRAM efficiency.`,
+                keyPoints: [
+                    "Deferred G-Buffers exceed mobile TBDR on-chip SRAM, generating high thermal throttling.",
+                    "MSAA is critical in VR and natively efficient in Forward rendering.",
+                    "Forward+ gives the benefit of dozens of point lights while preserving Forward MSAA performance."
+                ],
+                followUp: "How does the Universal Render Pipeline (URP) Forward+ renderer structure light culling?"
+            },
+            {
+                id: 10,
+                category: "AR Foundation & Vision",
+                level: "Mid",
+                title: "How does Light Estimation work in AR, and how is it used to blend virtual 3D models with real-world lighting?",
+                answer: `For AR objects to feel grounded in physical reality, their lighting, ambient reflections, and cast shadows must match the surrounding environment.
+                ARCore and ARKit light estimation pipelines provide:
+                1. Ambient Intensity & Color Temperature: Analyzes pixel luminance of camera feed to dynamically adjust the Directional Light's color temperature (Kelvin) and intensity.
+                2. Spherical Harmonics (SH) / Ambient Probe: Approximates low-frequency ambient ambient diffuse lighting from all directions as mathematical polynomial coefficients.
+                3. Directional Light Direction & Shadow Casting: Algorithms predict the primary sun/bulb angle from image highlights to orient the directional shadow-casting light.
+                4. Environmental Reflections: Generates dynamic real-time reflection cubemaps of the room to apply realistic metallic reflections to virtual chrome, glass, and water models.`,
+                keyPoints: [
+                    "Uses camera image exposure and color balance to calculate Kelvin temperature and lux.",
+                    "Spherical Harmonics coefficients provide 360-degree ambient diffuse GI.",
+                    "Shadow receiver shaders use an invisible mesh that multiplies ambient occlusion onto the real ground."
+                ],
+                followUp: "How do you implement an invisible shadow receiver shader for AR plane surfaces?"
+            }
+        ];
+
+        let currentActiveCat = "all";
+        let searchTerm = "";
+        let masteredList = JSON.parse(localStorage.getItem("gamedev_arvr_mastered") || "[]");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderQuestions();
+            updateMasteredStat();
+
+            // Category Tab Clicks
+            document.querySelectorAll(".cat-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".cat-tab-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentActiveCat = btn.dataset.cat;
+                    renderQuestions();
+                });
+            });
+
+            // Search
+            document.getElementById("interviewSearch").addEventListener("input", (e) => {
+                searchTerm = e.target.value.toLowerCase().trim();
+                renderQuestions();
+            });
+        });
+
+        function renderQuestions() {
+            const container = document.getElementById("qaListContainer");
+            container.innerHTML = "";
+
+            const filtered = arvrQuestions.filter(q => {
+                const matchCat = currentActiveCat === "all" || q.category === currentActiveCat;
+                const matchSearch = !searchTerm || 
+                    q.title.toLowerCase().includes(searchTerm) || 
+                    q.answer.toLowerCase().includes(searchTerm) ||
+                    q.category.toLowerCase().includes(searchTerm);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--text-dim); background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <i class="fa-solid fa-headset-vr" style="font-size: 32px; color: var(--neon-cyan); margin-bottom: 12px;"></i>
+                        <p>No questions matched your search criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((q, index) => {
+                const isMastered = masteredList.includes(q.id);
+                const card = document.createElement("div");
+                card.className = "qa-card";
+                card.id = `qa-card-${q.id}`;
+
+                card.innerHTML = `
+                    <div class="qa-header" onclick="toggleQACard(${q.id})">
+                        <div class="qa-title-left">
+                            <div class="qa-q-num">Q${index + 1}</div>
+                            <div>
+                                <h3 class="qa-title-text">${q.title}</h3>
+                                <div style="display: flex; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--neon-cyan);">
+                                    <span><i class="fa-solid fa-tag"></i> ${q.category}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="qa-badges">
+                            <span class="exp-badge exp-${q.level}">${q.level}</span>
+                            <button class="btn-bookmark-qa ${isMastered ? 'bookmarked' : ''}" onclick="event.stopPropagation(); toggleMastered(${q.id})" title="${isMastered ? 'Mastered!' : 'Mark as Mastered'}">
+                                <i class="${isMastered ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark'}"></i>
+                            </button>
+                            <i class="fa-solid fa-chevron-down qa-toggle-icon"></i>
+                        </div>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-answer-block">
+                            <p>${q.answer}</p>
+                        </div>
+                        <div class="qa-key-points">
+                            <strong><i class="fa-solid fa-bullseye"></i> Key Takeaway for Recruiters:</strong>
+                            <ul>
+                                ${q.keyPoints.map(pt => `<li>${pt}</li>`).join("")}
+                            </ul>
+                        </div>
+                        <div class="qa-followup">
+                            <strong><i class="fa-solid fa-comment-dots"></i> Common Recruiter Follow-Up:</strong>
+                            <p style="margin-top: 4px;">"${q.followUp}"</p>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function toggleQACard(id) {
+            const card = document.getElementById(`qa-card-${id}`);
+            if (card) {
+                card.classList.toggle("open");
+            }
+        }
+
+        function toggleMastered(id) {
+            const idx = masteredList.indexOf(id);
+            if (idx > -1) {
+                masteredList.splice(idx, 1);
+            } else {
+                masteredList.push(id);
+            }
+            localStorage.setItem("gamedev_arvr_mastered", JSON.stringify(masteredList));
+            updateMasteredStat();
+            renderQuestions();
+        }
+
+        function updateMasteredStat() {
+            const el = document.getElementById("masteredCount");
+            if (el) el.textContent = `${masteredList.length} Mastered`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIML Weekly Study Planner | AI Career Guidance</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="aiml-weekly-planner.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Floating Background Icons -->
+    <div class="floating-bg">
+        <span class="float-icon icon1"><i class="fa-solid fa-brain"></i></span>
+        <span class="float-icon icon2"><i class="fa-brands fa-python"></i></span>
+        <span class="float-icon icon3"><i class="fa-solid fa-square-root-variable"></i></span>
+        <span class="float-icon icon4"><i class="fa-solid fa-network-wired"></i></span>
+        <span class="float-icon icon5"><i class="fa-solid fa-robot"></i></span>
+    </div>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>AI Career Guidance</span>
+        </div>
+
+        <nav>
+            <a href="../../../index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="aiml.html"><i class="fa-solid fa-brain"></i> AIML Dashboard</a>
+            <a href="aiml-weekly-planner.html" class="active"><i class="fas fa-calendar-week"></i> Weekly Planner</a>
+            <a href="aiml-monthly-planner.html"><i class="fas fa-calendar-alt"></i> Monthly Planner</a>
+            <a href="aiml-coding-practice.html"><i class="fas fa-code"></i> Coding Lab</a>
+            <a href="aiml-quiz.html"><i class="fas fa-clipboard-check"></i> Assessments</a>
+            <a href="aiml-paper-presentation.html"><i class="fas fa-file-alt"></i> Paper Studio</a>
+        </nav>
+    </header>
+
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>2nd Year • AIML Interactive Weekly Planner</span>
+        </div>
+
+        <h1>52-Week AIML Study & Milestone Planner</h1>
+        <p>Manage your weekly study tasks, track genuine recorded hours, and follow an ordered curriculum from Python foundations to Deep Learning and Capstone deployment.</p>
+
+        <!-- Stats Overview Row -->
+        <div class="hero-stats">
+            <div class="hero-stat-card">
+                <i class="fas fa-circle-check"></i>
+                <strong id="statCompletedTasks">0</strong>
+                <span>Tasks Completed</span>
+            </div>
+
+            <div class="hero-stat-card">
+                <i class="fas fa-clock-rotate-left"></i>
+                <strong id="statPendingTasks">0</strong>
+                <span>Pending Tasks</span>
+            </div>
+
+            <div class="hero-stat-card">
+                <i class="fas fa-hourglass-half"></i>
+                <strong id="statLoggedHours">0.0 hrs</strong>
+                <span>Recorded Study Time</span>
+            </div>
+
+            <div class="hero-stat-card">
+                <i class="fas fa-bolt"></i>
+                <strong id="statPlannerXP">0 XP</strong>
+                <span>Earned Study XP</span>
+            </div>
+        </div>
+
+        <!-- Weekly Progress Box -->
+        <div class="planner-progress-box">
+            <div class="planner-progress-bar">
+                <div class="planner-progress-fill" id="weeklyProgressFill" style="width: 0%;"></div>
+            </div>
+            <div class="planner-progress-info">
+                <span id="weeklyProgressText">0% Weekly Goal Completed</span>
+                <span id="feedbackMessage">Start your week by completing your Monday Python study task!</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INTERACTIVE DAILY STUDY PLANNER
+    ====================================================== -->
+
+    <section class="planner-section">
+
+        <div class="section-head-row">
+            <div>
+                <h2><i class="fas fa-calendar-days" style="color:var(--cyan);"></i> Weekly Day-by-Day Schedule</h2>
+                <p style="color:var(--text-dim); font-size:13px; margin-top:2px;">Tasks persist securely in your student database record.</p>
+            </div>
+
+            <div class="head-actions">
+                <button class="btn-secondary" onclick="openPreferencesModal()">
+                    <i class="fas fa-sliders"></i> Personalize Schedule
+                </button>
+                <button class="btn-primary" onclick="openAddTaskModal()">
+                    <i class="fas fa-plus"></i> Add New Task
+                </button>
+            </div>
+        </div>
+
+        <!-- Monday to Sunday Tabs -->
+        <div class="days-tabs-row" id="daysTabsContainer">
+            <button class="day-tab-btn active" data-day="Monday" onclick="selectDayTab('Monday')">
+                Monday
+                <span>Python & Code</span>
+            </button>
+            <button class="day-tab-btn" data-day="Tuesday" onclick="selectDayTab('Tuesday')">
+                Tuesday
+                <span>Math & Stats</span>
+            </button>
+            <button class="day-tab-btn" data-day="Wednesday" onclick="selectDayTab('Wednesday')">
+                Wednesday
+                <span>ML Concepts</span>
+            </button>
+            <button class="day-tab-btn" data-day="Thursday" onclick="selectDayTab('Thursday')">
+                Thursday
+                <span>Notebooks & Pipelines</span>
+            </button>
+            <button class="day-tab-btn" data-day="Friday" onclick="selectDayTab('Friday')">
+                Friday
+                <span>Exercises & Revision</span>
+            </button>
+            <button class="day-tab-btn" data-day="Saturday" onclick="selectDayTab('Saturday')">
+                Saturday
+                <span>Mini Projects & Quiz</span>
+            </button>
+            <button class="day-tab-btn" data-day="Sunday" onclick="selectDayTab('Sunday')">
+                Sunday
+                <span>Review & Planning</span>
+            </button>
+        </div>
+
+        <!-- Day Focus Banner -->
+        <div class="day-focus-card">
+            <div>
+                <h4 id="activeDayFocusTitle">Monday Focus: Python Programming & Coding Practice</h4>
+                <p id="activeDayFocusDesc">Dedicated day to solve algorithm problems, master data structures, and build clean functions.</p>
+            </div>
+            <span class="hero-badge" id="activeDayDateBadge">Date: 2026-10-19</span>
+        </div>
+
+        <!-- Task Cards Grid for Active Day -->
+        <div class="tasks-grid" id="tasksGrid">
+            <!-- Populated dynamically by aiml-weekly-planner.js -->
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         52-WEEK CURRICULUM ROADMAP SECTION
+    ====================================================== -->
+
+    <section class="roadmap-section">
+
+        <div class="section-head-row">
+            <div>
+                <h2><i class="fas fa-map-location-dot" style="color:var(--cyan);"></i> 52-Week Curriculum Roadmap</h2>
+                <p style="color:var(--text-dim); font-size:13px; margin-top:2px;">Full academic year breakdown for Second-Year B.Tech AIML.</p>
+            </div>
+        </div>
+
+        <div class="roadmap-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="weekSearchInput" placeholder="Search week, topic, or keyword..." oninput="handleWeekSearch()">
+            </div>
+
+            <div class="filter-chips">
+                <button class="chip-btn active" data-filter="all" onclick="filterWeeks('all')">All 52 Weeks</button>
+                <button class="chip-btn" data-filter="foundations" onclick="filterWeeks('foundations')">Foundations</button>
+                <button class="chip-btn" data-filter="ml" onclick="filterWeeks('ml')">Machine Learning</button>
+                <button class="chip-btn" data-filter="deep-learning" onclick="filterWeeks('deep-learning')">Deep Learning</button>
+                <button class="chip-btn" data-filter="engineering" onclick="filterWeeks('engineering')">Engineering & Capstone</button>
+            </div>
+        </div>
+
+        <!-- 52-Week Grid -->
+        <div class="weeks-grid" id="weeksRoadmapGrid">
+            <!-- Populated dynamically -->
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ADD TASK MODAL
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="addTaskModal">
+        <div class="modal-box">
+            <h3><i class="fas fa-calendar-plus" style="color:var(--cyan);"></i> Add New Study Task</h3>
+
+            <div class="form-group">
+                <label>Task Title *</label>
+                <input type="text" id="taskTitleInput" placeholder="e.g. Implement Binary Search in Python">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Task Type</label>
+                    <select id="taskTypeInput">
+                        <option value="theory">Theory / Reading</option>
+                        <option value="coding">Coding Practice</option>
+                        <option value="revision">Revision</option>
+                        <option value="quiz">Quiz / Assessment</option>
+                        <option value="project">Project Work</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="taskPriorityInput">
+                        <option value="high">High Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Day of Week</label>
+                    <select id="taskDayInput">
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Planned Duration (Minutes)</label>
+                    <input type="number" id="taskDurationInput" value="45" min="15" step="15">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Target Date (YYYY-MM-DD)</label>
+                <input type="date" id="taskDateInput">
+            </div>
+
+            <div class="form-group">
+                <label>Notes / Goal</label>
+                <textarea id="taskNotesInput" rows="2" placeholder="Optional notes, expected outcome, or resource links..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeAddTaskModal()">Cancel</button>
+                <button class="btn-primary" onclick="submitCreateTask()">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         PREFERENCES & SCHEDULE CUSTOMIZATION MODAL
+    ====================================================== -->
+
+    <div class="modal-backdrop" id="preferencesModal">
+        <div class="modal-box">
+            <h3><i class="fas fa-sliders" style="color:var(--cyan);"></i> Personalize Study Schedule</h3>
+
+            <div class="form-group">
+                <label>Daily Study Hours (Target)</label>
+                <input type="number" id="prefHoursInput" value="2.0" step="0.5" min="0.5" max="8.0">
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Study Time</label>
+                <select id="prefTimeInput">
+                    <option value="morning">Morning (6:00 AM - 9:00 AM)</option>
+                    <option value="afternoon">Afternoon (1:00 PM - 4:00 PM)</option>
+                    <option value="evening" selected>Evening (5:00 PM - 8:00 PM)</option>
+                    <option value="night">Night (8:00 PM - 11:00 PM)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Personal Learning Goal</label>
+                <input type="text" id="prefGoalsInput" value="Complete Second-Year AIML Curriculum with 80%+ Assessment Scores">
+            </div>
+
+            <div class="form-group">
+                <label>College Exam Dates / Constraints (Optional)</label>
+                <input type="text" id="prefExamsInput" placeholder="e.g. Mid-term exams in 3rd week of November">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closePreferencesModal()">Cancel</button>
+                <button class="btn-primary" onclick="savePreferencesAndGenerate()">
+                    <i class="fas fa-magic"></i> Save & Generate Plan
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="aiml-weekly-planner.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotics & Automation Learning Hub | 2nd Year Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="robotics.css?v=20261217">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="theme-cyber">
+  <!-- Floating 3D Particles Canvas + Ambient Cyber Orbs -->
+  <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-indigo"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-magenta"></div>
+    <div class="orb orb-emerald"></div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="hub-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a href="robotics.html" class="brand-card">
+          <div class="brand-icon-wrap">
+            <img src="assets/brand_arm.png" alt="Robotics Logo" class="brand-logo-img">
+          </div>
+          <div class="brand-text">
+            <strong>Robotics &amp;<br>Automation</strong>
+            <span class="brand-pill">Learning Hub</span>
+          </div>
+        </a>
+
+        <nav class="side-nav" aria-label="Primary Robotics Navigation">
+          <a href="#topHero" class="side-link active"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+          <a href="#roadmapSection" class="side-link"><i class="fa-solid fa-book-open"></i><span>Learning Roadmap</span></a>
+          <a href="robotics-coding-practice.html" class="side-link"><i class="fa-solid fa-laptop-code"></i><span>Practice Labs</span><span class="nav-mini-badge">100</span></a>
+          <a href="#allProjectsSection" class="side-link"><i class="fa-solid fa-folder-open"></i><span>Projects</span></a>
+          <a href="#careersSection" class="side-link"><i class="fa-solid fa-briefcase"></i><span>Career Guidance</span></a>
+          <a href="../../../roadmaps/certificates.html?domain=robotics" class="side-link"><i class="fa-solid fa-certificate"></i><span>Certifications</span></a>
+          <button type="button" class="side-link" id="openCommunityBtn"><i class="fa-solid fa-users"></i><span>Community</span></button>
+          <a href="../../domain-dashboard.html" class="side-link"><i class="fa-solid fa-gear"></i><span>Switch Domain</span></a>
+        </nav>
+
+        <!-- Mascot CTA Card (Matching Mockup) -->
+        <div class="mascot-card">
+          <div class="mascot-img-wrap">
+            <img src="assets/mascot_robot.png" alt="Friendly Companion Robot" class="mascot-img">
+          </div>
+          <h4>Start Your Robotics<br>Journey Today!</h4>
+          <a href="#modulesSection" class="mascot-btn">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Your Progress Sidebar Card (Live MySQL Synced) -->
+      <div class="progress-card">
+        <div class="progress-card-top">
+          <h5>Your Progress</h5>
+          <span class="live-db-dot" title="Synced with FastAPI + MySQL"><i class="fa-solid fa-database"></i> Live</span>
+        </div>
+        <div class="progress-visual-row">
+          <div class="donut-box">
+            <svg viewBox="0 0 80 80" class="donut-svg">
+              <defs>
+                <linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="50%" stop-color="#34d399"/>
+                  <stop offset="100%" stop-color="#c084fc"/>
+                </linearGradient>
+              </defs>
+              <circle cx="40" cy="40" r="32" class="donut-track"></circle>
+              <circle cx="40" cy="40" r="32" class="donut-fill" id="progressDonutArc" stroke-dasharray="201" stroke-dashoffset="201"></circle>
+            </svg>
+            <div class="donut-center">
+              <strong id="progressPctValue">0%</strong>
+              <span>Completed</span>
+            </div>
+          </div>
+          <div class="trend-bars" aria-hidden="true">
+            <span style="height:28%"></span>
+            <span style="height:44%"></span>
+            <span style="height:58%"></span>
+            <span style="height:78%"></span>
+            <span style="height:96%"></span>
+          </div>
+        </div>
+
+        <ul class="progress-stats-list">
+          <li><span><i class="fa-solid fa-circle-check text-green"></i> Modules Completed</span><strong id="statModulesText" class="text-green">0 / 12</strong></li>
+          <li><span><i class="fa-solid fa-code text-cyan"></i> Practice Labs</span><strong id="statPracticeText" class="text-cyan">0 / 100</strong></li>
+          <li><span><i class="fa-solid fa-trophy text-amber"></i> Projects Built</span><strong id="statProjectsText" class="text-amber">0 / 12</strong></li>
+          <li><span><i class="fa-solid fa-fire text-pink"></i> Learning Streak</span><strong id="statStreakText" class="text-pink">1 Day</strong></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN WORKSPACE ==================== -->
+    <div class="workspace">
+      <!-- Top Horizontal Navbar -->
+      <header class="topbar" id="topHero">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <nav class="top-nav-links">
+            <a href="#topHero" class="top-pill active"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#modulesSection" class="top-link">Learn <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="robotics-coding-practice.html" class="top-link">Practice <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="#allProjectsSection" class="top-link">Projects <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="#resourcesSection" class="top-link">Resources <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="#careersSection" class="top-link">Career</a>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <div class="theme-switcher" role="group" aria-label="Change Hub Theme">
+            <button type="button" class="theme-btn active" data-theme-choice="cyber" title="Cyber Neon Theme"><span class="t-dot t-cyber"></span> Cyber</button>
+            <button type="button" class="theme-btn" data-theme-choice="emerald" title="Matrix Teal Theme"><span class="t-dot t-emerald"></span> Matrix</button>
+            <button type="button" class="theme-btn" data-theme-choice="light" title="Clean Light Theme"><span class="t-dot t-light"></span> Light</button>
+          </div>
+          <label class="top-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="globalSearchInput" placeholder="Search anything...">
+          </label>
+          <button type="button" class="notif-btn" id="notifBtn" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <a href="../../profile.html?from=robotics" class="profile-chip" title="Open Student Profile">
+            <span class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></span>
+            <span id="topStudentName" class="profile-name">Student</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Notification Popover -->
+      <div class="notif-popover hidden" id="notifPopover">
+        <div class="notif-head"><strong>Robotics Updates</strong><button type="button" id="closeNotifBtn">&times;</button></div>
+        <div class="notif-item"><i class="fa-solid fa-code text-cyan"></i><span><strong>100 Practice Lab Questions</strong> connected to live FastAPI Python/C++ runner!</span></div>
+        <div class="notif-item"><i class="fa-solid fa-cubes text-magenta"></i><span><strong>Interactive 3D Arm Simulator</strong> available below the modules!</span></div>
+        <div class="notif-item"><i class="fa-brands fa-github text-green"></i><span><strong>12 Projects</strong> now include verified GitHub repos &amp; docs!</span></div>
+      </div>
+
+      <main class="main-scroll">
+        <!-- HERO BANNER (MATCHING UPLOADED MOCKUP ARTWORK) -->
+        <section class="hero-banner">
+          <canvas id="heroParticlesCanvas" class="hero-particles-canvas" aria-hidden="true"></canvas>
+          <div class="hero-sparkles" aria-hidden="true">
+            <span class="h-spark s1"><i class="fa-solid fa-gear"></i></span>
+            <span class="h-spark s2"><i class="fa-solid fa-microchip"></i></span>
+            <span class="h-spark s3"><i class="fa-solid fa-code"></i></span>
+            <span class="h-spark s4"><i class="fa-solid fa-bolt"></i></span>
+          </div>
+          <div class="hero-copy">
+            <h1>Robotics <span>and</span><br><strong>Automation</strong></h1>
+            <div class="hero-tagline">
+              <span class="tag-cyan">Learn.</span>
+              <span class="tag-gold">Build.</span>
+              <span class="tag-pink">Automate.</span>
+            </div>
+            <p class="hero-desc">
+              A complete top-to-bottom learning roadmap for second-year engineering students to master electronics, embedded C/Python, kinematics, PID control, ROS 2, and autonomous robotics systems.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#modulesSection" class="btn-neon-primary">Start Learning <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn-glass-secondary" id="watchIntroBtn"><i class="fa-regular fa-circle-play"></i> Watch Intro</button>
+              <a href="#sim3dSection" class="btn-glass-cyan"><i class="fa-solid fa-cube"></i> 3D Lab</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" id="heroTiltWrap">
+            <div class="hero-glow-aura"></div>
+            <img src="assets/hero_robots.png" alt="Articulated Robotic Arm, Arduino Ultrasonic Rover, and AI Companion Robot" class="hero-robots-img">
+          </div>
+        </section>
+
+        <!-- CORE MOCKUP GRID: ROADMAP + 12 MODULES (LEFT) | PROJECT IDEAS (RIGHT) -->
+        <div class="bento-main-grid">
+          <div class="bento-left-col">
+            <!-- LEARNING ROADMAP (01 -> 06) -->
+            <section class="glass-panel roadmap-panel" id="roadmapSection">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="panel-icon"><i class="fa-solid fa-diagram-project"></i></span>
+                  <div>
+                    <h2>Learning Roadmap</h2>
+                    <p>Your step-by-step path to becoming a robotics &amp; automation engineer.</p>
+                  </div>
+                </div>
+                <button type="button" class="btn-pill-violet" id="viewRoadmapBtn">View Full Roadmap <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div class="roadmap-nodes-row" id="roadmapRow"></div>
+              <div class="roadmap-track-line" aria-hidden="true">
+                <span class="track-dot d-blue"></span>
+                <span class="track-dot d-cyan"></span>
+                <span class="track-dot d-emerald"></span>
+                <span class="track-dot d-amber"></span>
+                <span class="track-dot d-orange"></span>
+                <span class="track-dot d-magenta"></span>
+              </div>
+            </section>
+
+            <!-- 12 LEARNING MODULES OUTSIDE IN VIBRANT CARDS -->
+            <section class="glass-panel modules-panel" id="modulesSection">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="panel-icon"><i class="fa-solid fa-layer-group"></i></span>
+                  <div>
+                    <h2>Learning Modules</h2>
+                    <p>Click on any module card to open full lessons, circuits, code &amp; resources.</p>
+                  </div>
+                </div>
+                <select id="levelFilter" class="level-select" aria-label="Filter modules by difficulty">
+                  <option value="ALL">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+
+              <div class="modules-grid-12" id="modulesGrid"></div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: PROJECT IDEAS PANEL -->
+          <aside class="glass-panel project-ideas-panel">
+            <div class="proj-panel-head">
+              <span class="proj-rocket-badge"><i class="fa-solid fa-rocket"></i></span>
+              <div>
+                <h2>Project Ideas</h2>
+                <p>Build real-world robotics projects &amp; open GitHub docs.</p>
+              </div>
+            </div>
+
+            <div class="featured-projects-list" id="featuredProjectsList"></div>
+
+            <a href="#allProjectsSection" class="btn-view-all-pink">View All Projects (12) <i class="fa-solid fa-arrow-right"></i></a>
+          </aside>
+        </div>
+
+        <!-- BOTTOM TRIO ROW MATCHING MOCKUP -->
+        <section class="bottom-trio-grid">
+          <div class="glass-panel plan-card">
+            <div class="trio-head">
+              <i class="fa-solid fa-lightbulb text-amber"></i>
+              <h3>Suggested 12-Week Learning Plan</h3>
+            </div>
+            <div class="weeks-flow" id="weeksFlow"></div>
+          </div>
+
+          <div class="glass-panel skills-card">
+            <div class="trio-head">
+              <i class="fa-solid fa-brain text-purple"></i>
+              <h3>Skills You'll Gain</h3>
+            </div>
+            <div class="skills-row" id="skillsRow"></div>
+          </div>
+
+          <div class="glass-panel mini-resources-card">
+            <div class="trio-head">
+              <i class="fa-solid fa-book-open text-cyan"></i>
+              <h3>Learning Resources</h3>
+            </div>
+            <div class="mini-res-body">
+              <div class="mini-res-links">
+                <a href="#resourcesSection" class="mini-res-item"><i class="fa-brands fa-youtube text-pink"></i> Video Tutorials</a>
+                <a href="#modulesSection" class="mini-res-item"><i class="fa-solid fa-file-lines text-amber"></i> Notes &amp; Guides</a>
+                <a href="robotics-coding-practice.html" class="mini-res-item"><i class="fa-solid fa-code text-green"></i> Code Examples</a>
+                <a href="#sim3dSection" class="mini-res-item"><i class="fa-solid fa-flask text-cyan"></i> Hands-on Labs</a>
+              </div>
+              <img src="assets/resources_book.png" alt="Open Learning Resources Book" class="mini-book-img">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== EXTENDED SCROLLABLE WORKSPACE ==================== -->
+
+        <!-- 1. INTERACTIVE 3D ROBOTICS LABS & SIMULATORS -->
+        <section class="glass-panel extended-section" id="sim3dSection">
+          <div class="section-banner-head">
+            <div>
+              <span class="eyebrow-pill"><i class="fa-solid fa-cube"></i> Interactive 3D Robotics Playground</span>
+              <h2>3D Kinematics, PID Control, LiDAR Rover &amp; PLC Simulation Labs</h2>
+              <p>Drag to rotate the 3D articulated robotic arm or test real control equations directly in your browser.</p>
+            </div>
+            <div class="sim-tabs">
+              <button type="button" class="sim-tab active" data-sim="arm3d">3D 4-DOF Robot Arm</button>
+              <button type="button" class="sim-tab" data-sim="pid">PID Tuner Loop</button>
+              <button type="button" class="sim-tab" data-sim="rover">LiDAR SLAM Rover</button>
+              <button type="button" class="sim-tab" data-sim="plc">PLC Conveyor</button>
+            </div>
+          </div>
+
+          <!-- Sim 1: True Interactive 3D Projection Canvas Robot Arm -->
+          <div class="sim-pane active" id="sim-arm3d">
+            <div class="sim-grid-2">
+              <div class="canvas-stage-wrap">
+                <canvas id="arm3dCanvas" width="640" height="390"></canvas>
+                <div class="canvas-hint"><i class="fa-solid fa-hand-pointer"></i> Drag anywhere on 3D viewport to orbit camera</div>
+              </div>
+              <div class="sim-controls-card">
+                <h3>3D Articulated Arm Forward Kinematics</h3>
+                <div class="slider-group">
+                  <label>Base Yaw (θ1) <strong id="valTheta1">25°</strong></label>
+                  <input type="range" id="armTheta1" min="-150" max="150" value="25">
+                </div>
+                <div class="slider-group">
+                  <label>Shoulder Pitch (θ2) <strong id="valTheta2">48°</strong></label>
+                  <input type="range" id="armTheta2" min="5" max="125" value="48">
+                </div>
+                <div class="slider-group">
+                  <label>Elbow Bend (θ3) <strong id="valTheta3">-55°</strong></label>
+                  <input type="range" id="armTheta3" min="-130" max="60" value="-55">
+                </div>
+                <div class="slider-group">
+                  <label>Gripper Open <strong id="valGrip">65%</strong></label>
+                  <input type="range" id="armGrip" min="10" max="100" value="65">
+                </div>
+                <div class="fk-readout-grid">
+                  <div><span>End-Effector X</span><strong id="fkX">0.0 cm</strong></div>
+                  <div><span>End-Effector Y</span><strong id="fkY">0.0 cm</strong></div>
+                  <div><span>End-Effector Z</span><strong id="fkZ">0.0 cm</strong></div>
+                </div>
+                <div class="preset-row">
+                  <button type="button" class="btn-chip" onclick="setArmPose(25, 48, -55, 65)">Home Pose</button>
+                  <button type="button" class="btn-chip" onclick="setArmPose(-50, 72, -85, 25)">Pick Bin</button>
+                  <button type="button" class="btn-chip" onclick="setArmPose(70, 58, -40, 95)">Drop Zone</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sim 2: PID Step Response -->
+          <div class="sim-pane" id="sim-pid">
+            <div class="sim-grid-2">
+              <div class="canvas-stage-wrap">
+                <canvas id="pidCanvas" width="640" height="360"></canvas>
+              </div>
+              <div class="sim-controls-card">
+                <h3>PID Closed-Loop Motor &amp; Line Tracker</h3>
+                <div class="slider-group">
+                  <label>Proportional Kp <strong id="valKp">1.40</strong></label>
+                  <input type="range" id="pidKp" min="0.2" max="4.0" step="0.1" value="1.4">
+                </div>
+                <div class="slider-group">
+                  <label>Integral Ki <strong id="valKi">0.20</strong></label>
+                  <input type="range" id="pidKi" min="0.0" max="1.2" step="0.05" value="0.2">
+                </div>
+                <div class="slider-group">
+                  <label>Derivative Kd <strong id="valKd">0.55</strong></label>
+                  <input type="range" id="pidKd" min="0.0" max="2.0" step="0.05" value="0.55">
+                </div>
+                <div class="fk-readout-grid">
+                  <div><span>Overshoot</span><strong id="pidOvershoot">4.2%</strong></div>
+                  <div><span>Settling Time</span><strong id="pidSettle">1.8 s</strong></div>
+                  <div><span>Status</span><strong id="pidVerdict">Well Damped</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sim 3: 2D LiDAR Rover -->
+          <div class="sim-pane" id="sim-rover">
+            <div class="sim-grid-2">
+              <div class="canvas-stage-wrap">
+                <canvas id="roverCanvas" width="640" height="360"></canvas>
+              </div>
+              <div class="sim-controls-card">
+                <h3>Differential-Drive 2D LiDAR Arena</h3>
+                <p class="muted-sm">Drive the virtual rover using the directional pads below to observe live LiDAR obstacle raycasting.</p>
+                <div class="rover-dpad">
+                  <button type="button" class="btn-chip" onclick="moveRover(0, -1)">Turn Left</button>
+                  <button type="button" class="btn-neon-primary btn-sm" onclick="moveRover(1, 0)">Forward</button>
+                  <button type="button" class="btn-chip" onclick="moveRover(0, 1)">Turn Right</button>
+                  <button type="button" class="btn-chip" onclick="moveRover(-1, 0)">Reverse</button>
+                </div>
+                <div class="fk-readout-grid">
+                  <div><span>Front Clearance</span><strong id="roverFrontDist">-- cm</strong></div>
+                  <div><span>Pose (X, Y)</span><strong id="roverPose">0, 0</strong></div>
+                  <div><span>Heading</span><strong id="roverHeading">0°</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sim 4: PLC Ladder Logic -->
+          <div class="sim-pane" id="sim-plc">
+            <div class="plc-grid">
+              <div class="plc-controls">
+                <h3>Industrial Conveyor Ladder Logic</h3>
+                <label class="plc-switch"><input type="checkbox" id="plcStartBtn" checked> <span>I0.0 Start Conveyor Latch</span></label>
+                <label class="plc-switch"><input type="checkbox" id="plcEstopOk" checked> <span>I0.1 NC Emergency Stop (Safe)</span></label>
+                <label class="plc-switch"><input type="checkbox" id="plcPartSensor"> <span>I0.2 Part Arrival Photoelectric</span></label>
+                <label class="plc-switch"><input type="checkbox" id="plcTallFault"> <span>I0.3 Over-Height Reject Sensor</span></label>
+              </div>
+              <div class="plc-status-card" id="plcVisualStatus">
+                <h4>Live PLC Output Coils</h4>
+                <div class="coil-row"><span>Q0.0 Conveyor Motor</span><strong id="coilMotor" class="coil-on">ENERGIZED</strong></div>
+                <div class="coil-row"><span>Q0.1 Pneumatic Reject Valve</span><strong id="coilReject" class="coil-off">IDLE</strong></div>
+                <div class="coil-row"><span>Q0.2 Red Safety Beacon</span><strong id="coilBeacon" class="coil-off">OFF</strong></div>
+                <pre class="plc-rung-preview" id="plcRungCode">Q0.0 := (I0.0 OR Q0.0) AND I0.1</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 100-QUESTION CODING PRACTICE LAB BANNER + TIMED QUIZ ENGINE -->
+        <section class="practice-quiz-grid" id="practiceQuizSection">
+          <div class="glass-panel lab-promo-panel">
+            <span class="eyebrow-pill"><i class="fa-solid fa-terminal"></i> Backend-Executed Practice Lab</span>
+            <h2>100 Robotics Coding Problems (Python &amp; C/C++)</h2>
+            <p>
+              Solve 100 real-world robotics &amp; automation coding challenges covering Differential Kinematics, 2-DOF/4-DOF Inverse Kinematics, PID Loops, HC-SR04 / IMU Sensor Math, PWM Timers, PLC Ladder States, and A* Pathfinding — compiled and tested for real on FastAPI + Python 3 + MinGW GCC/G++ + MySQL.
+            </p>
+            <div class="lab-stats-pills">
+              <span><i class="fa-brands fa-python"></i> Real Python 3 Runner</span>
+              <span><i class="fa-solid fa-c"></i> Real GCC / G++ Compiler</span>
+              <span><i class="fa-solid fa-database"></i> Saved to MySQL</span>
+            </div>
+            <div class="lab-cta-actions">
+              <a href="robotics-coding-practice.html" class="btn-neon-primary">Launch 100 Coding Lab <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="robotics-coding-practice.html?category=kinematics" class="btn-glass-secondary">Kinematics Track</a>
+              <a href="robotics-coding-practice.html?category=pid" class="btn-glass-secondary">PID Track</a>
+            </div>
+          </div>
+
+          <!-- LIVE SERVER-GRADED TIMED QUIZ -->
+          <div class="glass-panel quiz-panel" id="quizSection">
+            <div class="quiz-head-row">
+              <div>
+                <span class="eyebrow-pill"><i class="fa-solid fa-stopwatch"></i> Timed Assessment (MySQL Graded)</span>
+                <h2>Robotics Concept Quiz</h2>
+              </div>
+              <div class="quiz-timer-badge"><i class="fa-regular fa-clock"></i> <span id="quizTimer">10:00</span></div>
+            </div>
+
+            <div class="quiz-toolbar">
+              <select id="quizTopicSelect" class="level-select">
+                <option value="All Topics">All Topics (24 Bank)</option>
+                <option value="Basics of Electronics">Basics of Electronics</option>
+                <option value="Microcontrollers">Microcontrollers</option>
+                <option value="Sensors & Actuators">Sensors &amp; Actuators</option>
+                <option value="Kinematics & Dynamics">Kinematics &amp; Dynamics</option>
+                <option value="Control Systems">Control Systems</option>
+                <option value="PLC & Industrial Automation">PLC &amp; Industrial Automation</option>
+                <option value="ROS 2 Middleware">ROS 2 Middleware</option>
+              </select>
+              <button type="button" class="btn-pill-violet" id="loadQuizBtn">Start New Quiz</button>
+            </div>
+
+            <div id="quizBody" class="quiz-body">
+              <p class="muted-sm">Click <strong>Start New Quiz</strong> to load verified robotics questions graded directly by FastAPI &amp; saved to MySQL.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ALL 12 ROBOTICS PROJECTS LIBRARY WITH REAL GITHUB & DOCS -->
+        <section class="glass-panel extended-section" id="allProjectsSection">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-icon"><i class="fa-solid fa-cubes-stacked"></i></span>
+              <div>
+                <h2>Complete Robotics Project Library (12 Real Builds)</h2>
+                <p>Click any project to inspect schematics, starter code, BOM &amp; verified GitHub repositories.</p>
+              </div>
+            </div>
+          </div>
+          <div class="all-projects-grid" id="allProjectsGrid"></div>
+        </section>
+
+        <!-- 4. CAREER GUIDANCE & CERTIFICATIONS -->
+        <section class="glass-panel extended-section" id="careersSection">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-icon"><i class="fa-solid fa-briefcase"></i></span>
+              <div>
+                <h2>Robotics &amp; Automation Career Paths</h2>
+                <p>Target roles, core skills, companies &amp; interview prep for 2nd-year engineering students.</p>
+              </div>
+            </div>
+            <a href="../../../roadmaps/certificates.html?domain=robotics" class="btn-neon-primary">Claim Robotics Certificate <i class="fa-solid fa-award"></i></a>
+          </div>
+          <div class="careers-grid" id="careersGrid"></div>
+        </section>
+
+        <!-- 5. VERIFIED ONLINE RESOURCES -->
+        <section class="glass-panel extended-section" id="resourcesSection">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-icon"><i class="fa-solid fa-book-bookmark"></i></span>
+              <div>
+                <h2>Verified Online Documentation &amp; GitHub Resources</h2>
+                <p>Every external link below is verified HTTP-200 and curated for 2nd-year Robotics learners.</p>
+              </div>
+            </div>
+          </div>
+          <div class="resources-grid" id="resourcesGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: WATCH INTRO / FULL ROADMAP / COMMUNITY ECOSYSTEM -->
+  <div class="cyber-modal hidden" id="cyberModal">
+    <div class="cyber-modal-card">
+      <div class="cyber-modal-head">
+        <h3 id="modalTitle">Robotics Overview</h3>
+        <button type="button" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="cyber-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="robotics-data.js?v=20261213"></script>
+  <script src="robotics.js?v=20261213"></script>
+</body>
+</html>

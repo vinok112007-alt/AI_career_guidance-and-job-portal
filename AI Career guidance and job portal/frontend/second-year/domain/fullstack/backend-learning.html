@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Backend Learning | AI Career Guidance</title>
+
+<link rel="stylesheet"
+      href="backend-learning.css">
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<canvas id="learningParticles"></canvas>
+
+<div class="bg-glow glow-one"></div>
+<div class="bg-glow glow-two"></div>
+<div class="bg-glow glow-three"></div>
+
+<!-- =========================================
+     TOP NAV
+========================================= -->
+
+<nav class="learning-nav">
+
+<a href="backend-development.html"
+   class="back-link">
+
+<i class="fas fa-arrow-left"></i>
+
+Back to Backend
+
+</a>
+
+<div class="nav-title">
+
+<i id="navIcon"
+   class="fab fa-node-js"></i>
+
+<span id="navTitle">
+Node.js
+</span>
+
+</div>
+
+<div class="progress-wrapper">
+
+<span id="progressText">
+0%
+</span>
+
+<div class="progress-track">
+
+<div id="progressBar"></div>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<header class="learning-hero">
+
+<div class="hero-badge">
+
+<span></span>
+
+2ND YEAR BACKEND DEVELOPMENT
+
+</div>
+
+<h1 id="heroTitle">
+Node.js
+</h1>
+
+<p id="heroSubtitle">
+Build strong backend fundamentals with Node.js.
+</p>
+
+<div class="hero-stats">
+
+<div>
+
+<i class="fas fa-layer-group"></i>
+
+<strong id="lessonCount">
+6
+</strong>
+
+<span>Lessons</span>
+
+</div>
+
+<div>
+
+<i class="fas fa-clock"></i>
+
+<strong>4-6</strong>
+
+<span>Hours</span>
+
+</div>
+
+<div>
+
+<i class="fas fa-code"></i>
+
+<strong>3</strong>
+
+<span>Practices</span>
+
+</div>
+
+<div>
+
+<i class="fas fa-circle-question"></i>
+
+<strong>10</strong>
+
+<span>Test Qns</span>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =========================================
+     MAIN LAYOUT
+========================================= -->
+
+<main class="learning-layout">
+
+
+<!-- SIDEBAR -->
+
+<aside class="lesson-sidebar">
+
+<h3>
+Learning Path
+</h3>
+
+<div id="lessonList">
+
+</div>
+
+</aside>
+
+
+<!-- CONTENT -->
+
+<section class="learning-content">
+
+<!-- OVERVIEW -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+01 • UNDERSTAND
+</span>
+
+<h2 id="overviewTitle">
+What is Node.js?
+</h2>
+
+<div id="overviewContent"
+     class="content-card">
+
+</div>
+
+</section>
+
+
+<!-- CONCEPTS -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+02 • CORE CONCEPTS
+</span>
+
+<h2>
+Core Concepts
+</h2>
+
+<div id="conceptGrid"
+     class="concept-grid">
+
+</div>
+
+</section>
+
+
+<!-- CODE -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+03 • BUILD
+</span>
+
+<h2>
+Build Something
+</h2>
+
+<div class="code-window">
+
+<div class="code-header">
+
+<div class="dots">
+
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+<span id="fileName">
+server.js
+</span>
+
+<button onclick="copyCode()">
+
+<i class="fas fa-copy"></i>
+
+Copy
+
+</button>
+
+</div>
+
+<pre id="codeExample"></pre>
+
+</div>
+
+</section>
+
+
+<!-- EXPLANATION -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+04 • BREAK IT DOWN
+</span>
+
+<h2>
+How It Works
+</h2>
+
+<div id="stepsContainer"
+     class="steps">
+
+</div>
+
+</section>
+
+
+<!-- RESOURCES -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+05 • RESOURCES
+</span>
+
+<h2>
+Learning Resources
+</h2>
+
+<div id="resourcesGrid"
+     class="resources-grid">
+
+</div>
+
+</section>
+
+
+<!-- TEST -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+06 • CHECK YOUR KNOWLEDGE
+</span>
+
+<h2>
+Quick Test
+</h2>
+
+<div id="quizContainer"
+     class="quiz-container">
+
+</div>
+
+<button class="primary-btn"
+        onclick="submitQuiz()">
+
+<i class="fas fa-paper-plane"></i>
+
+Submit Test
+
+</button>
+
+<div id="quizResult"></div>
+
+</section>
+
+
+<!-- ASSIGNMENT -->
+
+<section class="content-section reveal">
+
+<span class="section-kicker">
+07 • ASSIGNMENT
+</span>
+
+<h2>
+Practice Assignment
+</h2>
+
+<div id="assignmentBox"
+     class="assignment-box">
+
+</div>
+
+</section>
+
+
+<!-- COMPLETION -->
+
+<section class="completion-section">
+
+<div>
+
+<i class="fas fa-rocket"></i>
+
+<h2>
+Ready for the next level?
+</h2>
+
+<p>
+Complete this module and continue your backend journey.
+</p>
+
+</div>
+
+<button id="completeBtn"
+        onclick="completeLearning()">
+
+Mark as Completed →
+
+</button>
+
+</section>
+
+
+<!-- NEXT -->
+
+<div class="navigation-buttons">
+
+<button onclick="goPrevious()">
+
+← Previous
+
+</button>
+
+<button onclick="goNext()">
+
+Next Module →
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+
+<script src="backend-learning.js"></script>
+
+</body>
+
+</html>

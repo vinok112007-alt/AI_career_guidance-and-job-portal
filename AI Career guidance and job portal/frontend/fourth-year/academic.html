@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4th Year Learning Portal | VP Career Guidance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/academic-portal.css?v=20261223">
+  <style>
+    /* =================================================================
+       SEMESTER 8 ANIMATED INTERNSHIP & CAPSTONE VIDEO-STYLE SHOWCASE
+       ================================================================= */
+    .sem8-cinema-wrap {
+      grid-column: 1 / -1;
+      position: relative;
+      border-radius: 24px;
+      padding: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.22), transparent 45%),
+                  radial-gradient(circle at 82% 75%, rgba(168, 85, 247, 0.26), transparent 50%),
+                  linear-gradient(135deg, rgba(10, 17, 40, 0.96), rgba(20, 27, 65, 0.94));
+      border: 1px solid rgba(103, 232, 249, 0.38);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.6), inset 0 0 40px rgba(56, 189, 248, 0.12);
+      color: #f8fafc;
+    }
+
+    body.light-theme .sem8-cinema-wrap {
+      background: radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
+                  radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.18), transparent 50%),
+                  linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #f8fafc;
+    }
+
+    .sem8-aurora-sweep {
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(56, 189, 248, 0.16) 20%, rgba(192, 132, 252, 0.18) 40%, transparent 65%);
+      animation: sem8SweepSpin 16s linear infinite;
+      pointer-events: none;
+    }
+
+    .sem8-cinema-wrap.paused .sem8-aurora-sweep,
+    .sem8-cinema-wrap.paused .sem8-rocket-carrier,
+    .sem8-cinema-wrap.paused .sem8-pulse-ring,
+    .sem8-cinema-wrap.paused .sem8-scrubber-fill,
+    .sem8-cinema-wrap.paused .sem8-star {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes sem8SweepSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .sem8-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sem8-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .sem8-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+      animation: sem8DotBlink 1.3s ease-in-out infinite;
+    }
+
+    @keyframes sem8DotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .sem8-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sem8-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.75);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .sem8-play-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .sem8-hero-head {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 20px;
+    }
+
+    .sem8-hero-head h3 {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sem8-hero-head p {
+      font-size: 14px;
+      color: rgba(226, 232, 240, 0.85);
+      max-width: 720px;
+    }
+
+    /* Video-like Motion Stage */
+    .sem8-motion-stage {
+      position: relative;
+      z-index: 2;
+      border-radius: 20px;
+      padding: 26px 22px 20px;
+      margin-bottom: 20px;
+      background: rgba(6, 11, 28, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      overflow: hidden;
+    }
+
+    .sem8-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .sem8-star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: sem8StarFloat 4.5s ease-in-out infinite;
+    }
+
+    @keyframes sem8StarFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-10px) scale(1.4); opacity: 1; }
+    }
+
+    .sem8-flight-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding-top: 46px;
+      margin-bottom: 18px;
+    }
+
+    .sem8-track-line {
+      position: absolute;
+      top: 22px;
+      left: 7%;
+      right: 7%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+
+    .sem8-scrubber-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #34d399, #facc15);
+      transform-origin: left center;
+      animation: sem8ScrubberRun 14s linear infinite;
+    }
+
+    @keyframes sem8ScrubberRun {
+      0% { transform: scaleX(0.05); }
+      25% { transform: scaleX(0.35); }
+      50% { transform: scaleX(0.65); }
+      75% { transform: scaleX(0.92); }
+      100% { transform: scaleX(1); }
+    }
+
+    .sem8-rocket-carrier {
+      position: absolute;
+      top: 4px;
+      left: 6%;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.9);
+      animation: sem8RocketMove 14s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    @keyframes sem8RocketMove {
+      0% { left: 6%; transform: rotate(45deg) scale(1); }
+      25% { left: 32%; transform: rotate(45deg) scale(1.1); }
+      50% { left: 58%; transform: rotate(45deg) scale(1); }
+      75% { left: 84%; transform: rotate(45deg) scale(1.12); }
+      100% { left: 88%; transform: rotate(10deg) scale(1.15); }
+    }
+
+    .sem8-milestone {
+      position: relative;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .sem8-milestone.active-stage {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: rgba(14, 165, 233, 0.14);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.22);
+    }
+
+    .sem8-pulse-ring {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-bottom: 8px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      animation: sem8StagePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes sem8StagePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+    }
+
+    .sem8-milestone h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .sem8-milestone span {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(203, 213, 225, 0.84);
+      line-height: 1.45;
+    }
+
+    /* Animated Quote Banner */
+    .sem8-quote-box {
+      position: relative;
+      z-index: 2;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sem8-quote-text {
+      flex: 1;
+      min-width: 260px;
+      animation: sem8QuoteFade 0.6s ease;
+    }
+
+    @keyframes sem8QuoteFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sem8-quote-text blockquote {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.5;
+      margin: 0 0 6px;
+    }
+
+    .sem8-quote-text cite {
+      font-size: 12px;
+      color: #7dd3fc;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .sem8-quote-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sem8-qbtn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e9d5ff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sem8-actions-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sem8-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .sem8-cta-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .sem8-cta-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .sem8-cta-secondary {
+      background: rgba(15, 23, 42, 0.8);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    @media (max-width: 820px) {
+      .sem8-flight-track {
+        grid-template-columns: 1fr;
+        padding-top: 12px;
+      }
+      .sem8-track-line,
+      .sem8-rocket-carrier {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body class="acad-portal-body">
+
+  <!-- Animated Purple-Blue Background + Floating Canvas Symbols & Bokeh -->
+  <div class="acad-backdrop" aria-hidden="true">
+    <img src="../assets/academic/acad-bg-wash.png" class="acad-bg-wash" alt="">
+    <svg class="acad-waves-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="acadWave4" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+          <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.85"/>
+          <stop offset="70%" stop-color="#c084fc" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-40,260 C280,140 560,360 910,210 C1180,95 1330,270 1490,175" fill="none" stroke="url(#acadWave4)" stroke-width="3.5"/>
+      <path d="M-40,620 C240,730 610,490 960,635 C1210,730 1350,560 1490,645" fill="none" stroke="url(#acadWave4)" stroke-width="3" opacity="0.65"/>
+    </svg>
+    <div class="acad-orb acad-orb-1"></div>
+    <div class="acad-orb acad-orb-2"></div>
+    <div class="acad-orb acad-orb-3"></div>
+    <canvas id="acadParticlesCanvas"></canvas>
+  </div>
+
+  <div class="acad-shell">
+    <!-- TOP NAVBAR -->
+    <header class="acad-navbar">
+      <a href="domain-dashboard.html" class="acad-brand">
+        <div class="acad-brand-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="acad-brand-text">VP <span>Career Guidance</span></div>
+      </a>
+
+      <nav class="acad-nav-links">
+        <a href="academic.html" class="acad-nav-pill active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="domain-dashboard.html" class="acad-nav-pill"><i class="fa-solid fa-book-open"></i> Roadmaps</a>
+        <a href="../second-year/domain/fullstack/aptitude-practice.html" class="acad-nav-pill"><i class="fa-solid fa-code"></i> Practice</a>
+        <a href="../third-year/academic.html" class="acad-nav-pill"><i class="fa-solid fa-folder-open"></i> 3rd Year Portal</a>
+        <a href="../roadmaps/weekly-planner.html" class="acad-nav-pill"><i class="fa-solid fa-circle-info"></i> Planner</a>
+      </nav>
+
+      <div class="acad-nav-right">
+        <button type="button" class="acad-theme-toggle" id="acadThemeBtn" title="Toggle Dark / Light Theme">
+          <i class="fa-solid fa-sun" id="acadThemeIcon"></i>
+        </button>
+        <a href="../second-year/profile.html" class="acad-student-chip">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Student</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO STAGE WITH 4 STUDENTS SITTING ON CAMPUS -->
+    <section class="acad-hero">
+      <div class="hero-left-col">
+        <div class="welcome-cursive"><i class="fa-solid fa-sparkles"></i> Welcome to</div>
+        <h1>4th Year <span>Learning Portal</span></h1>
+        <p class="hero-tagline">Capstone • Internships • Placement <i class="fa-solid fa-rocket" style="color:#f43f5e;"></i> Launch Your Engineering Career!</p>
+        <div class="mission-pill">
+          <i class="fa-solid fa-bullseye" style="color:#ef4444;"></i>
+          <span>Final Year — Ready for Industry! ❤️</span>
+        </div>
+
+        <form class="hero-search-wrap" onsubmit="event.preventDefault(); document.getElementById('subjectsContainer').scrollIntoView({behavior:'smooth'});">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search" placeholder="Search Sem 7 subjects, Ethical Hacking, High Voltage, Mechatronics...">
+          <button type="submit" class="hero-search-btn">Search <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+
+      <div class="hero-students-stage">
+        <div class="hero-students-glow"></div>
+        <div class="floating-sparkle spark-1"><i class="fa-solid fa-book-open-reader"></i></div>
+        <div class="floating-sparkle spark-2"><i class="fa-solid fa-lightbulb"></i></div>
+        <img src="../assets/academic/hero-4students.png" alt="Final year engineering students studying together on campus" class="hero-students-img">
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE SPLIT -->
+    <div class="acad-main-grid">
+      <div class="acad-left-col">
+        <!-- DEPARTMENT & SEMESTER SELECTOR BAR -->
+        <div class="selector-row">
+          <div class="selector-glass-box">
+            <div class="selector-icon-badge"><i class="fa-solid fa-landmark"></i></div>
+            <div class="selector-content">
+              <label for="department">Department (R2025)</label>
+              <select id="department">
+                <option value="IT">Information Technology (IT)</option>
+                <option value="CSE">Computer Science &amp; Engg (CSE)</option>
+                <option value="AIDS">AI &amp; Data Science (AI&amp;DS)</option>
+                <option value="DS">CSE (Data Science)</option>
+                <option value="ECE">Electronics &amp; Comm. (ECE)</option>
+                <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                <option value="MECH">Mechanical Engineering (MECH)</option>
+                <option value="AUTO">Automobile Engineering (AUTO)</option>
+                <option value="CIVIL">Civil Engineering (CIVIL)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="selector-glass-box">
+            <div class="selector-icon-badge" style="color:#c084fc;"><i class="fa-regular fa-calendar-check"></i></div>
+            <div class="selector-content">
+              <label>Semester</label>
+              <div class="semester-pills">
+                <button type="button" id="sem7Btn" class="active">Semester 7</button>
+                <button type="button" id="sem8Btn">Semester 8</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEM 7 CARDS OR SEM 8 ANIMATED INTERNSHIP VIEW -->
+        <section class="subjects-showcase-panel">
+          <div id="subjectsContainer"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR: PROGRESS DONUT + QUICK ACCESS -->
+      <aside class="acad-right-col">
+        <section class="widget-glass-card">
+          <div class="widget-head">
+            <i class="fa-solid fa-chart-simple" style="color:#38bdf8;"></i>
+            <h2>Your Learning Progress</h2>
+          </div>
+          <div class="progress-split">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 96 96">
+                <defs>
+                  <linearGradient id="donutGrad4" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#4ade80"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="10"/>
+                <circle id="acadDonutRing" cx="48" cy="48" r="38" fill="none" stroke="url(#donutGrad4)" stroke-width="10" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" style="transition:stroke-dashoffset 0.5s ease;"/>
+              </svg>
+              <div class="donut-center" id="acadDonutPct">0%</div>
+            </div>
+            <div class="progress-checklist" id="acadChecklist"></div>
+          </div>
+          <button type="button" class="btn-view-progress" onclick="openFourthYearProgressSummary()">
+            View Progress <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </section>
+
+        <section class="widget-glass-card">
+          <div class="widget-head">
+            <i class="fa-solid fa-bolt" style="color:#facc15;"></i>
+            <h2>Quick Access</h2>
+          </div>
+          <div class="quick-access-list">
+            <a href="../third-year/academic.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fa-solid fa-book"></i></span>
+                3rd Year Subjects
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a href="domain-dashboard.html" class="qa-row-link">
+              <span class="qa-row-left">
+                <span class="qa-icon-box" style="background:linear-gradient(135deg,#06b6d4,#2563eb);"><i class="fa-solid fa-map"></i></span>
+                Learning Roadmaps
+              </span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- BOTTOM STATS STRIP -->
+    <footer class="acad-footer-strip">
+      <div class="footer-stat-item">
+        <div class="footer-stat-icon" style="background:rgba(250,204,21,0.16);color:#facc15;"><i class="fa-solid fa-trophy"></i></div>
+        <div><strong>15+</strong><span>Capstone Ideas</span></div>
+      </div>
+      <div class="footer-stat-item">
+        <div class="footer-stat-icon" style="background:rgba(56,189,248,0.16);color:#38bdf8;"><i class="fa-regular fa-clock"></i></div>
+        <div><strong>800+</strong><span>Career &amp; Prep Hours</span></div>
+      </div>
+      <div class="footer-stat-item">
+        <div class="footer-stat-icon" style="background:rgba(244,63,94,0.16);color:#fb7185;"><i class="fa-solid fa-rocket"></i></div>
+        <div><strong>Placement Launch</strong><span>4th Year Engineer</span></div>
+      </div>
+      <div class="footer-lead-quote">
+        <span>Learn Today... Lead Tomorrow...</span>
+        <i class="fa-solid fa-paper-plane" style="color:#67e8f9;-webkit-text-fill-color:#67e8f9;"></i>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SYLLABUS & DETAILED NOTES MODAL -->
+  <div id="syllabusModal" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalDeptTag" class="source-badge" style="margin-bottom:8px;"></span>
+          <h2 id="modalSubjectTitle">Subject Title</h2>
+          <p id="modalSubjectDesc" style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:4px;"></p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeSyllabusModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalUnitsContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="syllabus-btn" onclick="openSearchNotes()">
+          <i class="fa-solid fa-file-pdf" style="color:#ff4757;"></i> Search Past Papers / PDF
+        </button>
+        <button type="button" class="primary-learn-btn" id="modalLaunchBtn">
+          <i class="fas fa-external-link-alt"></i> Open Full Online Notes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/academic-portal.js?v=20261219"></script>
+  <script src="academic.js?v=20261222"></script>
+</body>
+</html>

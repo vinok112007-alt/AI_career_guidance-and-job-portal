@@ -1,0 +1,381 @@
+/* =====================================================================
+   AI & ML 3RD & 4TH YEAR ADVANCED MODULES (aiml-advanced.css)
+   Matches existing aiml.css dark neon glassmorphic tokens without
+   altering core layout, sidebar, or hero banner styling.
+   ===================================================================== */
+
+/* Ensure extra sidebar links scroll cleanly without squishing promo card */
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar-promo-card,
+.sidebar-user-profile {
+  flex-shrink: 0;
+}
+
+.aiml-year-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: rgba(13, 24, 56, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+.aiml-year-strip-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.aiml-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(139, 92, 246, 0.25));
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  color: #7dd3fc;
+}
+
+.aiml-year-badge.final {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(245, 158, 11, 0.22));
+  border-color: rgba(244, 114, 182, 0.45);
+  color: #fbcfe8;
+}
+
+.aiml-strip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aiml-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 31, 71, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  text-decoration: none;
+  transition: all 0.22s ease;
+}
+
+.aiml-strip-pill:hover {
+  color: #ffffff;
+  border-color: rgba(0, 212, 255, 0.55);
+  background: rgba(0, 212, 255, 0.14);
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.22);
+}
+
+.aiml-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.aiml-filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(13, 24, 56, 0.72);
+  color: #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.aiml-filter-btn:hover {
+  border-color: rgba(0, 212, 255, 0.55);
+  color: #ffffff;
+}
+
+.aiml-filter-btn.active {
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+}
+
+.aiml-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.aiml-glass-card {
+  opacity: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(13, 24, 56, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aiml-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.52);
+  box-shadow: 0 14px 32px rgba(0, 212, 255, 0.14);
+}
+
+.aiml-glass-card h3 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.aiml-glass-card p {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.aiml-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.aiml-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgba(0, 212, 255, 0.11);
+  border: 1px solid rgba(0, 212, 255, 0.26);
+}
+
+.aiml-chip.purple {
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.34);
+}
+
+.aiml-chip.pink {
+  color: #fbcfe8;
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.36);
+}
+
+.aiml-chip.green {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.aiml-chip.amber {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.aiml-card-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.aiml-btn-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #00d4ff 0%, #6366f1 60%, #8b5cf6 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.26);
+}
+
+.aiml-btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(0, 212, 255, 0.44);
+}
+
+.aiml-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: rgba(15, 29, 66, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aiml-btn-outline:hover {
+  border-color: rgba(0, 212, 255, 0.65);
+  background: rgba(0, 212, 255, 0.14);
+  color: #ffffff;
+}
+
+.aiml-btn-outline.saved {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.52);
+  color: #6ee7b7;
+}
+
+/* Interactive DSA Lab + 52W Quick Modules */
+.aiml-dsa-modules-host {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(10, 19, 45, 0.85);
+  border: 1px solid rgba(0, 212, 255, 0.24);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+}
+
+.aiml-dsa-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.aiml-dsa-module-card {
+  opacity: 1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(16, 30, 68, 0.9), rgba(9, 17, 42, 0.92));
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.aiml-dsa-module-card.weekly {
+  border-color: rgba(139, 92, 246, 0.42);
+}
+
+.aiml-dsa-module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 212, 255, 0.22);
+  border-color: rgba(0, 212, 255, 0.72);
+}
+
+.aiml-dsa-module-card.weekly:hover {
+  box-shadow: 0 14px 32px rgba(139, 92, 246, 0.26);
+  border-color: rgba(167, 139, 250, 0.8);
+}
+
+/* Referral Toolbar */
+.aiml-ref-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.aiml-ref-search {
+  min-width: 260px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(10, 19, 45, 0.88);
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+.aiml-ref-search:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.25);
+}
+
+/* Modal */
+.aiml-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.aiml-modal-overlay.active {
+  display: flex;
+}
+
+.aiml-modal-box {
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 24px;
+  background: linear-gradient(155deg, rgba(13, 24, 56, 0.98), rgba(7, 13, 32, 0.98));
+  border: 1px solid rgba(0, 212, 255, 0.36);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  color: #e2e8f0;
+}
+
+.aiml-code-pill {
+  background: rgba(6, 11, 24, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  color: #7dd3fc;
+  margin-top: 6px;
+}

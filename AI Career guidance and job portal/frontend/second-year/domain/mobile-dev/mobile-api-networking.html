@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile APIs & Networking | Mobile App Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="mobile-module.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body data-module-id="mobile_api_networking">
+
+    <!-- Floating Background Tags -->
+    <div class="floating-tags" aria-hidden="true">
+        <span style="top: 10%; left: 8%;">@GET("users/{id}") suspend fun getUser()</span>
+        <span style="top: 28%; right: 12%;">Retrofit.Builder().baseUrl(BASE_URL)</span>
+        <span style="top: 50%; left: 16%;">OkHttpClient.Builder().addInterceptor()</span>
+        <span style="top: 70%; right: 20%;">final dio = Dio(); dio.get('/endpoint')</span>
+        <span style="top: 88%; left: 30%;">HttpLoggingInterceptor.Level.BODY</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="module-topbar">
+        <div class="topbar-container">
+            <a href="mobile-dev.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Mobile Hub</span>
+            </a>
+
+            <div class="topbar-title-wrap">
+                <span class="module-eyebrow">MODULE 06 • CORE CONCEPTS</span>
+                <h1 class="module-page-title">Mobile APIs & Networking</h1>
+            </div>
+
+            <div class="progress-widget">
+                <span>Progress:</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="moduleProgressBar" style="width: 0%;"></div>
+                </div>
+                <strong class="progress-pct" id="moduleProgressPct">0%</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="module-content-wrap">
+
+        <!-- Hero Section -->
+        <section class="module-hero">
+            <div class="hero-header-row">
+                <div class="hero-module-icon icon-sky">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>REST APIs, Retrofit, Dio & JSON Parsing</h1>
+                    <p>Connect mobile apps to cloud backends. Handle RESTful endpoints, parse JSON objects, attach Bearer tokens via interceptors, and handle unstable mobile connections.</p>
+                </div>
+            </div>
+
+            <div class="hero-key-takeaways">
+                <div class="takeaway-item">
+                    <strong>Retrofit & OkHttp</strong>
+                    <span>Type-safe HTTP client for Android turning HTTP APIs into clean Kotlin interfaces.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Dio & HTTP in Flutter</strong>
+                    <span>Powerful networking library for Flutter supporting interceptors, global configuration, and formData.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>JSON Serialization</strong>
+                    <span>Parse JSON payloads efficiently with Kotlinx Serialization, Moshi, or Dart build_runner.</span>
+                </div>
+                <div class="takeaway-item">
+                    <strong>Resilient Error Handling</strong>
+                    <span>Handle HTTP 401 Unauthorized, token refresh rotations, and connectivity timeouts gracefully.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Core Concepts & Syntax -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h2 class="section-title">Mobile Networking Implementations</h2>
+            </div>
+
+            <div class="concept-cards-grid">
+                <!-- Topic 1: Retrofit Interface Definition -->
+                <div class="topic-card">
+                    <h3>1. Defining Retrofit API Interfaces</h3>
+                    <p>Declare your REST endpoints using annotations (<code>@GET</code>, <code>@POST</code>, <code>@PUT</code>, <code>@DELETE</code>). Retrofit automatically converts method calls into asynchronous HTTP requests.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • ApiService.kt</div>
+                        <pre><code>import retrofit2.http.*
+
+interface ApiService {
+    @GET("api/v1/jobs")
+    suspend fun getJobPostings(
+        @Query("domain") domain: String,
+        @Query("page") page: Int = 1
+    ): List&lt;JobDto&gt;
+
+    @POST("api/v1/jobs/{id}/apply")
+    suspend fun applyForJob(
+        @Path("id") jobId: String,
+        @Body applicationData: ApplicationRequest
+    ): ApplicationResponse
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 2: OkHttp Client & Auth Interceptors -->
+                <div class="topic-card">
+                    <h3>2. OkHttp Interceptors & Bearer Tokens</h3>
+                    <p>Interceptors intercept, mutate, and log HTTP requests and responses. Automatically append JWT authorization headers to outgoing API calls.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • NetworkClient.kt</div>
+                        <pre><code>val authInterceptor = Interceptor { chain ->
+    val originalRequest = chain.request()
+    val token = tokenManager.getAuthToken() // Get JWT token
+
+    val authenticatedRequest = originalRequest.newBuilder()
+        .header("Authorization", "Bearer $token")
+        .header("Accept", "application/json")
+        .build()
+
+    chain.proceed(authenticatedRequest)
+}
+
+val okHttpClient = OkHttpClient.Builder()
+    .addInterceptor(authInterceptor)
+    .addInterceptor(HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
+    .connectTimeout(15, TimeUnit.SECONDS)
+    .build()</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 3: Networking with Dio in Flutter -->
+                <div class="topic-card">
+                    <h3>3. Networking with Dio in Flutter</h3>
+                    <p>Dio is Flutter's leading networking package. It includes automatic request interceptors, cancel tokens, file uploading, and response transforms.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Dart • DioClient.dart</div>
+                        <pre><code>import 'package:dio/dio.dart';
+
+class MobileApiClient {
+  final Dio _dio = Dio(BaseOptions(
+    baseUrl: 'https://api.aicareer.com',
+    connectTimeout: const Duration(seconds: 10),
+    receiveTimeout: const Duration(seconds: 10),
+  ));
+
+  Future&lt;List&lt;dynamic&gt;&gt; fetchRoadmaps() async {
+    try {
+      final response = await _dio.get('/roadmaps');
+      return response.data as List&lt;dynamic&gt;;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout) {
+        throw Exception("Server connection timed out");
+      }
+      throw Exception(e.message);
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Topic 4: Network Result Wrapper & UI States -->
+                <div class="topic-card">
+                    <h3>4. Safe Network Result Wrapper</h3>
+                    <p>Wrap network responses in a sealed class to safely represent Success, Error, and Loading states without unhandled runtime exceptions.</p>
+                    
+                    <div class="code-box">
+                        <div class="code-box-header">Kotlin • NetworkResult.kt</div>
+                        <pre><code>sealed class NetworkResult&lt;out T&gt; {
+    data class Success&lt;out T&gt;(val data: T) : NetworkResult&lt;T&gt;()
+    data class Error(val code: Int?, val message: String) : NetworkResult&lt;Nothing&gt;()
+    object Loading : NetworkResult&lt;Nothing&gt;()
+}
+
+// In ViewModel
+fun fetchJobs() {
+    viewModelScope.launch {
+        _state.value = NetworkResult.Loading
+        try {
+            val jobs = repository.loadJobs()
+            _state.value = NetworkResult.Success(jobs)
+        } catch (e: Exception) {
+            _state.value = NetworkResult.Error(500, e.localizedMessage ?: "Unknown Error")
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Checklist -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <h2 class="section-title">Knowledge Checklist (Click to Complete)</h2>
+            </div>
+
+            <div class="checklist-card">
+                <div class="checklist-items">
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Build a Type-Safe Retrofit Interface with Coroutine Suspend Functions</h4>
+                            <p>Map REST HTTP methods (GET, POST, PUT, DELETE) and query/path parameters.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Attach JWT Bearer Tokens using OkHttp Interceptors</h4>
+                            <p>Ensure authenticated endpoints receive credentials automatically on all outbound requests.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Monitor Device Connectivity via ConnectivityManager</h4>
+                            <p>Detect when the user loses Wi-Fi/cellular connection and display an offline banner.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h4>Parse Complex Nested JSON Models with Moshi or Kotlinx Serialization</h4>
+                            <p>Handle null fields and date formats safely without application crashes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Knowledge Quiz -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h2 class="section-title">Module Self-Check Quiz</h2>
+            </div>
+
+            <div class="quiz-card">
+                <!-- Q1 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">1. What HTTP status code signifies that an expired JWT token was rejected and requires re-authentication?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">200 OK</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="HTTP 401 Unauthorized indicates that the client request lacks valid authentication credentials.">401 Unauthorized</div>
+                        <div class="quiz-opt" data-correct="false">404 Not Found</div>
+                        <div class="quiz-opt" data-correct="false">503 Service Unavailable</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question-wrap">
+                    <div class="quiz-q-title">2. In Android, what is the role of an OkHttp `Authenticator`?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-opt" data-correct="false">To encrypt user passwords locally in SQLite</div>
+                        <div class="quiz-opt" data-correct="true" data-reason="When a 401 Unauthorized response is received, OkHttp's Authenticator can automatically execute a refresh-token call and retry the failed request transparently.">Automatically refresh an expired token and retry the failed HTTP request upon receiving a 401 response</div>
+                        <div class="quiz-opt" data-correct="false">To compress images before upload</div>
+                        <div class="quiz-opt" data-correct="false">To block requests on mobile data</div>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interview Questions -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h2 class="section-title">Top API Mobile Interview Questions</h2>
+            </div>
+
+            <div class="interview-faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1: How do you handle automatic JWT token refresh in mobile apps?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Use an <code>Authenticator</code> in OkHttp (or a Dio interceptor in Flutter). When the server returns HTTP 401 Unauthorized, intercept the response, use a stored refresh token to obtain a fresh access token from the auth endpoint, update local storage, and replay the original request with the new Bearer token.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2: What is Certificate Pinning and why is it important in banking apps?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Certificate Pinning hardcodes the server's public key or SSL certificate inside the mobile app. This prevents Man-in-the-Middle (MITM) attacks where an attacker intercepts HTTPS traffic using a rogue Root Certificate Authority installed on the user's device or proxy.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3: How do you optimize battery and data consumption when performing network calls?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Batch multiple network requests together to minimize cellular radio state transitions, enable HTTP response caching using Cache-Control headers with OkHttp cache, use pagination (infinite scrolling) instead of fetching full datasets, and compress image payloads using WebP format.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Official Resources -->
+        <section class="module-section">
+            <div class="section-title-wrap">
+                <div class="section-icon-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h2 class="section-title">Verified Official Resources</h2>
+            </div>
+
+            <div class="resources-list-grid">
+                <a href="https://square.github.io/retrofit/" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-globe"></i></div>
+                    <div class="res-info">
+                        <h4>Retrofit Documentation</h4>
+                        <span>Square's official type-safe HTTP client guide</span>
+                    </div>
+                </a>
+
+                <a href="https://pub.dev/packages/dio" target="_blank" rel="noopener" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="res-info">
+                        <h4>Dio for Flutter</h4>
+                        <span>Interceptors, global options, and HTTP requests</span>
+                    </div>
+                </a>
+
+                <a href="mobile-coding-practice.html?category=android-room" class="resource-link-box">
+                    <div class="res-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="res-info">
+                        <h4>25 API & Networking Problems</h4>
+                        <span>Practice in 100 Coding Practice Lab</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bottom Module Navigation -->
+        <div class="module-bottom-nav">
+            <a href="mobile-database-fundamentals.html" class="btn-nav-prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous: Mobile Database</span>
+            </a>
+            <a href="mobile-dev.html" class="btn-nav-next">
+                <span>Complete Modules & Return to Hub</span>
+                <i class="fa-solid fa-house"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="mobile-module.js"></script>
+    <script src="mobile-year-nav.js"></script>
+</body>
+</html>

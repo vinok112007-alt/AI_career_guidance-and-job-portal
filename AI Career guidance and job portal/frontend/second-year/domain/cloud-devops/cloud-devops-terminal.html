@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps &amp; Cloud Interactive Terminal Lab | 2nd Year Practice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="cloud-devops.css">
+    <style>
+        .terminal-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            margin-top: 14px;
+        }
+
+        .mission-sidebar {
+            background: var(--cloud-card);
+            border: 1px solid var(--border-cloud);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mission-item-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .mission-item-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 217, 255, 0.35);
+        }
+
+        .mission-item-card.active {
+            background: rgba(0, 217, 255, 0.12);
+            border-color: var(--cyan);
+            box-shadow: 0 0 16px var(--cyan-glow);
+        }
+
+        .mission-item-card.done {
+            border-color: var(--emerald);
+        }
+
+        @media (max-width: 900px) {
+            .terminal-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header" onclick="window.location.href='cloud-devops.html'">
+                <div class="portal-logo-icon">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <div class="portal-brand-text">
+                    <h2>Cloud &amp; DevOps</h2>
+                    <span>Engineering Track</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item" onclick="window.location.href='cloud-devops.html'">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='cloud-devops-roadmap.html'">
+                        <i class="fa-solid fa-route"></i>
+                        <span>52-Week Roadmap</span>
+                    </li>
+                    <li class="nav-item active" onclick="window.location.href='cloud-devops-terminal.html'">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>DevOps Terminal Lab</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='cloud-devops-resources.html'">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Study Materials</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='cloud-devops-interview.html'">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>DevOps Interview Lab</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='../../domain-dashboard.html'">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Domain Dashboard</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb-trail">
+                        <a href="cloud-devops.html">Cloud &amp; DevOps</a>
+                        <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                        <span class="current">DevOps Shell &amp; Cluster Terminal</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="xp-pill">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span id="xpDisplay">1,200 XP</span>
+                    </div>
+                    <button class="blink-glow-btn" onclick="window.location.href='cloud-devops.html'">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-body">
+                <section class="domain-hero-banner" style="padding: 24px 30px; margin-bottom: 20px;">
+                    <div class="hero-tagline">
+                        <span class="pulse-dot"></span>
+                        <span>Interactive Hands-on Shell Lab</span>
+                    </div>
+                    <h1 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px;">
+                        Interactive DevOps &amp; <span>Cloud Cluster Terminal</span>
+                    </h1>
+                    <p style="font-size: 14px; color: var(--text-sub); margin: 0;">
+                        Practice real production Linux, Docker, Kubernetes, and Terraform commands inside a live simulated cloud terminal.
+                    </p>
+                </section>
+
+                <div class="terminal-layout">
+                    <!-- Guided Missions Sidebar -->
+                    <div class="mission-sidebar">
+                        <h3 style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 2px;">
+                            <i class="fa-solid fa-list-check" style="color: var(--cyan);"></i> Guided DevOps Missions
+                        </h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">Click a mission to load its task and test your execution:</p>
+
+                        <div class="mission-item-card active" onclick="loadTerminalMission(1, this)">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <span style="font-size: 11px; font-weight: 700; color: var(--cyan);">MISSION 1</span>
+                                <span style="font-size: 11px; color: var(--emerald); font-weight: 700;">+25 XP</span>
+                            </div>
+                            <h4 style="font-size: 13.5px; color: #fff; margin-bottom: 4px;">Inspect Docker Containers</h4>
+                            <p style="font-size: 12px; color: var(--text-dim); margin: 0;">Check running containers using <code>docker ps</code>.</p>
+                        </div>
+
+                        <div class="mission-item-card" onclick="loadTerminalMission(2, this)">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <span style="font-size: 11px; font-weight: 700; color: var(--cyan);">MISSION 2</span>
+                                <span style="font-size: 11px; color: var(--emerald); font-weight: 700;">+25 XP</span>
+                            </div>
+                            <h4 style="font-size: 13.5px; color: #fff; margin-bottom: 4px;">List Kubernetes Pods</h4>
+                            <p style="font-size: 12px; color: var(--text-dim); margin: 0;">Inspect cluster Pods with <code>kubectl get pods -A</code>.</p>
+                        </div>
+
+                        <div class="mission-item-card" onclick="loadTerminalMission(3, this)">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <span style="font-size: 11px; font-weight: 700; color: var(--cyan);">MISSION 3</span>
+                                <span style="font-size: 11px; color: var(--emerald); font-weight: 700;">+25 XP</span>
+                            </div>
+                            <h4 style="font-size: 13.5px; color: #fff; margin-bottom: 4px;">Verify Terraform Plan</h4>
+                            <p style="font-size: 12px; color: var(--text-dim); margin: 0;">Preview cloud changes with <code>terraform plan</code>.</p>
+                        </div>
+
+                        <div class="mission-item-card" onclick="loadTerminalMission(4, this)">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                <span style="font-size: 11px; font-weight: 700; color: var(--cyan);">MISSION 4</span>
+                                <span style="font-size: 11px; color: var(--emerald); font-weight: 700;">+25 XP</span>
+                            </div>
+                            <h4 style="font-size: 13.5px; color: #fff; margin-bottom: 4px;">Probe API Health with cURL</h4>
+                            <p style="font-size: 12px; color: var(--text-dim); margin: 0;">Inspect headers with <code>curl -I localhost:8080/health</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Main Terminal Window -->
+                    <div>
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <div class="terminal-buttons">
+                                    <span class="t-btn t-red"></span>
+                                    <span class="t-btn t-yellow"></span>
+                                    <span class="t-btn t-green"></span>
+                                </div>
+                                <div class="terminal-title">
+                                    <i class="fa-solid fa-server" style="color: var(--cyan); margin-right: 6px;"></i> devops@cloud-cluster:~ (bash 5.2 / Docker 26.0 / K8s v1.29)
+                                </div>
+                                <span style="font-size: 11px; color: var(--emerald); font-weight: 700;">
+                                    <i class="fa-solid fa-circle" style="font-size: 8px;"></i> LIVE
+                                </span>
+                            </div>
+
+                            <div class="terminal-body" id="terminalOutput" style="min-height: 380px;">
+                                <div style="color: var(--text-dim); margin-bottom: 8px;">
+                                    Welcome to the Cloud &amp; DevOps Interactive Shell Simulator.<br>
+                                    Connected to simulated cluster node: <code>ip-10-0-1-142.ap-south-1.compute.internal</code>.<br>
+                                    Type <code>help</code> to view all commands, or click any quick command chip below.
+                                </div>
+                            </div>
+
+                            <div style="padding: 14px 20px; background: rgba(3, 7, 18, 0.95); border-top: 1px solid rgba(255, 255, 255, 0.08);">
+                                <div class="terminal-input-row">
+                                    <span class="terminal-prompt">devops@cloud-cluster:~$</span>
+                                    <input type="text" id="terminalInput" class="terminal-cmd-input" placeholder="Type your command here and press Enter..." autocomplete="off" spellcheck="false">
+                                </div>
+                            </div>
+
+                            <div class="terminal-quick-chips" id="terminalQuickChips">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notice" id="toastNotice">
+        <i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i>
+        <span id="toastNoticeMsg">Action Successful</span>
+    </div>
+
+    <script src="cloud-devops-data.js"></script>
+    <script src="cloud-devops.js"></script>
+    <script>
+        function loadTerminalMission(missionId, card) {
+            document.querySelectorAll(".mission-item-card").forEach(c => c.classList.remove("active"));
+            card.classList.add("active");
+
+            const commands = {
+                1: "docker ps",
+                2: "kubectl get pods -A",
+                3: "terraform plan",
+                4: "curl -I localhost:8080/health"
+            };
+
+            const cmd = commands[missionId];
+            if (cmd) {
+                runCommandInTerminal(cmd);
+                card.classList.add("done");
+                playSuccessChime();
+                showToast(`Mission ${missionId} Completed! (+25 XP)`);
+            }
+        }
+    </script>
+
+    <script src="cloud-devops-year-nav.js"></script>
+</body>
+</html>

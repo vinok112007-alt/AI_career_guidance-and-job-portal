@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>12. Cloud Security & DevSecOps: IAM, MFA, Encryption & Secrets Management | Cloud &amp; DevOps Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="cloud-devops.css">
+    <link rel="stylesheet" href="cloud-devops-module.css">
+    <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+<body>
+
+    <div class="ambient-orbs" aria-hidden="true">
+        <div class="orb orb-cyan"></div>
+        <div class="orb orb-sky"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="module-nav">
+        <a href="cloud-devops.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Cloud &amp; DevOps Hub</span>
+        </a>
+
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <a href="cloud-devops-coding-practice.html" class="back-btn">
+                <i class="fa-solid fa-code"></i>
+                <span>100 Cloud Coding Lab</span>
+            </a>
+            <a href="../../../coding-practice/dsa-practice-lab.html?domain=cloud-devops" class="back-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>200 DSA Lab</span>
+            </a>
+            <a href="cloud-devops-weekly-test.html" class="back-btn">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>Weekly Tests</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Module Hero -->
+        <section class="module-hero">
+            <div class="module-tag">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>MODULE 12 • 3RD &amp; 4TH YEAR ADVANCED TRACK</span>
+            </div>
+            <h1>12. Cloud Security & DevSecOps: IAM, MFA, Encryption & Secrets Management</h1>
+            <p>Defend production cloud infrastructure with Least-Privilege IAM roles, MFA & passwordless OIDC workload identity, KMS Envelope Encryption in transit & at rest, and dynamic Secrets Management using HashiCorp Vault.</p>
+
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <i class="fa-solid fa-book-open"></i>
+                    <div>
+                        <strong>4 Core Lessons</strong>
+                        <span>Topic-Complete Guide</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-terminal"></i>
+                    <div>
+                        <strong>IAM • MFA • KMS • Vault</strong>
+                        <span>Zero-Trust Stack</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-flask"></i>
+                    <div>
+                        <strong>Policy Simulator</strong>
+                        <span>Live Audit Evaluator</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <i class="fa-solid fa-lock-open" style="color:var(--emerald);"></i>
+                    <div>
+                        <strong>6 Verified Guides</strong>
+                        <span>100% Free Online Links</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Overview & Production Why -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>1. Why Cloud Security (IAM, MFA, KMS & Secrets) Is Non-Negotiable</span>
+            </div>
+            <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.8; margin-bottom: 16px;">
+                Most real cloud incidents don't start with exotic zero-days—they happen because an S3 bucket was left public, static AWS keys were committed to GitHub, or an IAM policy used wildcard Admin permissions. DevSecOps engineers bake identity, encryption, and secret hygiene directly into CI/CD pipelines.
+            </p>
+            <div style="background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--cyan); border-radius: 8px; padding: 14px 18px; font-size: 13.5px; color: #e2e8f0;">
+                <strong><i class="fa-solid fa-chart-line"></i> Industry Relevance:</strong> IAM policy evaluation, GitHub Actions OIDC vs static keys, and KMS envelope encryption are signature 3rd & 4th year Cloud interview topics.
+            </div>
+        </section>
+
+        <!-- Section 2: Module-Specific Study Plan -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-route"></i>
+                <span>2. 4-Stage Zero-Trust Cloud Security Plan</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 6px;">STAGE 1 • IDENTITY</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">IAM Roles & Least Privilege</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Scope Actions + ARNs strictly, enforce Conditions, and learn Explicit Deny overrides.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--emerald); margin-bottom: 6px;">STAGE 2 • MFA & OIDC</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Eliminate Static Credentials</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Enforce hardware MFA for humans and short-lived OIDC JWT tokens for GitHub Actions.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--purple); margin-bottom: 6px;">STAGE 3 • CRYPTO</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">KMS & TLS 1.3 Encryption</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Encrypt RDS/S3/EBS with KMS Customer Managed Keys and terminate TLS 1.3 cleanly.</p>
+                </div>
+
+                <div style="background: rgba(4,9,22,0.72); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 16px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--amber); margin-bottom: 6px;">STAGE 4 • SECRETS</div>
+                    <h4 style="font-size: 15px; color: #fff; margin-bottom: 6px;">Vault & CI/CD Scanning</h4>
+                    <p style="font-size: 12.5px; color: var(--text-dim); line-height: 1.5;">Inject ephemeral database leases via Vault and block leaks with gitleaks + Trivy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive Lessons -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>3. Core Security Lessons (IAM • MFA • Encryption • Secrets Management)</span>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-dim); margin-bottom: 20px;">
+                Expand each security control below to inspect compliant policies and DevSecOps commands:
+            </p>
+            <div class="syllabus-accordion">
+                
+        <div class="syllabus-item open">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 1. IAM Policies, Permission Boundaries & Evaluation Precedence</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Remember AWS IAM evaluation: Default Deny -> Explicit Allow -> Explicit Deny ALWAYS wins. Restrict bucket/DB actions with Condition keys.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "ScopedReadWithMFA",
+    "Effect": "Allow",
+    "Action": ["s3:GetObject", "s3:ListBucket"],
+    "Resource": ["arn:aws:s3:::prod-builds", "arn:aws:s3:::prod-builds/*"],
+    "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+  }]
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 2. MFA Enforcement & Passwordless GitHub Actions OIDC Federation</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Never paste long-lived IAM User Access Keys into CI/CD secrets! Use OIDC to request 15-minute STS role credentials scoped to your repository branch.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code>permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: aws-actions/configure-aws-credentials@v4
+    with:
+      role-to-assume: arn:aws:iam::123456789012:role/GitHubProdDeployRole
+      aws-region: ap-south-1</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 3. Encryption at Rest (AWS KMS Envelope Encryption) & TLS 1.3</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>KMS protects Data Keys using a non-exportable Master Key inside HSMs. Always enable default encryption on S3 buckets and enforce TLS-only transport policies.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code># Upload artifact encrypted via AWS KMS Customer-Managed Key
+aws s3 cp artifact.tar.gz s3://secure-prod-artifacts/ \
+  --sse aws:kms \
+  --sse-kms-key-id alias/prod-cmk</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="syllabus-item">
+            <div class="syllabus-header" onclick="this.parentElement.classList.toggle('open')">
+                <span><i class="fa-solid fa-circle-play" style="color:var(--cyan); margin-right:8px;"></i> 4. Secrets Management: HashiCorp Vault, Gitleaks & Trivy Scans</span>
+                <i class="fa-solid fa-chevron-down" style="font-size:12px; color:var(--text-dim);"></i>
+            </div>
+            <div class="syllabus-body">
+                <p>Rotate database passwords automatically via dynamic leases and scan both Git history and container images inside CI.</p>
+                <div class="code-box" style="position:relative;">
+                    <button type="button" class="filter-btn" onclick="copyCodeSnippet(this)" style="position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px;border-radius:8px;z-index:2;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                    <pre><code># Read runtime secret from Vault + scan repo & image for secrets/CVEs
+vault kv get -field=api_token secret/prod/gateway
+gitleaks detect --source . --verbose
+trivial_check: trivy image --severity HIGH,CRITICAL ghcr.io/org/api:2.1</code></pre>
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Module-Specific Interactive Feature & Lab -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-flask"></i>
+                <span>4. Interactive IAM Policy Evaluator & Zero-Trust Checklist</span>
+            </div>
+            
+            <div class="lab-card">
+                <span class="lab-badge">SECURITY AUDIT SIMULATOR</span>
+                <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:12px;">Click a real-world IAM / Security case to inspect the cloud policy decision:</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                    <button type="button" class="filter-btn active" onclick="auditIam('wildcard')">Wildcard Admin (*)</button>
+                    <button type="button" class="filter-btn" onclick="auditIam('deny')">Explicit Deny + Allow</button>
+                    <button type="button" class="filter-btn" onclick="auditIam('oidc')">GitHub OIDC Token</button>
+                    <button type="button" class="filter-btn" onclick="auditIam('kms')">KMS + S3 TLS Condition</button>
+                </div>
+                <div id="iamAuditOut" style="padding:14px;border-radius:12px;background:#030712;border:1px solid rgba(56,189,248,0.28);font-size:13.5px;color:#cbd5e1;line-height:1.6;"></div>
+                <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" id="mod12VerifyBtn" class="resource-link-btn" onclick="verifyMod12()"><i class="fa-solid fa-shield-check"></i> Complete Security Audit</button>
+                </div>
+            </div>
+        
+        </section>
+
+        <!-- Section 5: Verified Documentation & Online Resources -->
+        <section class="learning-section">
+            <div class="section-title">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>5. Verified Cloud Security, IAM, KMS & Vault Resources</span>
+            </div>
+            <div class="resource-grid">
+                
+        <div class="resource-card">
+            <div>
+                <h4>AWS IAM Security Best Practices</h4>
+                <p>Official least privilege, MFA, STS roles, and policy conditions</p>
+            </div>
+            <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>GitHub Actions OIDC Security with AWS</h4>
+                <p>Step-by-step passwordless deployment without long-lived secrets</p>
+            </div>
+            <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>AWS Key Management Service (KMS)</h4>
+                <p>Symmetric/asymmetric keys & envelope encryption overview</p>
+            </div>
+            <a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>HashiCorp Vault Official Docs</h4>
+                <p>Secrets engines, dynamic DB credentials & Kubernetes sidecar auth</p>
+            </div>
+            <a href="https://developer.hashicorp.com/vault/docs" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>OWASP DevSecOps Guideline</h4>
+                <p>Security gates for SAST, SCA, secret scanning & containers</p>
+            </div>
+            <a href="https://owasp.org/www-project-devsecops-guideline/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="resource-card">
+            <div>
+                <h4>Aqua Trivy Vulnerability Scanner</h4>
+                <p>Scan Docker images, Kubernetes manifests & Terraform IaC</p>
+            </div>
+            <a href="https://aquasecurity.github.io/trivy/" target="_blank" rel="noopener noreferrer" class="resource-link-btn">
+                <span>Open Resource</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Next Step Mission -->
+        <div style="background: linear-gradient(135deg, rgba(8, 28, 64, 0.95), rgba(13, 27, 62, 0.95)); border: 1px solid var(--border-cloud); border-radius: 20px; padding: 28px; text-align: center; margin-top: 36px;">
+            <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px;">Practice DevSecOps Coding & Interview Scenarios</h3>
+            <p style="font-size: 14px; color: var(--text-dim); margin-bottom: 20px; max-width: 650px; margin-left: auto; margin-right: auto;">
+                Solve Cloud Security, IAM policy parsing, and SRE auditing coding labs inside the 100 Cloud Coding Practice Lab.
+            </p>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                                <a href="cloud-devops-coding-practice.html?category=sre_observability" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Security & SRE Coding Labs</span>
+                </a>
+                <a href="cloud-devops-technical-interview.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Security Interview Q&A</span>
+                </a>
+                <a href="cloud-devops.html" class="resource-link-btn" style="padding: 10px 20px; font-size: 13.5px;">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Cloud Hub</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="cloud-devops-year-nav.js"></script>
+    <script>
+    function copyCodeSnippet(btn) {
+      const pre = btn.parentElement.querySelector("pre code");
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent);
+      const orig = btn.innerHTML;
+      btn.innerHTML = "<i class='fa-solid fa-check'></i> Copied";
+      setTimeout(() => btn.innerHTML = orig, 1400);
+    }
+    </script>
+    <script>
+const IAM_CASES = {
+  wildcard: "<strong style='color:#f43f5e;'>BLOCKED BY AUDIT:</strong> Effect: Allow, Action: '*', Resource: '*' gives attackers full account takeover. Fix: scope explicit Actions & Resource ARNs.",
+  deny: "<strong style='color:#fbbf24;'>FINAL DECISION -> DENIED:</strong> Even if 5 policies grant Allow, a single Explicit Deny in an SCP or Resource Policy always wins.",
+  oidc: "<strong style='color:#00f5a0;'>ZERO-TRUST PASSED:</strong> OIDC federation exchanges a signed repo JWT for short-lived STS tokens—zero static keys stored anywhere!",
+  kms: "<strong style='color:#38bdf8;'>ENCRYPTION VERIFIED:</strong> Requiring aws:SecureTransport: true + aws:kms encryption rejects unencrypted HTTP or plaintext S3 uploads."
+};
+function auditIam(k) { document.getElementById("iamAuditOut").innerHTML = IAM_CASES[k]; }
+function verifyMod12() {
+  document.getElementById("iamAuditOut").innerHTML = "<strong style='color:#00f5a0;'>SECURITY LAB VERIFIED! Zero-Trust IAM, MFA/OIDC, KMS &amp; Vault principles mastered (+25 Sec XP).</strong>";
+  if (window.launchCloudPaperConfetti) window.launchCloudPaperConfetti(document.getElementById("mod12VerifyBtn"));
+}
+document.addEventListener("DOMContentLoaded", () => auditIam("oidc"));
+</script>
+</body>
+</html>

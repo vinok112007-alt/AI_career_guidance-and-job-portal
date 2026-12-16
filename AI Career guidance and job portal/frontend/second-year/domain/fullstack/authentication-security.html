@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Authentication & Security | Full Stack Development</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Your common learning CSS -->
+    <link rel="stylesheet" href="backend-learning.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="authentication-security.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+<!-- =========================================================
+     ANIMATED BACKGROUND
+========================================================= -->
+
+<canvas id="securityParticles"></canvas>
+
+<div class="security-grid"></div>
+
+<div class="floating-security-elements">
+
+    <span class="float-icon icon-1">
+        <i class="fa-solid fa-lock"></i>
+    </span>
+
+    <span class="float-icon icon-2">
+        <i class="fa-solid fa-shield-halved"></i>
+    </span>
+
+    <span class="float-icon icon-3">
+        <i class="fa-solid fa-key"></i>
+    </span>
+
+    <span class="float-icon icon-4">
+        <i class="fa-solid fa-user-shield"></i>
+    </span>
+
+    <span class="float-icon icon-5">
+        <i class="fa-solid fa-fingerprint"></i>
+    </span>
+
+    <span class="float-icon icon-6">
+        <i class="fa-solid fa-code"></i>
+    </span>
+
+</div>
+
+<div class="security-glow glow-one"></div>
+<div class="security-glow glow-two"></div>
+<div class="security-glow glow-three"></div>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav class="learning-nav">
+
+    <div class="nav-left">
+
+        <a href="fullstack.html"
+           class="back-button">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Full Stack
+
+        </a>
+
+        <div class="page-title">
+
+            <div class="page-title-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <span>2ND YEAR</span>
+                <strong>Authentication & Security</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-progress">
+
+        <span id="progressText">0% Complete</span>
+
+        <div class="progress-track">
+
+            <div class="progress-fill"
+                 id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<header class="security-hero reveal">
+
+    <div class="hero-security-badge">
+
+        <i class="fa-solid fa-shield-check"></i>
+
+        FULL STACK SECURITY
+
+    </div>
+
+    <span class="hero-kicker">
+        2ND YEAR FULL STACK DEVELOPMENT
+    </span>
+
+    <h1>
+        Authentication
+        <span>&</span>
+        Security
+    </h1>
+
+    <p>
+        Learn how modern web applications protect users,
+        authenticate accounts, manage permissions and defend
+        against common web security attacks.
+    </p>
+
+
+    <div class="security-hero-stats">
+
+        <div class="security-stat">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <div>
+                <strong>7</strong>
+                <span>Lessons</span>
+            </div>
+
+        </div>
+
+
+        <div class="security-stat">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <div>
+                <strong>6-8</strong>
+                <span>Hours</span>
+            </div>
+
+        </div>
+
+
+        <div class="security-stat">
+
+            <i class="fa-solid fa-code"></i>
+
+            <div>
+                <strong>4</strong>
+                <span>Practices</span>
+            </div>
+
+        </div>
+
+
+        <div class="security-stat">
+
+            <i class="fa-solid fa-circle-question"></i>
+
+            <div>
+                <strong>10</strong>
+                <span>Test Qns</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN LAYOUT
+========================================================= -->
+
+<main class="security-learning-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="security-sidebar">
+
+        <div class="sidebar-header">
+
+            <span class="sidebar-label">
+                YOUR LEARNING PATH
+            </span>
+
+            <h3>
+                Authentication Roadmap
+            </h3>
+
+        </div>
+
+        <div id="lessonList"
+             class="lesson-list">
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <section class="security-content">
+
+
+        <!-- =================================================
+             01 OVERVIEW
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                01 • OVERVIEW
+            </span>
+
+            <h2 id="overviewTitle">
+                Authentication & Security
+            </h2>
+
+            <div id="overviewContent"
+                 class="overview-card">
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             02 CORE CONCEPTS
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                02 • CORE CONCEPTS
+            </span>
+
+            <h2>
+                Security Concepts
+            </h2>
+
+            <p class="section-description">
+                Read the concept summary and click
+                <strong>Open Notes</strong> to study the complete
+                explanation.
+            </p>
+
+            <div id="conceptGrid"
+                 class="security-concept-grid">
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             03 BUILD JWT AUTHENTICATION
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                03 • BUILD IT
+            </span>
+
+            <h2>
+                Build JWT Authentication
+            </h2>
+
+            <p class="section-description">
+                Understand how a Node.js backend can create a JWT
+                after successful login and use it to protect APIs.
+            </p>
+
+
+            <div class="code-card">
+
+                <div class="code-header">
+
+                    <div class="code-title">
+
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+
+                        <span class="file-name">
+                            auth-example.js
+                        </span>
+
+                    </div>
+
+                    <button class="copy-code-btn"
+                            onclick="copyCode()">
+
+                        <i class="fa-regular fa-copy"></i>
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+
+                <pre id="securityCode"><code>import express from "express";
+import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+
+const app = express();
+
+app.use(express.json());
+
+const SECRET_KEY = "my_secret_key";
+
+// Login API
+app.post("/login", async (req, res) => {
+
+    const { email, password } = req.body;
+
+    // Example user
+    const user = {
+        id: 101,
+        email: "student@example.com",
+        password: "$2a$10$exampleHash"
+    };
+
+    // In a real application,
+    // compare the password with bcrypt.
+    const passwordCorrect = true;
+
+    if (!passwordCorrect) {
+        return res.status(401).json({
+            message: "Invalid email or password"
+        });
+    }
+
+    // Create JWT
+    const token = jwt.sign(
+        {
+            userId: user.id,
+            email: user.email
+        },
+        SECRET_KEY,
+        {
+            expiresIn: "1h"
+        }
+    );
+
+    res.json({
+        message: "Login successful",
+        token: token
+    });
+});
+
+
+// Protected API
+app.get("/profile", (req, res) => {
+
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader) {
+        return res.status(401).json({
+            message: "Authentication required"
+        });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+
+        const decoded = jwt.verify(
+            token,
+            SECRET_KEY
+        );
+
+        res.json({
+            message: "Protected data",
+            user: decoded
+        });
+
+    } catch (error) {
+
+        res.status(401).json({
+            message: "Invalid or expired token"
+        });
+
+    }
+});
+
+
+app.listen(5000, () => {
+    console.log("Server running on port 5000");
+});</code></pre>
+
+            </div>
+
+
+            <div class="code-note">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                <div>
+
+                    <strong>Important:</strong>
+
+                    Never store passwords as plain text.
+                    Use password hashing such as bcrypt and keep
+                    your JWT secret inside environment variables.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             04 HOW IT WORKS
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                04 • HOW IT WORKS
+            </span>
+
+            <h2>
+                Authentication Flow
+            </h2>
+
+            <div id="stepsContainer"
+                 class="security-steps">
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             05 LEARNING RESOURCES
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                05 • LEARNING RESOURCES
+            </span>
+
+            <h2>
+                Learn From Online Resources
+            </h2>
+
+            <p class="section-description">
+                These resources are displayed as proper resource
+                cards. Click the button to open the online learning
+                page.
+            </p>
+
+            <div id="resourcesGrid"
+                 class="security-resources-grid">
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             06 QUICK TEST
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                06 • QUICK TEST
+            </span>
+
+            <h2>
+                Test Your Knowledge
+            </h2>
+
+            <p class="section-description">
+                Answer all 10 questions to check your understanding.
+            </p>
+
+            <div id="quizContainer"
+                 class="security-quiz-container">
+            </div>
+
+            <button class="submit-quiz-btn"
+                    onclick="submitQuiz()">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Test
+
+            </button>
+
+            <div id="quizResult"
+                 class="quiz-result">
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             07 PRACTICE ASSIGNMENT
+        ================================================== -->
+
+        <section class="security-section reveal">
+
+            <span class="section-kicker">
+                07 • PRACTICE
+            </span>
+
+            <h2>
+                Practice Assignment
+            </h2>
+
+            <div class="assignment-card">
+
+                <div class="assignment-icon">
+
+                    <i class="fa-solid fa-shield-virus"></i>
+
+                </div>
+
+                <div class="assignment-content">
+
+                    <span class="assignment-level">
+                        BEGINNER → INTERMEDIATE
+                    </span>
+
+                    <h3>
+                        Build a Secure Student Portal
+                    </h3>
+
+                    <p>
+                        Create a small authentication system using
+                        Node.js, Express.js and MongoDB.
+                    </p>
+
+
+                    <div class="assignment-tasks">
+
+                        <div>
+                            <i class="fa-solid fa-check"></i>
+                            Create registration API
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check"></i>
+                            Hash passwords using bcrypt
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check"></i>
+                            Implement JWT login
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check"></i>
+                            Protect profile API
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check"></i>
+                            Add Student/Admin roles
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check"></i>
+                            Add basic security validation
+                        </div>
+
+                    </div>
+
+
+                    <button class="assignment-complete-btn"
+                            onclick="completeAssignment()">
+
+                        <i class="fa-solid fa-flag-checkered"></i>
+
+                        Mark Assignment Complete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             COMPLETION
+        ================================================== -->
+
+        <section class="completion-section reveal">
+
+            <div class="completion-icon">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+            <h2>
+                Ready to Become Security Aware?
+            </h2>
+
+            <p>
+                Complete all lessons, test yourself and build
+                the authentication project.
+            </p>
+
+            <button class="complete-module-btn"
+                    onclick="completeModule()">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                Complete Module
+
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             PREVIOUS / NEXT
+        ================================================== -->
+
+        <div class="module-navigation">
+
+            <a href="database-development.html"
+               class="module-nav-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Previous Module
+
+            </a>
+
+
+            <a href="deployment-cloud-basics.html"
+               class="module-nav-btn next">
+
+                Next Module
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     NOTES MODAL
+========================================================= -->
+
+<div id="notesModal"
+     class="security-notes-modal"
+     aria-hidden="true">
+
+    <div class="notes-overlay"
+         onclick="closeNotes()">
+    </div>
+
+
+    <div class="notes-modal-content">
+
+        <button class="notes-close"
+                onclick="closeNotes()"
+                aria-label="Close notes">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <div class="notes-modal-icon"
+             id="notesIcon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+
+        <span class="modal-label">
+            SECURITY NOTES
+        </span>
+
+        <h2 id="notesTitle">
+            Security Notes
+        </h2>
+
+        <div id="notesContent"
+             class="notes-content">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Toast -->
+
+<div id="securityToast"
+     class="security-toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Done!
+    </span>
+
+</div>
+
+
+<script src="authentication-security.js"></script>
+
+</body>
+</html>

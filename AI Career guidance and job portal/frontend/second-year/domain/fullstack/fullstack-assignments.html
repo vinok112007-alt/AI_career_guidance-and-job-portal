@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Full Stack Assignments | AI Career Guidance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <link rel="stylesheet" href="fullstack-assignments.css">
+  <link rel="stylesheet" href="../../../css/global-multicolor-buttons.css?v=20261214">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-orbs">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div id="particles"></div>
+
+    <!-- Floating Code Symbols -->
+    <div class="floating-code">
+        <span>&lt;/&gt;</span>
+        <span>{ JS }</span>
+        <span>React</span>
+        <span>Node</span>
+        <span>API</span>
+        <span>MongoDB</span>
+        <span>Git</span>
+        <span>npm</span>
+        <span>CSS</span>
+        <span>SQL</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <div>
+                <strong>AI Career Guidance</strong>
+                <small>Full Stack Learning</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="../../../index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="fullstack-project.html">
+                <i class="fa-solid fa-diagram-project"></i>
+                Projects
+            </a>
+
+            <a class="active" href="fullstack-assignments.html">
+                <i class="fa-solid fa-list-check"></i>
+                Assignments
+            </a>
+
+            <a href="weekly-test.html">
+                <i class="fa-solid fa-circle-question"></i>
+                Weekly Test
+            </a>
+        </nav>
+
+        <button id="themeBtn" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    <i class="fa-solid fa-bolt"></i>
+                    2nd Year Full Stack Practice
+                </div>
+
+                <h1>
+                    Build.
+                    <span>Practice.</span>
+                    <br>
+                    Master Full Stack.
+                </h1>
+
+                <p>
+                    Topic-based assignments designed to help you
+                    learn Full Stack Development by building
+                    real-world features step by step.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="primary-btn" onclick="scrollToAssignments()">
+                        <i class="fa-solid fa-rocket"></i>
+                        Start Assignments
+                    </button>
+
+                    <button class="secondary-btn" onclick="showRoadmap()">
+                        <i class="fa-solid fa-route"></i>
+                        View Roadmap
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="code-window">
+
+                    <div class="window-top">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="code-content">
+                        <p><span class="pink">const</span> student = {</p>
+                        <p class="indent">
+                            <span class="blue">skill:</span>
+                            <span class="green">"Full Stack"</span>,
+                        </p>
+
+                        <p class="indent">
+                            <span class="blue">level:</span>
+                            <span class="orange">"2nd Year"</span>,
+                        </p>
+
+                        <p class="indent">
+                            <span class="blue">practice:</span>
+                            <span class="green">true</span>
+                        </p>
+
+                        <p>};</p>
+
+                        <p class="cursor-line">
+                            <span class="pink">student</span>.<span class="blue">
+                                build()
+                            </span>;
+                            <span class="cursor"></span>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <strong id="totalAssignments">24</strong>
+                    <span>Assignments</span>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <strong id="completedCount">0</strong>
+                    <span>Completed</span>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon violet">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div>
+                    <strong id="xpCount">0</strong>
+                    <span>XP Earned</span>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+
+                <div>
+                    <strong id="streakCount">0</strong>
+                    <span>Practice Streak</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-section">
+
+            <div class="progress-header">
+
+                <div>
+                    <span class="section-label">
+                        YOUR JOURNEY
+                    </span>
+
+                    <h2>Assignment Progress</h2>
+                </div>
+
+                <strong id="progressPercent">0%</strong>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="progress-bottom">
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Keep building your skills
+                </span>
+
+                <span id="progressText">
+                    0 of 24 completed
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- ASSIGNMENTS -->
+        <section id="assignmentsSection" class="assignments-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    PRACTICE LAB
+                </span>
+
+                <h2>Topic-Based Assignments</h2>
+
+                <p>
+                    Pick a topic, solve the assignment and
+                    build your Full Stack skills.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="filter-panel">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search assignments...">
+
+                </div>
+
+
+                <select id="topicFilter">
+
+                    <option value="all">All Topics</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="React">React</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="Express">Express</option>
+                    <option value="REST API">REST API</option>
+                    <option value="MongoDB">MongoDB</option>
+                    <option value="Git">Git & GitHub</option>
+
+                </select>
+
+
+                <select id="difficultyFilter">
+
+                    <option value="all">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Intermediate">Intermediate</option>
+
+                </select>
+
+
+                <button id="resetFilters" class="reset-filter">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+
+            </div>
+
+
+            <!-- TOPIC QUICK FILTERS -->
+            <div class="topic-chips">
+
+                <button class="topic-chip active" data-topic="all">
+                    All
+                </button>
+
+                <button class="topic-chip" data-topic="HTML">
+                    <i class="fa-brands fa-html5"></i>
+                    HTML
+                </button>
+
+                <button class="topic-chip" data-topic="CSS">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    CSS
+                </button>
+
+                <button class="topic-chip" data-topic="JavaScript">
+                    <i class="fa-brands fa-js"></i>
+                    JavaScript
+                </button>
+
+                <button class="topic-chip" data-topic="React">
+                    <i class="fa-brands fa-react"></i>
+                    React
+                </button>
+
+                <button class="topic-chip" data-topic="Node.js">
+                    <i class="fa-brands fa-node-js"></i>
+                    Node.js
+                </button>
+
+                <button class="topic-chip" data-topic="MongoDB">
+                    <i class="fa-solid fa-database"></i>
+                    MongoDB
+                </button>
+
+            </div>
+
+
+            <!-- ASSIGNMENT GRID -->
+            <div id="assignmentGrid" class="assignment-grid"></div>
+
+            <div id="emptyState" class="empty-state hidden">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <h3>No assignments found</h3>
+
+                <p>
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ROADMAP -->
+        <section id="roadmapSection" class="roadmap-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    LEARNING PATH
+                </span>
+
+                <h2>2nd Year Full Stack Roadmap</h2>
+
+                <p>
+                    Follow the assignments in this order
+                    to gradually move from frontend to backend.
+                </p>
+
+            </div>
+
+
+            <div class="roadmap">
+
+                <div class="roadmap-line"></div>
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">01</div>
+
+                    <div class="roadmap-content">
+                        <span>Foundation</span>
+                        <h3>HTML + CSS</h3>
+                        <p>
+                            Build structured and responsive webpages.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">02</div>
+
+                    <div class="roadmap-content">
+                        <span>Frontend Logic</span>
+                        <h3>JavaScript</h3>
+                        <p>
+                            Add interaction, validation and dynamic UI.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">03</div>
+
+                    <div class="roadmap-content">
+                        <span>Modern Frontend</span>
+                        <h3>React</h3>
+                        <p>
+                            Build reusable component-based applications.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">04</div>
+
+                    <div class="roadmap-content">
+                        <span>Backend</span>
+                        <h3>Node + Express</h3>
+                        <p>
+                            Create servers, routes and REST APIs.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">05</div>
+
+                    <div class="roadmap-content">
+                        <span>Database</span>
+                        <h3>MongoDB</h3>
+                        <p>
+                            Store and retrieve application data.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">06</div>
+
+                    <div class="roadmap-content">
+                        <span>Professional</span>
+                        <h3>Git + GitHub</h3>
+                        <p>
+                            Version control and project collaboration.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ASSIGNMENT MODAL -->
+    <div id="assignmentModal" class="modal">
+
+        <div class="modal-box">
+
+            <button id="closeModal" class="close-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ROADMAP MODAL -->
+    <div id="roadmapModal" class="modal">
+
+        <div class="modal-box roadmap-modal-box">
+
+            <button
+                class="close-modal"
+                onclick="closeRoadmap()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div class="modal-heading">
+                <span class="section-label">
+                    FULL STACK JOURNEY
+                </span>
+
+                <h2>How To Complete Assignments</h2>
+            </div>
+
+            <div class="roadmap-guide">
+
+                <div>
+                    <strong>1</strong>
+                    <span>Read the task</span>
+                </div>
+
+                <div>
+                    <strong>2</strong>
+                    <span>Learn the topic</span>
+                </div>
+
+                <div>
+                    <strong>3</strong>
+                    <span>Build the solution</span>
+                </div>
+
+                <div>
+                    <strong>4</strong>
+                    <span>Test your output</span>
+                </div>
+
+                <div>
+                    <strong>5</strong>
+                    <span>Save your submission</span>
+                </div>
+
+                <div>
+                    <strong>6</strong>
+                    <span>Mark completed</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Saved</span>
+    </div>
+
+
+    <script src="fullstack-assignments.js"></script>
+
+</body>
+
+</html>
+
