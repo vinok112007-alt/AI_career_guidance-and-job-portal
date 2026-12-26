@@ -3,8 +3,9 @@
    Connects to Backend MySQL REST API for Real Progress Tracking
    ========================================================= */
 
-const API_BASE = "http://127.0.0.1:8000/api/aiml";
-const CODE_RUN_API = "http://127.0.0.1:8000/api/code/run";
+const _VP_API_ORIGIN = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+const API_BASE = `${_VP_API_ORIGIN}/api/aiml`;
+const CODE_RUN_API = `${_VP_API_ORIGIN}/api/code/run`;
 
 let currentModuleId = 1;
 let currentModuleData = null;

@@ -1693,7 +1693,13 @@ function syncResumeToBackend(silent = true) {
     const token = localStorage.getItem("access_token");
     const role = localStorage.getItem("user_role");
     if (!token || role !== "student") return;
-    const apiBase = window.location.port === "8000" ? window.location.origin : "http://127.0.0.1:8000";
+    const apiBase = window.getVpApiBase
+        ? window.getVpApiBase()
+        : (window.location.port === "8000"
+            ? window.location.origin
+            : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                ? "http://127.0.0.1:8000"
+                : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
     const skillsStr = Array.isArray(resumeData.skills) ? resumeData.skills.join(", ") : "";
     const projSummary = Array.isArray(resumeData.projects)
         ? resumeData.projects.map((p) => p.title || p.name || "").filter(Boolean).join(", ")
@@ -1751,7 +1757,13 @@ async function loadResume() {
         const role = localStorage.getItem("user_role");
         if (token && role === "student") {
             try {
-                const apiBase = window.location.port === "8000" ? window.location.origin : "http://127.0.0.1:8000";
+                const apiBase = window.getVpApiBase
+        ? window.getVpApiBase()
+        : (window.location.port === "8000"
+            ? window.location.origin
+            : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                ? "http://127.0.0.1:8000"
+                : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
                 const res = await fetch(`${apiBase}/students/me`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });

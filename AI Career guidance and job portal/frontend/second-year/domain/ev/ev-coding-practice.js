@@ -1,4 +1,5 @@
-const EV_API = "http://127.0.0.1:8000/api/ev";
+const _EV_API_ORIGIN = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+const EV_API = `${_EV_API_ORIGIN}/api/ev`;
 const EV_PROBS = window.EV_CODING_100 || [];
 let activeProb = null;
 let evSolved = new Set();

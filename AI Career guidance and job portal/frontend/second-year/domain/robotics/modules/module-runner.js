@@ -1,6 +1,7 @@
 (function () {
   const DATA = window.ROBOTICS_DOMAIN_DATA || { modules: [], resources: [] };
-  const API_BASE = "http://127.0.0.1:8000/api/robotics";
+  const _ROB_API_ORIGIN = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+  const API_BASE = `${_ROB_API_ORIGIN}/api/robotics`;
   const MOD_KEY = "roboticsDomain.modules.v1";
   const TOPIC_KEY = "roboticsDomain.topics.v1";
 

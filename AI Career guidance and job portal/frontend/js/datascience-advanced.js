@@ -544,10 +544,11 @@
   }
 
   function getApiBases() {
+    const host = window.location.hostname || "";
+    const isLocal = host === "127.0.0.1" || host === "localhost" || host === "" || window.location.protocol === "file:";
+    if (!isLocal) return ["https://ai-career-guidance-and-job-portal-1.onrender.com"];
     const out = [];
-    if ((window.location.protocol === "http:" || window.location.protocol === "https:") && window.location.port === "8000") {
-      out.push(window.location.origin);
-    }
+    if (window.location.port === "8000") out.push(window.location.origin);
     if (!out.includes("http://127.0.0.1:8000")) out.push("http://127.0.0.1:8000");
     if (!out.includes("http://localhost:8000")) out.push("http://localhost:8000");
     return out;

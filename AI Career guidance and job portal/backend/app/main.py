@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List
@@ -30,13 +30,37 @@ app = FastAPI(
 # CORS
 # =========================================================
 
+_default_cors_origins = [
+    "https://unique-licorice-851f6e.netlify.app",
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+]
+_extra_cors = [
+    o.strip().rstrip("/")
+    for o in (os.getenv("CORS_ORIGINS") or os.getenv("FRONTEND_URL") or "").split(",")
+    if o.strip()
+]
+ALLOWED_CORS_ORIGINS = list(dict.fromkeys(_default_cors_origins + _extra_cors))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_CORS_ORIGINS,
+    allow_origin_regex=r"^https://([a-z0-9-]+--)?unique-licorice-851f6e\.netlify\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def _unhandled_exception_handler(request: Request, exc: Exception):
+    print(f"Unhandled API error on {request.method} {request.url.path}: {type(exc).__name__}: {exc}")
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Database connection or server error. Check Render DB environment variables and server logs."},
+    )
 
 
 # =========================================================
@@ -44,19 +68,40 @@ app.add_middleware(
 # =========================================================
 
 from app.routers import aiml, student, recruiter, admin, coding, iot, robotics, ev
-from app.database import engine
+from app import models as _all_models  # noqa: F401 - register all ORM models before create_all
+from app.database import Base, SessionLocal, engine
 from app.models.recruiter import ensure_recruiter_schema
-from app.models.admin import ensure_admin_schema
+from app.models.admin import Admin, ensure_admin_schema
+from app.utils.security import hash_password
 
-try:
+
+def _bootstrap_database():
+    Base.metadata.create_all(bind=engine)
     ensure_recruiter_schema(engine)
-except Exception as _schema_err:
-    print("Warning ensuring recruiter schema:", _schema_err)
+    ensure_admin_schema(engine)
+    admin_email = (os.getenv("ADMIN_DEFAULT_EMAIL") or "").strip().lower()
+    admin_password = (os.getenv("ADMIN_DEFAULT_PASSWORD") or "").strip()
+    admin_username = (os.getenv("ADMIN_DEFAULT_USERNAME") or "admin").strip()
+    if admin_email and admin_password:
+        db = SessionLocal()
+        try:
+            if db.query(Admin).count() == 0:
+                db.add(Admin(
+                    username=admin_username,
+                    email=admin_email,
+                    full_name="Portal Administrator",
+                    password=hash_password(admin_password),
+                    role_label="Super Admin",
+                ))
+                db.commit()
+        finally:
+            db.close()
+
 
 try:
-    ensure_admin_schema(engine)
-except Exception as _admin_schema_err:
-    print("Warning ensuring admin schema:", _admin_schema_err)
+    _bootstrap_database()
+except Exception as _bootstrap_err:
+    print("Warning initializing MySQL schema:", type(_bootstrap_err).__name__, _bootstrap_err)
 
 app.include_router(aiml.router)
 app.include_router(student.router)
@@ -617,6 +662,22 @@ def health():
             "healthy"
 
     }
+
+
+@app.get("/health/db")
+def health_db():
+    from sqlalchemy import text
+    db = SessionLocal()
+    try:
+        db.execute(text("SELECT 1"))
+        return {"success": True, "database": "MySQL", "status": "connected"}
+    except Exception as exc:
+        return JSONResponse(
+            status_code=503,
+            content={"success": False, "database": "MySQL", "status": "disconnected", "error": type(exc).__name__},
+        )
+    finally:
+        db.close()
 
 
 # =========================================================

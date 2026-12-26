@@ -675,7 +675,13 @@ function sendMessage() {
 
     const token = localStorage.getItem("access_token");
     if (token && localStorage.getItem("user_role") === "student") {
-        const apiBase = window.location.port === "8000" ? window.location.origin : "http://127.0.0.1:8000";
+        const apiBase = window.getVpApiBase
+            ? window.getVpApiBase()
+            : (window.location.port === "8000"
+                ? window.location.origin
+                : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                    ? "http://127.0.0.1:8000"
+                    : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
         fetch(`${apiBase}/students/ai-activity`, {
             method: "POST",
             headers: {

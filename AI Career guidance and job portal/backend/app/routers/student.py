@@ -208,9 +208,10 @@ def apply_for_job(
 
 @endpoints.post("/register", response_model=StudentResponse)
 def register_student(student: StudentCreate, db: Session = Depends(get_db)):
+    normalized_email = student.email.strip().lower()
 
     existing_student = db.query(Student).filter(
-        Student.email == student.email
+        func.lower(Student.email) == normalized_email
     ).first()
 
     if existing_student:
@@ -220,13 +221,13 @@ def register_student(student: StudentCreate, db: Session = Depends(get_db)):
         )
 
     new_student = Student(
-        full_name=student.full_name,
-        email=student.email,
-        phone=student.phone,
+        full_name=student.full_name.strip(),
+        email=normalized_email,
+        phone=student.phone.strip(),
         password=hash_password(student.password),
-        college=student.college,
-        department=student.department,
-        year=student.year
+        college=(student.college or "Engineering College").strip(),
+        department=(student.department or "CSE").strip(),
+        year=(student.year or "Second Year").strip(),
     )
 
     db.add(new_student)

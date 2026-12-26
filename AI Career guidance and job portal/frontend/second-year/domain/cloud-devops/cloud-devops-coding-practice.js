@@ -282,9 +282,10 @@ async function runPracticeCode() {
 
     playSound(440, 'sine', 0.05);
 
-    // Try executing via local Python backend if available
+    // Try executing via backend if available
     try {
-        const res = await fetch("http://127.0.0.1:8000/api/code/run", {
+        const apiBase = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+        const res = await fetch(`${apiBase}/api/code/run`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code: userCode, language: "python" })
@@ -323,7 +324,8 @@ async function submitPracticeCode() {
 
     // Try executing via backend first
     try {
-        const res = await fetch("http://127.0.0.1:8000/api/code/run", {
+        const apiBase = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+        const res = await fetch(`${apiBase}/api/code/run`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code: userCode, language: "python" })

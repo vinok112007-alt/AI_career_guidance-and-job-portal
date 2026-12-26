@@ -213,11 +213,10 @@ async function runQuery() {
     statusContainer.innerHTML = `<span style="font-size: 12px; color: var(--cyan);"><i class="fa-solid fa-spinner fa-spin"></i> Running in SQLite Backend...</span>`;
 
     const seedSql = buildSeedSqlFromDb();
-    const bases = [];
-    if ((location.protocol === "http:" || location.protocol === "https:") && location.port === "8000") {
-        bases.push(location.origin);
-    }
-    if (!bases.includes("http://127.0.0.1:8000")) bases.push("http://127.0.0.1:8000");
+    const isLocal = ["127.0.0.1", "localhost", ""].includes(location.hostname) || location.protocol === "file:";
+    const bases = isLocal
+        ? (location.port === "8000" ? [location.origin, "http://127.0.0.1:8000"] : ["http://127.0.0.1:8000", "http://localhost:8000"])
+        : ["https://ai-career-guidance-and-job-portal-1.onrender.com"];
 
     let apiRes = null;
     for (const base of bases) {

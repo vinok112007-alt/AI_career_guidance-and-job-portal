@@ -6,9 +6,11 @@
 
 (function () {
   const API_BASE =
-    window.location.origin && window.location.origin.startsWith("http")
+    window.location.port === "8000"
       ? window.location.origin
-      : "http://127.0.0.1:8000";
+      : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+          ? "http://127.0.0.1:8000"
+          : "https://ai-career-guidance-and-job-portal-1.onrender.com");
 
   const VERIFIED_DSA_RESOURCES = [
     {

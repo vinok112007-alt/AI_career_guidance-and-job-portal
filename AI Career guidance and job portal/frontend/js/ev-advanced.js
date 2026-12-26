@@ -7,7 +7,8 @@
  * ============================================================================
  */
 (function () {
-  const EV_API_BASE = "http://127.0.0.1:8000/api/ev";
+  const _EV_HOST = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+  const EV_API_BASE = `${_EV_HOST}/api/ev`;
   const ASSET_BASE = "../../../second-year/domain/ev/assets";
 
   function esc(s) {

@@ -1,6 +1,7 @@
 (function () {
   const DATA = window.EV_DOMAIN_DATA || { modules: [] };
-  const API_BASE = "http://127.0.0.1:8000/api/ev";
+  const _EV_API_ORIGIN = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+  const API_BASE = `${_EV_API_ORIGIN}/api/ev`;
   const MOD_KEY = "evDomain.modules.v1";
 
   const EV_LESSONS = {

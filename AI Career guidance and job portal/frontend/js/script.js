@@ -715,10 +715,13 @@ if (contactForm) {
         let smtpSent = false;
         let mailOk = false;
         let relayMsg = "";
-        const apiBase =
-            window.location.protocol.startsWith("http") && window.location.port === "8000"
+        const apiBase = window.getVpApiBase
+            ? window.getVpApiBase()
+            : (window.location.protocol.startsWith("http") && window.location.port === "8000"
                 ? window.location.origin
-                : "http://127.0.0.1:8000";
+                : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                    ? "http://127.0.0.1:8000"
+                    : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
 
         try {
             const bkRes = await fetch(`${apiBase}/contact/send`, {
@@ -833,7 +836,14 @@ LIVE BACKEND & MYSQL CONNECTION CHECK
     const banner = document.getElementById("livePortalBanner");
     if (!banner) return;
     try {
-        const res = await fetch("http://127.0.0.1:8000/portal/public-stats");
+        const statsBase = window.getVpApiBase
+            ? window.getVpApiBase()
+            : (window.location.port === "8000"
+                ? window.location.origin
+                : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                    ? "http://127.0.0.1:8000"
+                    : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
+        const res = await fetch(`${statsBase}/portal/public-stats`);
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.database_connected) {

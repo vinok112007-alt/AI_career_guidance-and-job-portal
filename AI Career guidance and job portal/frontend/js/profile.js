@@ -49,10 +49,12 @@
     };
 
     function getApiBases() {
+        if (window.getVpApiBases) return window.getVpApiBases();
+        const host = window.location.hostname || "";
+        const isLocal = host === "127.0.0.1" || host === "localhost" || host === "" || window.location.protocol === "file:";
+        if (!isLocal) return ["https://ai-career-guidance-and-job-portal-1.onrender.com"];
         const bases = [];
-        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-            if (window.location.port === "8000") bases.push(window.location.origin);
-        }
+        if (window.location.port === "8000") bases.push(window.location.origin);
         if (!bases.includes("http://127.0.0.1:8000")) bases.push("http://127.0.0.1:8000");
         if (!bases.includes("http://localhost:8000")) bases.push("http://localhost:8000");
         return bases;

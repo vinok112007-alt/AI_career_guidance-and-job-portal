@@ -6,7 +6,8 @@
    - Live Backend-Graded Robotics Quiz + GitHub Ecosystem Modal
    ========================================================= */
 
-const ROBOTICS_API_BASE = "http://127.0.0.1:8000/api/robotics";
+const _ROB_API_ORIGIN = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+const ROBOTICS_API_BASE = `${_ROB_API_ORIGIN}/api/robotics`;
 const DATA = window.ROBOTICS_DOMAIN_DATA;
 
 let dashboardState = {

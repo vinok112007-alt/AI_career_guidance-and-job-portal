@@ -2,7 +2,13 @@
    VP Career Guidance — Student Dashboard Controller
    ========================================================== */
 
-const API_BASE = window.location.port === "8000" ? window.location.origin : "http://127.0.0.1:8000";
+const API_BASE = window.getVpApiBase
+  ? window.getVpApiBase()
+  : (window.location.port === "8000"
+      ? window.location.origin
+      : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+          ? "http://127.0.0.1:8000"
+          : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
 const STU_API = `${API_BASE}/students`;
 
 const state = {

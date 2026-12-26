@@ -3,6 +3,7 @@ from jose import jwt, JWTError
 from fastapi import HTTPException
 from fastapi.security import OAuth2PasswordBearer
 import os
+import secrets
 from dotenv import load_dotenv
 
 backend_env = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env")
@@ -11,7 +12,12 @@ if os.path.exists(backend_env):
 else:
     load_dotenv()
 
-SECRET_KEY = os.getenv("SECRET_KEY", "career_guidance_secret_key_2026")
+_env_secret = (os.getenv("SECRET_KEY") or "").strip()
+if not _env_secret:
+    print("WARNING: SECRET_KEY environment variable is not set; using ephemeral signing key.")
+    _env_secret = secrets.token_urlsafe(32)
+
+SECRET_KEY = _env_secret
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(
     os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60")

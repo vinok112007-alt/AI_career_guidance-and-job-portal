@@ -36,13 +36,21 @@ togglePassword.addEventListener("click", () => {
 // API URLs
 // -----------------------------
 
+const API_BASE = window.getVpApiBase
+    ? window.getVpApiBase()
+    : (window.location.port === "8000"
+        ? window.location.origin
+        : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+            ? "http://127.0.0.1:8000"
+            : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
+
 const API = {
 
-    student: "http://127.0.0.1:8000/student/login",
+    student: `${API_BASE}/student/login`,
 
-    recruiter: "http://127.0.0.1:8000/recruiter/login",
+    recruiter: `${API_BASE}/recruiter/login`,
 
-    admin: "http://127.0.0.1:8000/admin/login"
+    admin: `${API_BASE}/admin/login`
 
 };
 
@@ -54,43 +62,8 @@ const loginForm = document.getElementById("loginForm");
 
 loginForm.addEventListener("submit", loginUser);
 
-async function loginUser(e){
-
-    e.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-
-    const password = document.getElementById("password").value.trim();
-
-    const role = document.querySelector(
-        'input[name="role"]:checked'
-    ).value;
-
-    if(email==="" || password===""){
-
-        alert("Please fill all fields.");
-
-        return;
-
-    }
-
-    const endpoint = API[role];
-
-    const payload = {
-
-        username: email,
-        password: password
-
-    };
-
-    console.log("Role :", role);
-    console.log("API :", endpoint);
-    console.log(payload);
-
-}
 // =======================================
 // Login API
-// Part 2
 // =======================================
 
 async function loginUser(e){
@@ -141,9 +114,9 @@ async function loginUser(e){
 
         });
 
-        const data=await response.json();
+        const data=await response.json().catch(()=>({}));
 
-        if(response.ok){
+        if(response.ok && data.access_token){
 
             localStorage.setItem(
                 "access_token",
@@ -152,7 +125,7 @@ async function loginUser(e){
 
             localStorage.setItem(
                 "user_role",
-                role
+                data.role || role
             );
 
             alert("Login Successful ✅");

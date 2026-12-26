@@ -1,8 +1,13 @@
 (function () {
   const origin = window.location.origin || "";
+  const host = window.location.hostname || "";
   const API_BASE = (origin.includes("127.0.0.1:8000") || origin.includes("localhost:8000"))
     ? ""
-    : "http://127.0.0.1:8000";
+    : (window.getVpApiBase
+        ? window.getVpApiBase()
+        : ((host === "127.0.0.1" || host === "localhost" || host === "")
+            ? "http://127.0.0.1:8000"
+            : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
 
   const token = localStorage.getItem("access_token");
   const role = (localStorage.getItem("user_role") || "").toLowerCase();

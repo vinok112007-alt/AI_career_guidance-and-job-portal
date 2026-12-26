@@ -7,7 +7,8 @@
    - Server-Graded Timed EV Quiz + Verified GitHub Ecosystem Modal
    ========================================================= */
 
-const EV_API_BASE = "http://127.0.0.1:8000/api/ev";
+const _EV_API_ORIGIN = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+const EV_API_BASE = `${_EV_API_ORIGIN}/api/ev`;
 const EV_DATA = window.EV_DOMAIN_DATA;
 
 let evDash = {

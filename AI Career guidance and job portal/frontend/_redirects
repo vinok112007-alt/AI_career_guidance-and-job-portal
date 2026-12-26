@@ -1,0 +1,7 @@
+/register            /register.html             200
+/login               /login.html                200
+/home                /index.html                200
+/student-dashboard   /student-dashboard.html    200
+/recruiter-dashboard /recruiter-dashboard.html  200
+/admin-dashboard     /admin-dashboard.html      200
+/final-year          /final-year.html           200

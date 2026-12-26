@@ -154,9 +154,13 @@ document.getElementById("registerForm").addEventListener("submit", function(e){
         registerButton.disabled = true;
         registerButton.textContent = "Creating Account...";
 
-        const apiBase = window.location.port === "8000"
-            ? window.location.origin
-            : "http://127.0.0.1:8000";
+        const apiBase = window.getVpApiBase
+            ? window.getVpApiBase()
+            : (window.location.port === "8000"
+                ? window.location.origin
+                : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                    ? "http://127.0.0.1:8000"
+                    : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
 
         fetch(`${apiBase}/recruiter/register`, {
             method: "POST",
@@ -190,9 +194,13 @@ document.getElementById("registerForm").addEventListener("submit", function(e){
     }
 
     const registerButton = document.querySelector(".register-btn");
-    const apiBase = window.location.port === "8000"
-        ? window.location.origin
-        : "http://127.0.0.1:8000";
+    const apiBase = window.getVpApiBase
+        ? window.getVpApiBase()
+        : (window.location.port === "8000"
+            ? window.location.origin
+            : (["127.0.0.1", "localhost", ""].includes(window.location.hostname)
+                ? "http://127.0.0.1:8000"
+                : "https://ai-career-guidance-and-job-portal-1.onrender.com"));
 
     registerButton.disabled = true;
     registerButton.textContent = "Creating Account...";

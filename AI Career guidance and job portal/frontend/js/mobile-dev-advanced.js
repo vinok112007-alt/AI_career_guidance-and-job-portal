@@ -759,7 +759,8 @@ print(depth(tree))`
       out.textContent = isSubmit ? "Grading against test cases..." : "Running Python code...";
       let stdout = ""; let okNet = false;
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/code/run", {
+        const apiBase = window.location.port === "8000" ? window.location.origin : (["127.0.0.1", "localhost", ""].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "https://ai-career-guidance-and-job-portal-1.onrender.com");
+        const res = await fetch(`${apiBase}/api/code/run`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ code, language: "python" })
