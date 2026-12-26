@@ -629,6 +629,42 @@ def home():
     return RedirectResponse(url="/frontend/register.html")
 
 
+@app.get("/register")
+@app.get("/register.html")
+def route_register():
+    return RedirectResponse(url="/frontend/register.html")
+
+
+@app.get("/login")
+@app.get("/login.html")
+def route_login():
+    return RedirectResponse(url="/frontend/login.html")
+
+
+@app.get("/home")
+@app.get("/index.html")
+def route_home():
+    return RedirectResponse(url="/frontend/index.html")
+
+
+@app.get("/student-dashboard")
+@app.get("/student-dashboard.html")
+def route_student_dashboard():
+    return RedirectResponse(url="/frontend/student-dashboard.html")
+
+
+@app.get("/recruiter-dashboard")
+@app.get("/recruiter-dashboard.html")
+def route_recruiter_dashboard():
+    return RedirectResponse(url="/frontend/recruiter-dashboard.html")
+
+
+@app.get("/admin-dashboard")
+@app.get("/admin-dashboard.html")
+def route_admin_dashboard():
+    return RedirectResponse(url="/frontend/admin-dashboard.html")
+
+
 @app.on_event("startup")
 def _print_portal_urls():
     print("\n" + "=" * 64)
@@ -667,14 +703,15 @@ def health():
 @app.get("/health/db")
 def health_db():
     from sqlalchemy import text
+    from app.database import DB_BACKEND_LABEL
     db = SessionLocal()
     try:
         db.execute(text("SELECT 1"))
-        return {"success": True, "database": "MySQL", "status": "connected"}
+        return {"success": True, "database": DB_BACKEND_LABEL, "status": "connected"}
     except Exception as exc:
         return JSONResponse(
             status_code=503,
-            content={"success": False, "database": "MySQL", "status": "disconnected", "error": type(exc).__name__},
+            content={"success": False, "database": DB_BACKEND_LABEL, "status": "disconnected", "error": type(exc).__name__},
         )
     finally:
         db.close()
