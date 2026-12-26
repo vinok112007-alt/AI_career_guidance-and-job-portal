@@ -59,7 +59,10 @@ async def _unhandled_exception_handler(request: Request, exc: Exception):
     print(f"Unhandled API error on {request.method} {request.url.path}: {type(exc).__name__}: {exc}")
     return JSONResponse(
         status_code=500,
-        content={"detail": "Database connection or server error. Check Render DB environment variables and server logs."},
+        content={
+            "detail": "Database connection or server error. Check Render DB environment variables and server logs.",
+            "error_type": type(exc).__name__,
+        },
     )
 
 
